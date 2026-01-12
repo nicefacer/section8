@@ -1,3 +1,8 @@
+# Documentation and PDFs (exclude all except README.md)
+*.md
+!README.md
+*.pdf
+
 # Logs
 logs
 *.log
