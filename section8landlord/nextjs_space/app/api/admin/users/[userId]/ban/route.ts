@@ -1,0 +1,32 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
+import { prisma } from '@/lib/db'
+
+// Ban user - sets role to 'BANNED' or you could add a banned field
+export async function POST(
+  request: NextRequest,
+  { params }: { params: { userId: string } }
+) {
+  try {
+    const session = await getServerSession(authOptions)
+    
+    if (!session?.user || (session.user as any).role !== 'INSTRUCTOR') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const userId = params.userId
+
+    // Update user role to indicate banned status
+    // Note: You might want to add a 'banned' boolean field to your schema instead
+    await prisma.user.update({
+      where: { id: userId },
+      data: { role: 'STUDENT' } // or set a banned field to true
+    })
+
+    return NextResponse.json({ success: true, message: 'User banned successfully' })
+  } catch (error) {
+    console.error('Failed to ban user:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}

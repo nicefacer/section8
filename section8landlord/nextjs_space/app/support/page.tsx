@@ -1,0 +1,19 @@
+import { Suspense } from 'react'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
+import { redirect } from 'next/navigation'
+import SupportClient from './support-client'
+
+export default async function SupportPage() {
+  const session = await getServerSession(authOptions)
+
+  if (!session) {
+    redirect('/auth/login')
+  }
+
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SupportClient />
+    </Suspense>
+  )
+}

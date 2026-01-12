@@ -1,0 +1,1920 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { NavHeader } from '@/components/nav-header'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Badge } from '@/components/ui/badge'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { 
+  Users, 
+  BarChart3, 
+  Upload, 
+  FileText, 
+  Trophy,
+  MessageSquare,
+  Ban,
+  Trash2,
+  Mail,
+  Eye,
+  EyeOff,
+  Send,
+  Plus,
+  Bell,
+  ShoppingBag,
+  Award,
+  ExternalLink,
+  Edit,
+  Copy,
+  Video,
+  HelpCircle,
+  ChevronDown,
+  ChevronUp,
+  Check,
+  X,
+  LifeBuoy
+} from 'lucide-react'
+import { toast } from 'sonner'
+import { Label } from '@/components/ui/label'
+
+type Props = {
+  userRole: string
+}
+
+interface User {
+  id: string
+  name: string
+  email: string
+  role: string
+  createdAt: string
+  _count: {
+    progress: number
+    quizAttempts: number
+    discussions: number
+  }
+}
+
+interface Discussion {
+  id: string
+  title: string
+  content: string
+  isPinned: boolean
+  isHidden?: boolean
+  createdAt: string
+  user: { name: string; email: string }
+  _count: { comments: number }
+  comments?: any[]
+}
+
+interface Question {
+  id: string
+  question: string
+  type: 'MULTIPLE_CHOICE' | 'TRUE_FALSE'
+  options: string[]
+  correctAnswer: string
+  explanation?: string
+  orderIndex: number
+}
+
+interface Quiz {
+  id: string
+  title: string
+  description?: string
+  moduleId: string
+  passingScore: number
+  orderIndex: number
+  module: { id: string; title: string; chapterNumber?: number }
+  questions: Question[]
+  _count: { attempts: number }
+}
+
+interface Lesson {
+  id: string
+  title: string
+  description?: string
+  videoUrl?: string
+  cloudStoragePath?: string
+  duration?: number
+  orderIndex: number
+}
+
+interface Module {
+  id: string
+  title: string
+  chapterNumber: number
+  lessons: Lesson[]
+}
+
+type SupportStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED'
+type SupportFilter = SupportStatus | 'ALL'
+
+interface SupportReply {
+  id: string
+  message: string
+  createdAt: string
+  isStaffReply: boolean
+  user: { name: string; role: string }
+}
+
+interface SupportTicket {
+  id: string
+  subject: string
+  description: string
+  category: string
+  status: SupportStatus
+  createdAt: string
+  user: { name: string; email: string }
+  replies: SupportReply[]
+}
+
+export function AdminClient({ userRole }: Props) {
+  const [analytics, setAnalytics] = useState<any>(null)
+  const [users, setUsers] = useState<User[]>([])
+  const [discussions, setDiscussions] = useState<Discussion[]>([])
+  const [loading, setLoading] = useState(true)
+  const [selectedUser, setSelectedUser] = useState<User | null>(null)
+  const [showUserModal, setShowUserModal] = useState(false)
+  const [showMessageModal, setShowMessageModal] = useState(false)
+  const [showAnnouncementModal, setShowAnnouncementModal] = useState(false)
+  const [showProductModal, setShowProductModal] = useState(false)
+  const [messageContent, setMessageContent] = useState('')
+  const [announcement, setAnnouncement] = useState({ title: '', content: '', sendToAll: true })
+  const [newProduct, setNewProduct] = useState({ name: '', description: '', price: '', link: '', imageUrl: '' })
+  const [uploadingProductImage, setUploadingProductImage] = useState(false)
+  const [replyingToDiscussion, setReplyingToDiscussion] = useState<string | null>(null)
+  const [replyContent, setReplyContent] = useState('')
+  const [submittingReply, setSubmittingReply] = useState(false)
+  const [supportTickets, setSupportTickets] = useState<SupportTicket[]>([])
+  const [supportFilter, setSupportFilter] = useState<SupportFilter>('ALL')
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({})
+  const [updatingTicketId, setUpdatingTicketId] = useState<string | null>(null)
+  const [replyingTicketId, setReplyingTicketId] = useState<string | null>(null)
+  
+  // Content management state
+  const [modules, setModules] = useState<Module[]>([])
+  const [quizzes, setQuizzes] = useState<Quiz[]>([])
+  const [showLessonModal, setShowLessonModal] = useState(false)
+  const [showQuizModal, setShowQuizModal] = useState(false)
+  const [showQuestionModal, setShowQuestionModal] = useState(false)
+  const [selectedQuiz, setSelectedQuiz] = useState<Quiz | null>(null)
+  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
+  const [expandedModule, setExpandedModule] = useState<string | null>(null)
+  const [expandedQuiz, setExpandedQuiz] = useState<string | null>(null)
+  const [contentTab, setContentTab] = useState<'lessons' | 'quizzes'>('lessons')
+  
+  // Form states
+  const [lessonForm, setLessonForm] = useState({
+    title: '',
+    description: '',
+    moduleId: '',
+    videoUrl: '',
+    duration: 0
+  })
+  const [quizForm, setQuizForm] = useState({
+    title: '',
+    description: '',
+    moduleId: '',
+    passingScore: 80
+  })
+  const [questionForm, setQuestionForm] = useState({
+    question: '',
+    type: 'MULTIPLE_CHOICE' as 'MULTIPLE_CHOICE' | 'TRUE_FALSE',
+    options: ['', '', '', ''],
+    correctAnswer: '',
+    explanation: ''
+  })
+  const [editingQuestion, setEditingQuestion] = useState<Question | null>(null)
+  const [uploadingVideo, setUploadingVideo] = useState(false)
+
+  const isFullAdmin = userRole === 'INSTRUCTOR' || userRole === 'ADMIN'
+
+  useEffect(() => {
+    fetchData()
+  }, [])
+
+  const fetchData = async () => {
+    try {
+      const [analyticsRes, usersRes, discussionsRes, modulesRes, quizzesRes, supportRes] = await Promise.all([
+        fetch('/api/admin/analytics'),
+        isFullAdmin ? fetch('/api/admin/users') : Promise.resolve({ json: () => ({ users: [] }) }),
+        fetch('/api/discussions'),
+        isFullAdmin ? fetch('/api/admin/lessons') : Promise.resolve({ json: () => ({ modules: [] }) }),
+        isFullAdmin ? fetch('/api/admin/quizzes') : Promise.resolve({ json: () => ({ quizzes: [] }) }),
+        fetch('/api/support/tickets'),
+      ])
+
+      const analyticsData = await analyticsRes.json()
+      const usersData = isFullAdmin ? await usersRes.json() : { users: [] }
+      const discussionsData = await discussionsRes.json()
+      const modulesData = isFullAdmin ? await modulesRes.json() : { modules: [] }
+      const quizzesData = isFullAdmin ? await quizzesRes.json() : { quizzes: [] }
+      const supportData = await supportRes.json()
+
+      setAnalytics(analyticsData)
+      setUsers(usersData.users || [])
+      setDiscussions(discussionsData.discussions || [])
+      setModules(modulesData.modules || [])
+      setQuizzes(quizzesData.quizzes || [])
+      setSupportTickets(supportData.tickets || [])
+      
+      // Debug: Log modules to verify they're loaded
+      console.log('Modules loaded:', modulesData.modules?.length || 0, modulesData.modules)
+    } catch (error) {
+      console.error('Failed to fetch data:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleBanUser = async (userId: string) => {
+    if (!confirm('Are you sure you want to ban this user?')) return
+    try {
+      const res = await fetch(`/api/admin/users/${userId}/ban`, { method: 'POST' })
+      if (res.ok) {
+        toast.success('User banned successfully')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to ban user')
+    }
+  }
+
+  const handleDeleteUser = async (userId: string) => {
+    if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) return
+    try {
+      const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' })
+      if (res.ok) {
+        toast.success('User deleted successfully')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to delete user')
+    }
+  }
+
+  const handleDeleteDiscussion = async (discussionId: string) => {
+    if (!confirm('Are you sure you want to delete this discussion?')) return
+    try {
+      const res = await fetch(`/api/discussions/${discussionId}`, { method: 'DELETE' })
+      if (res.ok) {
+        toast.success('Discussion deleted')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to delete discussion')
+    }
+  }
+
+  const handleToggleHideDiscussion = async (discussionId: string, currentlyHidden: boolean) => {
+    try {
+      const res = await fetch(`/api/discussions/${discussionId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isHidden: !currentlyHidden }),
+      })
+      if (res.ok) {
+        toast.success(currentlyHidden ? 'Discussion unhidden' : 'Discussion hidden')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to update discussion')
+    }
+  }
+
+  const handleReplyToDiscussion = async (discussionId: string) => {
+    if (!replyContent.trim()) {
+      toast.error('Please enter a reply')
+      return
+    }
+    setSubmittingReply(true)
+    try {
+      const res = await fetch(`/api/discussions/${discussionId}/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: replyContent }),
+      })
+      if (res.ok) {
+        toast.success('Reply posted successfully')
+        setReplyContent('')
+        setReplyingToDiscussion(null)
+        fetchData()
+      } else {
+        toast.error('Failed to post reply')
+      }
+    } catch {
+      toast.error('Failed to post reply')
+    } finally {
+      setSubmittingReply(false)
+    }
+  }
+
+  const supportStatusVariant: Record<SupportStatus, 'default' | 'secondary' | 'outline' | 'destructive'> = {
+    OPEN: 'default',
+    IN_PROGRESS: 'secondary',
+    RESOLVED: 'outline',
+    CLOSED: 'destructive',
+  }
+
+  const handleUpdateTicketStatus = async (ticketId: string, status: SupportStatus) => {
+    setUpdatingTicketId(ticketId)
+    try {
+      const res = await fetch(`/api/support/tickets/${ticketId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      })
+      if (res.ok) {
+        toast.success('Ticket status updated')
+        fetchData()
+      } else {
+        toast.error('Failed to update status')
+      }
+    } catch {
+      toast.error('Failed to update status')
+    } finally {
+      setUpdatingTicketId(null)
+    }
+  }
+
+  const handleReplyToTicket = async (ticketId: string) => {
+    const message = replyDrafts[ticketId]?.trim()
+    if (!message) {
+      toast.error('Please enter a reply')
+      return
+    }
+    setReplyingTicketId(ticketId)
+    try {
+      const res = await fetch(`/api/support/tickets/${ticketId}/replies`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message }),
+      })
+      if (res.ok) {
+        toast.success('Reply sent')
+        setReplyDrafts((prev) => ({ ...prev, [ticketId]: '' }))
+        fetchData()
+      } else {
+        toast.error('Failed to send reply')
+      }
+    } catch {
+      toast.error('Failed to send reply')
+    } finally {
+      setReplyingTicketId(null)
+    }
+  }
+
+  // ============ LESSON MANAGEMENT FUNCTIONS ============
+  const handleCreateLesson = async () => {
+    if (!lessonForm.title || !lessonForm.moduleId) {
+      toast.error('Title and module are required')
+      return
+    }
+    try {
+      const res = await fetch('/api/admin/lessons', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lessonForm),
+      })
+      if (res.ok) {
+        toast.success('Lesson created successfully')
+        setLessonForm({ title: '', description: '', moduleId: '', videoUrl: '', duration: 0 })
+        setShowLessonModal(false)
+        fetchData()
+      } else {
+        toast.error('Failed to create lesson')
+      }
+    } catch {
+      toast.error('Failed to create lesson')
+    }
+  }
+
+  const handleUpdateLesson = async () => {
+    if (!selectedLesson) return
+    try {
+      const res = await fetch(`/api/admin/lessons/${selectedLesson.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lessonForm),
+      })
+      if (res.ok) {
+        toast.success('Lesson updated successfully')
+        setSelectedLesson(null)
+        setShowLessonModal(false)
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to update lesson')
+    }
+  }
+
+  const handleDeleteLesson = async (lessonId: string) => {
+    if (!confirm('Delete this lesson? This cannot be undone.')) return
+    try {
+      const res = await fetch(`/api/admin/lessons/${lessonId}`, { method: 'DELETE' })
+      if (res.ok) {
+        toast.success('Lesson deleted')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to delete lesson')
+    }
+  }
+
+  const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setUploadingVideo(true)
+    try {
+      // Get presigned URL
+      const presignedRes = await fetch('/api/upload/presigned', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file.name,
+          contentType: file.type,
+          isPublic: false,
+        }),
+      })
+
+      if (!presignedRes.ok) throw new Error('Failed to get upload URL')
+      const { uploadUrl, cloudStoragePath } = await presignedRes.json()
+
+      // Upload to S3
+      await fetch(uploadUrl, {
+        method: 'PUT',
+        body: file,
+        headers: { 'Content-Type': file.type },
+      })
+
+      setLessonForm(prev => ({ ...prev, videoUrl: cloudStoragePath }))
+      toast.success('Video uploaded successfully')
+    } catch (error) {
+      console.error('Upload error:', error)
+      toast.error('Failed to upload video')
+    } finally {
+      setUploadingVideo(false)
+    }
+  }
+
+  // ============ QUIZ MANAGEMENT FUNCTIONS ============
+  const handleCreateQuiz = async () => {
+    if (!quizForm.title || !quizForm.moduleId) {
+      toast.error('Title and module are required')
+      return
+    }
+    try {
+      const res = await fetch('/api/admin/quizzes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(quizForm),
+      })
+      if (res.ok) {
+        toast.success('Quiz created successfully')
+        setQuizForm({ title: '', description: '', moduleId: '', passingScore: 80 })
+        setShowQuizModal(false)
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to create quiz')
+    }
+  }
+
+  const handleUpdateQuiz = async () => {
+    if (!selectedQuiz) return
+    try {
+      const res = await fetch(`/api/admin/quizzes/${selectedQuiz.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(quizForm),
+      })
+      if (res.ok) {
+        toast.success('Quiz updated successfully')
+        setSelectedQuiz(null)
+        setShowQuizModal(false)
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to update quiz')
+    }
+  }
+
+  const handleDeleteQuiz = async (quizId: string) => {
+    if (!confirm('Delete this quiz and all its questions? This cannot be undone.')) return
+    try {
+      const res = await fetch(`/api/admin/quizzes/${quizId}`, { method: 'DELETE' })
+      if (res.ok) {
+        toast.success('Quiz deleted')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to delete quiz')
+    }
+  }
+
+  const handleDuplicateQuiz = async (quizId: string) => {
+    try {
+      const res = await fetch(`/api/admin/quizzes/${quizId}/duplicate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      })
+      if (res.ok) {
+        toast.success('Quiz duplicated successfully')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to duplicate quiz')
+    }
+  }
+
+  // ============ QUESTION MANAGEMENT FUNCTIONS ============
+  const handleCreateQuestion = async () => {
+    if (!selectedQuiz || !questionForm.question || !questionForm.correctAnswer) {
+      toast.error('Question and correct answer are required')
+      return
+    }
+    try {
+      const payload = {
+        ...questionForm,
+        options: questionForm.type === 'TRUE_FALSE' ? ['True', 'False'] : questionForm.options.filter(o => o.trim()),
+      }
+      const res = await fetch(`/api/admin/quizzes/${selectedQuiz.id}/questions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        toast.success('Question added')
+        setQuestionForm({ question: '', type: 'MULTIPLE_CHOICE', options: ['', '', '', ''], correctAnswer: '', explanation: '' })
+        setShowQuestionModal(false)
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to add question')
+    }
+  }
+
+  const handleUpdateQuestion = async () => {
+    if (!selectedQuiz || !editingQuestion) return
+    try {
+      const payload = {
+        ...questionForm,
+        options: questionForm.type === 'TRUE_FALSE' ? ['True', 'False'] : questionForm.options.filter(o => o.trim()),
+      }
+      const res = await fetch(`/api/admin/quizzes/${selectedQuiz.id}/questions/${editingQuestion.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        toast.success('Question updated')
+        setEditingQuestion(null)
+        setShowQuestionModal(false)
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to update question')
+    }
+  }
+
+  const handleDeleteQuestion = async (quizId: string, questionId: string) => {
+    if (!confirm('Delete this question?')) return
+    try {
+      const res = await fetch(`/api/admin/quizzes/${quizId}/questions/${questionId}`, { method: 'DELETE' })
+      if (res.ok) {
+        toast.success('Question deleted')
+        fetchData()
+      }
+    } catch {
+      toast.error('Failed to delete question')
+    }
+  }
+
+  const openEditQuestion = (quiz: Quiz, question: Question) => {
+    setSelectedQuiz(quiz)
+    setEditingQuestion(question)
+    setQuestionForm({
+      question: question.question,
+      type: question.type,
+      options: question.type === 'TRUE_FALSE' ? ['', '', '', ''] : [...question.options, '', '', '', ''].slice(0, 4),
+      correctAnswer: question.correctAnswer,
+      explanation: question.explanation || '',
+    })
+    setShowQuestionModal(true)
+  }
+
+  const handleSendMessage = async () => {
+    if (!selectedUser || !messageContent.trim()) return
+    try {
+      const res = await fetch('/api/admin/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: selectedUser.id, message: messageContent })
+      })
+      if (res.ok) {
+        toast.success('Message sent successfully')
+        setMessageContent('')
+        setShowMessageModal(false)
+      }
+    } catch {
+      toast.error('Failed to send message')
+    }
+  }
+
+  const handleSendAnnouncement = async () => {
+    if (!announcement.title.trim() || !announcement.content.trim()) {
+      toast.error('Please fill in all fields')
+      return
+    }
+    try {
+      const res = await fetch('/api/admin/announcements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(announcement)
+      })
+      if (res.ok) {
+        toast.success('Announcement sent successfully')
+        setAnnouncement({ title: '', content: '', sendToAll: true })
+        setShowAnnouncementModal(false)
+      }
+    } catch {
+      toast.error('Failed to send announcement')
+    }
+  }
+
+  const handleAddProduct = async () => {
+    if (!newProduct.name || !newProduct.price) {
+      toast.error('Please fill in all required fields')
+      return
+    }
+    try {
+      const res = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newProduct)
+      })
+      if (res.ok) {
+        toast.success('Product added successfully')
+        setNewProduct({ name: '', description: '', price: '', link: '', imageUrl: '' })
+        setShowProductModal(false)
+      }
+    } catch {
+      toast.error('Failed to add product')
+    }
+  }
+
+  const handleProductImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setUploadingProductImage(true)
+    try {
+      const formData = new FormData()
+      formData.append('file', file)
+      formData.append('type', 'product')
+
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        setNewProduct({ ...newProduct, imageUrl: data.url })
+        toast.success('Image uploaded successfully')
+      } else {
+        toast.error('Failed to upload image')
+      }
+    } catch (error) {
+      console.error('Upload error:', error)
+      toast.error('Failed to upload image')
+    } finally {
+      setUploadingProductImage(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <NavHeader />
+        <div className="flex items-center justify-center h-[calc(100vh-4rem)]">
+          <p>Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  const filteredTickets = supportFilter === 'ALL'
+    ? supportTickets
+    : supportTickets.filter((t) => t.status === supportFilter)
+
+  const supportFilters: Array<{ value: SupportFilter; label: string }> = [
+    { value: 'ALL', label: 'All' },
+    { value: 'OPEN', label: 'Open' },
+    { value: 'IN_PROGRESS', label: 'In Progress' },
+    { value: 'RESOLVED', label: 'Resolved' },
+    { value: 'CLOSED', label: 'Closed' },
+  ]
+
+  return (
+    <div className="min-h-screen bg-background">
+      <NavHeader />
+      <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold mb-2">
+              {isFullAdmin ? 'Admin Dashboard' : 'Teaching Assistant Panel'}
+            </h1>
+            <p className="text-muted-foreground">
+              Manage course content, students, and view analytics
+            </p>
+          </div>
+          {isFullAdmin && (
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={() => setShowAnnouncementModal(true)}>
+                <Bell className="h-4 w-4 mr-2" />
+                Send Announcement
+              </Button>
+              <Button variant="outline" onClick={() => setShowProductModal(true)}>
+                <ShoppingBag className="h-4 w-4 mr-2" />
+                Add Product
+              </Button>
+            </div>
+          )}
+        </div>
+
+        <Tabs defaultValue="analytics" className="space-y-6">
+          <TabsList className="flex flex-wrap">
+            <TabsTrigger value="analytics">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Analytics
+            </TabsTrigger>
+            {isFullAdmin && (
+              <>
+                <TabsTrigger value="users">
+                  <Users className="h-4 w-4 mr-2" />
+                  Users
+                </TabsTrigger>
+                <TabsTrigger value="content">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Content
+                </TabsTrigger>
+                <TabsTrigger value="leaderboard">
+                  <Trophy className="h-4 w-4 mr-2" />
+                  Leaderboard
+                </TabsTrigger>
+                <TabsTrigger value="certificates">
+                  <Award className="h-4 w-4 mr-2" />
+                  Certificates
+                </TabsTrigger>
+              </>
+            )}
+            <TabsTrigger value="support">
+              <LifeBuoy className="h-4 w-4 mr-2" />
+              Support
+            </TabsTrigger>
+            <TabsTrigger value="discussions">
+              <FileText className="h-4 w-4 mr-2" />
+              Discussions
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="analytics" className="space-y-6">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Total Students</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{analytics?.totalStudents || 0}</div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Completed Lessons</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{analytics?.completedLessons || 0}</div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Avg Quiz Score</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{analytics?.averageQuizScore || 0}%</div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Certificates Issued</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{analytics?.certificates || 0}</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+                <CardDescription>Latest lesson completions by students</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {analytics?.recentProgress?.length > 0 ? (
+                    analytics.recentProgress.map((item: any, index: number) => (
+                      <div key={index} className="flex items-center justify-between py-2 border-b last:border-0">
+                        <div>
+                          <p className="font-medium">{item.user.name}</p>
+                          <p className="text-sm text-muted-foreground">{item.lesson.title}</p>
+                        </div>
+                        <span className="text-sm text-muted-foreground">
+                          {item.completedAt ? new Date(item.completedAt).toLocaleDateString() : 'N/A'}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-muted-foreground">No recent activity</p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {isFullAdmin && (
+            <TabsContent value="users" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>All Users</CardTitle>
+                  <CardDescription>Manage platform users - click on a user to view details</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {users.map((user) => (
+                      <div key={user.id} className="flex items-center justify-between py-3 px-4 border rounded-lg hover:bg-muted/50 transition-colors">
+                        <div 
+                          className="flex-1 cursor-pointer"
+                          onClick={() => { setSelectedUser(user); setShowUserModal(true) }}
+                        >
+                          <p className="font-medium">{user.name || 'No Name'}</p>
+                          <p className="text-sm text-muted-foreground">{user.email}</p>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <div className="text-right mr-4">
+                            <Badge variant={user.role === 'INSTRUCTOR' ? 'default' : 'secondary'}>
+                              {user.role.toLowerCase().replace('_', ' ')}
+                            </Badge>
+                            <p className="text-xs text-muted-foreground mt-1">
+                              {user._count?.progress || 0} lessons
+                            </p>
+                          </div>
+                          <div className="flex gap-1">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => { setSelectedUser(user); setShowUserModal(true) }}
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => { setSelectedUser(user); setShowMessageModal(true) }}
+                            >
+                              <Mail className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => handleBanUser(user.id)}
+                              className="text-orange-600 hover:text-orange-700"
+                            >
+                              <Ban className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => handleDeleteUser(user.id)}
+                              className="text-red-600 hover:text-red-700"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
+
+          {isFullAdmin && (
+            <TabsContent value="content" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Content Management</CardTitle>
+                  <CardDescription>Manage lessons with videos and quiz questions</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Content Sub-tabs */}
+                  <div className="flex gap-2 border-b pb-2">
+                    <Button
+                      variant={contentTab === 'lessons' ? 'default' : 'ghost'}
+                      size="sm"
+                      onClick={() => setContentTab('lessons')}
+                    >
+                      <Video className="h-4 w-4 mr-2" />
+                      Lessons & Videos
+                    </Button>
+                    <Button
+                      variant={contentTab === 'quizzes' ? 'default' : 'ghost'}
+                      size="sm"
+                      onClick={() => setContentTab('quizzes')}
+                    >
+                      <HelpCircle className="h-4 w-4 mr-2" />
+                      Quizzes & Questions
+                    </Button>
+                  </div>
+
+                  {/* LESSONS TAB */}
+                  {contentTab === 'lessons' && (
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-medium">Lessons by Module</h3>
+                        <Button onClick={() => { setSelectedLesson(null); setLessonForm({ title: '', description: '', moduleId: '', videoUrl: '', duration: 0 }); setShowLessonModal(true); }}>
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add Lesson
+                        </Button>
+                      </div>
+
+                      {modules.map((module) => (
+                        <Card key={module.id}>
+                          <CardHeader
+                            className="cursor-pointer hover:bg-muted/50 py-3"
+                            onClick={() => setExpandedModule(expandedModule === module.id ? null : module.id)}
+                          >
+                            <div className="flex items-center justify-between">
+                              <CardTitle className="text-sm font-medium">
+                                Chapter {module.chapterNumber}: {module.title}
+                              </CardTitle>
+                              <div className="flex items-center gap-2">
+                                <Badge variant="secondary">{module.lessons.length} lessons</Badge>
+                                {expandedModule === module.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                              </div>
+                            </div>
+                          </CardHeader>
+                          {expandedModule === module.id && (
+                            <CardContent className="pt-0">
+                              <div className="space-y-2">
+                                {module.lessons.map((lesson, idx) => (
+                                  <div key={lesson.id} className="flex items-center justify-between p-2 border rounded-lg">
+                                    <div className="flex items-center gap-3">
+                                      <span className="text-xs text-muted-foreground w-6">{idx + 1}.</span>
+                                      <div>
+                                        <p className="font-medium text-sm">{lesson.title}</p>
+                                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                          {lesson.videoUrl ? (
+                                            <Badge variant="outline" className="text-green-600"><Video className="h-3 w-3 mr-1" />Has Video</Badge>
+                                          ) : (
+                                            <Badge variant="outline" className="text-amber-600">No Video</Badge>
+                                          )}
+                                          {lesson.duration && <span>{Math.floor(lesson.duration / 60)}m</span>}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="flex gap-1">
+                                      <Button size="sm" variant="ghost" onClick={() => {
+                                        setSelectedLesson(lesson)
+                                        setLessonForm({
+                                          title: lesson.title,
+                                          description: lesson.description || '',
+                                          moduleId: module.id,
+                                          videoUrl: lesson.videoUrl || '',
+                                          duration: lesson.duration || 0
+                                        })
+                                        setShowLessonModal(true)
+                                      }}>
+                                        <Edit className="h-4 w-4" />
+                                      </Button>
+                                      <Button size="sm" variant="ghost" onClick={() => handleDeleteLesson(lesson.id)} className="text-red-600">
+                                        <Trash2 className="h-4 w-4" />
+                                      </Button>
+                                    </div>
+                                  </div>
+                                ))}
+                                {module.lessons.length === 0 && (
+                                  <p className="text-sm text-muted-foreground text-center py-4">No lessons in this module</p>
+                                )}
+                              </div>
+                            </CardContent>
+                          )}
+                        </Card>
+                      ))}
+                      {modules.length === 0 && <p className="text-center text-muted-foreground py-8">No modules found</p>}
+                    </div>
+                  )}
+
+                  {/* QUIZZES TAB */}
+                  {contentTab === 'quizzes' && (
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-medium">Quizzes ({quizzes.length})</h3>
+                        <Button onClick={() => { setSelectedQuiz(null); setQuizForm({ title: '', description: '', moduleId: '', passingScore: 80 }); setShowQuizModal(true); }}>
+                          <Plus className="h-4 w-4 mr-2" />
+                          Create Quiz
+                        </Button>
+                      </div>
+
+                      {quizzes.map((quiz) => (
+                        <Card key={quiz.id}>
+                          <CardHeader
+                            className="cursor-pointer hover:bg-muted/50 py-3"
+                            onClick={() => setExpandedQuiz(expandedQuiz === quiz.id ? null : quiz.id)}
+                          >
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <CardTitle className="text-sm font-medium">{quiz.title}</CardTitle>
+                                <CardDescription className="text-xs">
+                                  {quiz.module?.title} • Pass: {quiz.passingScore}% • {quiz._count?.attempts || 0} attempts
+                                </CardDescription>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Badge variant="secondary">{quiz.questions.length} questions</Badge>
+                                {expandedQuiz === quiz.id ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                              </div>
+                            </div>
+                          </CardHeader>
+                          {expandedQuiz === quiz.id && (
+                            <CardContent className="pt-0 space-y-3">
+                              {/* Quiz Actions */}
+                              <div className="flex gap-2 pb-2 border-b">
+                                <Button size="sm" variant="outline" onClick={() => {
+                                  setSelectedQuiz(quiz)
+                                  setQuizForm({
+                                    title: quiz.title,
+                                    description: quiz.description || '',
+                                    moduleId: quiz.moduleId,
+                                    passingScore: quiz.passingScore
+                                  })
+                                  setShowQuizModal(true)
+                                }}>
+                                  <Edit className="h-4 w-4 mr-1" />Edit Quiz
+                                </Button>
+                                <Button size="sm" variant="outline" onClick={() => {
+                                  setSelectedQuiz(quiz)
+                                  setEditingQuestion(null)
+                                  setQuestionForm({ question: '', type: 'MULTIPLE_CHOICE', options: ['', '', '', ''], correctAnswer: '', explanation: '' })
+                                  setShowQuestionModal(true)
+                                }}>
+                                  <Plus className="h-4 w-4 mr-1" />Add Question
+                                </Button>
+                                <Button size="sm" variant="outline" onClick={() => handleDuplicateQuiz(quiz.id)}>
+                                  <Copy className="h-4 w-4 mr-1" />Duplicate
+                                </Button>
+                                <Button size="sm" variant="outline" onClick={() => handleDeleteQuiz(quiz.id)} className="text-red-600 hover:text-red-700">
+                                  <Trash2 className="h-4 w-4 mr-1" />Delete
+                                </Button>
+                              </div>
+
+                              {/* Questions List */}
+                              <div className="space-y-2">
+                                {quiz.questions.map((q, idx) => (
+                                  <div key={q.id} className="p-3 border rounded-lg">
+                                    <div className="flex justify-between items-start">
+                                      <div className="flex-1">
+                                        <p className="font-medium text-sm">
+                                          <span className="text-muted-foreground mr-2">Q{idx + 1}.</span>
+                                          {q.question}
+                                        </p>
+                                        <div className="mt-2 space-y-1">
+                                          {q.options.map((opt, optIdx) => (
+                                            <div key={optIdx} className={`text-xs flex items-center gap-1 ${opt === q.correctAnswer ? 'text-green-600 font-medium' : 'text-muted-foreground'}`}>
+                                              {opt === q.correctAnswer ? <Check className="h-3 w-3" /> : <span className="w-3" />}
+                                              {opt}
+                                            </div>
+                                          ))}
+                                        </div>
+                                        {q.explanation && <p className="text-xs text-blue-600 mt-1">💡 {q.explanation}</p>}
+                                      </div>
+                                      <div className="flex gap-1 ml-2">
+                                        <Button size="sm" variant="ghost" onClick={() => openEditQuestion(quiz, q)}>
+                                          <Edit className="h-4 w-4" />
+                                        </Button>
+                                        <Button size="sm" variant="ghost" onClick={() => handleDeleteQuestion(quiz.id, q.id)} className="text-red-600">
+                                          <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                                {quiz.questions.length === 0 && (
+                                  <p className="text-sm text-muted-foreground text-center py-4">No questions yet. Click "Add Question" to get started.</p>
+                                )}
+                              </div>
+                            </CardContent>
+                          )}
+                        </Card>
+                      ))}
+                      {quizzes.length === 0 && <p className="text-center text-muted-foreground py-8">No quizzes found. Create your first quiz!</p>}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
+
+          {isFullAdmin && (
+            <>
+              <TabsContent value="leaderboard" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5" />
+                      Student Leaderboard
+                    </CardTitle>
+                    <CardDescription>Top performing students</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {users
+                      .sort((a, b) => (b._count?.progress || 0) - (a._count?.progress || 0))
+                      .slice(0, 10)
+                      .map((user, index) => (
+                        <div key={user.id} className="flex items-center gap-4 py-2">
+                          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600">
+                            {index + 1}
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-medium">{user.name || 'Anonymous'}</p>
+                            <p className="text-sm text-muted-foreground">{user.email}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-medium">{user._count?.progress || 0} lessons</p>
+                            <p className="text-sm text-muted-foreground">{user._count?.quizAttempts || 0} quizzes</p>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="certificates" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Certificate Management</CardTitle>
+                  <CardDescription>Review and activate student certificates after payment verification</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground">
+                      Manage student certificates, verify payments, and activate certificates for download.
+                    </p>
+                    <Button 
+                      onClick={() => window.location.href = '/admin/certificates'}
+                      className="w-full sm:w-auto"
+                    >
+                      <Award className="h-4 w-4 mr-2" />
+                      Open Certificate Dashboard
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            </>
+          )}
+
+          <TabsContent value="support" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Support Tickets</CardTitle>
+                <CardDescription>Receive, triage, and reply to incoming student requests</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  {supportFilters.map((filter) => (
+                    <Button
+                      key={filter.value}
+                      variant={supportFilter === filter.value ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setSupportFilter(filter.value)}
+                    >
+                      {filter.label}
+                      <Badge variant="secondary" className="ml-2">
+                        {filter.value === 'ALL'
+                          ? supportTickets.length
+                          : supportTickets.filter((t) => t.status === filter.value).length}
+                      </Badge>
+                    </Button>
+                  ))}
+                </div>
+
+                {filteredTickets.length === 0 ? (
+                  <p className="text-muted-foreground text-center py-8">No tickets in this view yet</p>
+                ) : (
+                  <div className="space-y-3">
+                    {filteredTickets.map((ticket) => (
+                      <div key={ticket.id} className="border rounded-lg p-4 space-y-3 bg-card/30">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-semibold text-lg break-words">{ticket.subject}</h4>
+                            <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                              From {ticket.user.name || 'Unknown'} • {ticket.user.email}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant={supportStatusVariant[ticket.status]}>{ticket.status.replace('_', ' ')}</Badge>
+                            <Badge variant="outline">{ticket.category.replace('_', ' ')}</Badge>
+                          </div>
+                        </div>
+
+                        <p className="text-sm text-muted-foreground whitespace-pre-wrap line-clamp-4">{ticket.description}</p>
+
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                          <span>{new Date(ticket.createdAt).toLocaleString()}</span>
+                          <span>{ticket.replies.length} replies</span>
+                        </div>
+
+                        {ticket.replies.length > 0 && (
+                          <div className="border rounded-md p-3 bg-muted/60 space-y-2">
+                            <p className="text-xs font-semibold text-muted-foreground">Recent replies</p>
+                            {ticket.replies.slice(-2).map((reply) => (
+                              <div key={reply.id} className="text-sm">
+                                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
+                                  <span className="font-medium">{reply.user.name}</span>
+                                  {reply.isStaffReply && <Badge variant="secondary">Staff</Badge>}
+                                  <span>{new Date(reply.createdAt).toLocaleString()}</span>
+                                </div>
+                                <p className="whitespace-pre-wrap text-muted-foreground">{reply.message}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap gap-3 items-start">
+                          <div className="w-full sm:w-48">
+                            <Label className="text-xs">Status</Label>
+                            <Select
+                              value={ticket.status}
+                              disabled={updatingTicketId === ticket.id}
+                              onValueChange={(value) => handleUpdateTicketStatus(ticket.id, value as SupportStatus)}
+                            >
+                              <SelectTrigger className="mt-1">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="OPEN">Open</SelectItem>
+                                <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
+                                <SelectItem value="RESOLVED">Resolved</SelectItem>
+                                <SelectItem value="CLOSED">Closed</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            {updatingTicketId === ticket.id && (
+                              <p className="text-xs text-muted-foreground mt-1">Updating...</p>
+                            )}
+                          </div>
+
+                          <div className="flex-1 min-w-[240px] space-y-2">
+                            <Label className="text-xs">Reply</Label>
+                            <Textarea
+                              rows={3}
+                              value={replyDrafts[ticket.id] || ''}
+                              onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [ticket.id]: e.target.value }))}
+                              placeholder="Send a quick reply to the student"
+                            />
+                            <div className="flex flex-wrap items-center gap-2 justify-between">
+                              <Button variant="ghost" size="sm" asChild>
+                                <a href={`/support/${ticket.id}`} target="_blank" rel="noreferrer">
+                                  View full thread
+                                </a>
+                              </Button>
+                              <div className="flex gap-2">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => setReplyDrafts((prev) => ({ ...prev, [ticket.id]: '' }))}
+                                  disabled={!replyDrafts[ticket.id]}
+                                >
+                                  Clear
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  onClick={() => handleReplyToTicket(ticket.id)}
+                                  disabled={replyingTicketId === ticket.id || !replyDrafts[ticket.id]?.trim()}
+                                >
+                                  <Send className="h-4 w-4 mr-1" />
+                                  {replyingTicketId === ticket.id ? 'Sending...' : 'Send Reply'}
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="discussions" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Discussion Moderation</CardTitle>
+                <CardDescription>Monitor, reply, hide, and delete student discussions</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {discussions.length > 0 ? (
+                    discussions.map((discussion) => (
+                      <div key={discussion.id} className="p-4 border rounded-lg">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2">
+                              <h4 className="font-medium">{discussion.title}</h4>
+                              {discussion.isPinned && (
+                                <Badge variant="secondary" className="text-xs">Pinned</Badge>
+                              )}
+                              {discussion.isHidden && (
+                                <Badge variant="outline" className="text-xs text-amber-600">Hidden</Badge>
+                              )}
+                            </div>
+                            <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
+                              {discussion.content}
+                            </p>
+                            <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                              <span>By: {discussion.user?.name || 'Anonymous'}</span>
+                              <span>{discussion._count?.comments || 0} replies</span>
+                              <span>{new Date(discussion.createdAt).toLocaleDateString()}</span>
+                            </div>
+                          </div>
+                          <div className="flex gap-1 ml-4">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setReplyingToDiscussion(replyingToDiscussion === discussion.id ? null : discussion.id)}
+                              title="Reply"
+                              className="text-blue-600 hover:text-blue-700"
+                            >
+                              <MessageSquare className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => window.open(`/discussions/${discussion.id}`, '_blank')}
+                              title="View Full Discussion"
+                            >
+                              <ExternalLink className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => handleToggleHideDiscussion(discussion.id, !!discussion.isHidden)}
+                              title={discussion.isHidden ? 'Unhide' : 'Hide'}
+                            >
+                              {discussion.isHidden ? (
+                                <Eye className="h-4 w-4" />
+                              ) : (
+                                <EyeOff className="h-4 w-4" />
+                              )}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => handleDeleteDiscussion(discussion.id)}
+                              className="text-red-600 hover:text-red-700"
+                              title="Delete"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        {/* Inline Reply Form */}
+                        {replyingToDiscussion === discussion.id && (
+                          <div className="mt-3 pt-3 border-t">
+                            <div className="flex gap-2">
+                              <Textarea
+                                placeholder="Write your reply as admin..."
+                                value={replyContent}
+                                onChange={(e) => setReplyContent(e.target.value)}
+                                className="flex-1 min-h-[80px]"
+                              />
+                            </div>
+                            <div className="flex justify-end gap-2 mt-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => {
+                                  setReplyingToDiscussion(null)
+                                  setReplyContent('')
+                                }}
+                              >
+                                Cancel
+                              </Button>
+                              <Button
+                                size="sm"
+                                onClick={() => handleReplyToDiscussion(discussion.id)}
+                                disabled={submittingReply || !replyContent.trim()}
+                              >
+                                {submittingReply ? 'Posting...' : 'Post Reply'}
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* Show contributors */}
+                        {discussion.comments && discussion.comments.length > 0 && (
+                          <div className="mt-3 pt-3 border-t">
+                            <p className="text-xs font-medium text-muted-foreground mb-2">Contributors:</p>
+                            <div className="flex flex-wrap gap-1">
+                              {Array.from(new Set(discussion.comments.map((c: any) => c.user?.name || 'Anonymous'))).slice(0, 5).map((name: string, idx: number) => (
+                                <Badge key={idx} variant="outline" className="text-xs">
+                                  {name}
+                                </Badge>
+                              ))}
+                              {discussion.comments.length > 5 && (
+                                <Badge variant="outline" className="text-xs">
+                                  +{discussion.comments.length - 5} more
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-muted-foreground text-center py-8">No discussions yet</p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+
+        {/* Lesson Modal */}
+        <Dialog open={showLessonModal} onOpenChange={setShowLessonModal}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>{selectedLesson ? 'Edit Lesson' : 'Create New Lesson'}</DialogTitle>
+              <DialogDescription>
+                {selectedLesson ? 'Update lesson details and video' : 'Add a new lesson to a module'}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label>Lesson Title *</Label>
+                <Input
+                  value={lessonForm.title}
+                  onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })}
+                  placeholder="Enter lesson title"
+                />
+              </div>
+              <div>
+                <Label>Description</Label>
+                <Textarea
+                  value={lessonForm.description}
+                  onChange={(e) => setLessonForm({ ...lessonForm, description: e.target.value })}
+                  placeholder="What will students learn in this lesson?"
+                  rows={3}
+                />
+              </div>
+              <div>
+                <Label>Module *</Label>
+                <Select value={lessonForm.moduleId} onValueChange={(v) => setLessonForm({ ...lessonForm, moduleId: v })}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a module" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {modules.map((m) => (
+                      <SelectItem key={m.id} value={m.id}>Ch {m.chapterNumber}: {m.title}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Video Upload</Label>
+                <div className="border-2 border-dashed rounded-lg p-4 text-center">
+                  {lessonForm.videoUrl ? (
+                    <div className="space-y-2">
+                      <Badge variant="outline" className="text-green-600">
+                        <Video className="h-3 w-3 mr-1" />Video uploaded
+                      </Badge>
+                      <p className="text-xs text-muted-foreground truncate">{lessonForm.videoUrl}</p>
+                      <Button variant="outline" size="sm" onClick={() => setLessonForm({ ...lessonForm, videoUrl: '' })}>
+                        Remove Video
+                      </Button>
+                    </div>
+                  ) : (
+                    <div>
+                      <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                      <p className="text-sm text-muted-foreground mb-2">Upload video file</p>
+                      <Input
+                        type="file"
+                        accept="video/*"
+                        onChange={handleVideoUpload}
+                        disabled={uploadingVideo}
+                        className="max-w-[200px] mx-auto"
+                      />
+                      {uploadingVideo && <p className="text-xs text-blue-600 mt-2">Uploading...</p>}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div>
+                <Label>Duration (minutes)</Label>
+                <Input
+                  type="number"
+                  value={lessonForm.duration ? Math.floor(lessonForm.duration / 60) : ''}
+                  onChange={(e) => setLessonForm({ ...lessonForm, duration: parseInt(e.target.value || '0') * 60 })}
+                  placeholder="e.g., 15"
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={() => setShowLessonModal(false)}>Cancel</Button>
+                <Button onClick={selectedLesson ? handleUpdateLesson : handleCreateLesson}>
+                  {selectedLesson ? 'Update Lesson' : 'Create Lesson'}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Quiz Modal */}
+        <Dialog open={showQuizModal} onOpenChange={setShowQuizModal}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>{selectedQuiz ? 'Edit Quiz' : 'Create New Quiz'}</DialogTitle>
+              <DialogDescription>
+                {selectedQuiz ? 'Update quiz settings' : 'Create a new quiz for students'}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label>Quiz Title *</Label>
+                <Input
+                  value={quizForm.title}
+                  onChange={(e) => setQuizForm({ ...quizForm, title: e.target.value })}
+                  placeholder="e.g., Module 1 Assessment"
+                />
+              </div>
+              <div>
+                <Label>Description</Label>
+                <Textarea
+                  value={quizForm.description}
+                  onChange={(e) => setQuizForm({ ...quizForm, description: e.target.value })}
+                  placeholder="What does this quiz cover?"
+                  rows={2}
+                />
+              </div>
+              <div>
+                <Label>Module *</Label>
+                <Select value={quizForm.moduleId} onValueChange={(v) => setQuizForm({ ...quizForm, moduleId: v })}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a module" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {modules.map((m) => (
+                      <SelectItem key={m.id} value={m.id}>Ch {m.chapterNumber}: {m.title}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Passing Score (%)</Label>
+                <Input
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={quizForm.passingScore}
+                  onChange={(e) => setQuizForm({ ...quizForm, passingScore: parseInt(e.target.value || '80') })}
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={() => setShowQuizModal(false)}>Cancel</Button>
+                <Button onClick={selectedQuiz ? handleUpdateQuiz : handleCreateQuiz}>
+                  {selectedQuiz ? 'Update Quiz' : 'Create Quiz'}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Question Modal */}
+        <Dialog open={showQuestionModal} onOpenChange={setShowQuestionModal}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>{editingQuestion ? 'Edit Question' : 'Add New Question'}</DialogTitle>
+              <DialogDescription>
+                {selectedQuiz?.title}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label>Question *</Label>
+                <Textarea
+                  value={questionForm.question}
+                  onChange={(e) => setQuestionForm({ ...questionForm, question: e.target.value })}
+                  placeholder="Enter the question"
+                  rows={2}
+                />
+              </div>
+              <div>
+                <Label>Question Type</Label>
+                <Select
+                  value={questionForm.type}
+                  onValueChange={(v: 'MULTIPLE_CHOICE' | 'TRUE_FALSE') => {
+                    setQuestionForm({
+                      ...questionForm,
+                      type: v,
+                      options: v === 'TRUE_FALSE' ? ['True', 'False'] : ['', '', '', ''],
+                      correctAnswer: ''
+                    })
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="MULTIPLE_CHOICE">Multiple Choice</SelectItem>
+                    <SelectItem value="TRUE_FALSE">True/False</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {questionForm.type === 'MULTIPLE_CHOICE' && (
+                <div>
+                  <Label>Answer Options (mark correct one)</Label>
+                  <div className="space-y-2 mt-2">
+                    {questionForm.options.map((opt, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <Button
+                          type="button"
+                          variant={questionForm.correctAnswer === opt && opt ? 'default' : 'outline'}
+                          size="sm"
+                          className="w-8 h-8 p-0"
+                          onClick={() => opt && setQuestionForm({ ...questionForm, correctAnswer: opt })}
+                          disabled={!opt}
+                        >
+                          {questionForm.correctAnswer === opt && opt ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + idx)}
+                        </Button>
+                        <Input
+                          value={opt}
+                          onChange={(e) => {
+                            const newOptions = [...questionForm.options]
+                            const oldValue = newOptions[idx]
+                            newOptions[idx] = e.target.value
+                            setQuestionForm({
+                              ...questionForm,
+                              options: newOptions,
+                              correctAnswer: questionForm.correctAnswer === oldValue ? e.target.value : questionForm.correctAnswer
+                            })
+                          }}
+                          placeholder={`Option ${String.fromCharCode(65 + idx)}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {questionForm.type === 'TRUE_FALSE' && (
+                <div>
+                  <Label>Correct Answer *</Label>
+                  <div className="flex gap-2 mt-2">
+                    <Button
+                      type="button"
+                      variant={questionForm.correctAnswer === 'True' ? 'default' : 'outline'}
+                      onClick={() => setQuestionForm({ ...questionForm, correctAnswer: 'True' })}
+                    >
+                      <Check className="h-4 w-4 mr-1" />True
+                    </Button>
+                    <Button
+                      type="button"
+                      variant={questionForm.correctAnswer === 'False' ? 'default' : 'outline'}
+                      onClick={() => setQuestionForm({ ...questionForm, correctAnswer: 'False' })}
+                    >
+                      <X className="h-4 w-4 mr-1" />False
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <Label>Explanation (shown after answering)</Label>
+                <Textarea
+                  value={questionForm.explanation}
+                  onChange={(e) => setQuestionForm({ ...questionForm, explanation: e.target.value })}
+                  placeholder="Why is this the correct answer?"
+                  rows={2}
+                />
+              </div>
+
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={() => { setShowQuestionModal(false); setEditingQuestion(null); }}>Cancel</Button>
+                <Button onClick={editingQuestion ? handleUpdateQuestion : handleCreateQuestion}>
+                  {editingQuestion ? 'Update Question' : 'Add Question'}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* User Details Modal */}
+        <Dialog open={showUserModal} onOpenChange={setShowUserModal}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>User Profile</DialogTitle>
+            </DialogHeader>
+            {selectedUser && (
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 rounded-full bg-blue-100 flex items-center justify-center">
+                    <span className="text-2xl font-bold text-blue-600">
+                      {selectedUser.name?.charAt(0) || 'U'}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold">{selectedUser.name || 'No Name'}</h3>
+                    <p className="text-muted-foreground">{selectedUser.email}</p>
+                    <Badge className="mt-1">{selectedUser.role}</Badge>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                  <Card>
+                    <CardContent className="pt-4 text-center">
+                      <p className="text-2xl font-bold">{selectedUser._count?.progress || 0}</p>
+                      <p className="text-xs text-muted-foreground">Lessons Completed</p>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="pt-4 text-center">
+                      <p className="text-2xl font-bold">{selectedUser._count?.quizAttempts || 0}</p>
+                      <p className="text-xs text-muted-foreground">Quiz Attempts</p>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="pt-4 text-center">
+                      <p className="text-2xl font-bold">{selectedUser._count?.discussions || 0}</p>
+                      <p className="text-xs text-muted-foreground">Discussions</p>
+                    </CardContent>
+                  </Card>
+                </div>
+                <div className="flex gap-2">
+                  <Button onClick={() => { setShowUserModal(false); setShowMessageModal(true) }} className="flex-1">
+                    <Mail className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                  <Button variant="outline" onClick={() => handleBanUser(selectedUser.id)} className="text-orange-600">
+                    <Ban className="h-4 w-4 mr-2" />
+                    Ban
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Send Message Modal */}
+        <Dialog open={showMessageModal} onOpenChange={setShowMessageModal}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Send Message to {selectedUser?.name}</DialogTitle>
+              <DialogDescription>Send a personal message to this user</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <Textarea
+                value={messageContent}
+                onChange={(e) => setMessageContent(e.target.value)}
+                placeholder="Type your message..."
+                rows={5}
+              />
+              <Button onClick={handleSendMessage} className="w-full">
+                <Send className="h-4 w-4 mr-2" />
+                Send Message
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Announcement Modal */}
+        <Dialog open={showAnnouncementModal} onOpenChange={setShowAnnouncementModal}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Send Announcement</DialogTitle>
+              <DialogDescription>Send an announcement to all students</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium">Title</label>
+                <Input
+                  value={announcement.title}
+                  onChange={(e) => setAnnouncement({ ...announcement, title: e.target.value })}
+                  placeholder="Announcement title"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium">Content</label>
+                <Textarea
+                  value={announcement.content}
+                  onChange={(e) => setAnnouncement({ ...announcement, content: e.target.value })}
+                  placeholder="Write your announcement..."
+                  rows={5}
+                />
+              </div>
+              <Button onClick={handleSendAnnouncement} className="w-full">
+                <Bell className="h-4 w-4 mr-2" />
+                Send to All Students
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Add Product Modal */}
+        <Dialog open={showProductModal} onOpenChange={setShowProductModal}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>Add New Product</DialogTitle>
+              <DialogDescription>Add a new product for students to purchase</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium">Product Image</label>
+                <div className="border-2 border-dashed rounded-lg p-4 text-center">
+                  {newProduct.imageUrl ? (
+                    <div className="space-y-2">
+                      <div className="relative w-full h-48 rounded-lg overflow-hidden">
+                        <img src={newProduct.imageUrl} alt="Product" className="w-full h-full object-cover" />
+                      </div>
+                      <Button variant="outline" size="sm" onClick={() => setNewProduct({ ...newProduct, imageUrl: '' })}>
+                        Remove Image
+                      </Button>
+                    </div>
+                  ) : (
+                    <div>
+                      <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                      <p className="text-sm text-muted-foreground mb-2">Upload product image</p>
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleProductImageUpload}
+                        disabled={uploadingProductImage}
+                        className="max-w-[200px] mx-auto"
+                      />
+                      {uploadingProductImage && <p className="text-xs text-blue-600 mt-2">Uploading...</p>}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium">Product Name *</label>
+                <Input
+                  value={newProduct.name}
+                  onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
+                  placeholder="e.g., Section 8 Deal Calculator Pro"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium">Description</label>
+                <Textarea
+                  value={newProduct.description}
+                  onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
+                  placeholder="Product description..."
+                  rows={3}
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium">Price ($) *</label>
+                <Input
+                  type="number"
+                  value={newProduct.price}
+                  onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
+                  placeholder="49"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium">Payment Link</label>
+                <Input
+                  value={newProduct.link}
+                  onChange={(e) => setNewProduct({ ...newProduct, link: e.target.value })}
+                  placeholder="https://..."
+                />
+              </div>
+              <Button onClick={handleAddProduct} className="w-full">
+                <Plus className="h-4 w-4 mr-2" />
+                Add Product
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </main>
+    </div>
+  )
+}

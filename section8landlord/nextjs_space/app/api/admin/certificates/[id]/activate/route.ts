@@ -1,0 +1,50 @@
+import { NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth-options'
+import { prisma } from '@/lib/db'
+
+export async function POST(
+  req: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const session = await getServerSession(authOptions)
+
+    if (!session || (session.user as any).role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { id } = params
+    const { isActive } = await req.json()
+
+    const certificate = await prisma.certificate.update({
+      where: { id },
+      data: {
+        isActive,
+        activatedBy: (session.user as any).id,
+        activatedAt: isActive ? new Date() : null,
+      },
+      include: {
+        user: {
+          select: {
+            name: true,
+            email: true,
+          },
+        },
+      },
+    })
+
+    // TODO: Send email notification to user when certificate is activated
+
+    return NextResponse.json({
+      success: true,
+      certificate,
+    })
+  } catch (error) {
+    console.error('Certificate activation error:', error)
+    return NextResponse.json(
+      { error: 'Failed to update certificate status' },
+      { status: 500 }
+    )
+  }
+}
