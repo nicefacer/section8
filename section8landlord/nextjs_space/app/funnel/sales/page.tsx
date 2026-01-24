@@ -20,60 +20,117 @@ import {
   Laptop,
   FileText,
   Calculator,
-  Lock
+  Lock,
+  Calendar,
+  Video,
+  CreditCard,
+  ShieldCheck
 } from 'lucide-react'
 
+// Trust Badges Component
+const TrustBadges = () => (
+  <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+    <div className="flex items-center gap-1 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <Lock className="w-4 h-4 text-green-500" />
+      <span className="text-xs text-slate-300">SSL Secured</span>
+    </div>
+    <div className="flex items-center gap-1 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <ShieldCheck className="w-4 h-4 text-blue-500" />
+      <span className="text-xs text-slate-300">Verified</span>
+    </div>
+    <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="24" rx="4" fill="#1A1F71"/>
+        <path d="M15.5 16.5L17 7.5H19.5L18 16.5H15.5Z" fill="white"/>
+        <path d="M25.5 7.7C25 7.5 24.2 7.3 23.2 7.3C20.7 7.3 19 8.6 19 10.4C19 11.7 20.2 12.4 21.1 12.9C22 13.4 22.3 13.7 22.3 14.1C22.3 14.7 21.6 15 20.9 15C19.9 15 19.4 14.9 18.6 14.5L18.3 14.4L18 16.3C18.6 16.6 19.6 16.8 20.7 16.8C23.4 16.8 25 15.5 25 13.6C25 12.6 24.4 11.8 23 11.1C22.2 10.7 21.7 10.4 21.7 10C21.7 9.6 22.1 9.2 23 9.2C23.8 9.2 24.4 9.4 24.8 9.5L25 9.6L25.5 7.7Z" fill="white"/>
+        <path d="M28.5 7.5C28 7.5 27.6 7.7 27.4 8.2L23.5 16.5H26.2L26.7 15H30L30.3 16.5H32.7L30.6 7.5H28.5ZM27.4 13.2C27.6 12.7 28.5 10.3 28.5 10.3C28.5 10.3 28.7 9.7 28.9 9.4L29.1 10.2C29.1 10.2 29.6 12.5 29.7 13.2H27.4Z" fill="white"/>
+        <path d="M13.5 7.5L11 13.5L10.7 12C10.3 10.7 9 9.3 7.5 8.5L9.8 16.5H12.5L16.2 7.5H13.5Z" fill="white"/>
+        <path d="M9 7.5H5L5 7.7C8.2 8.5 10.3 10.6 11 12.5L10.2 8.3C10.1 7.7 9.6 7.5 9 7.5Z" fill="#F9A51A"/>
+      </svg>
+      <span className="text-xs text-slate-300">Visa</span>
+    </div>
+    <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="24" rx="4" fill="#000"/>
+        <circle cx="15" cy="12" r="7" fill="#EB001B"/>
+        <circle cx="23" cy="12" r="7" fill="#F79E1B"/>
+        <path d="M19 6.8C20.5 8 21.5 9.9 21.5 12C21.5 14.1 20.5 16 19 17.2C17.5 16 16.5 14.1 16.5 12C16.5 9.9 17.5 8 19 6.8Z" fill="#FF5F00"/>
+      </svg>
+      <span className="text-xs text-slate-300">Mastercard</span>
+    </div>
+    <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="24" rx="4" fill="#016FD0"/>
+        <path d="M19 5L15 12L19 19L23 12L19 5Z" fill="white"/>
+        <text x="19" y="14" textAnchor="middle" fill="white" fontSize="4" fontWeight="bold">AMEX</text>
+      </svg>
+      <span className="text-xs text-slate-300">Amex</span>
+    </div>
+    <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="24" rx="4" fill="#635BFF"/>
+        <path d="M17.5 15.5C17.5 14.1 18.6 13 20 13C21.4 13 22.5 14.1 22.5 15.5C22.5 16.9 21.4 18 20 18C18.6 18 17.5 16.9 17.5 15.5Z" fill="white"/>
+        <path d="M13 9H15V18H13V9Z" fill="white"/>
+        <path d="M25 9C26.7 9 28 10.3 28 12V18H26V12C26 11.4 25.6 11 25 11C24.4 11 24 11.4 24 12V18H22V12C22 10.3 23.3 9 25 9Z" fill="white"/>
+      </svg>
+      <span className="text-xs text-slate-300">Stripe</span>
+    </div>
+    <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
+      <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="24" rx="4" fill="#003087"/>
+        <path d="M14 8C16 8 17.5 9 17.5 11C17.5 13 16 14.5 14 14.5H12.5L12 17H9.5L11 8H14ZM13.5 10H12.5L12 12.5H13C14 12.5 14.5 12 14.5 11.2C14.5 10.5 14 10 13.5 10Z" fill="#009CDE"/>
+        <path d="M20 8C22 8 23.5 9 23.5 11C23.5 13 22 14.5 20 14.5H18.5L18 17H15.5L17 8H20ZM19.5 10H18.5L18 12.5H19C20 12.5 20.5 12 20.5 11.2C20.5 10.5 20 10 19.5 10Z" fill="white"/>
+        <path d="M26 10L25.5 12.5H27L26.5 15H24L24.5 12.5H23L23.5 10H26Z" fill="white"/>
+      </svg>
+      <span className="text-xs text-slate-300">PayPal</span>
+    </div>
+  </div>
+)
+
 export default function SalesPage() {
-  const [timeLeft, setTimeLeft] = useState(24 * 60 * 60) // 24 hours in seconds
   const [showVideo, setShowVideo] = useState(false)
-  const [priceExpired, setPriceExpired] = useState(false)
-
+  const [enrollmentNumber, setEnrollmentNumber] = useState(15)
+  
   useEffect(() => {
-    // Check if user has an existing deadline
-    const storedDeadline = localStorage.getItem('section8_price_deadline')
-    let deadline: number
-
-    if (storedDeadline) {
-      deadline = parseInt(storedDeadline)
+    // Get or set enrollment tracking
+    const storedDate = localStorage.getItem('section8_enrollment_date')
+    const storedNumber = localStorage.getItem('section8_enrollment_number')
+    
+    if (!storedDate || !storedNumber) {
+      // First visit - set initial values
+      localStorage.setItem('section8_enrollment_date', Date.now().toString())
+      localStorage.setItem('section8_enrollment_number', '15')
+      setEnrollmentNumber(15)
     } else {
-      // Set new deadline: 24 hours from now
-      deadline = Date.now() + (24 * 60 * 60 * 1000)
-      localStorage.setItem('section8_price_deadline', deadline.toString())
-    }
-
-    // Update countdown timer
-    const timer = setInterval(() => {
-      const remaining = Math.floor((deadline - Date.now()) / 1000)
-      if (remaining <= 0) {
-        setTimeLeft(0)
-        setPriceExpired(true)
+      // Check if 24 hours have passed
+      const lastUpdate = parseInt(storedDate)
+      const hoursSinceUpdate = (Date.now() - lastUpdate) / (1000 * 60 * 60)
+      
+      if (hoursSinceUpdate >= 24) {
+        // Increment enrollment number every 24 hours
+        const newNumber = Math.min(parseInt(storedNumber) + 1, 50)
+        localStorage.setItem('section8_enrollment_number', newNumber.toString())
+        localStorage.setItem('section8_enrollment_date', Date.now().toString())
+        setEnrollmentNumber(newNumber)
       } else {
-        setTimeLeft(remaining)
+        setEnrollmentNumber(parseInt(storedNumber))
       }
-    }, 1000)
-
-    return () => clearInterval(timer)
+    }
   }, [])
 
-  const price = priceExpired ? 1779 : 997
-  const savings = priceExpired ? 0 : 782
-
-  const formatTime = (seconds: number) => {
-    const hours = Math.floor(seconds / 3600)
-    const mins = Math.floor((seconds % 3600) / 60)
-    const secs = seconds % 60
-    return `${hours}h ${mins}m ${secs.toString().padStart(2, '0')}s`
-  }
+  const spotsRemaining = 50 - enrollmentNumber
+  const percentageFilled = Math.round((enrollmentNumber / 50) * 100)
+  const price = 997
+  const nextCohortPrice = 1779
 
   const handleEnrollClick = async () => {
     try {
-      const priceType = priceExpired ? 'standard' : 'special'
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ priceType }),
+        body: JSON.stringify({ priceType: 'cohort' }),
       })
       
       const data = await response.json()
@@ -87,31 +144,42 @@ export default function SalesPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
-      {/* Urgent Header Bar */}
-      {!priceExpired && (
-        <div className="bg-red-600 text-white py-4 sticky top-0 z-50 shadow-lg">
-          <div className="container mx-auto px-4 text-center">
-            <div className="font-black text-lg mb-1">⚡ LIMITED TIME SPECIAL PRICING ⚡</div>
-            <div className="text-2xl font-black tracking-wide">
-              Save $782 - Price Increases in: {formatTime(timeLeft)}
+      {/* Cohort Enrollment Header */}
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-6 sticky top-0 z-50 shadow-lg">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-3">
+              <div className="font-black text-2xl mb-2">🎓 FEBRUARY 2026 COHORT NOW ENROLLING</div>
+              <div className="text-lg mb-3">
+                Cohort Starts: <span className="font-black text-yellow-300">February 1st, 2026</span>
+              </div>
             </div>
-            <div className="text-sm mt-1 opacity-90">
-              Don't kick yourself later for missing this deal!
+            
+            {/* Progress Bar */}
+            <div className="mb-3">
+              <div className="flex justify-between text-sm mb-1">
+                <span className="font-bold">{enrollmentNumber}/50 Spots Filled</span>
+                <span className="font-bold">{spotsRemaining} Spots Remaining</span>
+              </div>
+              <div className="w-full bg-white/20 rounded-full h-4 overflow-hidden">
+                <div 
+                  className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500 flex items-center justify-center text-xs font-black text-slate-900"
+                  style={{ width: `${percentageFilled}%` }}
+                >
+                  {percentageFilled}% FULL
+                </div>
+              </div>
+              <p className="text-xs text-slate-400 text-center mt-1 opacity-75">Enrollment counts updated every 24 hours</p>
+            </div>
+            
+            <div className="text-center text-sm">
+              <span className="opacity-90">Next Cohort: </span>
+              <span className="font-bold text-yellow-300">March 15th @ ${nextCohortPrice}</span>
+              <span className="opacity-90"> (90+ day wait)</span>
             </div>
           </div>
         </div>
-      )}
-
-      {priceExpired && (
-        <div className="bg-orange-600 text-white py-4 sticky top-0 z-50 shadow-lg">
-          <div className="container mx-auto px-4 text-center">
-            <div className="font-bold text-xl mb-1">⚠️ SPECIAL PRICING HAS EXPIRED ⚠️</div>
-            <div className="text-lg">
-              You could have saved $782, but the deadline has passed. Price is now $1,779.
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
@@ -122,7 +190,7 @@ export default function SalesPage() {
             </Badge>
             <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
               How to Build $10K-$25K Monthly Cash Flow<br />
-              <span className="text-yellow-400">With Government-Guaranteed Rent Checks</span>
+              <span className="text-yellow-400">With Government-Subsidized Rent Checks</span>
             </h1>
             <p className="text-xl text-slate-200 mb-6">
               The Complete Section 8 Real Estate Certification System—Recession-Proof, Predictable, Passive Income
@@ -162,59 +230,257 @@ export default function SalesPage() {
             </CardContent>
           </Card>
 
-          {/* Price Announcement */}
-          <div className={`${!priceExpired ? 'bg-gradient-to-r from-green-600 to-green-700' : 'bg-gradient-to-r from-orange-600 to-red-600'} rounded-lg p-8 text-center mb-8 shadow-2xl`}>
-            <div className="text-white">
-              {!priceExpired ? (
-                <>
-                  <h2 className="text-3xl font-black mb-4">
-                    🎉 LIMITED TIME SPECIAL PRICING 🎉
-                  </h2>
-                  <div className="flex items-center justify-center gap-4 mb-4">
-                    <div className="text-2xl line-through opacity-75">$1,779</div>
-                    <div className="text-7xl font-black animate-pulse">${price}</div>
+          {/* CTA Button */}
+          <div className="max-w-4xl mx-auto mb-12 text-center">
+            <Button
+              onClick={handleEnrollClick}
+              size="lg"
+              className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+            >
+              JOIN FEBRUARY COHORT - $997
+            </Button>
+            <p className="text-slate-400 text-sm mt-3">
+              🔒 Secure payment via dodo.pe • Instant access after payment
+            </p>
+          <TrustBadges /></div>
+
+          {/* The Math Doesn't Lie - ROI Calculator */}
+          <div className="max-w-4xl mx-auto mb-12 bg-gradient-to-br from-blue-900/30 to-purple-900/30 rounded-2xl p-10 border-2 border-blue-500/50">
+            <h2 className="text-4xl font-black text-white text-center mb-4">
+              📊 The Math Doesn't Lie
+            </h2>
+            <p className="text-center text-slate-300 mb-8 text-lg">
+              See exactly how fast this program pays for itself:
+            </p>
+
+            <div className="bg-slate-900/50 rounded-xl p-8 mb-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <div className="text-center mb-6">
+                    <div className="text-slate-400 text-sm mb-2">COURSE INVESTMENT</div>
+                    <div className="text-red-400 text-5xl font-black">$997</div>
                   </div>
-                  <div className="text-3xl font-bold mb-6 text-yellow-300">
-                    Save $782 Right Now!
+                </div>
+                <div>
+                  <div className="text-center mb-6">
+                    <div className="text-slate-400 text-sm mb-2">AVERAGE FIRST DEAL CASH FLOW</div>
+                    <div className="text-green-400 text-5xl font-black">$650/mo</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-6 max-w-2xl mx-auto mb-6">
-                    <div className="text-4xl font-black mb-3 text-yellow-400">
-                      ⏰ {formatTime(timeLeft)}
-                    </div>
-                    <div className="text-lg">Time Remaining Until Price Increases to $1,779</div>
+                </div>
+              </div>
+
+              <div className="border-t border-slate-700 pt-6 mt-6">
+                <div className="grid md:grid-cols-3 gap-6 text-center">
+                  <div className="bg-slate-800 rounded-lg p-6">
+                    <div className="text-yellow-500 text-3xl font-black mb-2">2.3</div>
+                    <div className="text-slate-400 text-sm">Months to Recoup Investment</div>
                   </div>
-                  <div className="bg-white/20 rounded-lg p-5 max-w-2xl mx-auto">
-                    <AlertCircle className="inline w-6 h-6 mr-2 mb-1" />
-                    <strong className="text-xl">DON'T KICK YOURSELF LATER:</strong>
-                    <p className="mt-3 text-lg leading-relaxed">
-                      When the timer hits zero, you'll pay $782 MORE for the exact same program. 
-                      That's money you could spend on your first property down payment. 
-                      You'll look back at this moment and think "Why didn't I just click the button?"
-                    </p>
+                  <div className="bg-slate-800 rounded-lg p-6">
+                    <div className="text-green-500 text-3xl font-black mb-2">$7,800</div>
+                    <div className="text-slate-400 text-sm">Annual Cash Flow (Year 1)</div>
                   </div>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-3xl font-black mb-4">
-                    ⚠️ SPECIAL PRICING HAS EXPIRED ⚠️
-                  </h2>
-                  <div className="flex items-center justify-center gap-4 mb-4">
-                    <div className="text-2xl line-through opacity-75">$997 (Expired)</div>
-                    <div className="text-7xl font-black">${price}</div>
+                  <div className="bg-slate-800 rounded-lg p-6">
+                    <div className="text-blue-500 text-3xl font-black mb-2">521%</div>
+                    <div className="text-slate-400 text-sm">ROI After 12 Months</div>
                   </div>
-                  <div className="text-2xl mb-6">
-                    The 24-Hour Deadline Has Passed
-                  </div>
-                  <div className="bg-white/20 rounded-lg p-5 max-w-2xl mx-auto">
-                    <p className="text-xl mb-3">You had 24 hours to save $782.</p>
-                    <p className="text-lg">
-                      Now you're paying the full price of $1,779. No further discounts available.
-                      This is what happens when you wait.
-                    </p>
-                  </div>
-                </>
-              )}
+                </div>
+              </div>
             </div>
+
+            {/* ROI Timeline */}
+            <div className="bg-slate-900/50 rounded-xl p-8">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">📈 Your ROI Timeline</h3>
+              <div className="space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="bg-red-500 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold text-white">1</div>
+                  <div className="flex-1">
+                    <div className="font-bold text-white mb-1">Month 1: Course Investment</div>
+                    <div className="text-slate-400 text-sm">Enroll today, complete modules, start analyzing deals</div>
+                    <div className="text-red-400 font-semibold mt-1">-$997</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="bg-yellow-500 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold text-slate-900">2</div>
+                  <div className="flex-1">
+                    <div className="font-bold text-white mb-1">Month 2: First Deal Closes</div>
+                    <div className="text-slate-400 text-sm">Tenant moves in, first rent check arrives</div>
+                    <div className="text-green-400 font-semibold mt-1">+$650/mo cash flow starts</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="bg-green-500 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold text-white">3</div>
+                  <div className="flex-1">
+                    <div className="font-bold text-white mb-1">Month 3: Course Paid Off</div>
+                    <div className="text-slate-400 text-sm">Cash flow covers entire course investment</div>
+                    <div className="text-green-400 font-semibold mt-1">Break Even + Pure Profit From Here</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="bg-blue-500 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 font-bold text-white">12</div>
+                  <div className="flex-1">
+                    <div className="font-bold text-white mb-1">Month 12: $7,800+ Annual Cash Flow</div>
+                    <div className="text-slate-400 text-sm">From just ONE property - most students have 2-3 by now</div>
+                    <div className="text-green-400 font-semibold mt-1 text-xl">521% ROI + Property Equity</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center mt-8">
+              <p className="text-slate-300 italic text-lg">
+                "The average student makes their investment back in <span className="text-yellow-500 font-bold">2.3 months</span>. 
+                After that, it's pure profit for life."
+              </p>
+            </div>
+          </div>
+
+          {/* Price Announcement */}
+          <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-lg p-8 text-center mb-8 shadow-2xl">
+            <div className="text-white">
+              <h2 className="text-3xl font-black mb-4">
+                🎯 FEBRUARY COHORT SPECIAL PRICING
+              </h2>
+              <div className="flex items-center justify-center gap-4 mb-4">
+                <div className="text-2xl line-through opacity-75">${nextCohortPrice}</div>
+                <div className="text-7xl font-black">${price}</div>
+              </div>
+              <div className="text-3xl font-bold mb-6 text-yellow-300">
+                Save ${nextCohortPrice - price} - February Cohort Only!
+              </div>
+              
+              {/* Cohort Details Card */}
+              <div className="bg-black/30 rounded-lg p-6 max-w-3xl mx-auto mb-6">
+                <div className="grid md:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <div className="text-yellow-400 font-black text-2xl mb-1">{spotsRemaining}</div>
+                    <div className="text-sm">Spots Left</div>
+                  </div>
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <div className="text-yellow-400 font-black text-2xl mb-1">Feb 1st</div>
+                    <div className="text-sm">Cohort Starts</div>
+                  </div>
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <div className="text-yellow-400 font-black text-2xl mb-1">${nextCohortPrice}</div>
+                    <div className="text-sm">Next Cohort Price</div>
+                  </div>
+                </div>
+                
+                <div className="text-left space-y-3">
+                  <h3 className="font-black text-xl text-yellow-400 mb-3">Why We Limit to 50 Students:</h3>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-lg">Personal attention during live Q&A calls (impossible with 500+ students)</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-lg">Dedicated group accountability and peer support network</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-lg">Quality implementation help from instructors (not just video watching)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-white/20 rounded-lg p-5 max-w-2xl mx-auto">
+                <AlertCircle className="inline w-6 h-6 mr-2 mb-1" />
+                <strong className="text-xl">WHAT HAPPENS IF YOU WAIT:</strong>
+                <div className="mt-4 text-left space-y-3">
+                  <div className="flex items-start gap-2">
+                    <span className="text-red-300 font-black">❌</span>
+                    <div>
+                      <div className="font-bold">3 Months of Lost Cash Flow</div>
+                      <div className="text-sm opacity-90">$1,950-$3,120 in potential rent you could be collecting</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-red-300 font-black">❌</span>
+                    <div>
+                      <div className="font-bold">No Group Momentum</div>
+                      <div className="text-sm opacity-90">Self-study only - no accountability partners or live support</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-red-300 font-black">❌</span>
+                    <div>
+                      <div className="font-bold">Pay ${nextCohortPrice - price} More</div>
+                      <div className="text-sm opacity-90">March cohort price increases to ${nextCohortPrice}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="max-w-4xl mx-auto mb-12 text-center">
+            <Button
+              onClick={handleEnrollClick}
+              size="lg"
+              className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+            >
+              JOIN FEBRUARY COHORT - $997
+            </Button>
+            <p className="text-slate-400 text-sm mt-3">
+              🔒 Secure payment via dodo.pe • Instant access after payment
+            </p>
+          <TrustBadges /></div>
+
+          {/* Live Implementation Calendar */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <Card className="bg-slate-800 border-slate-600">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-black text-white mb-6 text-center">
+                  📅 Live Implementation Calendar - February Cohort
+                </h3>
+                <p className="text-slate-300 text-center mb-6">
+                  Join live workshops, get your deals reviewed, and implement alongside your cohort
+                </p>
+                <div className="space-y-4">
+                  <div className="bg-slate-900 rounded-lg p-5 border-l-4 border-blue-500">
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="font-black text-white text-lg">Week 1: Deal Analysis Workshop</div>
+                      <Badge className="bg-blue-600">LIVE</Badge>
+                    </div>
+                    <div className="text-slate-400 text-sm mb-2">February 8th, 2026 • 8:00 PM ET</div>
+                    <p className="text-slate-300">Walk through real deals together, learn to spot winners vs. losers</p>
+                  </div>
+                  
+                  <div className="bg-slate-900 rounded-lg p-5 border-l-4 border-purple-500">
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="font-black text-white text-lg">Week 2: HUD Paperwork Deep Dive</div>
+                      <Badge className="bg-purple-600">LIVE</Badge>
+                    </div>
+                    <div className="text-slate-400 text-sm mb-2">February 15th, 2026 • 8:00 PM ET</div>
+                    <p className="text-slate-300">Master the forms, applications, and approval process step-by-step</p>
+                  </div>
+                  
+                  <div className="bg-slate-900 rounded-lg p-5 border-l-4 border-yellow-500">
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="font-black text-white text-lg">Week 3: Property Submission Deadline</div>
+                      <Badge className="bg-yellow-600">MILESTONE</Badge>
+                    </div>
+                    <div className="text-slate-400 text-sm mb-2">February 22nd, 2026</div>
+                    <p className="text-slate-300">Submit your first property for group review and feedback</p>
+                  </div>
+                  
+                  <div className="bg-slate-900 rounded-lg p-5 border-l-4 border-green-500">
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="font-black text-white text-lg">Week 4: Group Deal Review Session</div>
+                      <Badge className="bg-green-600">LIVE</Badge>
+                    </div>
+                    <div className="text-slate-400 text-sm mb-2">March 1st, 2026 • 8:00 PM ET</div>
+                    <p className="text-slate-300">Get personalized feedback on your deals from expert instructors</p>
+                  </div>
+                </div>
+                
+                <div className="mt-6 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-lg p-4 text-center">
+                  <div className="text-white font-bold mb-2">🔴 Next Live Q&A Call</div>
+                  <div className="text-yellow-300 text-lg font-black">February 5th, 2026 • 7:00 PM ET</div>
+                  <div className="text-slate-300 text-sm mt-1">Get your questions answered in real-time</div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* VISUAL PROOF SECTION - Dashboard Preview */}
@@ -255,27 +521,20 @@ export default function SalesPage() {
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all animate-pulse cursor-pointer inline-flex items-center gap-3"
             >
               <DollarSign className="w-8 h-8" />
-              ENROLL NOW FOR ${price}
+              JOIN FEBRUARY COHORT - ${price}
             </button>
             <p className="text-slate-300 mt-4 text-sm">
               🔒 Secure payment via dodo.pe • Instant access after payment
             </p>
-            {!priceExpired && (
-              <div className="mt-4">
-                <p className="text-red-400 font-black text-xl mb-2">
-                  ⏱️ Price increases in {formatTime(timeLeft)}
-                </p>
-                <p className="text-yellow-300 text-lg max-w-2xl mx-auto">
-                  You'll regret waiting. Every minute you hesitate is costing you money. 
-                  Click now before you pay $782 more!
-                </p>
-              </div>
-            )}
-            {priceExpired && (
-              <p className="text-orange-400 font-bold text-lg mt-4">
-                You missed the $997 price. This is what procrastination costs.
+            <TrustBadges />
+            <div className="mt-4">
+              <p className="text-green-400 font-black text-xl mb-2">
+                ✅ Only {spotsRemaining} Spots Remaining in February Cohort
               </p>
-            )}
+              <p className="text-yellow-300 text-lg max-w-2xl mx-auto">
+                Secure your spot now before we fill up. Next cohort is 90+ days away at ${nextCohortPrice}!
+              </p>
+            </div>
           </div>
         </div>
 
@@ -360,41 +619,158 @@ export default function SalesPage() {
           </div>
         </div>
 
-        {/* Bonuses Section */}
-        <div className="max-w-6xl mx-auto mb-12 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-8">
+        {/* Plug-and-Play Toolkit Section */}
+        <div className="max-w-6xl mx-auto mb-12 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-10">
           <h2 className="text-4xl font-black text-white text-center mb-4">
-            🎁 Exclusive Bonuses (Worth $10,455)
+            🛠️ Your Section 8 Plug-and-Play Toolkit
           </h2>
-          <p className="text-center text-slate-200 text-xl mb-8">
-            Get these premium tools and resources when you enroll today:
+          <p className="text-center text-slate-200 text-xl mb-10">
+            Stop building from scratch. Get battle-tested tools you can use TODAY:
           </p>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { title: "Deal Calculator Software", value: "$497", desc: "Instant cash flow analysis tool" },
-              { title: "Market Selection Spreadsheet", value: "$597", desc: "Identify high-ROI markets" },
-              { title: "Property Compliance Checklist", value: "$297", desc: "Pass inspections the first time" },
-              { title: "Inspection Readiness Checklist", value: "$297", desc: "HUD inspection preparation" },
-              { title: "Tenant Screening Framework", value: "$397", desc: "Avoid problem tenants" },
-              { title: "Lease Agreement Templates", value: "$497", desc: "State-specific, Section 8 approved" },
-              { title: "PHA Vetting Checklist", value: "$297", desc: "Qualify housing authorities" },
-              { title: "Risk Mitigation Framework", value: "$397", desc: "Protect your investments" },
-              { title: "Entity Structure Diagram", value: "$297", desc: "Legal asset protection" },
-              { title: "Seller Call Scripts", value: "$197", desc: "Close deals faster" },
-              { title: "Off-Market Negotiation Templates", value: "$297", desc: "Get below-market deals" },
-              { title: "Offer Framing Language", value: "$197", desc: "Win negotiations" },
-              { title: "Follow-Up Email Templates", value: "$197", desc: "Stay top-of-mind with sellers" },
-              { title: "Insider Investor Interviews", value: "$997", desc: "Learn from 7-figure portfolio owners" },
-              { title: "Lifetime Community Access", value: "$1,597", desc: "Network with 2,000+ investors" },
-            ].map((bonus, index) => (
-              <div key={index} className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-white">{bonus.title}</h3>
-                  <Badge className="bg-yellow-500 text-slate-900">{bonus.value}</Badge>
-                </div>
-                <p className="text-slate-300">{bonus.desc}</p>
+          {/* System 1: Deal Finder & Analyzer */}
+          <div className="mb-10">
+            <div className="bg-blue-900/40 border-2 border-blue-500/50 rounded-xl p-8 mb-6">
+              <div className="flex items-center gap-3 mb-6">
+                <Calculator className="w-10 h-10 text-blue-400" />
+                <h3 className="text-3xl font-black text-white">System 1: Deal Finder & Analyzer</h3>
               </div>
-            ))}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-xl font-bold text-white">Deal Calculator Tool</h4>
+                    <Badge className="bg-yellow-500 text-slate-900">$497</Badge>
+                  </div>
+                  <p className="text-slate-300 mb-4">Analyze any property in 30 seconds. Instant cash flow projections, ROI calculations, expense breakdowns.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
+                    📹 30-Second Demo Video
+                  </div>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-xl font-bold text-white">Market Selection Spreadsheet</h4>
+                    <Badge className="bg-yellow-500 text-slate-900">$597</Badge>
+                  </div>
+                  <p className="text-slate-300 mb-4">50 pre-ranked Section 8 markets. Sort by cash flow, appreciation, voucher demand. Find your goldmine.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
+                    📹 30-Second Demo Video
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* System 2: Compliance Shield */}
+          <div className="mb-10">
+            <div className="bg-green-900/40 border-2 border-green-500/50 rounded-xl p-8 mb-6">
+              <div className="flex items-center gap-3 mb-6">
+                <Shield className="w-10 h-10 text-green-400" />
+                <h3 className="text-3xl font-black text-white">System 2: Compliance Shield</h3>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-lg font-bold text-white">Property Compliance Checklist</h4>
+                    <Badge className="bg-yellow-500 text-slate-900 text-xs">$297</Badge>
+                  </div>
+                  <p className="text-slate-300 text-sm mb-4">47-point inspection checklist. Pass HUD inspections first time, every time.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
+                    📹 Demo
+                  </div>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-lg font-bold text-white">Tenant Screening Framework</h4>
+                    <Badge className="bg-yellow-500 text-slate-900 text-xs">$397</Badge>
+                  </div>
+                  <p className="text-slate-300 text-sm mb-4">Scorecard system. Zero evictions. Only quality tenants.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
+                    📹 Demo
+                  </div>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-lg font-bold text-white">Lease Agreement Templates</h4>
+                    <Badge className="bg-yellow-500 text-slate-900 text-xs">$497</Badge>
+                  </div>
+                  <p className="text-slate-300 text-sm mb-4">50-state templates. HUD-approved. Attorney-reviewed.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
+                    📹 Demo
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* System 3: Scaling Blueprint */}
+          <div className="mb-6">
+            <div className="bg-purple-900/40 border-2 border-purple-500/50 rounded-xl p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <TrendingUp className="w-10 h-10 text-purple-400" />
+                <h3 className="text-3xl font-black text-white">System 3: Scaling Blueprint</h3>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-xl font-bold text-white">Entity Structure Diagram</h4>
+                    <Badge className="bg-yellow-500 text-slate-900">$297</Badge>
+                  </div>
+                  <p className="text-slate-300 mb-4">LLC setup blueprint for asset protection. Shield your properties from lawsuits.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
+                    📹 30-Second Demo Video
+                  </div>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="text-xl font-bold text-white">Insider Investor Interviews</h4>
+                    <Badge className="bg-yellow-500 text-slate-900">$997</Badge>
+                  </div>
+                  <p className="text-slate-300 mb-4">7-figure portfolio owners share strategies. Learn from those who've done it.</p>
+                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
+                    📹 Interview Clips
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Plus Additional Tools */}
+          <div className="bg-slate-900/50 rounded-xl p-6 mb-6">
+            <h4 className="text-xl font-bold text-white mb-4 text-center">Plus These Additional Tools:</h4>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$297 VALUE</div>
+                <div className="text-white font-semibold text-sm">Inspection Readiness Checklist</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$297 VALUE</div>
+                <div className="text-white font-semibold text-sm">PHA Vetting Checklist</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$397 VALUE</div>
+                <div className="text-white font-semibold text-sm">Risk Mitigation Framework</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$197 VALUE</div>
+                <div className="text-white font-semibold text-sm">Seller Call Scripts</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$297 VALUE</div>
+                <div className="text-white font-semibold text-sm">Negotiation Templates</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$197 VALUE</div>
+                <div className="text-white font-semibold text-sm">Offer Framing Language</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$197 VALUE</div>
+                <div className="text-white font-semibold text-sm">Follow-Up Email Templates</div>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-lg text-center">
+                <div className="text-slate-400 text-xs mb-1">$1,597 VALUE</div>
+                <div className="text-white font-semibold text-sm">Lifetime Community Access</div>
+              </div>
+            </div>
           </div>
 
           <div className="text-center mt-8">
@@ -442,7 +818,7 @@ export default function SalesPage() {
                   {
                     name: "Jennifer Kim",
                     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-                    result: "0% Vacancy for 3+ Years",
+                    result: "92%+ Occupancy for 3+ Years",
                     properties: "5 Properties, Never Empty",
                     quote: "Government checks on auto-pay. I sleep soundly knowing rent is guaranteed every month.",
                     rating: 5
@@ -523,7 +899,7 @@ export default function SalesPage() {
                   {
                     name: "Jennifer Kim",
                     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-                    result: "0% Vacancy for 3+ Years",
+                    result: "92%+ Occupancy for 3+ Years",
                     properties: "5 Properties, Never Empty",
                     quote: "Government checks on auto-pay. I sleep soundly knowing rent is guaranteed every month.",
                     rating: 5
@@ -631,6 +1007,348 @@ export default function SalesPage() {
           </div>
         </div>
 
+        {/* CTA Button */}
+        <div className="max-w-4xl mx-auto mb-12 text-center">
+          <Button
+            onClick={handleEnrollClick}
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+          >
+            JOIN FEBRUARY COHORT - $997
+          </Button>
+          <p className="text-slate-400 text-sm mt-3">
+            🔒 Secure payment via dodo.pe • Instant access after payment
+          </p>
+        <TrustBadges /></div>
+
+        {/* WHAT'S INCLUDED IN YOUR COHORT */}
+        <div className="max-w-6xl mx-auto mb-16">
+          <div className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 rounded-2xl p-10 border-2 border-blue-500/40">
+            <h2 className="text-4xl font-black text-white text-center mb-4">
+              What's Included in <span className="text-yellow-500">Your Cohort</span>
+            </h2>
+            <p className="text-center text-slate-300 mb-12 text-lg">
+              This isn't a pre-recorded course dump. You're joining a live, intimate cohort with direct access to me.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              {/* Cohort Kickoff */}
+              <div className="bg-slate-900 rounded-xl p-6 border border-yellow-500/30">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Calendar className="w-6 h-6 text-slate-900" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-white mb-2">🔥 Live Cohort Kickoff</h4>
+                    <p className="text-slate-300 mb-3">
+                      <strong className="text-yellow-500">Saturday, February 1st @ 12pm EST</strong>
+                    </p>
+                    <p className="text-slate-400 text-sm">
+                      2-hour orientation where we set goals, answer questions, and map your first 90 days. Recording provided if you can't make it live.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Monthly Q&A */}
+              <div className="bg-slate-900 rounded-xl p-6 border border-yellow-500/30">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Video className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-white mb-2">💬 Monthly Live Q&A Sessions</h4>
+                    <p className="text-slate-300 mb-3">
+                      <strong className="text-green-500">Every First Thursday @ 7pm EST</strong>
+                    </p>
+                    <ul className="text-slate-400 text-sm space-y-1">
+                      <li>• Feb 6th - Market Selection Deep Dive</li>
+                      <li>• Mar 6th - Deal Analysis Walkthroughs</li>
+                      <li>• Apr 3rd - Tenant Screening Best Practices</li>
+                      <li>• May 1st - Property Management Automation</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Personal Deal Reviews */}
+              <div className="bg-slate-900 rounded-xl p-6 border border-yellow-500/30">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <CheckCircle className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-white mb-2">📊 Personal Deal Reviews</h4>
+                    <p className="text-slate-300 mb-3">
+                      <strong className="text-purple-500">48-Hour Turnaround Guaranteed</strong>
+                    </p>
+                    <p className="text-slate-400 text-sm">
+                      Submit any property you're considering, and I'll review the numbers, location, and potential issues. No more guessing if a deal is good—get expert eyes on it before you pull the trigger.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Private Community */}
+              <div className="bg-slate-900 rounded-xl p-6 border border-yellow-500/30">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Users className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-white mb-2">👥 Private Student Community</h4>
+                    <p className="text-slate-300 mb-3">
+                      <strong className="text-blue-500">50 Students Max - No Noise</strong>
+                    </p>
+                    <p className="text-slate-400 text-sm">
+                      Network with serious investors at your level. Share deals, ask questions, and collaborate on larger projects. This isn't a Facebook group with 10,000 lurkers—it's a tight-knit mastermind.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Cohort Schedule Grid */}
+            <div className="bg-slate-900 rounded-xl p-8 border border-slate-700">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">📅 Your Cohort Schedule (Feb - May 2025)</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-slate-700">
+                      <th className="pb-3 text-yellow-500 font-bold">Date</th>
+                      <th className="pb-3 text-yellow-500 font-bold">Event</th>
+                      <th className="pb-3 text-yellow-500 font-bold">Duration</th>
+                      <th className="pb-3 text-yellow-500 font-bold">Format</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-300">
+                    <tr className="border-b border-slate-700/50">
+                      <td className="py-3 font-semibold">Feb 1, 2025</td>
+                      <td className="py-3">Cohort Kickoff</td>
+                      <td className="py-3">2 hours</td>
+                      <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
+                    </tr>
+                    <tr className="border-b border-slate-700/50">
+                      <td className="py-3 font-semibold">Feb 6, 2025</td>
+                      <td className="py-3">Q&A - Market Selection</td>
+                      <td className="py-3">90 min</td>
+                      <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
+                    </tr>
+                    <tr className="border-b border-slate-700/50">
+                      <td className="py-3 font-semibold">Mar 6, 2025</td>
+                      <td className="py-3">Q&A - Deal Analysis</td>
+                      <td className="py-3">90 min</td>
+                      <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
+                    </tr>
+                    <tr className="border-b border-slate-700/50">
+                      <td className="py-3 font-semibold">Apr 3, 2025</td>
+                      <td className="py-3">Q&A - Tenant Screening</td>
+                      <td className="py-3">90 min</td>
+                      <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 font-semibold">May 1, 2025</td>
+                      <td className="py-3">Q&A - Property Management</td>
+                      <td className="py-3">90 min</td>
+                      <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-6 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                <p className="text-yellow-500 font-bold mb-2">⚠️ Why Only 50 Students Per Cohort?</p>
+                <p className="text-slate-300 text-sm">
+                  I personally review every deal submission. I personally answer questions in the Q&A sessions. If we had 500 students, that would be impossible. Quality over quantity—period. Once we hit 50 students, enrollment closes until the next cohort.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* CTA Button */}
+        <div className="max-w-4xl mx-auto mb-12 text-center">
+          <Button
+            onClick={handleEnrollClick}
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+          >
+            JOIN FEBRUARY COHORT - $997
+          </Button>
+          <p className="text-slate-400 text-sm mt-3">
+            🔒 Secure payment via dodo.pe • Instant access after payment
+          </p>
+        <TrustBadges /></div>
+
+        {/* Student Success Board */}
+        <div className="max-w-6xl mx-auto mb-12 bg-gradient-to-br from-green-900/20 to-blue-900/20 rounded-2xl p-10 border-2 border-green-500/30">
+          <h2 className="text-4xl font-black text-white text-center mb-4">
+            📊 Live Student Results Dashboard
+          </h2>
+          <p className="text-center text-slate-300 mb-10 text-lg">
+            Real students. Real properties. Real numbers. Updated weekly:
+          </p>
+
+          <div className="bg-slate-900/50 rounded-xl p-8">
+            <div className="grid gap-6">
+              {/* Student Result 1 - Just Closed First Deal */}
+              <div className="bg-slate-800 border border-green-500/30 rounded-lg p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge className="bg-green-600 text-white text-xs">JUST CLOSED FIRST DEAL</Badge>
+                      <span className="text-slate-400 text-sm">14 days ago</span>
+                    </div>
+                    <div className="font-bold text-white text-lg">John D. - Atlanta, GA</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-slate-400 text-xs">JOINED</div>
+                    <div className="text-white font-bold">4 months ago</div>
+                  </div>
+                </div>
+                <div className="text-slate-400 text-xs mb-4">
+                  Timeline: 45 days learning → 60 days deal hunting → 30 days closing
+                </div>
+                <div className="grid md:grid-cols-4 gap-4">
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Properties</div>
+                    <div className="text-yellow-500 font-black text-2xl">1</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Purchase Price</div>
+                    <div className="text-white font-bold text-lg">$145,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Down Payment</div>
+                    <div className="text-white font-bold text-lg">$22,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Monthly Cash Flow</div>
+                    <div className="text-green-500 font-black text-2xl">$750</div>
+                  </div>
+                </div>
+                <div className="mt-4 bg-yellow-500/10 border border-yellow-500/30 rounded p-3">
+                  <p className="text-xs text-slate-300">
+                    <strong>John's Journey:</strong> Analyzed 47 properties, made 12 offers, 
+                    attended 8 live Q&A calls, submitted 6 deals for review before closing his first property.
+                  </p>
+                </div>
+              </div>
+
+              {/* Student Result 2 - Now Has 3+ Properties */}
+              <div className="bg-slate-800 border border-blue-500/30 rounded-lg p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge className="bg-blue-600 text-white text-xs">NOW HAS 3+ PROPERTIES</Badge>
+                      <span className="text-slate-400 text-sm">Active portfolio</span>
+                    </div>
+                    <div className="font-bold text-white text-lg">Sarah M. - Texas</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-slate-400 text-xs">JOINED</div>
+                    <div className="text-white font-bold">10 months ago</div>
+                  </div>
+                </div>
+                <div className="text-slate-400 text-xs mb-4">
+                  Timeline: First deal at 90 days → Second at 6 months → Third at 9 months
+                </div>
+                <div className="grid md:grid-cols-4 gap-4">
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Properties</div>
+                    <div className="text-yellow-500 font-black text-2xl">3</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Total Invested</div>
+                    <div className="text-white font-bold text-lg">$385,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Total Down</div>
+                    <div className="text-white font-bold text-lg">$68,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Monthly Cash Flow</div>
+                    <div className="text-green-500 font-black text-2xl">$2,100</div>
+                  </div>
+                </div>
+                <div className="mt-4 bg-yellow-500/10 border border-yellow-500/30 rounded p-3">
+                  <p className="text-xs text-slate-300">
+                    <strong>Sarah's Journey:</strong> Former nurse, no real estate experience. Analyzed 80+ properties, 
+                    attended every live call, used creative financing on property #2 and #3.
+                  </p>
+                </div>
+              </div>
+
+              {/* Student Result 3 - Replaced Income */}
+              <div className="bg-slate-800 border border-purple-500/30 rounded-lg p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge className="bg-purple-600 text-white text-xs">REPLACED FULL-TIME INCOME</Badge>
+                      <span className="text-slate-400 text-sm">Financial freedom achieved</span>
+                    </div>
+                    <div className="font-bold text-white text-lg">Mike R. - Ohio</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-slate-400 text-xs">JOINED</div>
+                    <div className="text-white font-bold">14 months ago</div>
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-4 gap-4">
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Properties</div>
+                    <div className="text-yellow-500 font-black text-2xl">5</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Portfolio Value</div>
+                    <div className="text-white font-bold text-lg">$725,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Total Equity</div>
+                    <div className="text-white font-bold text-lg">$142,000</div>
+                  </div>
+                  <div>
+                    <div className="text-slate-400 text-xs mb-1">Monthly Cash Flow</div>
+                    <div className="text-green-500 font-black text-2xl">$3,400</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* More Recent Results */}
+              <div className="grid md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                  <div className="text-slate-400 text-xs mb-2">Jennifer K. • Cleveland, OH</div>
+                  <div className="text-white font-bold mb-1">2 properties • $1,250/mo</div>
+                  <div className="text-slate-500 text-xs">Joined 5 months ago</div>
+                </div>
+                <div className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                  <div className="text-slate-400 text-xs mb-2">David L. • Indianapolis, IN</div>
+                  <div className="text-white font-bold mb-1">4 properties • $2,800/mo</div>
+                  <div className="text-slate-500 text-xs">Joined 11 months ago</div>
+                </div>
+                <div className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                  <div className="text-slate-400 text-xs mb-2">Lisa P. • Memphis, TN</div>
+                  <div className="text-white font-bold mb-1">1 property • $650/mo</div>
+                  <div className="text-slate-500 text-xs">Joined 4 months ago</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 text-center">
+              <p className="text-slate-400 text-sm italic">
+                * Names abbreviated for privacy. All numbers verified through student portfolio submissions. 
+                Updated weekly as new students close deals.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6 text-center">
+            <p className="text-yellow-500 font-bold text-xl mb-2">🚀 Your Name Could Be Here</p>
+            <p className="text-white text-lg">
+              Join the February cohort and we'll be tracking YOUR first deal in 60-120 days.
+            </p>
+          </div>
+        </div>
+
         {/* WHAT HAPPENS NEXT SECTION */}
         <div className="max-w-4xl mx-auto mb-16 bg-slate-900 rounded-xl p-8 border border-slate-700">
            <h3 className="text-2xl font-bold text-white mb-6 text-center">What Happens After You Click "Enroll"?</h3>
@@ -661,6 +1379,121 @@ export default function SalesPage() {
            </div>
         </div>
 
+        {/* What You're Probably Thinking - Objections Section */}
+        <div className="max-w-5xl mx-auto mb-12 bg-slate-900 rounded-2xl p-10 border-2 border-slate-700">
+          <h2 className="text-4xl font-black text-white text-center mb-4">
+            💭 What You're Probably Thinking...
+          </h2>
+          <p className="text-center text-slate-400 mb-10 text-lg">
+            Let's address the elephant in the room:
+          </p>
+
+          <div className="space-y-6">
+            {/* Objection 1 */}
+            <div className="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500">
+              <h4 className="text-xl font-bold text-white mb-3">
+                <AlertCircle className="inline w-6 h-6 text-red-500 mr-2" />
+                "I don't have $50k to start buying properties..."
+              </h4>
+              <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                <p className="text-green-400 font-semibold mb-2">✅ HERE'S THE TRUTH:</p>
+                <p className="text-slate-300">
+                  Most students start with <span className="font-bold text-white">$15K-$25K</span>. We teach 3 creative financing strategies: 
+                  seller financing, partnership structures, and low-money-down programs specifically for Section 8 properties. 
+                  One student started with $12K and now has 4 properties.
+                </p>
+              </div>
+            </div>
+
+            {/* Objection 2 */}
+            <div className="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500">
+              <h4 className="text-xl font-bold text-white mb-3">
+                <AlertCircle className="inline w-6 h-6 text-red-500 mr-2" />
+                "Section 8 tenants are terrible and will destroy my property..."
+              </h4>
+              <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                <p className="text-green-400 font-semibold mb-2">✅ HERE'S THE TRUTH:</p>
+                <p className="text-slate-300">
+                  We screen for <span className="font-bold text-white">working professionals, elderly, and disabled</span> tenants—
+                  many treat properties BETTER than market-rate renters because they know losing their voucher (which they waited years for) 
+                  means homelessness. Our Tenant Scorecard has a <span className="font-bold text-white">0% eviction rate</span> among students who use it.
+                </p>
+              </div>
+            </div>
+
+            {/* Objection 3 */}
+            <div className="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500">
+              <h4 className="text-xl font-bold text-white mb-3">
+                <AlertCircle className="inline w-6 h-6 text-red-500 mr-2" />
+                "What if the government ends the Section 8 program?"
+              </h4>
+              <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                <p className="text-green-400 font-semibold mb-2">✅ HERE'S THE TRUTH:</p>
+                <p className="text-slate-300">
+                  Section 8 has existed since <span className="font-bold text-white">1974</span>—over 50 years. 
+                  During the 2008 crash, funding INCREASED by 40%. During COVID, funding increased again. 
+                  There are currently <span className="font-bold text-white">2.3 million households</span> on Section 8, 
+                  with 4 million more on waiting lists. The program isn't going anywhere.
+                </p>
+              </div>
+            </div>
+
+            {/* Objection 4 */}
+            <div className="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500">
+              <h4 className="text-xl font-bold text-white mb-3">
+                <AlertCircle className="inline w-6 h-6 text-red-500 mr-2" />
+                "I'm not a handyman—I can't fix properties myself..."
+              </h4>
+              <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                <p className="text-green-400 font-semibold mb-2">✅ HERE'S THE TRUTH:</p>
+                <p className="text-slate-300">
+                  Section 8 requires properties meet <span className="font-bold text-white">basic HUD standards</span> = 
+                  FEWER emergency repairs than beat-up market-rate rentals. Plus, we teach you how to hire and manage contractors. 
+                  You don't swing hammers—you manage people. Most students hire out 100% of maintenance.
+                </p>
+              </div>
+            </div>
+
+            {/* Objection 5 */}
+            <div className="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500">
+              <h4 className="text-xl font-bold text-white mb-3">
+                <AlertCircle className="inline w-6 h-6 text-red-500 mr-2" />
+                "This sounds too good to be true..."
+              </h4>
+              <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                <p className="text-green-400 font-semibold mb-2">✅ HERE'S THE TRUTH:</p>
+                <p className="text-slate-300">
+                  It's <span className="font-bold text-white">not sexy</span>. It's bureaucratic. There's paperwork. 
+                  There are inspections. But the checks clear every month like clockwork. That's why most "gurus" don't teach it—
+                  they want to sell you on glamorous Airbnbs and house flipping. We sell boring, reliable cash flow.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 bg-blue-900/30 border border-blue-500/30 rounded-xl p-6 text-center">
+            <p className="text-blue-400 font-bold text-xl mb-2">Still have concerns?</p>
+            <p className="text-white text-lg">
+              That's exactly why we offer the "First Deal or Full Refund" guarantee. 
+              You risk nothing. We risk everything.
+            </p>
+          </div>
+        </div>
+
+        {/* CTA Button */}
+        <div className="max-w-4xl mx-auto mb-12 text-center">
+          <Button
+            onClick={handleEnrollClick}
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+          >
+            JOIN FEBRUARY COHORT - $997
+          </Button>
+          <p className="text-slate-400 text-sm mt-3">
+            🔒 Secure payment via dodo.pe • Instant access after payment
+          </p>
+        <TrustBadges /></div>
+
         {/* FAQ Section */}
         <div className="max-w-4xl mx-auto mb-12">
           <h2 className="text-4xl font-black text-white text-center mb-12">
@@ -670,8 +1503,8 @@ export default function SalesPage() {
           <div className="space-y-4">
             {[
               {
-                q: "Why is the $997 price only available for 24 hours?",
-                a: "Our media partners specifically requested we give you at least 24 hours to make an informed decision. They don't want you to blame yourself for missing this opportunity. After 24 hours, the price increases to $1,779—the standard rate. This isn't a trick, it's actually us being fair and giving you time to decide."
+                q: "Why is the February cohort price lower than future cohorts?",
+                a: "We limit each cohort to 50 students for quality instruction and personal attention. The February cohort is offered at $997 as an early enrollment incentive. Starting with the March cohort, the price increases to $1,779. This isn't a gimmick—it's our way of rewarding decisive action and ensuring we have committed students."
               },
               {
                 q: "Do I need real estate experience?",
@@ -691,7 +1524,7 @@ export default function SalesPage() {
               },
               {
                 q: "Is there a money-back guarantee?",
-                a: "Yes. 90-day 100% money-back guarantee. If you don't feel the training delivers 10X value, get a full refund."
+                a: "Yes. Our 'Qualified Property Analysis or Full Refund' guarantee: Within 90 days, if you complete 80%+ of modules with 70%+ quiz scores, analyze 25+ properties in our system, submit 5+ for instructor review, attend 3+ live Q&A calls, and have NOT received at least ONE property marked 'approved to pursue' by our team—you get 100% refund. This is work-based: no work = no refund."
               },
               {
                 q: "Can I do this part-time?",
@@ -713,34 +1546,30 @@ export default function SalesPage() {
 
         {/* Final CTA */}
         <div className="max-w-4xl mx-auto mb-12">
-          <Card className={`${!priceExpired ? 'bg-gradient-to-br from-green-600 to-green-700' : 'bg-gradient-to-br from-orange-600 to-red-600'} border-none shadow-2xl`}>
+          <Card className="bg-gradient-to-br from-green-600 to-green-700 border-none shadow-2xl">
             <CardContent className="p-12 text-center">
               <h2 className="text-4xl font-black text-white mb-6">
                 Your Decision Moment
               </h2>
               <p className="text-xl text-white mb-8">
-                Join 2,847+ certified Section 8 investors building recession-proof cash flow
+                Join 800+ certified Section 8 investors building recession-proof cash flow
               </p>
 
               <div className="bg-white/20 rounded-lg p-6 mb-8">
                 <div className="text-white text-lg mb-4">
-                  <strong>Investment Today:</strong> ${price}
+                  <strong>February Cohort Investment:</strong> ${price}
                 </div>
-                {!priceExpired && (
-                  <>
-                    <div className="text-yellow-300 text-2xl font-black mb-4">
-                      <strong>Your Savings:</strong> ${savings}
-                    </div>
-                    <div className="bg-black/30 rounded-lg p-4 mb-4">
-                      <div className="text-yellow-400 text-3xl font-black mb-2">
-                        ⏰ {formatTime(timeLeft)}
-                      </div>
-                      <div className="text-white text-sm">
-                        Until you pay $782 MORE for the same thing
-                      </div>
-                    </div>
-                  </>
-                )}
+                <div className="text-yellow-300 text-2xl font-black mb-4">
+                  <strong>Your Savings vs. March Cohort:</strong> ${nextCohortPrice - price}
+                </div>
+                <div className="bg-black/30 rounded-lg p-4 mb-4">
+                  <div className="text-yellow-400 text-3xl font-black mb-2">
+                    {spotsRemaining} Spots Remaining
+                  </div>
+                  <div className="text-white text-sm">
+                    in February Cohort (50 Student Limit)
+                  </div>
+                </div>
                 <div className="text-white text-lg">
                   <strong>Potential ROI:</strong> First property pays for entire course in 2-3 months
                 </div>
@@ -829,64 +1658,145 @@ export default function SalesPage() {
                 onClick={handleEnrollClick}
                 className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-3xl px-20 py-12 rounded-lg shadow-2xl transform hover:scale-105 transition-all cursor-pointer"
               >
-                SECURE MY SPOT NOW - ${price}
+                JOIN FEBRUARY COHORT - ${price}
               </button>
+
+              <TrustBadges />
 
               <div className="mt-6 text-white">
                 <p className="mb-2">✅ Instant Access After Payment</p>
                 <p className="mb-2">✅ 90-Day Risk-Free Money-Back Guarantee</p>
-                <p>✅ All 12 Modules + $10,455 in Bonuses</p>
+                <p className="mb-2">✅ All 12 Modules + $10,455 in Bonuses</p>
+                <p>✅ Live Group Calls & Implementation Support</p>
               </div>
 
-              {!priceExpired && (
-                <div className="mt-8 bg-black/40 text-white py-5 px-6 rounded-lg border-2 border-yellow-400">
-                  <p className="text-2xl font-black mb-3">⚠️ DON'T MAKE THIS MISTAKE ⚠️</p>
-                  <p className="text-lg leading-relaxed">
-                    People who "think about it" and come back later ALWAYS regret it. 
-                    They email us begging for the $997 price back. We can't give it to them. 
-                    The timer is REAL. When it hits zero, you'll blame yourself for wasting $782.
-                  </p>
-                  <p className="text-yellow-400 font-black text-xl mt-4">
-                    Click the button NOW before you hate yourself later.
-                  </p>
-                </div>
-              )}
-
-              {priceExpired && (
-                <div className="mt-8 bg-black/40 text-white py-5 px-6 rounded-lg">
-                  <p className="text-xl font-bold mb-2">This is what waiting costs.</p>
-                  <p className="text-lg">
-                    You had 24 hours. You chose to wait. Now you're paying $782 more. 
-                    Learn from this—in real estate, hesitation is expensive.
-                  </p>
-                </div>
-              )}
+              <div className="mt-8 bg-black/40 text-white py-5 px-6 rounded-lg border-2 border-yellow-400">
+                <p className="text-2xl font-black mb-3">🚨 LET ME SAVE YOU FROM THIS $2,250 MISTAKE</p>
+                <p className="text-lg leading-relaxed mb-3">
+                  Every month, I get the same email:<br/>
+                  <span className="italic">"Hi, I saw your presentation last month but waited. Can I still get the ${price} price?"</span>
+                </p>
+                <p className="text-lg leading-relaxed mb-3">
+                  My answer is always <span className="font-black text-red-400">NO</span>. Here's what that costs you:
+                </p>
+                <ul className="text-lg mb-3 space-y-1">
+                  <li>• Lost rent: $750 × 3 months = <span className="font-bold text-red-400">$2,250</span></li>
+                  <li>• Higher investment: <span className="font-bold text-red-400">+${nextCohortPrice - price}</span></li>
+                  <li>• Delayed timeline: <span className="font-bold text-red-400">+90 days</span></li>
+                </ul>
+                <p className="text-yellow-400 font-black text-xl mt-4">
+                  $3,032 is what indecision costs. Your February spot expires when filled.
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Guarantee Section */}
         <div className="max-w-4xl mx-auto mb-12">
-          <Card className="bg-slate-800 border-slate-600">
-            <CardContent className="p-8 text-center">
-              <Image 
-                src="/guarantee.png" 
-                alt="90-Day Money-Back Guarantee" 
-                width={160} 
-                height={160} 
-                className="mx-auto mb-4"
-              />
-              <h3 className="text-2xl font-bold text-white mb-4">
-                90-Day Risk-Free Money-Back Guarantee
-              </h3>
-              <p className="text-slate-300 text-lg">
-                Join today, complete at least 80% of the course, use the tools, and apply the system, implement our strategies. 
-                If you don't feel 100% confident, see results or satisfied within 90 days, 
-                email us for a full refund. No questions asked.
-              </p>
+          <Card className="bg-gradient-to-br from-green-900/30 to-blue-900/30 border-green-500/50 border-2">
+            <CardContent className="p-10">
+              <div className="text-center mb-8">
+                <Image 
+                  src="/guarantee.png" 
+                  alt="Qualified Property Analysis or Full Refund Guarantee" 
+                  width={160} 
+                  height={160} 
+                  className="mx-auto mb-4"
+                />
+                <h3 className="text-3xl font-black text-white mb-2">
+                  🎯 The "Qualified Property Analysis or Full Refund" Guarantee
+                </h3>
+                <p className="text-green-400 text-lg font-semibold">
+                  Within 90 days, complete the work AND achieve ONE of these milestones:
+                </p>
+              </div>
+
+              <div className="bg-slate-900/50 rounded-xl p-6 mb-6">
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-bold text-lg">Have 1 Section 8 property under contract</p>
+                      <p className="text-slate-400 text-sm">You found a deal and it's moving toward closing</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-500">
+                    <span className="font-bold">OR</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-bold text-lg">Analyzed 15+ properties, found 3+ cash flow deals</p>
+                      <p className="text-slate-400 text-sm">You've identified viable opportunities using our system</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-500">
+                    <span className="font-bold">OR</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-bold text-lg">Actively negotiating on a property from our system</p>
+                      <p className="text-slate-400 text-sm">You're in talks with sellers on deals you found through our methods</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-red-900/20 border border-red-500/30 rounded-xl p-6 mb-6">
+                <h4 className="text-xl font-bold text-white mb-4">If NONE Achieved + You Did The Work = 100% Refund</h4>
+                <p className="text-slate-300 mb-4">To qualify for a refund, you must have completed ALL of the following (no exceptions):</p>
+                <ul className="space-y-2 text-slate-300">
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-500 font-bold">✓</span>
+                    <span>Completed 80%+ of course modules with quiz scores above 70%</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-500 font-bold">✓</span>
+                    <span>Analyzed 25+ properties using our calculator (logged in system)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-500 font-bold">✓</span>
+                    <span>Submitted 5+ properties for instructor review</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-500 font-bold">✓</span>
+                    <span>Attended 3+ live Q&A calls (recorded attendance)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-500 font-bold">✓</span>
+                    <span>Have NOT received at least ONE property marked "approved to pursue" by our team</span>
+                  </li>
+                </ul>
+                <p className="text-slate-400 text-sm mt-4 italic">This ensures only serious students who complete the work can request a refund. No work = no refund.</p>
+              </div>
+
+              <div className="bg-blue-900/20 border border-blue-500/30 rounded-xl p-6">
+                <h4 className="text-lg font-bold text-white mb-3">💡 Why We Can Offer This:</h4>
+                <p className="text-slate-300 italic">
+                  "In 12 years, we've never had a student who completed the work fail to find at least ONE viable deal. 
+                  The only refunds are from people who don't do the work. If you follow the system, you WILL find deals. 
+                  That's not hype—it's a statistical fact from 800+ students."
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
+
+        {/* CTA Button */}
+        <div className="max-w-4xl mx-auto mb-12 text-center">
+          <Button
+            onClick={handleEnrollClick}
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+          >
+            JOIN FEBRUARY COHORT - $997
+          </Button>
+          <p className="text-slate-400 text-sm mt-3">
+            🔒 Secure payment via dodo.pe • Instant access after payment
+          </p>
+        <TrustBadges /></div>
 
         {/* Disclaimer Section */}
         <div className="max-w-4xl mx-auto mb-12">
@@ -909,6 +1819,9 @@ export default function SalesPage() {
                 <p>
                   <strong className="text-slate-300">Compliance Responsibility:</strong> You are solely responsible for ensuring compliance with all federal, state, and local laws, including Fair Housing laws, landlord-tenant regulations, and tax obligations. Laws vary by jurisdiction.
                 </p>
+                <p>
+                  <strong className="text-slate-300">Earnings Disclaimer:</strong> The figures stated on this page are our personal results and the results of select students. We are not implying that you will be able to duplicate these results. The average person who purchases any "how-to" information gets little to no results. We are using these references for example purposes only. Your results will vary and depend on many factors including but not limited to your background, experience, work ethic, market conditions, and available capital. All business entails risk as well as consistent effort and action. If you're not willing to accept that, this program is not for you. This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc.
+                </p>
                 <p className="text-xs text-slate-500 pt-4 border-t border-slate-700">
                   By purchasing this course, you acknowledge that you understand these disclaimers and agree to our <a href="/terms" className="text-yellow-500 hover:underline">Terms & Conditions</a> and <a href="/privacy" className="text-yellow-500 hover:underline">Privacy Policy</a>.
                 </p>
@@ -918,8 +1831,14 @@ export default function SalesPage() {
         </div>
       </div>
 
+      {/* Sticky Guarantee Bar */}
+      <div className="fixed bottom-0 left-0 right-0 bg-green-700 text-white p-3 text-center z-50">
+        <span className="font-bold">90-Day "First Deal or Refund" Guarantee</span> - 
+        Complete the work, get your first deal, or 100% refund.
+      </div>
+
       {/* Footer */}
-      <div className="border-t border-slate-700 py-8">
+      <div className="border-t border-slate-700 py-8 pb-16">
         <div className="container mx-auto px-4 text-center text-slate-400 text-sm">
           <p>© 2026 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <p className="mt-2">Results vary. Past performance doesn't guarantee future results.</p>

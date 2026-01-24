@@ -218,8 +218,8 @@ export default function ThankYouPage() {
                     <div className="bg-purple-100 text-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3 text-3xl font-black">
                       3
                     </div>
-                    <h4 className="font-bold mb-2">You Get Paid</h4>
-                    <p className="text-sm text-slate-600">Earn 30% commission ($299-$533 per referral) paid within 7 days</p>
+                    <h4 className="font-bold mb-2">You Earn Commissions</h4>
+                    <p className="text-sm text-slate-600">Earn 20% (Level 1), 10% (Level 2), or 5% (Level 3) based on your referral network</p>
                   </div>
                 </div>
 
@@ -230,28 +230,26 @@ export default function ThankYouPage() {
                       Commission Structure
                     </h4>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-3 gap-4">
                     <div className="bg-white rounded-lg p-4 text-center">
-                      <div className="text-3xl font-black text-green-600 mb-1">$299</div>
-                      <div className="text-sm text-slate-600">Per $997 Enrollment</div>
+                      <div className="text-sm font-semibold text-slate-600 mb-2">Level 1 (Direct)</div>
+                      <div className="text-4xl font-black text-green-600 mb-1">20%</div>
+                      <div className="text-sm text-slate-600">$200 - $356 per sale</div>
                     </div>
                     <div className="bg-white rounded-lg p-4 text-center">
-                      <div className="text-3xl font-black text-blue-600 mb-1">$533</div>
-                      <div className="text-sm text-slate-600">Per $1,779 Enrollment</div>
+                      <div className="text-sm font-semibold text-slate-600 mb-2">Level 2 (Indirect)</div>
+                      <div className="text-4xl font-black text-blue-600 mb-1">10%</div>
+                      <div className="text-sm text-slate-600">$100 - $178 per sale</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-4 text-center">
+                      <div className="text-sm font-semibold text-slate-600 mb-2">Level 3 (3rd Tier)</div>
+                      <div className="text-4xl font-black text-purple-600 mb-1">5%</div>
+                      <div className="text-sm text-slate-600">$50 - $89 per sale</div>
                     </div>
                   </div>
-                </div>
-
-                <div className="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-4 mb-6">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Award className="w-6 h-6 text-yellow-600" />
-                    <h4 className="font-bold text-slate-900">Bonus Milestone Rewards:</h4>
+                  <div className="mt-4 text-center text-sm text-slate-600">
+                    Based on current pricing: $997 (special) or $1,779 (standard)
                   </div>
-                  <ul className="space-y-1 text-sm text-slate-700">
-                    <li>✨ <strong>5 Referrals:</strong> Free 1-on-1 coaching session ($500 value)</li>
-                    <li>✨ <strong>10 Referrals:</strong> Advanced Market Analysis Tool ($997 value)</li>
-                    <li>✨ <strong>25 Referrals:</strong> VIP Mastermind Weekend ($2,500 value)</li>
-                  </ul>
                 </div>
               </div>
 

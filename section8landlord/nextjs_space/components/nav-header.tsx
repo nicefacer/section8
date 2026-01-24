@@ -49,6 +49,11 @@ export function NavHeader() {
                     Admin Dashboard
                   </Button>
                 </Link>
+                <Link href="/admin/portfolios">
+                  <Button variant="ghost" size="sm">
+                    Portfolios
+                  </Button>
+                </Link>
                 <Link href="/course">
                   <Button variant="ghost" size="sm">
                     <BookOpen className="h-4 w-4 mr-2" />
@@ -89,6 +94,11 @@ export function NavHeader() {
                   <Button variant="ghost" size="sm">
                     <BookOpen className="h-4 w-4 mr-2" />
                     Course
+                  </Button>
+                </Link>
+                <Link href="/portfolio">
+                  <Button variant="ghost" size="sm">
+                    Portfolio
                   </Button>
                 </Link>
                 <Link href="/toolkits">

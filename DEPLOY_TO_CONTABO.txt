@@ -1,0 +1,707 @@
+# Contabo Deployment - Step by Step Guide
+## For EXISTING Server with Running Apps
+
+## Overview
+Deploy your Section 8 Course Platform to **existing** Contabo VPS with:
+- **Main Domain**: section8landlordcourse.online (Marketing/Funnel)
+- **Course Subdomain**: bido.section8landlordcourse.online (Course App)
+
+## ⚠️ IMPORTANT - Existing Server Setup
+Your server already has:
+- ✅ News platform + Crypto website running
+- ✅ Nginx configured (2 existing sites)
+- ✅ PM2 running other apps
+- ✅ PostgreSQL with existing databases
+- ✅ SSL certificates installed
+- ✅ Ports 3000-3002 in use
+
+**We will:**
+- Use port **3003** for Section 8 app
+- Add new Nginx site configs (won't touch existing)
+- Add to PM2 (won't affect existing apps)
+- Create new database alongside existing ones
+- Add new SSL certificates
+
+---
+
+## STEP 1: Verify Server Access
+
+You already have the server, so just connect:
+
+```bash
+ssh root@YOUR_CONTABO_IP
+# Or use your existing user account
+```
+
+---
+
+## STEP 2: Configure Domain at Namecheap
+
+1. Login to https://www.namecheap.com/myaccount/login/
+2. Domain List → **section8landlordcourse.online** → **Manage**
+3. Click **Advanced DNS**
+4. Add these A Records:
+
+| Type | Host | Value | TTL |
+|------|------|-------|-----|
+| A Record | @ | YOUR_CONTABO_IP | Automatic |
+| A Record | www | YOUR_CONTABO_IP | Automatic |
+| A Record | bido | YOUR_CONTABO_IP | Automatic |
+
+5. **Wait 15-30 minutes** for DNS propagation
+
+---
+
+## STEP 2: Configure Domain at Namecheap
+
+1. Login to https://www.namecheap.com/myaccount/login/
+2. Domain List → **section8landlordcourse.online** → **Manage**
+3. Click **Advanced DNS**
+4. Add these A Records (use your existing server IP):
+
+| Type | Host | Value | TTL |
+|------|------|-------|-----|
+| A Record | @ | YOUR_EXISTING_SERVER_IP | Automatic |
+| A Record | www | YOUR_EXISTING_SERVER_IP | Automatic |
+| A Record | bido | YOUR_EXISTING_SERVER_IP | Automatic |
+
+5. **Wait 15-30 minutes** for DNS propagation
+
+---
+
+## STEP 3: Check Existing Setup
+
+Verify what's already running:
+
+```bash
+# Check PM2 apps
+pm2 status
+
+# Check which ports are in use
+pm2 status | grep -E "port|3000|3001|3002"
+
+# Check Nginx sites
+ls -la /etc/nginx/sites-enabled/
+
+# Check PostgreSQL databases
+sudo -u postgres psql -c "\l"
+
+# Check disk space
+df -h
+```
+
+---
+
+## STEP 4: Update System (If Needed)
+
+Since you have existing apps, be careful:
+
+```bash
+# Update package lists only
+apt update
+
+# Check if Node.js is recent enough
+node -v  # Should be v18+ for Next.js
+
+# If you need to update Node.js (CAREFUL - may affect other apps):
+# Skip this if your other apps work fine with current version
+```
+
+**⚠️ Don't run apt upgrade without backing up first!**
+
+---
+
+## STEP 5: Create New PostgreSQL Database
+
+Add a new database alongside your existing ones:
+
+```bash
+# Switch to postgres user and create database
+sudo -u postgres psql << EOF
+CREATE DATABASE section8_db;
+CREATE USER section8user WITH ENCRYPTED PASSWORD 'YOUR_STRONG_PASSWORD_HERE';
+GRANT ALL PRIVILEGES ON DATABASE section8_db TO section8user;
+\q
+EOF
+
+# Verify it was created
+sudo -u postgres psql -c "\l" | grep section8
+```
+
+**Important**: Replace `YOUR_STRONG_PASSWORD_HERE` with a strong password and save it!
+
+---
+
+## STEP 6: Clone Repository to /var/www/
+
+Use your existing directory structure:
+
+```bash
+# Navigate to your apps directory
+cd /var/www/
+
+# Clone repository
+git clone https://github.com/nicefacer/section8.git
+
+# Navigate to Next.js app
+cd section8/section8landlord/nextjs_space
+
+# Install dependencies
+npm install
+```
+
+---
+
+## STEP 7: Configure Environment Variables
+
+```bash
+# Generate a secret key
+openssl rand -base64 32
+# COPY THE OUTPUT - you'll need it below
+
+# Create production environment file
+nano .env.production
+```
+
+**Paste this into the file** (update the values):
+
+```env
+# Database (UPDATE THE PASSWORD!)
+DATABASE_URL="postgresql://section8user:YOUR_DB_PASSWORD@localhost:5432/section8_db?schema=public"
+
+# NextAuth (PASTE THE SECRET YOU GENERATED ABOVE!)
+NEXTAUTH_URL=https://bido.section8landlordcourse.online
+NEXTAUTH_SECRET=PASTE_THE_SECRET_HERE
+
+# Node Environment
+NODE_ENV=production
+
+# IMPORTANT: Use port 3003 (3000-3002 are taken)
+PORT=3003
+
+# AWS S3 (if using - otherwise skip)
+AWS_ACCESS_KEY_ID=your_aws_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret
+AWS_REGION=us-east-1
+AWS_S3_BUCKET=your-bucket-name
+
+# Stripe (if using - otherwise skip)
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+```
+
+**Save and exit**: Press `Ctrl+X`, then `Y`, then `Enter`
+
+---
+
+## STEP 8: Setup Database Schema
+
+```bash
+# Still in /var/www/section8/section8landlord/nextjs_space
+
+# Generate Prisma Client
+npx prisma generate
+
+# Run database migrations
+npx prisma migrate deploy
+
+# Seed database (optional)
+npx prisma db seed
+```
+
+---
+
+## STEP 9: Build the Application
+
+```bash
+npm run build
+
+# Test it works on port 3003
+PORT=3003 npm start
+# You should see: "ready started server on 0.0.0.0:3003"
+# Press Ctrl+C to stop
+```
+
+---
+
+## STEP 10: Add to PM2 (Don't Restart Existing Apps!)
+
+```bash
+# Start Section 8 app on port 3003
+cd /var/www/section8/section8landlord/nextjs_space
+PORT=3003 pm2 start npm --name "section8-course" -- start
+
+# Save PM2 configuration (updates existing setup)
+pm2 save
+
+# Check all apps are running
+pm2 status
+# You should see your existing apps + section8-course
+```
+
+**⚠️ Don't run `pm2 restart all` - it will restart your other apps!**
+
+---
+
+## STEP 11: Add Nginx Config for Course App (Subdomain)
+
+**Don't touch existing configs!** Create a new one:
+
+```bash
+nano /etc/nginx/sites-available/section8-course
+```
+
+**Paste this** (note port 3003):
+
+```nginx
+server {
+    listen 80;
+    server_name bido.section8landlordcourse.online;
+
+    location / {
+        proxy_pass http://localhost:3003;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    client_max_body_size 50M;
+}
+```
+
+**Save**: `Ctrl+X`, `Y`, `Enter`
+
+---
+
+## STEP 12: Add Nginx Config for Marketing Site (Main Domain)
+
+```bash
+nano /etc/nginx/sites-available/section8-marketing
+```
+
+**Paste this** (also uses port 3003):
+
+```nginx
+server {
+    listen 80;
+    server_name section8landlordcourse.online www.section8landlordcourse.online;
+
+    # Allow only /funnel routes
+    location /funnel {
+        proxy_pass http://localhost:3003;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Redirect root to funnel
+    location = / {
+        return 301 /funnel;
+    }
+
+    # Block all other routes (protect course content)
+    location / {
+        return 404;
+    }
+}
+```
+
+**Save**: `Ctrl+X`, `Y`, `Enter`
+
+---
+
+## STEP 13: Enable New Nginx Sites
+
+**Only enable the new sites, don't touch existing ones:**
+
+```bash
+# Enable Section 8 sites
+ln -s /etc/nginx/sites-available/section8-course /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/section8-marketing /etc/nginx/sites-enabled/
+
+# Check what sites are enabled (should see your existing + new ones)
+ls -la /etc/nginx/sites-enabled/
+
+# Test Nginx configuration (IMPORTANT!)
+nginx -t
+# Should say "syntax is ok" and "test is successful"
+
+# If test passes, reload Nginx (won't restart - no downtime)
+systemctl reload nginx
+```
+
+**⚠️ If `nginx -t` shows errors, DON'T reload! Fix the config first.**
+
+---
+
+## STEP 14: Add SSL Certificates for New Domains
+
+Add to your existing SSL setup:
+
+```bash
+# Install SSL for course subdomain
+certbot --nginx -d bido.section8landlordcourse.online
+
+# Install SSL for main domain
+certbot --nginx -d section8landlordcourse.online -d www.section8landlordcourse.online
+
+# When asked:
+# - Use existing email (already registered with certbot)
+# - Agree to terms: Y (if asked)
+# - Redirect HTTP to HTTPS: 2 (Yes)
+
+# Check all certificates (should see existing + new)
+certbot certificates
+```
+
+---
+
+## STEP 15: Test Your Deployment
+
+Visit these URLs in your browser:
+
+1. **https://section8landlordcourse.online** - Should load and redirect to /funnel
+2. **https://bido.section8landlordcourse.online** - Should load course app
+3. **https://bido.section8landlordcourse.online/auth/login** - Login page
+
+**Also verify your existing sites still work!**
+
+---
+
+## STEP 16: Create Admin User (Optional)
+
+```bash
+cd /var/www/section8/section8landlord/nextjs_space
+node scripts/create-admin.js
+```
+
+---
+
+## STEP 17: Setup Automatic Backups for Section 8 Database
+
+```bash
+# Create backup script
+nano ~/backup-section8-db.sh
+```
+
+**Paste this**:
+
+```bash
+#!/bin/bash
+BACKUP_DIR="/var/www/backups/section8"
+DATE=$(date +%Y%m%d_%H%M%S)
+mkdir -p $BACKUP_DIR
+pg_dump -U section8user section8_db > $BACKUP_DIR/section8_db_$DATE.sql
+find $BACKUP_DIR -name "section8_db_*.sql" -mtime +7 -delete
+echo "Section 8 backup completed: section8_db_$DATE.sql"
+```
+
+**Make it executable**:
+
+```bash
+chmod +x ~/backup-section8-db.sh
+
+# Test it
+./backup-section8-db.sh
+
+# Add to existing crontab (won't affect other backups)
+crontab -e
+# Add this line at the end:
+0 3 * * * /root/backup-section8-db.sh
+# (Note: Uses 3 AM to avoid conflicts with other backups)
+```
+
+---
+
+## STEP 18: Create Deployment Script for Updates
+
+```bash
+cd /var/www/section8
+nano deploy.sh
+```
+
+**Paste this**:
+
+```bash
+#!/bin/bash
+echo "🚀 Starting Section 8 deployment..."
+cd /var/www/section8
+git pull origin main
+cd section8landlord/nextjs_space
+npm install
+npx prisma migrate deploy
+npm run build
+pm2 restart section8-course
+echo "✅ Section 8 deployment complete!"
+pm2 status
+```
+
+**Make it executable**:
+
+```bash
+chmod +x /var/www/section8/deploy.sh
+```
+
+---
+
+## 🎉 DEPLOYMENT COMPLETE!
+
+Your Section 8 platform is now live at:
+- **Marketing**: https://section8landlordcourse.online
+- **Course App**: https://bido.section8landlordcourse.online
+
+**Your existing apps are still running:**
+- News platform ✓
+- Crypto website ✓
+- Section 8 course ✓ (NEW!)
+
+---
+
+## Server Overview
+
+```
+Server Setup:
+├── Port 3000: [Your existing app]
+├── Port 3001: [Your existing app]
+├── Port 3002: [Your existing app]
+└── Port 3003: Section 8 Course ✓ NEW
+
+Apps Location:
+└── /var/www/
+    ├── [existing apps]
+    └── section8/ ✓ NEW
+
+Databases:
+├── [existing databases]
+└── section8_db ✓ NEW
+
+Nginx Sites:
+├── [existing sites]
+├── section8-course ✓ NEW
+└── section8-marketing ✓ NEW
+
+PM2 Processes:
+├── [existing processes]
+└── section8-course ✓ NEW
+```
+
+---
+
+## Common Commands Reference
+
+```bash
+# Check ALL PM2 applications
+pm2 status
+
+# View Section 8 logs only
+pm2 logs section8-course
+
+# Restart ONLY Section 8 (not other apps!)
+pm2 restart section8-course
+
+# Deploy Section 8 updates (after pushing to GitHub)
+cd /var/www/section8
+./deploy.sh
+
+# Check Nginx status
+systemctl status nginx
+
+# Test Nginx config before reloading
+nginx -t
+
+# Reload Nginx (no downtime)
+systemctl reload nginx
+
+# View Nginx logs
+tail -f /var/log/nginx/error.log
+tail -f /var/log/nginx/access.log
+
+# Check Section 8 database
+psql -U section8user -d section8_db
+
+# Check all databases
+sudo -u postgres psql -c "\l"
+
+# Check which ports are in use
+netstat -tulpn | grep LISTEN
+
+# Check disk space
+df -h
+
+# Check memory usage
+free -h
+htop
+```
+
+---
+
+## Updating Section 8 Site Only
+
+When you make changes to Section 8:
+
+```bash
+# On your local machine
+git add .
+git commit -m "Your changes"
+git push origin main
+
+# On Contabo server
+cd /var/www/section8
+./deploy.sh
+```
+
+**This will ONLY restart section8-course, not your other apps!**
+
+---
+
+## Troubleshooting
+
+**Section 8 showing 502 Bad Gateway?**
+```bash
+pm2 status  # Check if section8-course is running
+pm2 logs section8-course  # Check for errors
+pm2 restart section8-course  # Restart if needed
+```
+
+**Port 3003 conflict?**
+```bash
+# Check what's using port 3003
+netstat -tulpn | grep 3003
+# If something else is using it, choose a different port
+# Update .env.production and PM2 config
+```
+
+**Database connection error?**
+```bash
+# Test connection
+psql -U section8user -d section8_db -h localhost
+
+# Check if PostgreSQL is running
+systemctl status postgresql
+
+# Check database exists
+sudo -u postgres psql -c "\l" | grep section8
+```
+
+**SSL not working for new domains?**
+```bash
+certbot certificates  # Check certificate status
+certbot renew --force-renewal -d bido.section8landlordcourse.online
+certbot renew --force-renewal -d section8landlordcourse.online
+```
+
+**Nginx won't reload?**
+```bash
+# Test config first
+nginx -t
+
+# Check for syntax errors in your config files
+cat /etc/nginx/sites-available/section8-course
+cat /etc/nginx/sites-available/section8-marketing
+
+# Check Nginx error log
+tail -50 /var/log/nginx/error.log
+```
+
+**Other apps stopped working after deployment?**
+```bash
+# Check all PM2 apps
+pm2 status
+
+# Restart specific app (not all)
+pm2 restart [app-name]
+
+# Check which ports are in use
+pm2 list | grep -E "port|status"
+```
+
+**Out of memory?**
+```bash
+free -h  # Check memory usage
+pm2 monit  # Monitor all apps
+# Consider upgrading VPS or optimizing apps
+```
+
+---
+
+## ⚠️ Important Safety Notes
+
+1. **Never run `pm2 restart all`** - This will restart ALL your apps (news + crypto + section8)
+   - Use: `pm2 restart section8-course` instead
+
+2. **Never run `systemctl restart nginx`** - This causes brief downtime for all sites
+   - Use: `systemctl reload nginx` instead (no downtime)
+
+3. **Always test Nginx config before reloading**
+   - Run `nginx -t` first
+   - If it shows errors, fix them before reloading
+
+4. **Don't upgrade system packages without testing**
+   - Node.js upgrades can break existing apps
+   - Test in a staging environment first
+
+5. **Backup before major changes**
+   - Database backups run at 3 AM automatically
+   - Manual backup: `./backup-section8-db.sh`
+
+6. **Monitor all apps after deployment**
+   - Run `pm2 status` to verify all apps are running
+   - Check your news + crypto sites still work
+
+7. **Check resource usage**
+   - 3 Next.js apps + Python apps = high memory usage
+   - Monitor with `htop` or `pm2 monit`
+   - May need to upgrade VPS if running low
+
+---
+
+## Resource Monitoring
+
+```bash
+# Quick health check - run this after deployment
+echo "=== PM2 Apps ==="
+pm2 status
+
+echo -e "\n=== Port Usage ==="
+netstat -tulpn | grep -E "3000|3001|3002|3003"
+
+echo -e "\n=== Memory Usage ==="
+free -h
+
+echo -e "\n=== Disk Space ==="
+df -h /var/www
+
+echo -e "\n=== Nginx Status ==="
+systemctl status nginx | head -3
+
+echo -e "\n=== PostgreSQL Status ==="
+systemctl status postgresql | head -3
+```
+
+---
+
+## Support Resources
+
+- Contabo: https://contabo.com/support
+- Let's Encrypt: https://letsencrypt.org/docs
+- PM2: https://pm2.keymetrics.io/docs
+- Nginx: https://nginx.org/en/docs/
+
+---
+
+**Estimated Time**: 1-2 hours (since infrastructure already exists)
+**Difficulty**: Intermediate
+
+✅ Follow each step carefully
+✅ Don't skip the safety checks
+✅ Test after each major step
+✅ Keep existing apps running throughout
+
+Good luck! 🚀

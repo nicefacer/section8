@@ -44,8 +44,10 @@ export default function SignupPage() {
       // Auto sign in after successful signup
       const result = await signIn('credentials', {
         redirect: false,
-        email,
+        email: email.toLowerCase().trim(),
         password,
+        ipAddress: 'signup',
+        userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown',
       })
 
       if (result?.error) {

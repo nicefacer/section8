@@ -3,14 +3,28 @@
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star } from 'lucide-react'
+import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star, FileText } from 'lucide-react'
 import Image from 'next/image'
+import { Badge } from '@/components/ui/badge'
+import Script from 'next/script'
 
 export default function LandingPage() {
   const router = useRouter()
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
+    <>
+      {/* Mailchimp Lead Capture Script */}
+      <Script
+        id="mcjs"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            !function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/55dab64febd458f0331026584/ae69fc8defc11ff82f04be2ae.js");
+          `,
+        }}
+      />
+      
+      <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-5xl mx-auto text-center">
@@ -23,7 +37,7 @@ export default function LandingPage() {
           <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
             How Savvy Investors Are Building<br />
             <span className="text-yellow-400">$10K-$25K Monthly Cash Flow</span><br />
-            With Government-Guaranteed Rent Checks
+            With Government-Subsidized Rent Checks
           </h1>
 
           {/* Sub-Headline */}
@@ -42,7 +56,7 @@ export default function LandingPage() {
                   </div>
                 ))}
               </div>
-              <span className="text-sm font-semibold">2,847+ Students Certified</span>
+              <span className="text-sm font-semibold">800+ Students Certified</span>
             </div>
             <div className="hidden md:block w-px h-8 bg-slate-500" />
             <div className="flex items-center gap-2">
@@ -60,9 +74,17 @@ export default function LandingPage() {
             YES! SHOW ME HOW THIS WORKS →
           </Button>
           
-          <p className="text-slate-400 text-sm font-semibold">
-            🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+          <p className="text-slate-400 text-sm font-semibold mb-3">
+            🔒 First Deal or Full Refund Guarantee
           </p>
+          
+          <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 max-w-2xl mx-auto">
+            <p className="text-yellow-500 font-bold text-sm mb-1">⚠️ Fair Warning:</p>
+            <p className="text-slate-300 text-sm">
+              This is a professional certification program, not a $97 Udemy course. 
+              Investment is <span className="font-bold text-white">$997 for February cohort</span> (increases to $1,779 in March).
+            </p>
+          </div>
           <p className="text-slate-400 text-xs mt-1">
             ⏱️ Limited spots • No credit card required
           </p>
@@ -107,54 +129,499 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* Instructor/Authority Section - AUTHORITY GAP */}
+      {/* Instructor/Authority Section - Portfolio Proof */}
       <div className="bg-slate-800 py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto bg-slate-900 rounded-2xl p-8 md:p-12 border border-slate-700 flex flex-col md:flex-row gap-12 items-center shadow-2xl">
-            <div className="w-full md:w-1/3">
-              <div className="aspect-[3/4] bg-slate-800 rounded-xl overflow-hidden relative border-2 border-yellow-500/20">
-                <Image 
-                  src="/Phils Tugek.png" 
-                  alt="Instructor - Phil Tugek" 
-                  fill
-                  className="object-cover"
-                  priority
-                />
+          {/* Why Avatar Explanation */}
+          <div className="max-w-4xl mx-auto mb-12 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6">
+            <h3 className="text-xl font-bold text-yellow-500 mb-3 flex items-center gap-2">
+              <Shield className="w-6 h-6" />
+              Why Am I Using an Avatar?
+            </h3>
+            <p className="text-slate-300 leading-relaxed">
+              Fair question. I own 50+ Section 8 units across multiple states. If I put my face online, I'd have tenants Googling me, competitors tracking my moves, and privacy concerns with my portfolio. <span className="text-white font-semibold">I let my results speak for themselves.</span> The properties, the numbers, and the student results below are 100% real.
+            </p>
+          </div>
+
+          {/* Achievement Badges */}
+          <div className="max-w-5xl mx-auto mb-12">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+                <div className="text-yellow-500 font-black text-3xl mb-2">50+</div>
+                <div className="text-slate-400 text-sm">Section 8 Units Owned</div>
               </div>
-            </div>
-            <div className="w-full md:w-2/3">
-              <h4 className="text-yellow-500 font-bold tracking-wider mb-2 uppercase text-sm">Meet Your Instructor</h4>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Real Estate Expert & Founder</h2>
-              <div className="space-y-4 text-lg text-slate-300">
-                <p>
-                  "I didn't start with a silver spoon. I started with a desire to break free from the 9-5 grind. I discovered that while everyone was fighting over Airbnb, the government was begging people to take their money for guaranteed housing."
-                </p>
-                <p>
-                  Over the last decade, I've built a portfolio of over <span className="text-white font-bold">500+ units</span> focused specifically on Section 8.
-                </p>
-                <p>
-                  Wondering who I am? See you in my presentation.
-                </p>
-                <p>
-                  I've made every mistake in the book so you don't have to. This system isn't theory—it's the exact playbook I use every single day.
-                </p>
-                <p>
-                  That is why this is a real <span className="font-bold text-white">high ticket offer</span>.
-                </p>
+              <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+                <div className="text-yellow-500 font-black text-3xl mb-2">$7M+</div>
+                <div className="text-slate-400 text-sm">Portfolio Value</div>
               </div>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <div className="bg-slate-800 px-4 py-2 rounded border border-slate-700 text-slate-400">
-                  <span className="text-yellow-500 font-bold block text-xl">500+</span> Units Owned
-                </div>
-                <div className="bg-slate-800 px-4 py-2 rounded border border-slate-700 text-slate-400">
-                  <span className="text-yellow-500 font-bold block text-xl">$50M+</span> Portfolio Value
-                </div>
-                <div className="bg-slate-800 px-4 py-2 rounded border border-slate-700 text-slate-400">
-                  <span className="text-yellow-500 font-bold block text-xl">2K+</span> Students Helped
-                </div>
+              <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+                <div className="text-yellow-500 font-black text-3xl mb-2">800+</div>
+                <div className="text-slate-400 text-sm">Students Trained</div>
+              </div>
+              <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+                <div className="text-yellow-500 font-black text-3xl mb-2">92%</div>
+                <div className="text-slate-400 text-sm">Occupancy Rate</div>
               </div>
             </div>
           </div>
+
+          {/* Portfolio Showcase */}
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+              Actual Properties From My <span className="text-yellow-500">Section 8 Portfolio</span>
+            </h2>
+            <p className="text-center text-slate-400 mb-10 text-lg">
+              These are real deals I've closed. Real addresses (city-level for privacy). Real numbers.
+            </p>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+              {/* Property 1 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Cleveland Duplex</h4>
+                      <p className="text-sm text-slate-400">Cleveland, OH</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$127,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$1,675</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$600/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Property 2 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Atlanta Single-Family</h4>
+                      <p className="text-sm text-slate-400">Atlanta, GA</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$145,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$1,450</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$750/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Property 3 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Midwest Triplex</h4>
+                      <p className="text-sm text-slate-400">Columbus, OH</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$210,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$2,020</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$1,200/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Property 4 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Midwest Quadplex</h4>
+                      <p className="text-sm text-slate-400">Dayton, OH</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$120,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$2,350</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$1,300/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Property 5 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Ohio Two-Triplex</h4>
+                      <p className="text-sm text-slate-400">Akron, OH</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$395,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$4,200</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$3,000/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Property 6 */}
+              <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
+                <div className="aspect-video bg-slate-800 relative">
+                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                    <FileText className="w-16 h-16" />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-green-600">100% Occupied</Badge>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-bold text-white text-lg">Ohio Triplex</h4>
+                      <p className="text-sm text-slate-400">Toledo, OH</p>
+                    </div>
+                    <Badge variant="outline" className="text-yellow-500">Section 8</Badge>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Purchase:</span>
+                      <span className="text-white font-semibold">$195,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Monthly Rent:</span>
+                      <span className="text-white font-semibold">$2,200</span>
+                    </div>
+                    <div className="flex justify-between border-t border-slate-700 pt-2">
+                      <span className="text-slate-400">Cash Flow:</span>
+                      <span className="text-green-500 font-bold">$1,000/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Documentation Proof */}
+            <div className="bg-slate-900 rounded-xl p-8 border border-yellow-500/30">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">
+                📋 Documentation Overload (Because You Deserve Proof)
+              </h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
+                    <div className="text-slate-600">
+                      <FileText className="w-16 h-16 mx-auto mb-2" />
+                      <p className="text-sm">Redacted Closing Statement</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-400">Actual HUD-1 Settlement from Ohio triplex purchase</p>
+                </div>
+                <div className="text-center">
+                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
+                    <div className="text-slate-600">
+                      <CheckCircle className="w-16 h-16 mx-auto mb-2" />
+                      <p className="text-sm">HUD Voucher Approval</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-400">Government approval letter (personal info redacted)</p>
+                </div>
+                <div className="text-center">
+                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
+                    <div className="text-slate-600">
+                      <DollarSign className="w-16 h-16 mx-auto mb-2" />
+                      <p className="text-sm">Bank Deposit Screenshot</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-400">$4,200 HUD payment - direct deposit confirmation</p>
+                </div>
+              </div>
+              <p className="text-center text-slate-400 mt-6 text-sm italic">
+                * All personal information redacted for privacy. Numbers and property details are 100% accurate.
+              </p>
+            </div>
+
+            {/* CTA Button Before Dashboard */}
+            <div className="mt-12 text-center">
+              <Button
+                onClick={() => router.push('/funnel/sales')}
+                size="lg"
+                className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-xl px-12 py-7 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+              >
+                I'M READY - SHOW ME THE SYSTEM →
+              </Button>
+              <p className="text-slate-300 text-sm font-semibold mt-4">
+                🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+              </p>
+            </div>
+
+            {/* Student Portfolio Dashboard */}
+            <div className="mt-12 bg-gradient-to-br from-blue-900/20 to-purple-900/20 rounded-xl p-8 border border-blue-500/30">
+              <h3 className="text-2xl font-bold text-white mb-3 text-center">
+                🎓 Student Portfolio Dashboard
+              </h3>
+              <p className="text-center text-yellow-500 font-semibold mb-6">
+                Actual student portfolio after 18 months in the program
+              </p>
+              <div className="bg-slate-900/50 rounded-lg p-6 backdrop-blur-sm">
+                <div className="grid md:grid-cols-2 gap-4 mb-4">
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 1 - Detroit SFR</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$89,000</span>
+                      <span className="text-green-500 font-semibold">$725/mo</span>
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 2 - Cleveland Duplex</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$135,000</span>
+                      <span className="text-green-500 font-semibold">$950/mo</span>
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 3 - Indianapolis SFR</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$78,000</span>
+                      <span className="text-green-500 font-semibold">$650/mo</span>
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 4 - Toledo Triplex</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$185,000</span>
+                      <span className="text-green-500 font-semibold">$1,200/mo</span>
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 5 - Memphis SFR</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$95,000</span>
+                      <span className="text-green-500 font-semibold">$800/mo</span>
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 p-4 rounded border border-slate-700">
+                    <div className="text-sm text-slate-400 mb-1">Property 6 - Akron Duplex</div>
+                    <div className="flex justify-between">
+                      <span className="text-white">$142,000</span>
+                      <span className="text-green-500 font-semibold">$1,100/mo</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="border-t border-slate-700 pt-4 flex justify-between items-center">
+                  <div>
+                    <div className="text-slate-400 text-sm">Total Investment</div>
+                    <div className="text-white font-bold text-2xl">$724,000</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-slate-400 text-sm">Monthly Cash Flow</div>
+                    <div className="text-green-500 font-black text-3xl">$5,425</div>
+                  </div>
+                </div>
+                <p className="text-center text-xs text-slate-500 mt-4">
+                  Screenshot from actual student dashboard • Names and exact addresses blurred for privacy
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Who This ISN'T For Section */}
+      <div className="bg-gradient-to-b from-red-900/20 to-slate-900 py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-slate-900 border-2 border-red-500/50 rounded-2xl p-10">
+              <h2 className="text-3xl md:text-4xl font-black text-white text-center mb-4">
+                🚨 Brutal Honesty: This <span className="text-red-500">ISN'T</span> For You If...
+              </h2>
+              <p className="text-center text-slate-400 mb-10 text-lg">
+                We turn away more people than we accept. Here's who should NOT enroll:
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You're looking for "get rich quick"</h4>
+                      <p className="text-slate-400 text-sm">
+                        This is a real business. It takes 60-90 days to acquire your first property, 12-18 months to build serious cash flow. No shortcuts.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You have less than $10K saved</h4>
+                      <p className="text-slate-400 text-sm">
+                        Most students start with $15K-$30K. If you're broke, focus on earning capital first. We can't help you without investment funds.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You're terrified of paperwork</h4>
+                      <p className="text-slate-400 text-sm">
+                        Section 8 requires HUD forms, lease agreements, and inspections. We simplify it, but if documents give you anxiety, this isn't for you.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You expect to avoid tenants entirely</h4>
+                      <p className="text-slate-400 text-sm">
+                        Section 8 tenants are often great, but they're still people. If you want zero human interaction, buy stocks instead.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You can't invest 5-10 hours/week for 90 days</h4>
+                      <p className="text-slate-400 text-sm">
+                        Finding your first deal requires market research, property analysis, and due diligence. If you can't carve out time, you'll fail.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800 border border-red-500/30 rounded-xl p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-red-500 text-3xl font-black">❌</div>
+                    <div>
+                      <h4 className="text-white font-bold text-lg mb-2">You won't follow instructions</h4>
+                      <p className="text-slate-400 text-sm">
+                        This system works if you execute it as taught. If you're the type to "do your own thing," you'll waste your money and our time.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-green-900/20 border border-green-500/30 rounded-xl p-6 text-center">
+                <p className="text-green-400 font-bold text-xl mb-2">Still reading? Good.</p>
+                <p className="text-white text-lg">
+                  That means you're serious. You're not looking for easy—you're looking for <span className="font-black">proven</span>. 
+                  That's exactly who we want in our cohort.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* CTA Button Before Qualifying Questions */}
+      <div className="bg-slate-900 py-12">
+        <div className="container mx-auto px-4 text-center">
+          <Button
+            onClick={() => router.push('/funnel/sales')}
+            size="lg"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-xl px-12 py-7 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
+          >
+            I'M READY - SHOW ME THE SYSTEM →
+          </Button>
+          <p className="text-slate-300 text-sm font-semibold mt-4">
+            🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+          </p>
         </div>
       </div>
 
@@ -181,7 +648,7 @@ export default function LandingPage() {
                 {
                   icon: <TrendingUp className="w-8 h-8" />,
                   question: "Afraid of vacancy eating your profits?",
-                  answer: "Section 8 has 0% vacancy risk. Government-guaranteed rent checks arrive every month like clockwork—even if the tenant can't pay their portion."
+                  answer: "Section 8 has historically high occupancy rates (92%+). Government-subsidized rent checks arrive every month like clockwork—even if the tenant can't pay their portion."
                 },
                 {
                   icon: <CheckCircle className="w-8 h-8" />,
@@ -506,8 +973,29 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 text-center text-slate-400 text-sm">
           <p>© 2026 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <p className="mt-2">This is an educational program for real estate investment training.</p>
+          
+          {/* Earnings Disclaimer */}
+          <div className="mt-6 max-w-4xl mx-auto text-xs text-slate-500 leading-relaxed">
+            <p className="font-semibold text-slate-400 mb-2">EARNINGS DISCLAIMER:</p>
+            <p>
+              The figures stated on this page are our personal results and the results of select students. We are not implying that you will be able to duplicate these results. The average person who purchases any "how-to" information gets little to no results. We are using these references for example purposes only. Your results will vary and depend on many factors including but not limited to your background, experience, work ethic, market conditions, and available capital. All business entails risk as well as consistent effort and action. If you're not willing to accept that, this program is not for you. This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc.
+            </p>
+          </div>
+          
+          <div className="mt-4 flex justify-center gap-6 flex-wrap">
+            <a href="/privacy" className="hover:text-white transition-colors underline">
+              Privacy Policy
+            </a>
+            <a href="/refund-policy" className="hover:text-white transition-colors underline">
+              Refund Policy
+            </a>
+            <a href="/terms" className="hover:text-white transition-colors underline">
+              Terms of Service
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }

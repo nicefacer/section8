@@ -3,7 +3,9 @@
 import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { User, Mail, Award, BookOpen } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { User, Mail, Award, BookOpen, Gift, DollarSign } from 'lucide-react'
+import Link from 'next/link'
 
 type Props = {
   user: any
@@ -101,6 +103,45 @@ export function ProfileClient({ user }: Props) {
             </CardContent>
           </Card>
         </div>
+
+        {/* Referral Program Card */}
+        <Card className="bg-gradient-to-br from-green-50 to-blue-50 dark:from-green-950 dark:to-blue-950 border-2 border-green-200 dark:border-green-800">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <Gift className="h-6 w-6 text-green-600" />
+                  Referral Program
+                </CardTitle>
+                <p className="text-sm text-muted-foreground mt-2">
+                  Earn 20% on Level 1, 10% on Level 2, and 5% on Level 3 referrals
+                </p>
+              </div>
+              <Link href="/profile/referrals">
+                <Button className="bg-green-600 hover:bg-green-700">
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  View Dashboard
+                </Button>
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg text-center">
+                <div className="text-2xl font-bold text-green-600">20%</div>
+                <div className="text-xs text-muted-foreground mt-1">Level 1 Commission</div>
+              </div>
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg text-center">
+                <div className="text-2xl font-bold text-blue-600">10%</div>
+                <div className="text-xs text-muted-foreground mt-1">Level 2 Commission</div>
+              </div>
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg text-center">
+                <div className="text-2xl font-bold text-purple-600">5%</div>
+                <div className="text-xs text-muted-foreground mt-1">Level 3 Commission</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {user.certificates.length > 0 && (
           <Card>

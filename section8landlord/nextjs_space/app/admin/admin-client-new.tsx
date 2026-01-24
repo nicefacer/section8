@@ -36,7 +36,8 @@ import {
   ChevronUp,
   Check,
   X,
-  LifeBuoy
+  LifeBuoy,
+  Gift
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
@@ -772,6 +773,10 @@ export function AdminClient({ userRole }: Props) {
                   <Award className="h-4 w-4 mr-2" />
                   Certificates
                 </TabsTrigger>
+                <TabsTrigger value="referrals">
+                  <Gift className="h-4 w-4 mr-2" />
+                  Referrals
+                </TabsTrigger>
               </>
             )}
             <TabsTrigger value="support">
@@ -1184,6 +1189,55 @@ export function AdminClient({ userRole }: Props) {
                       <Award className="h-4 w-4 mr-2" />
                       Open Certificate Dashboard
                     </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="referrals" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Referral System Management</CardTitle>
+                  <CardDescription>View and manage the 3-level referral program, track commissions, and process payouts</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground">
+                      Monitor student referrals, view referral trees, track earnings (20%, 10%, 5% commissions), and manage affiliate payouts.
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Button 
+                        onClick={() => window.location.href = '/admin/referrals'}
+                        className="w-full"
+                      >
+                        <Gift className="h-4 w-4 mr-2" />
+                        Open Referral Dashboard
+                      </Button>
+                      <Button 
+                        onClick={() => window.location.href = '/admin/referrals'}
+                        variant="outline"
+                        className="w-full"
+                      >
+                        <Users className="h-4 w-4 mr-2" />
+                        View Referral Trees
+                      </Button>
+                    </div>
+                    <div className="mt-4 p-4 bg-muted rounded-lg">
+                      <div className="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-green-600">20%</div>
+                          <div className="text-xs text-muted-foreground">Level 1</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-blue-600">10%</div>
+                          <div className="text-xs text-muted-foreground">Level 2</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-purple-600">5%</div>
+                          <div className="text-xs text-muted-foreground">Level 3</div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>

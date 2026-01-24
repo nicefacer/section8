@@ -7,6 +7,16 @@ export default withAuth(
     const token = req.nextauth.token;
     const path = req.nextUrl.pathname;
 
+    // Skip middleware for change-password page and its API
+    if (path === '/auth/change-password' || path === '/api/auth/change-password') {
+      return NextResponse.next();
+    }
+
+    // Check if user must change password (redirect to change-password page)
+    if (token?.mustChangePassword && !path.startsWith('/api/')) {
+      return NextResponse.redirect(new URL('/auth/change-password', req.url));
+    }
+
     // Apply rate limiting to API routes
     if (path.startsWith('/api/')) {
       const identifier = getClientIdentifier(req)
@@ -74,6 +84,7 @@ export const config = {
     "/groups/:path*",
     "/leaderboard/:path*",
     "/peer-review/:path*",
-    "/api/:path*",
+    // Protect API routes except auth-related ones
+    "/api/((?!auth|signup).*)",
   ],
 };
