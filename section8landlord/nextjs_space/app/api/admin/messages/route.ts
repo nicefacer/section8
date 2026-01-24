@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // Send personal message to a user
 export async function POST(request: NextRequest) {
@@ -20,15 +20,18 @@ export async function POST(request: NextRequest) {
 
     // Create a support ticket or notification from admin
     // Using support ticket system to store admin messages
-    await prisma.supportTicket.create({
-      data: {
+    const { error } = await supabaseAdmin
+      .from('SupportTicket')
+      .insert({
+        id: generateId(),
         userId,
         subject: 'Message from Admin',
         description: message,
         status: 'OPEN',
         priority: 1
-      }
-    })
+      })
+
+    if (error) throw error
 
     return NextResponse.json({ success: true, message: 'Message sent successfully' })
   } catch (error) {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,30 +10,48 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id, role')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
     // If student, show only their tickets. If instructor/TA, show all tickets
-    const tickets = await prisma.supportTicket.findMany({
-      where: user.role === 'STUDENT' ? { userId: user.id } : {},
-      include: {
-        user: { select: { name: true, email: true } },
-        replies: {
-          include: {
-            user: { select: { name: true, role: true } },
-          },
-          orderBy: { createdAt: 'asc' },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    let query = supabaseAdmin
+      .from('SupportTicket')
+      .select(`
+        *,
+        user:User!userId(name, email),
+        replies:SupportTicketReply(
+          *,
+          user:User!userId(name, role)
+        )
+      `)
+      .order('createdAt', { ascending: false });
 
-    return NextResponse.json({ tickets });
+    if (user.role === 'STUDENT') {
+      query = query.eq('userId', user.id);
+    }
+
+    const { data: tickets, error: ticketsError } = await query;
+
+    if (ticketsError) {
+      throw ticketsError;
+    }
+
+    // Sort replies by createdAt ascending
+    const ticketsWithSortedReplies = (tickets || []).map((ticket: any) => ({
+      ...ticket,
+      replies: (ticket.replies || []).sort((a: any, b: any) => 
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      ),
+    }));
+
+    return NextResponse.json({ tickets: ticketsWithSortedReplies });
   } catch (error) {
     console.error('Error fetching support tickets:', error);
     return NextResponse.json({ error: 'Failed to fetch tickets' }, { status: 500 });
@@ -47,11 +65,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
@@ -61,17 +81,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Subject and description are required' }, { status: 400 });
     }
 
-    const ticket = await prisma.supportTicket.create({
-      data: {
+    const { data: ticket, error: createError } = await supabaseAdmin
+      .from('SupportTicket')
+      .insert({
+        id: generateId(),
         userId: user.id,
         category: category || 'OTHER',
         subject,
         description,
-      },
-      include: {
-        user: { select: { name: true, email: true } },
-      },
-    });
+        status: 'OPEN',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      .select('*, user:User!userId(name, email)')
+      .single();
+
+    if (createError) {
+      throw createError;
+    }
 
     return NextResponse.json({ ticket }, { status: 201 });
   } catch (error) {

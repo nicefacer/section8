@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,75 +19,78 @@ export async function GET() {
     }
 
     // Get total counts
-    const totalStudents = await prisma.user.count({
-      where: { role: 'STUDENT' },
-    })
+    const { count: totalStudents } = await supabaseAdmin
+      .from('User')
+      .select('id', { count: 'exact', head: true })
+      .eq('role', 'STUDENT')
 
-    const totalLessons = await prisma.lesson.count()
-    const totalModules = await prisma.module.count()
+    const { count: totalLessons } = await supabaseAdmin
+      .from('Lesson')
+      .select('id', { count: 'exact', head: true })
+
+    const { count: totalModules } = await supabaseAdmin
+      .from('Module')
+      .select('id', { count: 'exact', head: true })
 
     // Get completion statistics
-    const completedLessons = await prisma.progress.count({
-      where: { completed: true },
-    })
+    const { count: completedLessons } = await supabaseAdmin
+      .from('Progress')
+      .select('id', { count: 'exact', head: true })
+      .eq('completed', true)
 
-    const certificates = await prisma.certificate.count()
+    const { count: certificates } = await supabaseAdmin
+      .from('Certificate')
+      .select('id', { count: 'exact', head: true })
 
     // Get quiz statistics
-    const quizAttempts = await prisma.quizAttempt.findMany({
-      select: {
-        score: true,
-        passed: true,
-      },
-    })
+    const { data: quizAttempts } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('score, passed')
 
     const averageQuizScore =
-      quizAttempts.length > 0
+      quizAttempts && quizAttempts.length > 0
         ? quizAttempts.reduce((sum, attempt) => sum + attempt.score, 0) /
           quizAttempts.length
         : 0
 
-    const passedQuizzes = quizAttempts.filter((a) => a.passed).length
+    const passedQuizzes = quizAttempts?.filter((a) => a.passed).length || 0
     const passRate =
-      quizAttempts.length > 0
+      quizAttempts && quizAttempts.length > 0
         ? (passedQuizzes / quizAttempts.length) * 100
         : 0
 
     // Get engagement metrics
-    const totalDiscussions = await prisma.discussion.count()
-    const totalComments = await prisma.comment.count()
+    const { count: totalDiscussions } = await supabaseAdmin
+      .from('Discussion')
+      .select('id', { count: 'exact', head: true })
+
+    const { count: totalComments } = await supabaseAdmin
+      .from('Comment')
+      .select('id', { count: 'exact', head: true })
 
     // Get recent activity
-    const recentProgress = await prisma.progress.findMany({
-      where: { completed: true },
-      include: {
-        user: {
-          select: {
-            name: true,
-            email: true,
-          },
-        },
-        lesson: {
-          select: {
-            title: true,
-          },
-        },
-      },
-      orderBy: { completedAt: 'desc' },
-      take: 10,
-    })
+    const { data: recentProgress } = await supabaseAdmin
+      .from('Progress')
+      .select(`
+        *,
+        user:User!userId (name, email),
+        lesson:Lesson!lessonId (title)
+      `)
+      .eq('completed', true)
+      .order('completedAt', { ascending: false })
+      .limit(10)
 
     return NextResponse.json({
-      totalStudents,
-      totalLessons,
-      totalModules,
-      completedLessons,
-      certificates,
+      totalStudents: totalStudents || 0,
+      totalLessons: totalLessons || 0,
+      totalModules: totalModules || 0,
+      completedLessons: completedLessons || 0,
+      certificates: certificates || 0,
       averageQuizScore: Math.round(averageQuizScore),
       passRate: Math.round(passRate),
-      totalDiscussions,
-      totalComments,
-      recentProgress,
+      totalDiscussions: totalDiscussions || 0,
+      totalComments: totalComments || 0,
+      recentProgress: recentProgress || [],
     })
   } catch (error) {
     console.error('Error fetching analytics:', error)

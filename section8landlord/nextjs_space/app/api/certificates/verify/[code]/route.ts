@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function GET(
   req: Request,
@@ -8,19 +8,14 @@ export async function GET(
   try {
     const { code } = params
 
-    const certificate = await prisma.certificate.findFirst({
-      where: { verificationCode: code },
-      include: {
-        user: {
-          select: {
-            name: true,
-            email: true,
-          },
-        },
-      },
-    })
+    // Fetch certificate with user data
+    const { data: certificate, error } = await supabaseAdmin
+      .from('Certificate')
+      .select('*, user:User(name, email)')
+      .eq('verificationCode', code)
+      .single()
 
-    if (!certificate) {
+    if (error || !certificate) {
       return NextResponse.json(
         { error: 'Certificate not found' },
         { status: 404 }

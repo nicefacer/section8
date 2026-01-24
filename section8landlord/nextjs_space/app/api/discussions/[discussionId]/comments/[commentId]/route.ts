@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // Delete a comment
 export async function DELETE(
@@ -20,11 +20,13 @@ export async function DELETE(
     const isAdmin =
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
-    const comment = await prisma.comment.findUnique({
-      where: { id: params.commentId },
-    })
+    const { data: comment, error: fetchError } = await supabaseAdmin
+      .from('Comment')
+      .select('*')
+      .eq('id', params.commentId)
+      .single()
 
-    if (!comment) {
+    if (fetchError || !comment) {
       return NextResponse.json({ error: 'Comment not found' }, { status: 404 })
     }
 
@@ -33,12 +35,21 @@ export async function DELETE(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    // Delete votes and replies first, then the comment
-    await prisma.$transaction([
-      prisma.vote.deleteMany({ where: { commentId: params.commentId } }),
-      prisma.comment.deleteMany({ where: { parentId: params.commentId } }),
-      prisma.comment.delete({ where: { id: params.commentId } }),
-    ])
+    // Delete votes on replies first
+    const { data: replies } = await supabaseAdmin
+      .from('Comment')
+      .select('id')
+      .eq('parentId', params.commentId)
+
+    if (replies && replies.length > 0) {
+      const replyIds = replies.map((r: any) => r.id)
+      await supabaseAdmin.from('Vote').delete().in('commentId', replyIds)
+    }
+
+    // Delete votes, replies, then the comment
+    await supabaseAdmin.from('Vote').delete().eq('commentId', params.commentId)
+    await supabaseAdmin.from('Comment').delete().eq('parentId', params.commentId)
+    await supabaseAdmin.from('Comment').delete().eq('id', params.commentId)
 
     return NextResponse.json({ success: true })
   } catch (error) {

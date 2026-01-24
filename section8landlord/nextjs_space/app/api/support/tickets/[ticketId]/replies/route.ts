@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function POST(
   req: NextRequest,
@@ -13,11 +13,13 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id, role')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
@@ -30,23 +32,32 @@ export async function POST(
     const isStaffReply =
       user.role === 'INSTRUCTOR' || user.role === 'TEACHING_ASSISTANT' || user.role === 'ADMIN';
 
-    const reply = await prisma.supportTicketReply.create({
-      data: {
+    const { data: reply, error: createError } = await supabaseAdmin
+      .from('SupportTicketReply')
+      .insert({
+        id: generateId(),
         ticketId: params.ticketId,
         userId: user.id,
         message,
         isStaffReply,
-      },
-      include: {
-        user: { select: { name: true, role: true } },
-      },
-    });
+        createdAt: new Date().toISOString(),
+      })
+      .select('*, user:User!userId(name, role)')
+      .single();
+
+    if (createError) {
+      throw createError;
+    }
 
     // Update ticket status to IN_PROGRESS if it's OPEN
-    await prisma.supportTicket.updateMany({
-      where: { id: params.ticketId, status: 'OPEN' },
-      data: { status: 'IN_PROGRESS' },
-    });
+    await supabaseAdmin
+      .from('SupportTicket')
+      .update({ 
+        status: 'IN_PROGRESS',
+        updatedAt: new Date().toISOString(),
+      })
+      .eq('id', params.ticketId)
+      .eq('status', 'OPEN');
 
     return NextResponse.json({ reply }, { status: 201 });
   } catch (error) {

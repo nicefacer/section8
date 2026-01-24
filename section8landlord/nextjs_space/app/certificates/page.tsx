@@ -2,7 +2,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { redirect } from 'next/navigation'
 import { CertificatesClient } from './certificates-client'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export default async function CertificatesPage() {
   const session = await getServerSession(authOptions)
@@ -13,10 +13,13 @@ export default async function CertificatesPage() {
 
   const userId = (session.user as any).id
 
-  const certificateData = await prisma.certificate.findFirst({
-    where: { userId },
-    orderBy: { completionDate: 'desc' },
-  })
+  const { data: certificateData } = await supabaseAdmin
+    .from('Certificate')
+    .select('*')
+    .eq('userId', userId)
+    .order('completionDate', { ascending: false })
+    .limit(1)
+    .single()
 
   // Serialize the certificate for client component
   const certificate = certificateData ? {
@@ -24,7 +27,7 @@ export default async function CertificatesPage() {
     certificateId: certificateData.certificateId,
     courseName: certificateData.courseName,
     studentName: certificateData.studentName,
-    completionDate: certificateData.completionDate.toISOString(),
+    completionDate: new Date(certificateData.completionDate).toISOString(),
     hasPaid: certificateData.hasPaid,
     isActive: certificateData.isActive,
     verificationCode: certificateData.verificationCode,
@@ -32,25 +35,31 @@ export default async function CertificatesPage() {
   } : null
 
   // Check if user is eligible for a certificate
-  const totalLessons = await prisma.lesson.count()
-  const completedLessons = await prisma.progress.count({
-    where: {
-      userId,
-      completed: true,
-    },
-  })
+  const { count: totalLessons } = await supabaseAdmin
+    .from('Lesson')
+    .select('id', { count: 'exact', head: true })
 
-  const totalQuizzes = await prisma.quiz.count()
-  const passedQuizzes = await prisma.quizAttempt.groupBy({
-    by: ['quizId'],
-    where: {
-      userId,
-      passed: true,
-    },
-  })
+  const { count: completedLessons } = await supabaseAdmin
+    .from('Progress')
+    .select('id', { count: 'exact', head: true })
+    .eq('userId', userId)
+    .eq('completed', true)
+
+  const { count: totalQuizzes } = await supabaseAdmin
+    .from('Quiz')
+    .select('id', { count: 'exact', head: true })
+
+  // Get distinct passed quizzes for user
+  const { data: passedQuizzesData } = await supabaseAdmin
+    .from('QuizAttempt')
+    .select('quizId')
+    .eq('userId', userId)
+    .eq('passed', true)
+
+  const passedQuizzes = [...new Set((passedQuizzesData || []).map(q => q.quizId))]
 
   const isEligible =
-    completedLessons >= totalLessons && passedQuizzes.length >= totalQuizzes
+    (completedLessons || 0) >= (totalLessons || 0) && passedQuizzes.length >= (totalQuizzes || 0)
 
   return (
     <CertificatesClient
@@ -59,10 +68,10 @@ export default async function CertificatesPage() {
       userName={session.user?.name || 'Student'}
       userEmail={session.user?.email || ''}
       completionStats={{
-        completedLessons,
-        totalLessons,
+        completedLessons: completedLessons || 0,
+        totalLessons: totalLessons || 0,
         passedQuizzes: passedQuizzes.length,
-        totalQuizzes
+        totalQuizzes: totalQuizzes || 0
       }}
     />
   )

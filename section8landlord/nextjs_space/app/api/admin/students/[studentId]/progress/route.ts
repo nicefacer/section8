@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,72 +24,77 @@ export async function GET(
     const { studentId } = params
 
     // Get student info
-    const student = await prisma.user.findUnique({
-      where: { id: studentId },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        createdAt: true,
-      },
-    })
+    const { data: student, error: studentError } = await supabaseAdmin
+      .from('User')
+      .select('id, name, email, role, createdAt')
+      .eq('id', studentId)
+      .single()
 
-    if (!student) {
+    if (studentError || !student) {
       return NextResponse.json(
         { error: 'Student not found' },
         { status: 404 }
       )
     }
 
-    // Get progress
-    const progress = await prisma.progress.findMany({
-      where: { userId: studentId },
-      include: {
-        lesson: {
-          include: {
-            module: true,
-          },
-        },
-      },
-      orderBy: {
-        lesson: {
-          orderIndex: 'asc',
-        },
-      },
-    })
+    // Get progress with lesson and module info
+    const { data: progress, error: progressError } = await supabaseAdmin
+      .from('Progress')
+      .select(`
+        *,
+        lesson:Lesson!lessonId (
+          *,
+          module:Module!moduleId (*)
+        )
+      `)
+      .eq('userId', studentId)
+
+    if (progressError) throw progressError
+
+    // Sort progress by lesson orderIndex
+    const sortedProgress = (progress || []).sort((a: any, b: any) => 
+      (a.lesson?.orderIndex || 0) - (b.lesson?.orderIndex || 0)
+    )
 
     // Get quiz attempts
-    const quizAttempts = await prisma.quizAttempt.findMany({
-      where: { userId: studentId },
-      include: {
-        quiz: {
-          include: {
-            module: true,
-          },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    })
+    const { data: quizAttempts, error: attemptsError } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select(`
+        *,
+        quiz:Quiz!quizId (
+          *,
+          module:Module!moduleId (*)
+        )
+      `)
+      .eq('userId', studentId)
+      .order('createdAt', { ascending: false })
+
+    if (attemptsError) throw attemptsError
 
     // Get certificates
-    const certificates = await prisma.certificate.findMany({
-      where: { userId: studentId },
-    })
+    const { data: certificates, error: certsError } = await supabaseAdmin
+      .from('Certificate')
+      .select('*')
+      .eq('userId', studentId)
+
+    if (certsError) throw certsError
 
     // Calculate statistics
-    const totalLessons = await prisma.lesson.count()
-    const completedLessons = progress.filter((p) => p.completed).length
+    const { count: totalLessons } = await supabaseAdmin
+      .from('Lesson')
+      .select('id', { count: 'exact', head: true })
+
+    const completedLessons = (progress || []).filter((p: any) => p.completed).length
     const completionPercentage =
-      totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0
+      totalLessons && totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0
 
     return NextResponse.json({
       student,
-      progress,
-      quizAttempts,
-      certificates,
+      progress: sortedProgress,
+      quizAttempts: quizAttempts || [],
+      certificates: certificates || [],
       stats: {
-        totalLessons,
+        totalLessons: totalLessons || 0,
         completedLessons,
         completionPercentage: Math.round(completionPercentage),
       },

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // GET /api/admin/referrals/tree - Get referral tree for visualization
 export async function GET(request: NextRequest) {
@@ -20,20 +20,16 @@ export async function GET(request: NextRequest) {
     }
 
     // Get user's referral settings
-    const userSettings = await prisma.userReferralSettings.findUnique({
-      where: { userId },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-      },
-    })
+    const { data: userSettings, error: settingsError } = await supabaseAdmin
+      .from('UserReferralSettings')
+      .select(`
+        *,
+        user:User!userId (id, name, email)
+      `)
+      .eq('userId', userId)
+      .single()
 
-    if (!userSettings) {
+    if (settingsError || !userSettings) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -41,29 +37,25 @@ export async function GET(request: NextRequest) {
     const buildTree = async (referrerId: string, depth: number = 0): Promise<any> => {
       if (depth > 3) return null // Limit to 3 levels
 
-      const referrals = await prisma.referral.findMany({
-        where: { referrerId },
-        include: {
-          referredUser: {
-            select: {
-              id: true,
-              name: true,
-              email: true,
-            },
-          },
-          earnings: {
-            where: { userId: referrerId },
-            select: {
-              amount: true,
-              percentage: true,
-              status: true,
-            },
-          },
-        },
-      })
+      const { data: referrals } = await supabaseAdmin
+        .from('Referral')
+        .select(`
+          *,
+          referredUser:User!referredUserId (id, name, email)
+        `)
+        .eq('referrerId', referrerId)
 
+      if (!referrals) return []
+
+      // Get earnings for each referral
       const tree = await Promise.all(
         referrals.map(async (referral: any) => {
+          const { data: earnings } = await supabaseAdmin
+            .from('ReferralEarning')
+            .select('amount, percentage, status')
+            .eq('referralId', referral.id)
+            .eq('userId', referrerId)
+
           let children = null
           if (referral.referredUserId && depth < 2) {
             children = await buildTree(referral.referredUserId, depth + 1)
@@ -79,7 +71,7 @@ export async function GET(request: NextRequest) {
             referredUser: referral.referredUser,
             paymentAmount: referral.paymentAmount,
             paidAt: referral.paidAt,
-            earnings: referral.earnings,
+            earnings: earnings || [],
             children,
           }
         })

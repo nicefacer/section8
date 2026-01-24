@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import bcrypt from 'bcryptjs'
-import { UserRole } from '@prisma/client'
+
+type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'TEACHING_ASSISTANT' | 'ADMIN'
 
 export async function POST(request: NextRequest) {
   try {
@@ -18,9 +19,12 @@ export async function POST(request: NextRequest) {
     // Normalize email to lowercase for consistency
     const normalizedEmail = email.toLowerCase().trim()
 
-    const existingUser = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-    })
+    // Check if user exists
+    const { data: existingUser } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', normalizedEmail)
+      .single()
 
     if (existingUser) {
       return NextResponse.json(
@@ -32,26 +36,37 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await bcrypt.hash(password, 10)
 
     // Validate and normalize role
-    let userRole: UserRole = UserRole.STUDENT
+    let userRole: UserRole = 'STUDENT'
     if (role) {
       const roleUpper = role.toUpperCase()
       if (roleUpper === 'STUDENT') {
-        userRole = UserRole.STUDENT
+        userRole = 'STUDENT'
       } else if (roleUpper === 'INSTRUCTOR') {
-        userRole = UserRole.INSTRUCTOR
+        userRole = 'INSTRUCTOR'
       } else if (roleUpper === 'TEACHING_ASSISTANT') {
-        userRole = UserRole.TEACHING_ASSISTANT
+        userRole = 'TEACHING_ASSISTANT'
       }
     }
 
-    const user = await prisma.user.create({
-      data: {
+    const { data: user, error } = await supabaseAdmin
+      .from('User')
+      .insert({
+        id: generateId(),
         email: normalizedEmail,
         password: hashedPassword,
         name,
         role: userRole,
-      },
-    })
+      })
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Error creating user:', error)
+      return NextResponse.json(
+        { error: 'Failed to create user' },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json(
       {

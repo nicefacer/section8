@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(
   request: NextRequest,
@@ -19,23 +19,22 @@ export async function POST(
     const body = await request.json()
     const { content, parentId } = body
 
-    const comment = await prisma.comment.create({
-      data: {
+    const { data: comment, error } = await supabaseAdmin
+      .from('Comment')
+      .insert({
+        id: generateId(),
         content,
         discussionId,
         userId,
         parentId: parentId || null,
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            role: true,
-          },
-        },
-      },
-    })
+      })
+      .select(`
+        *,
+        user:User!Comment_userId_fkey(id, name, role)
+      `)
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ comment })
   } catch (error) {

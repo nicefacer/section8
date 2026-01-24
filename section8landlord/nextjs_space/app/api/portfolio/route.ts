@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // GET - Fetch user's portfolio submissions
 export async function GET(req: NextRequest) {
@@ -12,21 +12,25 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    const submissions = await prisma.portfolioSubmission.findMany({
-      where: { userId: user.id },
-      include: {
-        files: true
-      },
-      orderBy: { createdAt: 'desc' }
-    })
+    const { data: submissions, error: submissionsError } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .select('*, files:PortfolioFile(*)')
+      .eq('userId', user.id)
+      .order('createdAt', { ascending: false })
+
+    if (submissionsError) {
+      throw submissionsError
+    }
 
     return NextResponse.json(submissions)
   } catch (error) {
@@ -44,19 +48,23 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
     const body = await req.json()
     const { title, description, propertyAddress, propertyType, dealValue, status } = body
 
-    const submission = await prisma.portfolioSubmission.create({
-      data: {
+    const { data: submission, error: createError } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .insert({
+        id: generateId(),
         userId: user.id,
         title,
         description,
@@ -64,12 +72,16 @@ export async function POST(req: NextRequest) {
         propertyType,
         dealValue: dealValue ? parseFloat(dealValue) : null,
         status: status || 'DRAFT',
-        submittedAt: status === 'SUBMITTED' ? new Date() : null
-      },
-      include: {
-        files: true
-      }
-    })
+        submittedAt: status === 'SUBMITTED' ? new Date().toISOString() : null,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      .select('*, files:PortfolioFile(*)')
+      .single()
+
+    if (createError) {
+      throw createError
+    }
 
     return NextResponse.json(submission, { status: 201 })
   } catch (error) {
@@ -87,11 +99,13 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -99,26 +113,32 @@ export async function PATCH(req: NextRequest) {
     const { id, ...updateData } = body
 
     // Verify ownership
-    const existing = await prisma.portfolioSubmission.findUnique({
-      where: { id }
-    })
+    const { data: existing, error: existingError } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .select('*')
+      .eq('id', id)
+      .single()
 
-    if (!existing || existing.userId !== user.id) {
+    if (existingError || !existing || existing.userId !== user.id) {
       return NextResponse.json({ error: 'Not found or unauthorized' }, { status: 404 })
     }
 
-    const submission = await prisma.portfolioSubmission.update({
-      where: { id },
-      data: {
+    const { data: submission, error: updateError } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .update({
         ...updateData,
         submittedAt: updateData.status === 'SUBMITTED' && !existing.submittedAt 
-          ? new Date() 
-          : existing.submittedAt
-      },
-      include: {
-        files: true
-      }
-    })
+          ? new Date().toISOString() 
+          : existing.submittedAt,
+        updatedAt: new Date().toISOString(),
+      })
+      .eq('id', id)
+      .select('*, files:PortfolioFile(*)')
+      .single()
+
+    if (updateError) {
+      throw updateError
+    }
 
     return NextResponse.json(submission)
   } catch (error) {

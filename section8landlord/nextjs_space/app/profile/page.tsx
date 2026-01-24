@@ -2,7 +2,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { redirect } from 'next/navigation'
 import { ProfileClient } from './profile-client'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
@@ -13,22 +13,34 @@ export default async function ProfilePage() {
 
   const userId = (session.user as any).id
 
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    include: {
-      certificates: true,
-      _count: {
-        select: {
-          progress: true,
-          quizAttempts: true,
-        },
-      },
-    },
-  })
+  const { data: user } = await supabaseAdmin
+    .from('User')
+    .select('*, certificates:Certificate(*)')
+    .eq('id', userId)
+    .single()
 
   if (!user) {
     redirect('/dashboard')
   }
 
-  return <ProfileClient user={user} />
+  // Get counts for progress and quiz attempts
+  const { count: progressCount } = await supabaseAdmin
+    .from('Progress')
+    .select('id', { count: 'exact', head: true })
+    .eq('userId', userId)
+
+  const { count: quizAttemptsCount } = await supabaseAdmin
+    .from('QuizAttempt')
+    .select('id', { count: 'exact', head: true })
+    .eq('userId', userId)
+
+  const userWithCounts = {
+    ...user,
+    _count: {
+      progress: progressCount || 0,
+      quizAttempts: quizAttemptsCount || 0,
+    },
+  }
+
+  return <ProfileClient user={userWithCounts} />
 }

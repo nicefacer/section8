@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,30 +18,23 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    const modules = await prisma.module.findMany({
-      orderBy: { orderIndex: 'asc' },
-      select: {
-        id: true,
-        title: true,
-        chapterNumber: true,
-        description: true,
-        orderIndex: true,
-        lessons: {
-          orderBy: { orderIndex: 'asc' },
-          select: {
-            id: true,
-            title: true,
-            description: true,
-            videoUrl: true,
-            cloudStoragePath: true,
-            duration: true,
-            orderIndex: true,
-          },
-        },
-      },
-    })
+    const { data: modules, error } = await supabaseAdmin
+      .from('Module')
+      .select(`
+        id, title, chapterNumber, description, orderIndex,
+        lessons:Lesson (id, title, description, videoUrl, cloudStoragePath, duration, orderIndex)
+      `)
+      .order('orderIndex', { ascending: true })
 
-    return NextResponse.json({ modules })
+    if (error) throw error
+
+    // Sort lessons within each module
+    const modulesWithSortedLessons = (modules || []).map(mod => ({
+      ...mod,
+      lessons: (mod.lessons || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex)
+    }))
+
+    return NextResponse.json({ modules: modulesWithSortedLessons })
   } catch (error) {
     console.error('Error fetching lessons:', error)
     return NextResponse.json(
@@ -75,14 +68,20 @@ export async function POST(request: NextRequest) {
     }
 
     // Get the next order index for the module
-    const lastLesson = await prisma.lesson.findFirst({
-      where: { moduleId },
-      orderBy: { orderIndex: 'desc' },
-    })
+    const { data: lastLesson } = await supabaseAdmin
+      .from('Lesson')
+      .select('orderIndex')
+      .eq('moduleId', moduleId)
+      .order('orderIndex', { ascending: false })
+      .limit(1)
+      .single()
+
     const orderIndex = (lastLesson?.orderIndex || 0) + 1
 
-    const lesson = await prisma.lesson.create({
-      data: {
+    const { data: lesson, error } = await supabaseAdmin
+      .from('Lesson')
+      .insert({
+        id: generateId(),
         title,
         description,
         moduleId,
@@ -90,11 +89,14 @@ export async function POST(request: NextRequest) {
         cloudStoragePath,
         duration,
         orderIndex,
-      },
-      include: {
-        module: { select: { id: true, title: true } },
-      },
-    })
+      })
+      .select(`
+        *,
+        module:Module!moduleId (id, title)
+      `)
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ lesson }, { status: 201 })
   } catch (error) {

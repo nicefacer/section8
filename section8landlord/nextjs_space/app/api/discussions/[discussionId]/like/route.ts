@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,36 +20,37 @@ export async function POST(
     const userId = (session.user as any).id
 
     // Check if user has already liked
-    const existingLike = await prisma.discussionLike.findUnique({
-      where: {
-        discussionId_userId: {
-          discussionId,
-          userId,
-        },
-      },
-    })
+    const { data: existingLike } = await supabaseAdmin
+      .from('DiscussionLike')
+      .select('*')
+      .eq('discussionId', discussionId)
+      .eq('userId', userId)
+      .single()
 
     if (existingLike) {
       // Unlike
-      await prisma.discussionLike.delete({
-        where: { id: existingLike.id },
-      })
+      await supabaseAdmin
+        .from('DiscussionLike')
+        .delete()
+        .eq('id', existingLike.id)
     } else {
       // Like
-      await prisma.discussionLike.create({
-        data: {
+      await supabaseAdmin
+        .from('DiscussionLike')
+        .insert({
+          id: generateId(),
           discussionId,
           userId,
-        },
-      })
+        })
     }
 
     // Get updated like count
-    const likeCount = await prisma.discussionLike.count({
-      where: { discussionId },
-    })
+    const { count: likeCount } = await supabaseAdmin
+      .from('DiscussionLike')
+      .select('id', { count: 'exact', head: true })
+      .eq('discussionId', discussionId)
 
-    return NextResponse.json({ success: true, likeCount, liked: !existingLike })
+    return NextResponse.json({ success: true, likeCount: likeCount || 0, liked: !existingLike })
   } catch (error) {
     console.error('Failed to like:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

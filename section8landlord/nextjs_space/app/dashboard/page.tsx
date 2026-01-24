@@ -1,7 +1,7 @@
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { redirect } from 'next/navigation'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 import { DashboardClient } from './dashboard-client'
 
 export default async function DashboardPage() {
@@ -14,54 +14,54 @@ export default async function DashboardPage() {
   const userId = (session.user as any).id
 
   // Fetch modules with lessons
-  const modules = await prisma.module.findMany({
-    orderBy: { orderIndex: 'asc' },
-    include: {
-      lessons: {
-        orderBy: { orderIndex: 'asc' },
-      },
-    },
-  })
+  const { data: modules } = await supabaseAdmin
+    .from('Module')
+    .select('*, lessons:Lesson(*)')
+    .order('orderIndex', { ascending: true })
+
+  // Sort lessons within each module
+  const sortedModules = (modules || []).map(module => ({
+    ...module,
+    lessons: (module.lessons || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex)
+  }))
 
   // Fetch user progress
-  const progress = await prisma.progress.findMany({
-    where: { userId },
-  })
+  const { data: progress } = await supabaseAdmin
+    .from('Progress')
+    .select('*')
+    .eq('userId', userId)
 
   // Calculate statistics
-  const totalLessons = modules.reduce((sum, module) => sum + module.lessons.length, 0)
-  const completedLessons = progress.filter((p) => p.completed).length
+  const totalLessons = sortedModules.reduce((sum, module) => sum + module.lessons.length, 0)
+  const completedLessons = (progress || []).filter((p) => p.completed).length
   const completionPercentage =
     totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0
 
-  // Get quiz attempts
-  const quizAttempts = await prisma.quizAttempt.findMany({
-    where: { userId },
-    include: {
-      quiz: {
-        include: {
-          module: true,
-        },
-      },
-    },
-    orderBy: { completedAt: 'desc' },
-  })
+  // Get quiz attempts with quiz and module info
+  const { data: quizAttempts } = await supabaseAdmin
+    .from('QuizAttempt')
+    .select('*, quiz:Quiz(*, module:Module(*))')
+    .eq('userId', userId)
+    .order('completedAt', { ascending: false })
 
   // Check if user has certificate
-  const certificate = await prisma.certificate.findFirst({
-    where: { userId },
-  })
+  const { data: certificate } = await supabaseAdmin
+    .from('Certificate')
+    .select('*')
+    .eq('userId', userId)
+    .limit(1)
+    .single()
 
   return (
     <DashboardClient
-      modules={modules}
-      progress={progress}
+      modules={sortedModules}
+      progress={progress || []}
       stats={{
         totalLessons,
         completedLessons,
         completionPercentage,
       }}
-      quizAttempts={quizAttempts}
+      quizAttempts={quizAttempts || []}
       certificate={certificate}
     />
   )

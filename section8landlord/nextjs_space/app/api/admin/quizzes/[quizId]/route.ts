@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // GET - Get a specific quiz
 export async function GET(
@@ -21,20 +21,33 @@ export async function GET(
 
     const { quizId } = params
 
-    const quiz = await prisma.quiz.findUnique({
-      where: { id: quizId },
-      include: {
-        module: { select: { id: true, title: true, chapterNumber: true } },
-        questions: { orderBy: { orderIndex: 'asc' } },
-        _count: { select: { attempts: true } },
-      },
-    })
+    const { data: quiz, error } = await supabaseAdmin
+      .from('Quiz')
+      .select(`
+        *,
+        module:Module!moduleId (id, title, chapterNumber),
+        questions:Question (*)
+      `)
+      .eq('id', quizId)
+      .single()
 
-    if (!quiz) {
+    if (error || !quiz) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 })
     }
 
-    return NextResponse.json({ quiz })
+    // Sort questions and get attempt count
+    const { count } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('id', { count: 'exact', head: true })
+      .eq('quizId', quizId)
+
+    const quizWithCounts = {
+      ...quiz,
+      questions: (quiz.questions || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex),
+      _count: { attempts: count || 0 }
+    }
+
+    return NextResponse.json({ quiz: quizWithCounts })
   } catch (error) {
     console.error('Error fetching quiz:', error)
     return NextResponse.json(
@@ -64,21 +77,32 @@ export async function PATCH(
     const body = await request.json()
     const { title, description, moduleId, passingScore } = body
 
-    const quiz = await prisma.quiz.update({
-      where: { id: quizId },
-      data: {
-        ...(title && { title }),
-        ...(description !== undefined && { description }),
-        ...(moduleId && { moduleId }),
-        ...(passingScore !== undefined && { passingScore }),
-      },
-      include: {
-        module: { select: { id: true, title: true } },
-        questions: { orderBy: { orderIndex: 'asc' } },
-      },
-    })
+    const updateData: any = {}
+    if (title) updateData.title = title
+    if (description !== undefined) updateData.description = description
+    if (moduleId) updateData.moduleId = moduleId
+    if (passingScore !== undefined) updateData.passingScore = passingScore
 
-    return NextResponse.json({ quiz })
+    const { data: quiz, error } = await supabaseAdmin
+      .from('Quiz')
+      .update(updateData)
+      .eq('id', quizId)
+      .select(`
+        *,
+        module:Module!moduleId (id, title),
+        questions:Question (*)
+      `)
+      .single()
+
+    if (error) throw error
+
+    // Sort questions
+    const quizWithSortedQuestions = {
+      ...quiz,
+      questions: (quiz.questions || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex)
+    }
+
+    return NextResponse.json({ quiz: quizWithSortedQuestions })
   } catch (error) {
     console.error('Error updating quiz:', error)
     return NextResponse.json(
@@ -106,9 +130,12 @@ export async function DELETE(
 
     const { quizId } = params
 
-    await prisma.quiz.delete({
-      where: { id: quizId },
-    })
+    const { error } = await supabaseAdmin
+      .from('Quiz')
+      .delete()
+      .eq('id', quizId)
+
+    if (error) throw error
 
     return NextResponse.json({ success: true })
   } catch (error) {

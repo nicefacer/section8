@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,80 +22,90 @@ export async function POST(
     const userId = (session.user as any).id
 
     // Check if user has already voted
-    const existingVote = await prisma.discussionVote.findUnique({
-      where: {
-        discussionId_userId: {
-          discussionId,
-          userId,
-        },
-      },
-    })
+    const { data: existingVote } = await supabaseAdmin
+      .from('DiscussionVote')
+      .select('*')
+      .eq('discussionId', discussionId)
+      .eq('userId', userId)
+      .single()
+
+    // Get current discussion counts
+    const { data: discussion } = await supabaseAdmin
+      .from('Discussion')
+      .select('upvotes, downvotes')
+      .eq('id', discussionId)
+      .single()
+
+    const currentUpvotes = discussion?.upvotes || 0
+    const currentDownvotes = discussion?.downvotes || 0
 
     if (value === 0 && existingVote) {
       // Remove vote
-      await prisma.discussionVote.delete({
-        where: { id: existingVote.id },
-      })
+      await supabaseAdmin
+        .from('DiscussionVote')
+        .delete()
+        .eq('id', existingVote.id)
 
       // Update counts
       if (existingVote.value === 1) {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: { upvotes: { decrement: 1 } },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({ upvotes: Math.max(0, currentUpvotes - 1) })
+          .eq('id', discussionId)
       } else {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: { downvotes: { decrement: 1 } },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({ downvotes: Math.max(0, currentDownvotes - 1) })
+          .eq('id', discussionId)
       }
     } else if (existingVote) {
       // Update existing vote
       const oldValue = existingVote.value
-      await prisma.discussionVote.update({
-        where: { id: existingVote.id },
-        data: { value },
-      })
+      await supabaseAdmin
+        .from('DiscussionVote')
+        .update({ value })
+        .eq('id', existingVote.id)
 
       // Update counts
       if (oldValue === 1 && value === -1) {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: {
-            upvotes: { decrement: 1 },
-            downvotes: { increment: 1 },
-          },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({
+            upvotes: Math.max(0, currentUpvotes - 1),
+            downvotes: currentDownvotes + 1,
+          })
+          .eq('id', discussionId)
       } else if (oldValue === -1 && value === 1) {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: {
-            upvotes: { increment: 1 },
-            downvotes: { decrement: 1 },
-          },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({
+            upvotes: currentUpvotes + 1,
+            downvotes: Math.max(0, currentDownvotes - 1),
+          })
+          .eq('id', discussionId)
       }
     } else {
       // Create new vote
-      await prisma.discussionVote.create({
-        data: {
+      await supabaseAdmin
+        .from('DiscussionVote')
+        .insert({
+          id: generateId(),
           discussionId,
           userId,
           value,
-        },
-      })
+        })
 
       // Update counts
       if (value === 1) {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: { upvotes: { increment: 1 } },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({ upvotes: currentUpvotes + 1 })
+          .eq('id', discussionId)
       } else {
-        await prisma.discussion.update({
-          where: { id: discussionId },
-          data: { downvotes: { increment: 1 } },
-        })
+        await supabaseAdmin
+          .from('Discussion')
+          .update({ downvotes: currentDownvotes + 1 })
+          .eq('id', discussionId)
       }
     }
 

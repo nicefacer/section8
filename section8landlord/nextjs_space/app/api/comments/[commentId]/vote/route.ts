@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(
   request: NextRequest,
@@ -19,22 +19,42 @@ export async function POST(
     const body = await request.json()
     const { value } = body
 
-    const vote = await prisma.vote.upsert({
-      where: {
-        commentId_userId: {
+    // Check if vote exists
+    const { data: existingVote } = await supabaseAdmin
+      .from('Vote')
+      .select('*')
+      .eq('commentId', commentId)
+      .eq('userId', userId)
+      .single()
+
+    let vote
+    if (existingVote) {
+      // Update existing vote
+      const { data, error } = await supabaseAdmin
+        .from('Vote')
+        .update({ value })
+        .eq('id', existingVote.id)
+        .select()
+        .single()
+      
+      if (error) throw error
+      vote = data
+    } else {
+      // Create new vote
+      const { data, error } = await supabaseAdmin
+        .from('Vote')
+        .insert({
+          id: generateId(),
           commentId,
           userId,
-        },
-      },
-      update: {
-        value,
-      },
-      create: {
-        commentId,
-        userId,
-        value,
-      },
-    })
+          value,
+        })
+        .select()
+        .single()
+      
+      if (error) throw error
+      vote = data
+    }
 
     return NextResponse.json({ vote })
   } catch (error) {

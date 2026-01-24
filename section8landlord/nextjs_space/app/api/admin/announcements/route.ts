@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // Send announcement to all users
 export async function POST(request: NextRequest) {
@@ -20,21 +20,30 @@ export async function POST(request: NextRequest) {
 
     if (sendToAll) {
       // Get all student users
-      const students = await prisma.user.findMany({
-        where: { role: 'STUDENT' },
-        select: { id: true }
-      })
+      const { data: students, error: studentsError } = await supabaseAdmin
+        .from('User')
+        .select('id')
+        .eq('role', 'STUDENT')
+
+      if (studentsError) throw studentsError
 
       // Create announcement tickets for all students
-      await prisma.supportTicket.createMany({
-        data: students.map(student => ({
+      if (students && students.length > 0) {
+        const ticketsToInsert = students.map(student => ({
+          id: generateId(),
           userId: student.id,
           subject: `📢 ${title}`,
           description: content,
-          status: 'OPEN' as const,
+          status: 'OPEN',
           priority: 1
         }))
-      })
+
+        const { error: insertError } = await supabaseAdmin
+          .from('SupportTicket')
+          .insert(ticketsToInsert)
+
+        if (insertError) throw insertError
+      }
     }
 
     return NextResponse.json({ 
@@ -59,16 +68,17 @@ export async function GET() {
     const userId = (session.user as any).id
 
     // Get announcements for the current user (tickets starting with 📢)
-    const announcements = await prisma.supportTicket.findMany({
-      where: {
-        userId: userId,
-        subject: { startsWith: '📢' }
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 10
-    })
+    const { data: announcements, error } = await supabaseAdmin
+      .from('SupportTicket')
+      .select('*')
+      .eq('userId', userId)
+      .like('subject', '📢%')
+      .order('createdAt', { ascending: false })
+      .limit(10)
 
-    return NextResponse.json({ announcements })
+    if (error) throw error
+
+    return NextResponse.json({ announcements: announcements || [] })
   } catch (error) {
     console.error('Failed to fetch announcements:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin } from '@/lib/supabase-db';
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,25 +10,30 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const activities = await prisma.activityEvent.findMany({
-      include: {
-        user: {
-          select: { id: true, name: true, email: true, showInActivityFeed: true },
-        },
-        likes: {
-          include: {
-            user: { select: { name: true } },
-          },
-        },
-      },
-      where: {
-        user: { showInActivityFeed: true },
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 50,
-    });
+    // Get activities with user and likes
+    const { data: activities, error } = await supabaseAdmin
+      .from('ActivityEvent')
+      .select(`
+        *,
+        user:User!userId(id, name, email, showInActivityFeed),
+        likes:ActivityLike(
+          *,
+          user:User!userId(name)
+        )
+      `)
+      .order('createdAt', { ascending: false })
+      .limit(50);
 
-    return NextResponse.json({ activities });
+    if (error) {
+      throw error;
+    }
+
+    // Filter activities where user.showInActivityFeed is true
+    const filteredActivities = (activities || []).filter(
+      (activity: any) => activity.user?.showInActivityFeed === true
+    );
+
+    return NextResponse.json({ activities: filteredActivities });
   } catch (error) {
     console.error('Error fetching activity feed:', error);
     return NextResponse.json({ error: 'Failed to fetch activities' }, { status: 500 });

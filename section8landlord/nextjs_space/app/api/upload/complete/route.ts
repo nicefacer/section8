@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 import { getFileUrl } from '@/lib/s3'
 
 export async function POST(request: NextRequest) {
@@ -24,13 +24,14 @@ export async function POST(request: NextRequest) {
     if (lessonId) {
       const videoUrl = await getFileUrl(cloudStoragePath, isPublic || false)
 
-      await prisma.lesson.update({
-        where: { id: lessonId },
-        data: {
+      await supabaseAdmin
+        .from('Lesson')
+        .update({
           cloudStoragePath,
           videoUrl,
-        },
-      })
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('id', lessonId)
     }
 
     return NextResponse.json({ success: true })

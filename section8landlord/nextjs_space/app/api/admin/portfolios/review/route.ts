@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // POST - Submit review for a portfolio submission
 export async function POST(req: NextRequest) {
@@ -12,11 +12,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
+    if (userError || !user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
@@ -27,26 +29,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    const submission = await prisma.portfolioSubmission.update({
-      where: { id: submissionId },
-      data: {
+    const { data: submission, error } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .update({
         status,
         feedback,
         score: score ? parseInt(score) : null,
-        reviewedAt: new Date(),
+        reviewedAt: new Date().toISOString(),
         reviewedBy: user.id
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true
-          }
-        },
-        files: true
-      }
-    })
+      })
+      .eq('id', submissionId)
+      .select(`
+        *,
+        user:User!userId (id, name, email),
+        files:PortfolioFile (*)
+      `)
+      .single()
+
+    if (error) throw error
 
     // TODO: Send notification email to student about the review
 

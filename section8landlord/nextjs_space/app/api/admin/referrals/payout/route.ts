@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // POST /api/admin/referrals/payout - Mark earnings as paid
 export async function POST(request: NextRequest) {
@@ -23,40 +23,51 @@ export async function POST(request: NextRequest) {
     }
 
     // Update earnings to paid
-    const updated = await prisma.referralEarning.updateMany({
-      where: {
-        id: { in: earningIds },
-        status: 'PENDING',
-      },
-      data: {
+    const { data: updatedEarnings, error: updateError } = await supabaseAdmin
+      .from('ReferralEarning')
+      .update({
         status: 'PAID',
-        paidAt: new Date(),
+        paidAt: new Date().toISOString(),
         paymentMethod: paymentMethod || 'Manual',
         paymentReference: paymentReference || null,
-      },
-    })
-
-    // Update user referral settings
-    for (const earningId of earningIds) {
-      const earning = await prisma.referralEarning.findUnique({
-        where: { id: earningId },
-        select: { userId: true, amount: true },
       })
+      .in('id', earningIds)
+      .eq('status', 'PENDING')
+      .select()
+
+    if (updateError) throw updateError
+
+    // Update user referral settings for each earning
+    for (const earningId of earningIds) {
+      const { data: earning } = await supabaseAdmin
+        .from('ReferralEarning')
+        .select('userId, amount')
+        .eq('id', earningId)
+        .single()
 
       if (earning) {
-        await prisma.userReferralSettings.update({
-          where: { userId: earning.userId },
-          data: {
-            pendingEarnings: { decrement: earning.amount },
-            paidEarnings: { increment: earning.amount },
-          },
-        })
+        // Get current settings
+        const { data: settings } = await supabaseAdmin
+          .from('UserReferralSettings')
+          .select('pendingEarnings, paidEarnings')
+          .eq('userId', earning.userId)
+          .single()
+
+        if (settings) {
+          await supabaseAdmin
+            .from('UserReferralSettings')
+            .update({
+              pendingEarnings: Math.max(0, (settings.pendingEarnings || 0) - earning.amount),
+              paidEarnings: (settings.paidEarnings || 0) + earning.amount,
+            })
+            .eq('userId', earning.userId)
+        }
       }
     }
 
     return NextResponse.json({
       success: true,
-      updated: updated.count,
+      updated: updatedEarnings?.length || 0,
     })
   } catch (error) {
     console.error('Error processing payout:', error)

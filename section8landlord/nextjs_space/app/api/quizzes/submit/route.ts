@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,16 +15,25 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { quizId, answers } = body
 
-    // Get quiz and questions
-    const quiz = await prisma.quiz.findUnique({
-      where: { id: quizId },
-      include: {
-        questions: true,
-      },
-    })
+    // Get quiz
+    const { data: quiz, error: quizError } = await supabaseAdmin
+      .from('Quiz')
+      .select('*')
+      .eq('id', quizId)
+      .single()
 
-    if (!quiz) {
+    if (quizError || !quiz) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 })
+    }
+
+    // Get questions
+    const { data: questions } = await supabaseAdmin
+      .from('Question')
+      .select('*')
+      .eq('quizId', quizId)
+
+    if (!questions || questions.length === 0) {
+      return NextResponse.json({ error: 'Quiz has no questions' }, { status: 400 })
     }
 
     // Calculate score
@@ -32,7 +41,7 @@ export async function POST(request: NextRequest) {
     const answerResults = []
 
     for (const answer of answers) {
-      const question = quiz.questions.find((q) => q.id === answer.questionId)
+      const question = questions.find((q) => q.id === answer.questionId)
       if (!question) continue
 
       const isCorrect = answer.selectedAnswer === question.correctAnswer
@@ -45,34 +54,62 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    const score = Math.round((correctCount / quiz.questions.length) * 100)
+    const score = Math.round((correctCount / questions.length) * 100)
     const passed = score >= quiz.passingScore
 
     // Create quiz attempt
-    const attempt = await prisma.quizAttempt.create({
-      data: {
+    const attemptId = generateId()
+    const { data: attempt, error: attemptError } = await supabaseAdmin
+      .from('QuizAttempt')
+      .insert({
+        id: attemptId,
         userId,
         quizId,
         score,
         passed,
-        answers: {
-          create: answerResults.map((result) => ({
-            questionId: result.questionId,
-            selectedAnswer: result.selectedAnswer,
-            isCorrect: result.isCorrect,
-          })),
-        },
-      },
-      include: {
-        answers: {
-          include: {
-            question: true,
-          },
-        },
-      },
-    })
+      })
+      .select()
+      .single()
 
-    return NextResponse.json({ attempt, score, passed })
+    if (attemptError) {
+      console.error('Error creating attempt:', attemptError)
+      throw attemptError
+    }
+
+    // Create quiz answers
+    const answerInserts = answerResults.map((result) => ({
+      id: generateId(),
+      attemptId,
+      questionId: result.questionId,
+      selectedAnswer: result.selectedAnswer,
+      isCorrect: result.isCorrect,
+    }))
+
+    const { error: answersError } = await supabaseAdmin
+      .from('QuizAnswer')
+      .insert(answerInserts)
+
+    if (answersError) {
+      console.error('Error creating answers:', answersError)
+    }
+
+    // Fetch answers with questions for response
+    const { data: attemptAnswers } = await supabaseAdmin
+      .from('QuizAnswer')
+      .select(`
+        *,
+        question:Question(*)
+      `)
+      .eq('attemptId', attemptId)
+
+    return NextResponse.json({ 
+      attempt: {
+        ...attempt,
+        answers: attemptAnswers || []
+      }, 
+      score, 
+      passed 
+    })
   } catch (error) {
     console.error('Error submitting quiz:', error)
     return NextResponse.json(

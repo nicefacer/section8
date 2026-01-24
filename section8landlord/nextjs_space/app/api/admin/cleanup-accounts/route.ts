@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 /**
  * Cleanup unauthorized accounts
@@ -31,23 +31,17 @@ export async function POST(request: NextRequest) {
     const cutoffDate = new Date()
     cutoffDate.setHours(cutoffDate.getHours() - 24) // 24 hour grace period
 
-    const unauthorizedAccounts = await prisma.user.findMany({
-      where: {
-        hasPaid: false,
-        createdByAdmin: false,
-        role: 'STUDENT', // Only clean up student accounts
-        createdAt: {
-          lt: cutoffDate,
-        },
-      },
-      select: {
-        id: true,
-        email: true,
-        createdAt: true,
-      },
-    })
+    const { data: unauthorizedAccounts, error: fetchError } = await supabaseAdmin
+      .from('User')
+      .select('id, email, createdAt')
+      .eq('hasPaid', false)
+      .eq('createdByAdmin', false)
+      .eq('role', 'STUDENT')
+      .lt('createdAt', cutoffDate.toISOString())
 
-    if (unauthorizedAccounts.length === 0) {
+    if (fetchError) throw fetchError
+
+    if (!unauthorizedAccounts || unauthorizedAccounts.length === 0) {
       console.log('No unauthorized accounts to clean up')
       return NextResponse.json({
         success: true,
@@ -62,48 +56,71 @@ export async function POST(request: NextRequest) {
     const userIds = unauthorizedAccounts.map((u) => u.id)
 
     // Delete in order of dependencies
-    await prisma.activityLike.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.activityEvent.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.vote.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.discussionVote.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.discussionLike.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.comment.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.discussion.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.answer.deleteMany({ where: { attempt: { userId: { in: userIds } } } })
-    await prisma.quizAttempt.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.progress.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.certificate.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.chatMessage.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.supportTicketReply.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.supportTicket.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.lessonDownload.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.peerReview.deleteMany({ where: { reviewerId: { in: userIds } } })
-    await prisma.peerReviewSubmission.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.studyGroupPost.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.studyGroupMembership.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.studyGroup.deleteMany({ where: { createdById: { in: userIds } } })
-    await prisma.userAchievement.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.physicalCertificateRequest.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.loginAttempt.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.activeSession.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.securityEvent.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.portfolioFile.deleteMany({ where: { submission: { userId: { in: userIds } } } })
-    await prisma.portfolioSubmission.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.referralEarning.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.userReferralSettings.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.referral.deleteMany({ where: { referrerId: { in: userIds } } })
-    await prisma.referral.deleteMany({ where: { referredUserId: { in: userIds } } })
-    await prisma.session.deleteMany({ where: { userId: { in: userIds } } })
-    await prisma.account.deleteMany({ where: { userId: { in: userIds } } })
+    await supabaseAdmin.from('ActivityLike').delete().in('userId', userIds)
+    await supabaseAdmin.from('ActivityEvent').delete().in('userId', userIds)
+    await supabaseAdmin.from('Vote').delete().in('userId', userIds)
+    await supabaseAdmin.from('DiscussionVote').delete().in('userId', userIds)
+    await supabaseAdmin.from('DiscussionLike').delete().in('userId', userIds)
+    await supabaseAdmin.from('Comment').delete().in('userId', userIds)
+    await supabaseAdmin.from('Discussion').delete().in('userId', userIds)
+    
+    // Delete answers for quiz attempts by these users
+    const { data: attempts } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('id')
+      .in('userId', userIds)
+    
+    if (attempts && attempts.length > 0) {
+      const attemptIds = attempts.map(a => a.id)
+      await supabaseAdmin.from('Answer').delete().in('attemptId', attemptIds)
+    }
+    
+    await supabaseAdmin.from('QuizAttempt').delete().in('userId', userIds)
+    await supabaseAdmin.from('Progress').delete().in('userId', userIds)
+    await supabaseAdmin.from('Certificate').delete().in('userId', userIds)
+    await supabaseAdmin.from('ChatMessage').delete().in('userId', userIds)
+    await supabaseAdmin.from('SupportTicketReply').delete().in('userId', userIds)
+    await supabaseAdmin.from('SupportTicket').delete().in('userId', userIds)
+    await supabaseAdmin.from('LessonDownload').delete().in('userId', userIds)
+    await supabaseAdmin.from('PeerReview').delete().in('reviewerId', userIds)
+    await supabaseAdmin.from('PeerReviewSubmission').delete().in('userId', userIds)
+    await supabaseAdmin.from('StudyGroupPost').delete().in('userId', userIds)
+    await supabaseAdmin.from('StudyGroupMembership').delete().in('userId', userIds)
+    await supabaseAdmin.from('StudyGroup').delete().in('createdById', userIds)
+    await supabaseAdmin.from('UserAchievement').delete().in('userId', userIds)
+    await supabaseAdmin.from('PhysicalCertificateRequest').delete().in('userId', userIds)
+    await supabaseAdmin.from('LoginAttempt').delete().in('userId', userIds)
+    await supabaseAdmin.from('ActiveSession').delete().in('userId', userIds)
+    await supabaseAdmin.from('SecurityEvent').delete().in('userId', userIds)
+    
+    // Delete portfolio files for submissions by these users
+    const { data: submissions } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .select('id')
+      .in('userId', userIds)
+    
+    if (submissions && submissions.length > 0) {
+      const submissionIds = submissions.map(s => s.id)
+      await supabaseAdmin.from('PortfolioFile').delete().in('submissionId', submissionIds)
+    }
+    
+    await supabaseAdmin.from('PortfolioSubmission').delete().in('userId', userIds)
+    await supabaseAdmin.from('ReferralEarning').delete().in('userId', userIds)
+    await supabaseAdmin.from('UserReferralSettings').delete().in('userId', userIds)
+    await supabaseAdmin.from('Referral').delete().in('referrerId', userIds)
+    await supabaseAdmin.from('Referral').delete().in('referredUserId', userIds)
+    await supabaseAdmin.from('Session').delete().in('userId', userIds)
+    await supabaseAdmin.from('Account').delete().in('userId', userIds)
 
     // Finally delete the users
-    const result = await prisma.user.deleteMany({
-      where: {
-        id: { in: userIds },
-      },
-    })
+    const { error: deleteError } = await supabaseAdmin
+      .from('User')
+      .delete()
+      .in('id', userIds)
 
-    console.log(`✅ Deleted ${result.count} unauthorized accounts`)
+    if (deleteError) throw deleteError
+
+    console.log(`✅ Deleted ${unauthorizedAccounts.length} unauthorized accounts`)
 
     // Log deleted accounts for audit
     for (const account of unauthorizedAccounts) {
@@ -112,8 +129,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `Deleted ${result.count} unauthorized accounts`,
-      deletedCount: result.count,
+      message: `Deleted ${unauthorizedAccounts.length} unauthorized accounts`,
+      deletedCount: unauthorizedAccounts.length,
       deletedEmails: unauthorizedAccounts.map((u) => u.email),
     })
 
@@ -132,22 +149,32 @@ export async function GET(request: NextRequest) {
     const cutoffDate = new Date()
     cutoffDate.setHours(cutoffDate.getHours() - 24)
 
-    const pendingCleanup = await prisma.user.count({
-      where: {
-        hasPaid: false,
-        createdByAdmin: false,
-        role: 'STUDENT',
-        createdAt: { lt: cutoffDate },
-      },
+    const { count: pendingCleanup } = await supabaseAdmin
+      .from('User')
+      .select('id', { count: 'exact', head: true })
+      .eq('hasPaid', false)
+      .eq('createdByAdmin', false)
+      .eq('role', 'STUDENT')
+      .lt('createdAt', cutoffDate.toISOString())
+
+    const { count: recentUnauthorized } = await supabaseAdmin
+      .from('User')
+      .select('id', { count: 'exact', head: true })
+      .eq('hasPaid', false)
+      .eq('createdByAdmin', false)
+      .eq('role', 'STUDENT')
+      .gte('createdAt', cutoffDate.toISOString())
+
+    return NextResponse.json({
+      pendingCleanup: pendingCleanup || 0,
+      recentUnauthorized: recentUnauthorized || 0,
+      gracePeriodHours: 24,
     })
 
-    const recentUnauthorized = await prisma.user.count({
-      where: {
-        hasPaid: false,
-        createdByAdmin: false,
-        role: 'STUDENT',
-        createdAt: { gte: cutoffDate },
-      },
+  } catch (error) {
+    return NextResponse.json({ error: 'Failed to get status' }, { status: 500 })
+  }
+}
     })
 
     return NextResponse.json({

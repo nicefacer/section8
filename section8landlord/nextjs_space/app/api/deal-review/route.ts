@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(request: NextRequest) {
   try {
@@ -16,8 +16,10 @@ export async function POST(request: NextRequest) {
 
     // In a production app, you'd save this to a DealReview table
     // For now, we'll use the support ticket system
-    const ticket = await prisma.supportTicket.create({
-      data: {
+    const { data: ticket, error: createError } = await supabaseAdmin
+      .from('SupportTicket')
+      .insert({
+        id: generateId(),
         userId,
         category: 'OTHER',
         subject: `Deal Review Request: ${data.propertyAddress}, ${data.city}, ${data.state}`,
@@ -25,9 +27,17 @@ export async function POST(request: NextRequest) {
           type: 'DEAL_REVIEW',
           ...data
         }),
-        priority: 2
-      }
-    })
+        priority: 2,
+        status: 'OPEN',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      .select()
+      .single()
+
+    if (createError) {
+      throw createError
+    }
 
     return NextResponse.json({ 
       success: true, 

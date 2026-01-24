@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // GET /api/referrals - Get current user's referral data
 export async function GET(request: NextRequest) {
@@ -12,136 +12,120 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-      select: { id: true },
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
     // Get or create user referral settings
-    let settings = await prisma.userReferralSettings.findUnique({
-      where: { userId: user.id },
-    })
+    let { data: settings, error: settingsError } = await supabaseAdmin
+      .from('UserReferralSettings')
+      .select('*')
+      .eq('userId', user.id)
+      .single()
 
-    if (!settings) {
+    if (settingsError || !settings) {
       // Generate unique referral code
       const referralCode = `REF${Math.random().toString(36).substring(2, 10).toUpperCase()}`
       
-      settings = await prisma.userReferralSettings.create({
-        data: {
+      const { data: newSettings, error: createError } = await supabaseAdmin
+        .from('UserReferralSettings')
+        .insert({
+          id: generateId(),
           userId: user.id,
           referralCode,
-        },
-      })
+          totalReferrals: 0,
+          paidReferrals: 0,
+          pendingReferrals: 0,
+          totalEarnings: 0,
+          pendingEarnings: 0,
+          paidEarnings: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        })
+        .select()
+        .single()
+
+      if (createError) {
+        throw createError
+      }
+      settings = newSettings
     }
 
     // Get user's direct referrals (Level 1)
-    const level1Referrals = await prisma.referral.findMany({
-      where: {
-        referrerId: user.id,
-        level: 1,
-      },
-      include: {
-        referredUser: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            createdAt: true,
-          },
-        },
-        earnings: {
-          where: { userId: user.id },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    })
+    const { data: level1Referrals } = await supabaseAdmin
+      .from('Referral')
+      .select(`
+        *,
+        referredUser:User!referredUserId(id, name, email, createdAt),
+        earnings:ReferralEarning(*)
+      `)
+      .eq('referrerId', user.id)
+      .eq('level', 1)
+      .order('createdAt', { ascending: false })
+
+    const level1Ids = (level1Referrals || []).map((r: any) => r.id)
 
     // Get Level 2 referrals (referrals from their referrals)
-    const level2Referrals = await prisma.referral.findMany({
-      where: {
-        parentReferralId: { in: level1Referrals.map((r: any) => r.id) },
-        level: 2,
-      },
-      include: {
-        referredUser: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-        parentReferral: {
-          select: {
-            referredEmail: true,
-            referredName: true,
-          },
-        },
-        earnings: {
-          where: { userId: user.id },
-        },
-      },
-    })
+    const { data: level2Referrals } = level1Ids.length > 0 
+      ? await supabaseAdmin
+          .from('Referral')
+          .select(`
+            *,
+            referredUser:User!referredUserId(id, name, email),
+            parentReferral:Referral!parentReferralId(referredEmail, referredName),
+            earnings:ReferralEarning(*)
+          `)
+          .in('parentReferralId', level1Ids)
+          .eq('level', 2)
+      : { data: [] }
+
+    const level2Ids = (level2Referrals || []).map((r: any) => r.id)
 
     // Get Level 3 referrals
-    const level3Referrals = await prisma.referral.findMany({
-      where: {
-        parentReferralId: { in: level2Referrals.map((r: any) => r.id) },
-        level: 3,
-      },
-      include: {
-        referredUser: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-        parentReferral: {
-          select: {
-            referredEmail: true,
-            referredName: true,
-          },
-        },
-        earnings: {
-          where: { userId: user.id },
-        },
-      },
-    })
+    const { data: level3Referrals } = level2Ids.length > 0
+      ? await supabaseAdmin
+          .from('Referral')
+          .select(`
+            *,
+            referredUser:User!referredUserId(id, name, email),
+            parentReferral:Referral!parentReferralId(referredEmail, referredName),
+            earnings:ReferralEarning(*)
+          `)
+          .in('parentReferralId', level2Ids)
+          .eq('level', 3)
+      : { data: [] }
 
     // Get all earnings for this user
-    const allEarnings = await prisma.referralEarning.findMany({
-      where: { userId: user.id },
-      include: {
-        referral: {
-          select: {
-            referredEmail: true,
-            referredName: true,
-            level: true,
-          },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    })
+    const { data: allEarnings } = await supabaseAdmin
+      .from('ReferralEarning')
+      .select(`
+        *,
+        referral:Referral(referredEmail, referredName, level)
+      `)
+      .eq('userId', user.id)
+      .order('createdAt', { ascending: false })
 
     return NextResponse.json({
       settings,
       referrals: {
-        level1: level1Referrals,
-        level2: level2Referrals,
-        level3: level3Referrals,
+        level1: level1Referrals || [],
+        level2: level2Referrals || [],
+        level3: level3Referrals || [],
       },
-      earnings: allEarnings,
+      earnings: allEarnings || [],
       stats: {
-        totalReferrals: settings.totalReferrals,
-        paidReferrals: settings.paidReferrals,
-        pendingReferrals: settings.pendingReferrals,
-        totalEarnings: settings.totalEarnings,
-        pendingEarnings: settings.pendingEarnings,
-        paidEarnings: settings.paidEarnings,
+        totalReferrals: settings?.totalReferrals || 0,
+        paidReferrals: settings?.paidReferrals || 0,
+        pendingReferrals: settings?.pendingReferrals || 0,
+        totalEarnings: settings?.totalEarnings || 0,
+        pendingEarnings: settings?.pendingEarnings || 0,
+        paidEarnings: settings?.paidEarnings || 0,
       },
     })
   } catch (error) {
@@ -162,12 +146,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-      select: { id: true },
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -182,12 +167,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if email already referred
-    const existing = await prisma.referral.findFirst({
-      where: {
-        referrerId: user.id,
-        referredEmail: referredEmail.toLowerCase(),
-      },
-    })
+    const { data: existing } = await supabaseAdmin
+      .from('Referral')
+      .select('id')
+      .eq('referrerId', user.id)
+      .eq('referredEmail', referredEmail.toLowerCase())
+      .limit(1)
+      .single()
 
     if (existing) {
       return NextResponse.json(
@@ -200,24 +186,43 @@ export async function POST(request: NextRequest) {
     const referralCode = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
 
     // Create referral
-    const referral = await prisma.referral.create({
-      data: {
+    const { data: referral, error: createError } = await supabaseAdmin
+      .from('Referral')
+      .insert({
+        id: generateId(),
         referrerId: user.id,
         referredEmail: referredEmail.toLowerCase(),
         referredName,
         referralCode,
         level: 1,
-      },
-    })
+        status: 'PENDING',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+      .select()
+      .single()
 
-    // Update user settings
-    await prisma.userReferralSettings.update({
-      where: { userId: user.id },
-      data: {
-        totalReferrals: { increment: 1 },
-        pendingReferrals: { increment: 1 },
-      },
-    })
+    if (createError) {
+      throw createError
+    }
+
+    // Update user settings - get current values first
+    const { data: currentSettings } = await supabaseAdmin
+      .from('UserReferralSettings')
+      .select('totalReferrals, pendingReferrals')
+      .eq('userId', user.id)
+      .single()
+
+    if (currentSettings) {
+      await supabaseAdmin
+        .from('UserReferralSettings')
+        .update({
+          totalReferrals: (currentSettings.totalReferrals || 0) + 1,
+          pendingReferrals: (currentSettings.pendingReferrals || 0) + 1,
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('userId', user.id)
+    }
 
     return NextResponse.json({ success: true, referral })
   } catch (error) {

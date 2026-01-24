@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin } from '@/lib/supabase-db';
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,41 +13,82 @@ export async function GET(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
     const category = searchParams.get('category') || 'progress';
 
-    // Get all users with their progress and quiz scores
-    const users = await prisma.user.findMany({
-      where: { role: 'STUDENT' },
-      include: {
-        progress: {
-          where: { completed: true },
-        },
-        quizAttempts: {
-          where: { passed: true },
-        },
-        discussions: true,
-      },
+    // Get all student users
+    const { data: users, error: usersError } = await supabaseAdmin
+      .from('User')
+      .select('id, name, email')
+      .eq('role', 'STUDENT');
+
+    if (usersError) {
+      throw usersError;
+    }
+
+    const userIds = (users || []).map((u: any) => u.id);
+
+    // Get progress data for all users
+    const { data: progressData } = await supabaseAdmin
+      .from('Progress')
+      .select('userId')
+      .in('userId', userIds)
+      .eq('completed', true);
+
+    // Get quiz attempts for all users
+    const { data: quizData } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('userId, score')
+      .in('userId', userIds)
+      .eq('passed', true);
+
+    // Get discussions for all users
+    const { data: discussionData } = await supabaseAdmin
+      .from('Discussion')
+      .select('userId')
+      .in('userId', userIds);
+
+    // Group data by user
+    const progressByUser: Record<string, number> = {};
+    const quizzesByUser: Record<string, number[]> = {};
+    const discussionsByUser: Record<string, number> = {};
+
+    (progressData || []).forEach((p: any) => {
+      progressByUser[p.userId] = (progressByUser[p.userId] || 0) + 1;
+    });
+
+    (quizData || []).forEach((q: any) => {
+      if (!quizzesByUser[q.userId]) {
+        quizzesByUser[q.userId] = [];
+      }
+      quizzesByUser[q.userId].push(q.score);
+    });
+
+    (discussionData || []).forEach((d: any) => {
+      discussionsByUser[d.userId] = (discussionsByUser[d.userId] || 0) + 1;
     });
 
     // Calculate scores based on category
-    const leaderboard = users.map((user) => {
+    const leaderboard = (users || []).map((user: any) => {
       let score = 0;
       let metric = '';
 
       switch (category) {
         case 'progress':
-          score = user.progress.length;
+          score = progressByUser[user.id] || 0;
           metric = `${score} lessons completed`;
           break;
         case 'quizzes':
-          const avgScore = user.quizAttempts.reduce((acc, attempt) => acc + attempt.score, 0) / Math.max(user.quizAttempts.length, 1);
+          const quizScores = quizzesByUser[user.id] || [];
+          const avgScore = quizScores.length > 0 
+            ? quizScores.reduce((acc, s) => acc + s, 0) / quizScores.length 
+            : 0;
           score = Math.round(avgScore);
           metric = `${score}% avg score`;
           break;
         case 'engagement':
-          score = user.discussions.length;
+          score = discussionsByUser[user.id] || 0;
           metric = `${score} discussions`;
           break;
         default:
-          score = user.progress.length;
+          score = progressByUser[user.id] || 0;
           metric = `${score} lessons`;
       }
 
@@ -61,10 +102,10 @@ export async function GET(req: NextRequest) {
     });
 
     // Sort by score descending
-    leaderboard.sort((a, b) => b.score - a.score);
+    leaderboard.sort((a: any, b: any) => b.score - a.score);
 
     // Add ranks
-    const rankedLeaderboard = leaderboard.map((entry, index) => ({
+    const rankedLeaderboard = leaderboard.map((entry: any, index: number) => ({
       ...entry,
       rank: index + 1,
     }));

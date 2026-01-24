@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,16 +20,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Name and price are required' }, { status: 400 })
     }
 
-    const product = await prisma.product.create({
-      data: {
+    const { data: product, error } = await supabaseAdmin
+      .from('Product')
+      .insert({
+        id: generateId(),
         name,
         description,
         price: parseFloat(price),
         link,
         imageUrl,
         isActive: true,
-      },
-    })
+      })
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ 
       success: true, 
@@ -51,12 +56,15 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const products = await prisma.product.findMany({
-      where: { isActive: true },
-      orderBy: { createdAt: 'desc' },
-    })
+    const { data: products, error } = await supabaseAdmin
+      .from('Product')
+      .select('*')
+      .eq('isActive', true)
+      .order('createdAt', { ascending: false })
 
-    return NextResponse.json({ products })
+    if (error) throw error
+
+    return NextResponse.json({ products: products || [] })
   } catch (error) {
     console.error('Failed to fetch products:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

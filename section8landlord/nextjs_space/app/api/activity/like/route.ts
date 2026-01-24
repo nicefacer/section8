@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,38 +10,41 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
     const { activityId } = await req.json();
 
-    // Toggle like
-    const existingLike = await prisma.activityLike.findUnique({
-      where: {
-        activityId_userId: {
-          activityId,
-          userId: user.id,
-        },
-      },
-    });
+    // Toggle like - check if already liked
+    const { data: existingLike } = await supabaseAdmin
+      .from('ActivityLike')
+      .select('id')
+      .eq('activityId', activityId)
+      .eq('userId', user.id)
+      .single();
 
     if (existingLike) {
-      await prisma.activityLike.delete({
-        where: { id: existingLike.id },
-      });
+      await supabaseAdmin
+        .from('ActivityLike')
+        .delete()
+        .eq('id', existingLike.id);
       return NextResponse.json({ liked: false });
     } else {
-      await prisma.activityLike.create({
-        data: {
+      await supabaseAdmin
+        .from('ActivityLike')
+        .insert({
+          id: generateId(),
           activityId,
           userId: user.id,
-        },
-      });
+          createdAt: new Date().toISOString(),
+        });
       return NextResponse.json({ liked: true });
     }
   } catch (error) {

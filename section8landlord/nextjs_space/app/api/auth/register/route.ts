@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 /**
  * POST /api/auth/register - Register a new user with referral tracking
@@ -19,9 +19,11 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email: email.toLowerCase() },
-    })
+    const { data: existingUser } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', email.toLowerCase())
+      .single()
 
     if (existingUser) {
       return NextResponse.json(
@@ -31,74 +33,90 @@ export async function POST(request: NextRequest) {
     }
 
     // Create user
-    const user = await prisma.user.create({
-      data: {
+    const userId = generateId()
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .insert({
+        id: userId,
         email: email.toLowerCase(),
         password, // Make sure to hash this in production!
         name,
-      },
-    })
+      })
+      .select()
+      .single()
+
+    if (userError) {
+      console.error('Error creating user:', userError)
+      return NextResponse.json(
+        { error: 'Failed to create user' },
+        { status: 500 }
+      )
+    }
 
     // Create user's referral settings
     const userReferralCode = `REF${Math.random().toString(36).substring(2, 10).toUpperCase()}`
-    await prisma.userReferralSettings.create({
-      data: {
+    await supabaseAdmin
+      .from('UserReferralSettings')
+      .insert({
+        id: generateId(),
         userId: user.id,
         referralCode: userReferralCode,
-      },
-    })
+      })
 
     // If they came via a referral, update or create the referral record
     if (referralCode) {
       // Find referrer by their referral code
-      const referrerSettings = await prisma.userReferralSettings.findUnique({
-        where: { referralCode },
-      })
+      const { data: referrerSettings } = await supabaseAdmin
+        .from('UserReferralSettings')
+        .select('*')
+        .eq('referralCode', referralCode)
+        .single()
 
       if (referrerSettings) {
         // Check if referral already exists
-        const existingReferral = await prisma.referral.findFirst({
-          where: {
-            referrerId: referrerSettings.userId,
-            referredEmail: email.toLowerCase(),
-          },
-        })
+        const { data: existingReferral } = await supabaseAdmin
+          .from('Referral')
+          .select('*')
+          .eq('referrerId', referrerSettings.userId)
+          .eq('referredEmail', email.toLowerCase())
+          .single()
 
         if (existingReferral) {
           // Update existing referral
-          await prisma.referral.update({
-            where: { id: existingReferral.id },
-            data: {
+          await supabaseAdmin
+            .from('Referral')
+            .update({
               referredUserId: user.id,
               referredName: name,
-              registeredAt: new Date(),
-            },
-          })
+              registeredAt: new Date().toISOString(),
+            })
+            .eq('id', existingReferral.id)
         } else {
           // Create new referral
           const newReferralCode = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
           
-          await prisma.referral.create({
-            data: {
+          await supabaseAdmin
+            .from('Referral')
+            .insert({
+              id: generateId(),
               referrerId: referrerSettings.userId,
               referredUserId: user.id,
               referredEmail: email.toLowerCase(),
               referredName: name,
               referralCode: newReferralCode,
               level: 1,
-              registeredAt: new Date(),
+              registeredAt: new Date().toISOString(),
               status: 'PENDING',
-            },
-          })
+            })
 
           // Update referrer's stats
-          await prisma.userReferralSettings.update({
-            where: { userId: referrerSettings.userId },
-            data: {
-              totalReferrals: { increment: 1 },
-              pendingReferrals: { increment: 1 },
-            },
-          })
+          await supabaseAdmin
+            .from('UserReferralSettings')
+            .update({
+              totalReferrals: referrerSettings.totalReferrals + 1,
+              pendingReferrals: referrerSettings.pendingReferrals + 1,
+            })
+            .eq('userId', referrerSettings.userId)
         }
 
         // Now check if the referrer was also referred (for multi-level tracking)
@@ -134,19 +152,21 @@ async function createMultiLevelReferrals(
 ) {
   try {
     // Find if Level 1 referrer was referred by someone (Level 2)
-    const level1Referral = await prisma.referral.findFirst({
-      where: {
-        referredUserId: level1ReferrerId,
-        status: 'PAID',
-      },
-    })
+    const { data: level1Referral } = await supabaseAdmin
+      .from('Referral')
+      .select('*')
+      .eq('referredUserId', level1ReferrerId)
+      .eq('status', 'PAID')
+      .single()
 
     if (level1Referral) {
       // Create Level 2 referral
       const level2Code = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
       
-      const level2Ref = await prisma.referral.create({
-        data: {
+      const { data: level2Ref } = await supabaseAdmin
+        .from('Referral')
+        .insert({
+          id: generateId(),
           referrerId: level1Referral.referrerId,
           referredUserId: newUserId,
           referredEmail: email,
@@ -154,36 +174,40 @@ async function createMultiLevelReferrals(
           referralCode: level2Code,
           level: 2,
           parentReferralId: level1Referral.id,
-          registeredAt: new Date(),
+          registeredAt: new Date().toISOString(),
           status: 'PENDING',
-        },
-      })
-
-      // Find if Level 2 referrer was referred by someone (Level 3)
-      const level2Referral = await prisma.referral.findFirst({
-        where: {
-          referredUserId: level1Referral.referrerId,
-          status: 'PAID',
-        },
-      })
-
-      if (level2Referral) {
-        // Create Level 3 referral
-        const level3Code = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
-        
-        await prisma.referral.create({
-          data: {
-            referrerId: level2Referral.referrerId,
-            referredUserId: newUserId,
-            referredEmail: email,
-            referredName: name,
-            referralCode: level3Code,
-            level: 3,
-            parentReferralId: level2Ref.id,
-            registeredAt: new Date(),
-            status: 'PENDING',
-          },
         })
+        .select()
+        .single()
+
+      if (level2Ref) {
+        // Find if Level 2 referrer was referred by someone (Level 3)
+        const { data: level2Referral } = await supabaseAdmin
+          .from('Referral')
+          .select('*')
+          .eq('referredUserId', level1Referral.referrerId)
+          .eq('status', 'PAID')
+          .single()
+
+        if (level2Referral) {
+          // Create Level 3 referral
+          const level3Code = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
+          
+          await supabaseAdmin
+            .from('Referral')
+            .insert({
+              id: generateId(),
+              referrerId: level2Referral.referrerId,
+              referredUserId: newUserId,
+              referredEmail: email,
+              referredName: name,
+              referralCode: level3Code,
+              level: 3,
+              parentReferralId: level2Ref.id,
+              registeredAt: new Date().toISOString(),
+              status: 'PENDING',
+            })
+        }
       }
     }
   } catch (error) {

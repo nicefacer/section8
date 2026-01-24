@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export async function POST(
   req: Request,
@@ -17,22 +17,21 @@ export async function POST(
     const { id } = params
     const { isActive } = await req.json()
 
-    const certificate = await prisma.certificate.update({
-      where: { id },
-      data: {
+    const { data: certificate, error } = await supabaseAdmin
+      .from('Certificate')
+      .update({
         isActive,
         activatedBy: (session.user as any).id,
-        activatedAt: isActive ? new Date() : null,
-      },
-      include: {
-        user: {
-          select: {
-            name: true,
-            email: true,
-          },
-        },
-      },
-    })
+        activatedAt: isActive ? new Date().toISOString() : null,
+      })
+      .eq('id', id)
+      .select(`
+        *,
+        user:User!userId (name, email)
+      `)
+      .single()
+
+    if (error) throw error
 
     // TODO: Send email notification to user when certificate is activated
 

@@ -1,5 +1,5 @@
 // Security utilities for account protection
-import { prisma } from './db'
+import { supabaseAdmin, generateId } from './supabase-db'
 import bcrypt from 'bcryptjs'
 
 export interface SecurityConfig {
@@ -26,35 +26,37 @@ export async function trackLoginAttempt(params: {
   successful: boolean
   userId?: string
 }) {
-  await prisma.loginAttempt.create({
-    data: {
+  await supabaseAdmin
+    .from('LoginAttempt')
+    .insert({
+      id: generateId(),
       email: params.email,
       ipAddress: params.ipAddress,
-      userAgent: params.userAgent,
+      userAgent: params.userAgent || null,
       successful: params.successful,
-      userId: params.userId,
-    },
-  })
+      userId: params.userId || null,
+    })
 
   if (!params.successful && params.userId) {
-    const user = await prisma.user.findUnique({
-      where: { id: params.userId },
-      select: { failedLoginAttempts: true },
-    })
+    const { data: user } = await supabaseAdmin
+      .from('User')
+      .select('failedLoginAttempts')
+      .eq('id', params.userId)
+      .single()
 
     if (user) {
       const newCount = user.failedLoginAttempts + 1
       const shouldLock = newCount >= defaultSecurityConfig.maxFailedAttempts
 
-      await prisma.user.update({
-        where: { id: params.userId },
-        data: {
+      await supabaseAdmin
+        .from('User')
+        .update({
           failedLoginAttempts: newCount,
           accountLockedUntil: shouldLock
-            ? new Date(Date.now() + defaultSecurityConfig.lockoutDuration * 60 * 1000)
-            : undefined,
-        },
-      })
+            ? new Date(Date.now() + defaultSecurityConfig.lockoutDuration * 60 * 1000).toISOString()
+            : null,
+        })
+        .eq('id', params.userId)
 
       if (shouldLock) {
         await logSecurityEvent({
@@ -68,15 +70,15 @@ export async function trackLoginAttempt(params: {
     }
   } else if (params.successful && params.userId) {
     // Reset failed attempts on successful login
-    await prisma.user.update({
-      where: { id: params.userId },
-      data: {
+    await supabaseAdmin
+      .from('User')
+      .update({
         failedLoginAttempts: 0,
         accountLockedUntil: null,
-        lastLoginAt: new Date(),
+        lastLoginAt: new Date().toISOString(),
         lastLoginIp: params.ipAddress,
-      },
-    })
+      })
+      .eq('id', params.userId)
   }
 }
 
@@ -84,25 +86,26 @@ export async function trackLoginAttempt(params: {
  * Check if account is locked
  */
 export async function isAccountLocked(userId: string): Promise<boolean> {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { accountLockedUntil: true },
-  })
+  const { data: user } = await supabaseAdmin
+    .from('User')
+    .select('accountLockedUntil')
+    .eq('id', userId)
+    .single()
 
   if (!user || !user.accountLockedUntil) return false
 
-  if (user.accountLockedUntil > new Date()) {
+  if (new Date(user.accountLockedUntil) > new Date()) {
     return true // Still locked
   }
 
   // Lock expired, reset
-  await prisma.user.update({
-    where: { id: userId },
-    data: {
+  await supabaseAdmin
+    .from('User')
+    .update({
       accountLockedUntil: null,
       failedLoginAttempts: 0,
-    },
-  })
+    })
+    .eq('id', userId)
 
   return false
 }
@@ -118,25 +121,27 @@ export async function createActiveSession(params: {
   deviceInfo?: string
 }) {
   // Check concurrent session limit
-  const activeSessions = await prisma.activeSession.findMany({
-    where: {
-      userId: params.userId,
-      expiresAt: { gt: new Date() },
-    },
-    orderBy: { lastActivity: 'asc' },
-  })
+  const { data: activeSessions } = await supabaseAdmin
+    .from('ActiveSession')
+    .select('*')
+    .eq('userId', params.userId)
+    .gt('expiresAt', new Date().toISOString())
+    .order('lastActivity', { ascending: true })
+
+  const sessions = activeSessions || []
 
   // If at limit, remove oldest session
-  if (activeSessions.length >= defaultSecurityConfig.maxConcurrentSessions) {
-    const oldestSession = activeSessions[0]
-    await prisma.activeSession.delete({
-      where: { id: oldestSession.id },
-    })
+  if (sessions.length >= defaultSecurityConfig.maxConcurrentSessions) {
+    const oldestSession = sessions[0]
+    await supabaseAdmin
+      .from('ActiveSession')
+      .delete()
+      .eq('id', oldestSession.id)
 
     await logSecurityEvent({
       userId: params.userId,
       eventType: 'MULTIPLE_DEVICES',
-      description: `Removed oldest session due to concurrent login limit (${activeSessions.length} active sessions)`,
+      description: `Removed oldest session due to concurrent login limit (${sessions.length} active sessions)`,
       ipAddress: params.ipAddress,
       userAgent: params.userAgent,
     })
@@ -146,16 +151,21 @@ export async function createActiveSession(params: {
   const expiresAt = new Date()
   expiresAt.setHours(expiresAt.getHours() + defaultSecurityConfig.sessionTimeout)
 
-  return await prisma.activeSession.create({
-    data: {
+  const { data: newSession } = await supabaseAdmin
+    .from('ActiveSession')
+    .insert({
+      id: generateId(),
       userId: params.userId,
       sessionToken: params.sessionToken,
       ipAddress: params.ipAddress,
-      userAgent: params.userAgent,
-      deviceInfo: params.deviceInfo,
-      expiresAt,
-    },
-  })
+      userAgent: params.userAgent || null,
+      deviceInfo: params.deviceInfo || null,
+      expiresAt: expiresAt.toISOString(),
+    })
+    .select()
+    .single()
+
+  return newSession
 }
 
 /**
@@ -163,10 +173,10 @@ export async function createActiveSession(params: {
  */
 export async function updateSessionActivity(sessionToken: string) {
   try {
-    await prisma.activeSession.update({
-      where: { sessionToken },
-      data: { lastActivity: new Date() },
-    })
+    await supabaseAdmin
+      .from('ActiveSession')
+      .update({ lastActivity: new Date().toISOString() })
+      .eq('sessionToken', sessionToken)
   } catch (error) {
     // Session might have been deleted
   }
@@ -176,35 +186,39 @@ export async function updateSessionActivity(sessionToken: string) {
  * Get user's active sessions
  */
 export async function getUserActiveSessions(userId: string) {
-  return await prisma.activeSession.findMany({
-    where: {
-      userId,
-      expiresAt: { gt: new Date() },
-    },
-    orderBy: { lastActivity: 'desc' },
-  })
+  const { data } = await supabaseAdmin
+    .from('ActiveSession')
+    .select('*')
+    .eq('userId', userId)
+    .gt('expiresAt', new Date().toISOString())
+    .order('lastActivity', { ascending: false })
+
+  return data || []
 }
 
 /**
  * Logout from all devices
  */
 export async function logoutAllDevices(userId: string) {
-  await prisma.activeSession.deleteMany({
-    where: { userId },
-  })
+  await supabaseAdmin
+    .from('ActiveSession')
+    .delete()
+    .eq('userId', userId)
 
-  await prisma.session.deleteMany({
-    where: { userId },
-  })
+  await supabaseAdmin
+    .from('Session')
+    .delete()
+    .eq('userId', userId)
 }
 
 /**
  * Logout from specific device
  */
 export async function logoutDevice(sessionId: string) {
-  await prisma.activeSession.delete({
-    where: { id: sessionId },
-  })
+  await supabaseAdmin
+    .from('ActiveSession')
+    .delete()
+    .eq('id', sessionId)
 }
 
 /**
@@ -218,16 +232,21 @@ export async function logSecurityEvent(params: {
   userAgent?: string
   metadata?: any
 }) {
-  return await prisma.securityEvent.create({
-    data: {
+  const { data } = await supabaseAdmin
+    .from('SecurityEvent')
+    .insert({
+      id: generateId(),
       userId: params.userId,
       eventType: params.eventType,
       description: params.description,
-      ipAddress: params.ipAddress,
-      userAgent: params.userAgent,
-      metadata: params.metadata,
-    },
-  })
+      ipAddress: params.ipAddress || null,
+      userAgent: params.userAgent || null,
+      metadata: params.metadata || null,
+    })
+    .select()
+    .single()
+
+  return data
 }
 
 /**
@@ -235,20 +254,19 @@ export async function logSecurityEvent(params: {
  */
 export async function detectSuspiciousActivity(userId: string, ipAddress: string) {
   // Check for rapid IP changes
-  const recentLogins = await prisma.loginAttempt.findMany({
-    where: {
-      userId,
-      successful: true,
-      createdAt: {
-        gte: new Date(Date.now() - 60 * 60 * 1000), // Last hour
-      },
-    },
-    select: { ipAddress: true, createdAt: true },
-    orderBy: { createdAt: 'desc' },
-    take: 5,
-  })
+  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
+  
+  const { data: recentLogins } = await supabaseAdmin
+    .from('LoginAttempt')
+    .select('ipAddress, createdAt')
+    .eq('userId', userId)
+    .eq('successful', true)
+    .gte('createdAt', oneHourAgo)
+    .order('createdAt', { ascending: false })
+    .limit(5)
 
-  const uniqueIPs = new Set(recentLogins.map((l) => l.ipAddress))
+  const logins = recentLogins || []
+  const uniqueIPs = new Set(logins.map((l) => l.ipAddress))
   
   if (uniqueIPs.size >= 3) {
     await logSecurityEvent({
@@ -268,11 +286,10 @@ export async function detectSuspiciousActivity(userId: string, ipAddress: string
  * Clean up expired sessions
  */
 export async function cleanupExpiredSessions() {
-  await prisma.activeSession.deleteMany({
-    where: {
-      expiresAt: { lt: new Date() },
-    },
-  })
+  await supabaseAdmin
+    .from('ActiveSession')
+    .delete()
+    .lt('expiresAt', new Date().toISOString())
 }
 
 // Run cleanup every hour

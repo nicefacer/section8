@@ -1,12 +1,11 @@
 import { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import { prisma } from './db'
+import { supabaseAdmin } from './supabase-db'
 import bcrypt from 'bcryptjs'
 import { trackLoginAttempt, isAccountLocked, createActiveSession, detectSuspiciousActivity } from './security'
 
 export const authOptions: NextAuthOptions = {
-  // Note: Don't use PrismaAdapter with credentials provider + JWT strategy
-  // The adapter conflicts with JWT session strategy for credentials
+  // Note: Using Supabase client directly with proper RLS for security
   providers: [
     CredentialsProvider({
       name: 'credentials',
@@ -23,9 +22,15 @@ export const authOptions: NextAuthOptions = {
             throw new Error('Invalid credentials')
           }
 
-          const user = await prisma.user.findUnique({
-            where: { email: credentials.email.toLowerCase() },
-          })
+          const { data: user, error } = await supabaseAdmin
+            .from('User')
+            .select('*')
+            .eq('email', credentials.email.toLowerCase())
+            .single()
+          
+          if (error && error.code !== 'PGRST116') {
+            console.error('[Auth] Database error:', error)
+          }
 
           const ipAddress = credentials.ipAddress || 'unknown'
           const userAgent = credentials.userAgent
@@ -111,10 +116,12 @@ export const authOptions: NextAuthOptions = {
       
       // Update token when session is updated (e.g., after password change)
       if (trigger === 'update') {
-        const dbUser = await prisma.user.findUnique({
-          where: { id: token.id as string },
-          select: { mustChangePassword: true, hasPaid: true, role: true },
-        })
+        const { data: dbUser } = await supabaseAdmin
+          .from('User')
+          .select('mustChangePassword, hasPaid, role')
+          .eq('id', token.id as string)
+          .single()
+        
         if (dbUser) {
           token.mustChangePassword = dbUser.mustChangePassword
           token.hasPaid = dbUser.hasPaid

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin } from '@/lib/supabase-db';
 
 export async function GET(
   req: NextRequest,
@@ -13,36 +13,52 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const group = await prisma.studyGroup.findUnique({
-      where: { id: params.groupId },
-      include: {
-        createdBy: { select: { name: true, email: true } },
-        members: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                email: true,
-                progress: {
-                  where: { completed: true },
-                  select: { lessonId: true },
-                },
-              },
-            },
-          },
-        },
-        posts: {
-          include: {
-            user: { select: { name: true, email: true } },
-          },
-          orderBy: { createdAt: 'desc' },
-        },
-      },
-    });
+    const { data: group, error } = await supabaseAdmin
+      .from('StudyGroup')
+      .select(`
+        *,
+        createdBy:User!createdById(name, email),
+        members:StudyGroupMembership(
+          *,
+          user:User(id, name, email)
+        ),
+        posts:StudyGroupPost(
+          *,
+          user:User(name, email)
+        )
+      `)
+      .eq('id', params.groupId)
+      .single();
 
-    if (!group) {
+    if (error || !group) {
       return NextResponse.json({ error: 'Group not found' }, { status: 404 });
+    }
+
+    // Get progress for each member
+    const memberIds = group.members?.map((m: any) => m.user?.id).filter(Boolean) || [];
+    
+    if (memberIds.length > 0) {
+      const { data: progressData } = await supabaseAdmin
+        .from('Progress')
+        .select('userId, lessonId')
+        .in('userId', memberIds)
+        .eq('completed', true);
+
+      // Add progress to members
+      group.members = group.members.map((member: any) => ({
+        ...member,
+        user: {
+          ...member.user,
+          progress: (progressData || []).filter((p: any) => p.userId === member.user?.id),
+        },
+      }));
+    }
+
+    // Sort posts by createdAt desc
+    if (group.posts) {
+      group.posts.sort((a: any, b: any) => 
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
     }
 
     return NextResponse.json({ group });

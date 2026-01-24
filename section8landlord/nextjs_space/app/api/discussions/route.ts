@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,84 +17,85 @@ export async function GET(request: NextRequest) {
     const lessonId = searchParams.get('lessonId')
     const sort = searchParams.get('sort') || 'new' // new, trending, popular
 
-    // Determine order by based on sort parameter
-    let orderBy: any = [
-      { isPinned: 'desc' },
-      { createdAt: 'desc' },
-    ]
+    // Build query with Supabase
+    let query = supabaseAdmin
+      .from('Discussion')
+      .select(`
+        *,
+        user:User!Discussion_userId_fkey(id, name, email, role),
+        lesson:Lesson(id, title),
+        comments:Comment(
+          *,
+          user:User!Comment_userId_fkey(id, name, role),
+          votes:Vote(*)
+        )
+      `)
 
-    if (sort === 'trending') {
-      // Trending: Recent + high engagement (upvotes + comments)
-      orderBy = [
-        { isPinned: 'desc' },
-        { upvotes: 'desc' },
-        { createdAt: 'desc' },
-      ]
-    } else if (sort === 'popular') {
-      // Popular: Most upvotes and views
-      orderBy = [
-        { isPinned: 'desc' },
-        { upvotes: 'desc' },
-        { viewCount: 'desc' },
-      ]
+    // Apply filters
+    if (lessonId) {
+      query = query.eq('lessonId', lessonId)
+    }
+    if (!isAdmin) {
+      query = query.eq('isHidden', false)
     }
 
-    const discussions = await prisma.discussion.findMany({
-      where: {
-        ...(lessonId ? { lessonId } : {}),
-        ...(isAdmin ? {} : { isHidden: false }),
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            role: true,
-          },
-        },
-        lesson: {
-          select: {
-            id: true,
-            title: true,
-          },
-        },
-        comments: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                role: true,
-              },
-            },
-            votes: true,
-          },
-        },
-        _count: {
-          select: {
-            comments: true,
-            likes: true,
-            votes: true,
-          },
-        },
-        votes: userId
-          ? {
-              where: { userId },
-              select: { value: true },
-            }
-          : false,
-        likes: userId
-          ? {
-              where: { userId },
-              select: { id: true },
-            }
-          : false,
-      },
-      orderBy,
-    })
+    // Apply sorting
+    if (sort === 'trending') {
+      query = query
+        .order('isPinned', { ascending: false })
+        .order('upvotes', { ascending: false })
+        .order('createdAt', { ascending: false })
+    } else if (sort === 'popular') {
+      query = query
+        .order('isPinned', { ascending: false })
+        .order('upvotes', { ascending: false })
+        .order('viewCount', { ascending: false })
+    } else {
+      query = query
+        .order('isPinned', { ascending: false })
+        .order('createdAt', { ascending: false })
+    }
 
-    return NextResponse.json({ discussions })
+    const { data: discussions, error } = await query
+
+    if (error) throw error
+
+    // Get counts and user-specific data for each discussion
+    const discussionsWithCounts = await Promise.all(
+      (discussions || []).map(async (discussion: any) => {
+        // Get counts
+        const [commentsCount, likesCount, votesCount] = await Promise.all([
+          supabaseAdmin.from('Comment').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+          supabaseAdmin.from('DiscussionLike').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+          supabaseAdmin.from('DiscussionVote').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+        ])
+
+        // Get user's vote and like if logged in
+        let userVotes: any[] = []
+        let userLikes: any[] = []
+        if (userId) {
+          const [voteResult, likeResult] = await Promise.all([
+            supabaseAdmin.from('DiscussionVote').select('value').eq('discussionId', discussion.id).eq('userId', userId),
+            supabaseAdmin.from('DiscussionLike').select('id').eq('discussionId', discussion.id).eq('userId', userId),
+          ])
+          userVotes = voteResult.data || []
+          userLikes = likeResult.data || []
+        }
+
+        return {
+          ...discussion,
+          _count: {
+            comments: commentsCount.count || 0,
+            likes: likesCount.count || 0,
+            votes: votesCount.count || 0,
+          },
+          votes: userVotes,
+          likes: userLikes,
+        }
+      })
+    )
+
+    return NextResponse.json({ discussions: discussionsWithCounts })
   } catch (error) {
     console.error('Error fetching discussions:', error)
     return NextResponse.json(
@@ -116,23 +117,22 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { title, content, lessonId } = body
 
-    const discussion = await prisma.discussion.create({
-      data: {
+    const { data: discussion, error } = await supabaseAdmin
+      .from('Discussion')
+      .insert({
+        id: generateId(),
         title,
         content,
         lessonId: lessonId || null,
         userId,
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            role: true,
-          },
-        },
-      },
-    })
+      })
+      .select(`
+        *,
+        user:User!Discussion_userId_fkey(id, name, role)
+      `)
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ discussion })
   } catch (error) {

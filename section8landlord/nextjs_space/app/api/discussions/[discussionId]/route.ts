@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // Delete a discussion (admin only)
 export async function DELETE(
@@ -23,11 +23,13 @@ export async function DELETE(
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
     // Get the discussion first
-    const discussion = await prisma.discussion.findUnique({
-      where: { id: discussionId }
-    })
+    const { data: discussion, error: fetchError } = await supabaseAdmin
+      .from('Discussion')
+      .select('*')
+      .eq('id', discussionId)
+      .single()
 
-    if (!discussion) {
+    if (fetchError || !discussion) {
       return NextResponse.json({ error: 'Discussion not found' }, { status: 404 })
     }
 
@@ -36,11 +38,23 @@ export async function DELETE(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    // Delete comments first, then the discussion
-    await prisma.$transaction([
-      prisma.comment.deleteMany({ where: { discussionId } }),
-      prisma.discussion.delete({ where: { id: discussionId } })
-    ])
+    // Delete related data first, then the discussion
+    // Delete votes on comments first
+    const { data: comments } = await supabaseAdmin
+      .from('Comment')
+      .select('id')
+      .eq('discussionId', discussionId)
+
+    if (comments && comments.length > 0) {
+      const commentIds = comments.map((c: any) => c.id)
+      await supabaseAdmin.from('Vote').delete().in('commentId', commentIds)
+    }
+
+    // Delete comments, votes, likes, then discussion
+    await supabaseAdmin.from('Comment').delete().eq('discussionId', discussionId)
+    await supabaseAdmin.from('DiscussionVote').delete().eq('discussionId', discussionId)
+    await supabaseAdmin.from('DiscussionLike').delete().eq('discussionId', discussionId)
+    await supabaseAdmin.from('Discussion').delete().eq('id', discussionId)
 
     return NextResponse.json({ success: true, message: 'Discussion deleted' })
   } catch (error) {
@@ -64,64 +78,36 @@ export async function GET(
     const discussionId = params.discussionId
 
     // Increment view count
-    await prisma.discussion.update({
-      where: { id: discussionId },
-      data: { viewCount: { increment: 1 } },
-    })
+    const { data: currentDiscussion } = await supabaseAdmin
+      .from('Discussion')
+      .select('viewCount')
+      .eq('id', discussionId)
+      .single()
 
-    const discussion = await prisma.discussion.findUnique({
-      where: { id: discussionId },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            role: true,
-          },
-        },
-        lesson: {
-          select: {
-            id: true,
-            title: true,
-          },
-        },
-        comments: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                role: true,
-              },
-            },
-            votes: true,
-          },
-          orderBy: { createdAt: 'asc' }
-        },
-        _count: {
-          select: {
-            comments: true,
-            likes: true,
-            votes: true,
-          },
-        },
-        votes: userId
-          ? {
-              where: { userId },
-              select: { value: true },
-            }
-          : false,
-        likes: userId
-          ? {
-              where: { userId },
-              select: { id: true },
-            }
-          : false,
-      },
-    })
+    if (currentDiscussion) {
+      await supabaseAdmin
+        .from('Discussion')
+        .update({ viewCount: (currentDiscussion.viewCount || 0) + 1 })
+        .eq('id', discussionId)
+    }
 
-    if (!discussion) {
+    // Fetch discussion with related data
+    const { data: discussion, error } = await supabaseAdmin
+      .from('Discussion')
+      .select(`
+        *,
+        user:User!Discussion_userId_fkey(id, name, email, role),
+        lesson:Lesson(id, title),
+        comments:Comment(
+          *,
+          user:User!Comment_userId_fkey(id, name, role),
+          votes:Vote(*)
+        )
+      `)
+      .eq('id', discussionId)
+      .single()
+
+    if (error || !discussion) {
       return NextResponse.json({ error: 'Discussion not found' }, { status: 404 })
     }
 
@@ -130,7 +116,43 @@ export async function GET(
       return NextResponse.json({ error: 'Discussion not found' }, { status: 404 })
     }
 
-    return NextResponse.json({ discussion })
+    // Get counts
+    const [commentsCount, likesCount, votesCount] = await Promise.all([
+      supabaseAdmin.from('Comment').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+      supabaseAdmin.from('DiscussionLike').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+      supabaseAdmin.from('DiscussionVote').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+    ])
+
+    // Get user's vote and like if logged in
+    let userVotes: any[] = []
+    let userLikes: any[] = []
+    if (userId) {
+      const [voteResult, likeResult] = await Promise.all([
+        supabaseAdmin.from('DiscussionVote').select('value').eq('discussionId', discussionId).eq('userId', userId),
+        supabaseAdmin.from('DiscussionLike').select('id').eq('discussionId', discussionId).eq('userId', userId),
+      ])
+      userVotes = voteResult.data || []
+      userLikes = likeResult.data || []
+    }
+
+    // Sort comments by createdAt ascending
+    const sortedComments = (discussion.comments || []).sort((a: any, b: any) => 
+      new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    )
+
+    const discussionWithCounts = {
+      ...discussion,
+      comments: sortedComments,
+      _count: {
+        comments: commentsCount.count || 0,
+        likes: likesCount.count || 0,
+        votes: votesCount.count || 0,
+      },
+      votes: userVotes,
+      likes: userLikes,
+    }
+
+    return NextResponse.json({ discussion: discussionWithCounts })
   } catch (error) {
     console.error('Failed to fetch discussion:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
@@ -158,12 +180,19 @@ export async function PATCH(
 
     const { isHidden } = await request.json()
 
-    const updated = await prisma.discussion.update({
-      where: { id: params.discussionId },
-      data: {
-        ...(typeof isHidden === 'boolean' ? { isHidden } : {}),
-      },
-    })
+    const updateData: any = {}
+    if (typeof isHidden === 'boolean') {
+      updateData.isHidden = isHidden
+    }
+
+    const { data: updated, error } = await supabaseAdmin
+      .from('Discussion')
+      .update(updateData)
+      .eq('id', params.discussionId)
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ discussion: updated })
   } catch (error) {

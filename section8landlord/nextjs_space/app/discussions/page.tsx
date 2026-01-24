@@ -2,7 +2,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { redirect } from 'next/navigation'
 import { DiscussionsClientEnhanced } from './discussions-client-enhanced'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export default async function DiscussionsPage({
   searchParams,
@@ -21,57 +21,64 @@ export default async function DiscussionsPage({
   const isAdmin =
     userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
-  const discussions = await prisma.discussion.findMany({
-    where: {
-      ...(lessonId ? { lessonId } : {}),
-      ...(isAdmin ? {} : { isHidden: false }),
-    },
-    include: {
-      user: {
-        select: {
-          id: true,
-          name: true,
-          role: true,
-        },
-      },
-      lesson: {
-        select: {
-          id: true,
-          title: true,
-        },
-      },
-      comments: {
-        include: {
-          user: {
-            select: {
-              id: true,
-              name: true,
-              role: true,
-            },
-          },
-          votes: true,
-        },
-      },
-      _count: {
-        select: {
-          comments: true,
-          likes: true,
-        },
-      },
-      votes: {
-        where: { userId },
-        select: { value: true },
-      },
-      likes: {
-        where: { userId },
-        select: { id: true },
-      },
-    },
-    orderBy: [
-      { isPinned: 'desc' },
-      { createdAt: 'desc' },
-    ],
-  })
+  // Build query for discussions
+  let query = supabaseAdmin
+    .from('Discussion')
+    .select(`
+      *,
+      user:User!Discussion_userId_fkey(id, name, role),
+      lesson:Lesson(id, title),
+      comments:Comment(*, user:User!Comment_userId_fkey(id, name, role), votes:CommentVote(*))
+    `)
 
-  return <DiscussionsClientEnhanced discussions={discussions} lessonId={lessonId} userRole={userRole} />
+  if (lessonId) {
+    query = query.eq('lessonId', lessonId)
+  }
+
+  if (!isAdmin) {
+    query = query.eq('isHidden', false)
+  }
+
+  const { data: discussions } = await query
+    .order('isPinned', { ascending: false })
+    .order('createdAt', { ascending: false })
+
+  // Fetch counts, votes, and likes for each discussion
+  const discussionsWithCounts = await Promise.all(
+    (discussions || []).map(async (discussion) => {
+      const { count: commentsCount } = await supabaseAdmin
+        .from('Comment')
+        .select('id', { count: 'exact', head: true })
+        .eq('discussionId', discussion.id)
+
+      const { count: likesCount } = await supabaseAdmin
+        .from('DiscussionLike')
+        .select('id', { count: 'exact', head: true })
+        .eq('discussionId', discussion.id)
+
+      const { data: votes } = await supabaseAdmin
+        .from('DiscussionVote')
+        .select('value')
+        .eq('discussionId', discussion.id)
+        .eq('userId', userId)
+
+      const { data: likes } = await supabaseAdmin
+        .from('DiscussionLike')
+        .select('id')
+        .eq('discussionId', discussion.id)
+        .eq('userId', userId)
+
+      return {
+        ...discussion,
+        _count: {
+          comments: commentsCount || 0,
+          likes: likesCount || 0,
+        },
+        votes: votes || [],
+        likes: likes || [],
+      }
+    })
+  )
+
+  return <DiscussionsClientEnhanced discussions={discussionsWithCounts} lessonId={lessonId} userRole={userRole} />
 }

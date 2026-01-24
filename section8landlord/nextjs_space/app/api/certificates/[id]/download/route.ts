@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(
   req: Request,
@@ -18,11 +18,13 @@ export async function POST(
     const { id } = params
 
     // Verify the certificate belongs to the user
-    const certificate = await prisma.certificate.findUnique({
-      where: { id },
-    })
+    const { data: certificate, error: fetchError } = await supabaseAdmin
+      .from('Certificate')
+      .select('*')
+      .eq('id', id)
+      .single()
 
-    if (!certificate || certificate.userId !== userId) {
+    if (fetchError || !certificate || certificate.userId !== userId) {
       return NextResponse.json({ error: 'Certificate not found' }, { status: 404 })
     }
 
@@ -31,15 +33,15 @@ export async function POST(
     }
 
     // Update download count
-    await prisma.certificate.update({
-      where: { id },
-      data: {
-        downloadCount: {
-          increment: 1,
-        },
-        lastDownloaded: new Date(),
-      },
-    })
+    const { error: updateError } = await supabaseAdmin
+      .from('Certificate')
+      .update({
+        downloadCount: (certificate.downloadCount || 0) + 1,
+        lastDownloaded: new Date().toISOString(),
+      })
+      .eq('id', id)
+
+    if (updateError) throw updateError
 
     return NextResponse.json({ success: true })
   } catch (error) {

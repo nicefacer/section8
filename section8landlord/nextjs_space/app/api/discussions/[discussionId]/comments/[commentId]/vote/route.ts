@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // Vote on a comment
 export async function POST(
@@ -24,37 +24,37 @@ export async function POST(
     }
 
     // Check if user already voted
-    const existingVote = await prisma.vote.findUnique({
-      where: {
-        commentId_userId: {
-          commentId: params.commentId,
-          userId,
-        },
-      },
-    })
+    const { data: existingVote } = await supabaseAdmin
+      .from('Vote')
+      .select('*')
+      .eq('commentId', params.commentId)
+      .eq('userId', userId)
+      .single()
 
     if (existingVote) {
       if (existingVote.value === value) {
         // Same vote - remove it (toggle off)
-        await prisma.vote.delete({
-          where: { id: existingVote.id },
-        })
+        await supabaseAdmin
+          .from('Vote')
+          .delete()
+          .eq('id', existingVote.id)
       } else {
         // Different vote - update it
-        await prisma.vote.update({
-          where: { id: existingVote.id },
-          data: { value },
-        })
+        await supabaseAdmin
+          .from('Vote')
+          .update({ value })
+          .eq('id', existingVote.id)
       }
     } else {
       // New vote
-      await prisma.vote.create({
-        data: {
+      await supabaseAdmin
+        .from('Vote')
+        .insert({
+          id: generateId(),
           commentId: params.commentId,
           userId,
           value,
-        },
-      })
+        })
     }
 
     return NextResponse.json({ success: true })

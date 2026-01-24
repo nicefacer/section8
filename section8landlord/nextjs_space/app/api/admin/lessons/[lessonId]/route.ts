@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // GET - Get a specific lesson
 export async function GET(
@@ -16,14 +16,16 @@ export async function GET(
 
     const { lessonId } = params
 
-    const lesson = await prisma.lesson.findUnique({
-      where: { id: lessonId },
-      include: {
-        module: { select: { id: true, title: true, chapterNumber: true } },
-      },
-    })
+    const { data: lesson, error } = await supabaseAdmin
+      .from('Lesson')
+      .select(`
+        *,
+        module:Module!moduleId (id, title, chapterNumber)
+      `)
+      .eq('id', lessonId)
+      .single()
 
-    if (!lesson) {
+    if (error || !lesson) {
       return NextResponse.json({ error: 'Lesson not found' }, { status: 404 })
     }
 
@@ -57,20 +59,25 @@ export async function PATCH(
     const body = await request.json()
     const { title, description, videoUrl, cloudStoragePath, duration, moduleId } = body
 
-    const lesson = await prisma.lesson.update({
-      where: { id: lessonId },
-      data: {
-        ...(title && { title }),
-        ...(description !== undefined && { description }),
-        ...(videoUrl !== undefined && { videoUrl }),
-        ...(cloudStoragePath !== undefined && { cloudStoragePath }),
-        ...(duration !== undefined && { duration }),
-        ...(moduleId && { moduleId }),
-      },
-      include: {
-        module: { select: { id: true, title: true } },
-      },
-    })
+    const updateData: any = {}
+    if (title) updateData.title = title
+    if (description !== undefined) updateData.description = description
+    if (videoUrl !== undefined) updateData.videoUrl = videoUrl
+    if (cloudStoragePath !== undefined) updateData.cloudStoragePath = cloudStoragePath
+    if (duration !== undefined) updateData.duration = duration
+    if (moduleId) updateData.moduleId = moduleId
+
+    const { data: lesson, error } = await supabaseAdmin
+      .from('Lesson')
+      .update(updateData)
+      .eq('id', lessonId)
+      .select(`
+        *,
+        module:Module!moduleId (id, title)
+      `)
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ lesson })
   } catch (error) {
@@ -100,9 +107,12 @@ export async function DELETE(
 
     const { lessonId } = params
 
-    await prisma.lesson.delete({
-      where: { id: lessonId },
-    })
+    const { error } = await supabaseAdmin
+      .from('Lesson')
+      .delete()
+      .eq('id', lessonId)
+
+    if (error) throw error
 
     return NextResponse.json({ success: true })
   } catch (error) {

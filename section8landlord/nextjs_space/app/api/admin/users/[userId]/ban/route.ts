@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // Ban user - sets role to 'BANNED' or you could add a banned field
 export async function POST(
@@ -19,10 +19,12 @@ export async function POST(
 
     // Update user role to indicate banned status
     // Note: You might want to add a 'banned' boolean field to your schema instead
-    await prisma.user.update({
-      where: { id: userId },
-      data: { role: 'STUDENT' } // or set a banned field to true
-    })
+    const { error } = await supabaseAdmin
+      .from('User')
+      .update({ role: 'STUDENT' })
+      .eq('id', userId)
+    
+    if (error) throw error
 
     return NextResponse.json({ success: true, message: 'User banned successfully' })
   } catch (error) {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 // GET - Get all questions for a quiz
 export async function GET(
@@ -21,12 +21,15 @@ export async function GET(
 
     const { quizId } = params
 
-    const questions = await prisma.question.findMany({
-      where: { quizId },
-      orderBy: { orderIndex: 'asc' },
-    })
+    const { data: questions, error } = await supabaseAdmin
+      .from('Question')
+      .select('*')
+      .eq('quizId', quizId)
+      .order('orderIndex', { ascending: true })
 
-    return NextResponse.json({ questions })
+    if (error) throw error
+
+    return NextResponse.json({ questions: questions || [] })
   } catch (error) {
     console.error('Error fetching questions:', error)
     return NextResponse.json(
@@ -64,14 +67,20 @@ export async function POST(
     }
 
     // Get the next order index
-    const lastQuestion = await prisma.question.findFirst({
-      where: { quizId },
-      orderBy: { orderIndex: 'desc' },
-    })
+    const { data: lastQuestion } = await supabaseAdmin
+      .from('Question')
+      .select('orderIndex')
+      .eq('quizId', quizId)
+      .order('orderIndex', { ascending: false })
+      .limit(1)
+      .single()
+
     const orderIndex = (lastQuestion?.orderIndex || 0) + 1
 
-    const newQuestion = await prisma.question.create({
-      data: {
+    const { data: newQuestion, error } = await supabaseAdmin
+      .from('Question')
+      .insert({
+        id: generateId(),
         quizId,
         question,
         type: type || 'MULTIPLE_CHOICE',
@@ -79,8 +88,11 @@ export async function POST(
         correctAnswer,
         explanation,
         orderIndex,
-      },
-    })
+      })
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ question: newQuestion }, { status: 201 })
   } catch (error) {

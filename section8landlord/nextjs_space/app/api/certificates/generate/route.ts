@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { randomBytes } from 'crypto'
 
 export async function POST() {
@@ -16,15 +16,17 @@ export async function POST() {
     const userName = session.user?.name || 'Student'
 
     // Check if user has completed all lessons
-    const totalLessons = await prisma.lesson.count()
-    const completedLessons = await prisma.progress.count({
-      where: {
-        userId,
-        completed: true,
-      },
-    })
+    const { count: totalLessons } = await supabaseAdmin
+      .from('Lesson')
+      .select('*', { count: 'exact', head: true })
+    
+    const { count: completedLessons } = await supabaseAdmin
+      .from('Progress')
+      .select('*', { count: 'exact', head: true })
+      .eq('userId', userId)
+      .eq('completed', true)
 
-    if (completedLessons < totalLessons) {
+    if ((completedLessons || 0) < (totalLessons || 0)) {
       return NextResponse.json(
         { error: 'Not all lessons completed' },
         { status: 400 }
@@ -32,16 +34,20 @@ export async function POST() {
     }
 
     // Check if user has passed all quizzes
-    const totalQuizzes = await prisma.quiz.count()
-    const passedQuizzes = await prisma.quizAttempt.groupBy({
-      by: ['quizId'],
-      where: {
-        userId,
-        passed: true,
-      },
-    })
+    const { count: totalQuizzes } = await supabaseAdmin
+      .from('Quiz')
+      .select('*', { count: 'exact', head: true })
+    
+    const { data: passedQuizzes } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('quizId')
+      .eq('userId', userId)
+      .eq('passed', true)
+    
+    // Get unique passed quiz IDs
+    const uniquePassedQuizIds = [...new Set(passedQuizzes?.map(q => q.quizId) || [])]
 
-    if (passedQuizzes.length < totalQuizzes) {
+    if (uniquePassedQuizIds.length < (totalQuizzes || 0)) {
       return NextResponse.json(
         { error: 'Not all quizzes passed' },
         { status: 400 }
@@ -49,9 +55,11 @@ export async function POST() {
     }
 
     // Check if certificate already exists
-    const existingCertificate = await prisma.certificate.findFirst({
-      where: { userId },
-    })
+    const { data: existingCertificate } = await supabaseAdmin
+      .from('Certificate')
+      .select('*')
+      .eq('userId', userId)
+      .single()
 
     if (existingCertificate) {
       return NextResponse.json({ certificate: existingCertificate })
@@ -61,13 +69,18 @@ export async function POST() {
     const certificateId = randomBytes(16).toString('hex')
 
     // Create certificate
-    const certificate = await prisma.certificate.create({
-      data: {
+    const { data: certificate, error } = await supabaseAdmin
+      .from('Certificate')
+      .insert({
+        id: generateId(),
         userId,
         certificateId,
         studentName: userName,
-      },
-    })
+      })
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ certificate })
   } catch (error) {

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export async function GET() {
   try {
@@ -11,22 +11,17 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const certificates = await prisma.certificate.findMany({
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-      },
-      orderBy: {
-        createdAt: 'desc',
-      },
-    })
+    const { data: certificates, error } = await supabaseAdmin
+      .from('Certificate')
+      .select(`
+        *,
+        user:User!userId (id, name, email)
+      `)
+      .order('createdAt', { ascending: false })
 
-    return NextResponse.json({ certificates })
+    if (error) throw error
+
+    return NextResponse.json({ certificates: certificates || [] })
   } catch (error) {
     console.error('Failed to fetch certificates:', error)
     return NextResponse.json(

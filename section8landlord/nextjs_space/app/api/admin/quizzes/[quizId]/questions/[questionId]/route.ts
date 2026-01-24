@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // PATCH - Update a question
 export async function PATCH(
@@ -23,17 +23,22 @@ export async function PATCH(
     const body = await request.json()
     const { question, type, options, correctAnswer, explanation, orderIndex } = body
 
-    const updatedQuestion = await prisma.question.update({
-      where: { id: questionId },
-      data: {
-        ...(question !== undefined && { question }),
-        ...(type !== undefined && { type }),
-        ...(options !== undefined && { options }),
-        ...(correctAnswer !== undefined && { correctAnswer }),
-        ...(explanation !== undefined && { explanation }),
-        ...(orderIndex !== undefined && { orderIndex }),
-      },
-    })
+    const updateData: any = {}
+    if (question !== undefined) updateData.question = question
+    if (type !== undefined) updateData.type = type
+    if (options !== undefined) updateData.options = options
+    if (correctAnswer !== undefined) updateData.correctAnswer = correctAnswer
+    if (explanation !== undefined) updateData.explanation = explanation
+    if (orderIndex !== undefined) updateData.orderIndex = orderIndex
+
+    const { data: updatedQuestion, error } = await supabaseAdmin
+      .from('Question')
+      .update(updateData)
+      .eq('id', questionId)
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ question: updatedQuestion })
   } catch (error) {
@@ -63,9 +68,12 @@ export async function DELETE(
 
     const { questionId } = params
 
-    await prisma.question.delete({
-      where: { id: questionId },
-    })
+    const { error } = await supabaseAdmin
+      .from('Question')
+      .delete()
+      .eq('id', questionId)
+
+    if (error) throw error
 
     return NextResponse.json({ success: true })
   } catch (error) {

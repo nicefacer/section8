@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 // GET - Fetch all portfolio submissions (admin only)
 export async function GET(req: NextRequest) {
@@ -12,32 +12,29 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
+    if (userError || !user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    const submissions = await prisma.portfolioSubmission.findMany({
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true
-          }
-        },
-        files: true
-      },
-      orderBy: [
-        { submittedAt: 'desc' },
-        { createdAt: 'desc' }
-      ]
-    })
+    const { data: submissions, error } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .select(`
+        *,
+        user:User!userId (id, name, email),
+        files:PortfolioFile (*)
+      `)
+      .order('submittedAt', { ascending: false })
+      .order('createdAt', { ascending: false })
 
-    return NextResponse.json(submissions)
+    if (error) throw error
+
+    return NextResponse.json(submissions || [])
   } catch (error) {
     console.error('Error fetching all submissions:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

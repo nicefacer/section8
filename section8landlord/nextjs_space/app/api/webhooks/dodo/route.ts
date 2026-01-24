@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { generateAutoPassword, hashPassword } from '@/lib/password-generator'
 import { sendWelcomeEmail } from '@/lib/email-service'
 
@@ -78,10 +78,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user already exists
-    let user = await prisma.user.findUnique({
-      where: { email: studentEmail },
-    })
+    const { data: existingUser } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', studentEmail)
+      .single()
 
+    let user = existingUser
     let autoPassword: string | null = null
     let isNewUser = false
 
@@ -89,15 +92,19 @@ export async function POST(request: NextRequest) {
       // User exists - update payment status
       console.log('Existing user found, updating payment status:', studentEmail)
       
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: {
+      const { data: updatedUser } = await supabaseAdmin
+        .from('User')
+        .update({
           hasPaid: true,
-          paidAt: new Date(),
+          paidAt: new Date().toISOString(),
           paymentAmount,
           paymentReference,
-        },
-      })
+        })
+        .eq('id', user.id)
+        .select()
+        .single()
+      
+      user = updatedUser
     } else {
       // Create new user with auto-generated password
       isNewUser = true
@@ -106,20 +113,30 @@ export async function POST(request: NextRequest) {
 
       console.log('Creating new user:', studentEmail)
 
-      user = await prisma.user.create({
-        data: {
+      const { data: newUser, error: createError } = await supabaseAdmin
+        .from('User')
+        .insert({
+          id: generateId(),
           email: studentEmail,
           name: studentName,
           password: hashedPassword,
           role: 'STUDENT',
           hasPaid: true,
-          paidAt: new Date(),
+          paidAt: new Date().toISOString(),
           paymentAmount,
           paymentReference,
           mustChangePassword: true,
-          emailVerified: new Date(), // Auto-verify since they paid
-        },
-      })
+          emailVerified: new Date().toISOString(), // Auto-verify since they paid
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        })
+        .select()
+        .single()
+
+      if (createError) {
+        throw createError
+      }
+      user = newUser
     }
 
     // Send welcome email with credentials (only for new users)
@@ -172,18 +189,21 @@ async function processReferralFromPayment(
   referralCode: string
 ) {
   try {
-    // Find the referral entry
-    const referral = await prisma.referral.findFirst({
-      where: {
-        OR: [
-          { referralCode },
-          { referredEmail: email.toLowerCase() },
-        ],
-      },
-      include: {
-        referrer: true,
-      },
-    })
+    // Find the referral entry by code
+    const { data: referralByCode } = await supabaseAdmin
+      .from('Referral')
+      .select('*, referrer:User!referrerId(*)')
+      .eq('referralCode', referralCode)
+      .single()
+
+    // Find the referral entry by email
+    const { data: referralByEmail } = await supabaseAdmin
+      .from('Referral')
+      .select('*, referrer:User!referrerId(*)')
+      .eq('referredEmail', email.toLowerCase())
+      .single()
+
+    const referral = referralByCode || referralByEmail
 
     if (!referral) {
       console.log('No referral found for code:', referralCode)
@@ -191,40 +211,56 @@ async function processReferralFromPayment(
     }
 
     // Update referral with payment info
-    await prisma.referral.update({
-      where: { id: referral.id },
-      data: {
+    await supabaseAdmin
+      .from('Referral')
+      .update({
         referredUserId: userId,
         status: 'PAID',
-        paidAt: new Date(),
+        paidAt: new Date().toISOString(),
         paymentAmount,
-      },
-    })
+      })
+      .eq('id', referral.id)
 
-    // Update referrer's settings
-    await prisma.userReferralSettings.update({
-      where: { userId: referral.referrerId },
-      data: {
-        paidReferrals: { increment: 1 },
-        pendingReferrals: { decrement: 1 },
-      },
-    })
+    // Update referrer's settings - get current values first
+    const { data: currentSettings } = await supabaseAdmin
+      .from('UserReferralSettings')
+      .select('paidReferrals, pendingReferrals')
+      .eq('userId', referral.referrerId)
+      .single()
+
+    if (currentSettings) {
+      await supabaseAdmin
+        .from('UserReferralSettings')
+        .update({
+          paidReferrals: (currentSettings.paidReferrals || 0) + 1,
+          pendingReferrals: Math.max((currentSettings.pendingReferrals || 0) - 1, 0),
+        })
+        .eq('userId', referral.referrerId)
+    }
 
     // Create commission for Level 1 (20%)
     await createCommission(referral.referrerId, referral.id, paymentAmount, 1, 20)
 
     // Find parent referral for Level 2
-    const level2Referral = await prisma.referral.findFirst({
-      where: { referredUserId: referral.referrerId, status: 'PAID' },
-    })
+    const { data: level2Referral } = await supabaseAdmin
+      .from('Referral')
+      .select('*')
+      .eq('referredUserId', referral.referrerId)
+      .eq('status', 'PAID')
+      .limit(1)
+      .single()
 
     if (level2Referral) {
       await createCommission(level2Referral.referrerId, referral.id, paymentAmount, 2, 10)
 
       // Find parent referral for Level 3
-      const level3Referral = await prisma.referral.findFirst({
-        where: { referredUserId: level2Referral.referrerId, status: 'PAID' },
-      })
+      const { data: level3Referral } = await supabaseAdmin
+        .from('Referral')
+        .select('*')
+        .eq('referredUserId', level2Referral.referrerId)
+        .eq('status', 'PAID')
+        .limit(1)
+        .single()
 
       if (level3Referral) {
         await createCommission(level3Referral.referrerId, referral.id, paymentAmount, 3, 5)
@@ -249,8 +285,10 @@ async function createCommission(
 ) {
   const amount = (baseAmount * percentage) / 100
 
-  await prisma.referralEarning.create({
-    data: {
+  await supabaseAdmin
+    .from('ReferralEarning')
+    .insert({
+      id: generateId(),
       userId,
       referralId,
       level,
@@ -258,16 +296,25 @@ async function createCommission(
       amount,
       baseAmount,
       status: 'PENDING',
-    },
-  })
+      createdAt: new Date().toISOString(),
+    })
 
-  await prisma.userReferralSettings.update({
-    where: { userId },
-    data: {
-      totalEarnings: { increment: amount },
-      pendingEarnings: { increment: amount },
-    },
-  })
+  // Update user's referral settings - get current values first
+  const { data: currentSettings } = await supabaseAdmin
+    .from('UserReferralSettings')
+    .select('totalEarnings, pendingEarnings')
+    .eq('userId', userId)
+    .single()
+
+  if (currentSettings) {
+    await supabaseAdmin
+      .from('UserReferralSettings')
+      .update({
+        totalEarnings: (currentSettings.totalEarnings || 0) + amount,
+        pendingEarnings: (currentSettings.pendingEarnings || 0) + amount,
+      })
+      .eq('userId', userId)
+  }
 }
 
 // Handle GET requests (for webhook verification if needed)

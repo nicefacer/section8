@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 
 const s3Client = new S3Client({
@@ -20,11 +20,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -38,11 +40,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify submission ownership
-    const submission = await prisma.portfolioSubmission.findUnique({
-      where: { id: submissionId }
-    })
+    const { data: submission, error: submissionError } = await supabaseAdmin
+      .from('PortfolioSubmission')
+      .select('*')
+      .eq('id', submissionId)
+      .single()
 
-    if (!submission || submission.userId !== user.id) {
+    if (submissionError || !submission || submission.userId !== user.id) {
       return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
     }
 
@@ -67,16 +71,24 @@ export async function POST(req: NextRequest) {
     const fileUrl = `https://${process.env.AWS_S3_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${fileName}`
 
     // Save file record to database
-    const portfolioFile = await prisma.portfolioFile.create({
-      data: {
+    const { data: portfolioFile, error: createError } = await supabaseAdmin
+      .from('PortfolioFile')
+      .insert({
+        id: generateId(),
         submissionId,
         fileName: file.name,
         fileUrl,
         fileType: file.type,
         fileSize: file.size,
-        description
-      }
-    })
+        description,
+        createdAt: new Date().toISOString(),
+      })
+      .select()
+      .single()
+
+    if (createError) {
+      throw createError
+    }
 
     return NextResponse.json(portfolioFile, { status: 201 })
   } catch (error) {
@@ -94,11 +106,13 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('id')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -110,18 +124,20 @@ export async function DELETE(req: NextRequest) {
     }
 
     // Verify ownership through submission
-    const file = await prisma.portfolioFile.findUnique({
-      where: { id: fileId },
-      include: { submission: true }
-    })
+    const { data: file, error: fileError } = await supabaseAdmin
+      .from('PortfolioFile')
+      .select('*, submission:PortfolioSubmission(*)')
+      .eq('id', fileId)
+      .single()
 
-    if (!file || file.submission.userId !== user.id) {
+    if (fileError || !file || file.submission.userId !== user.id) {
       return NextResponse.json({ error: 'File not found' }, { status: 404 })
     }
 
-    await prisma.portfolioFile.delete({
-      where: { id: fileId }
-    })
+    await supabaseAdmin
+      .from('PortfolioFile')
+      .delete()
+      .eq('id', fileId)
 
     return NextResponse.json({ success: true })
   } catch (error) {

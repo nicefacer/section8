@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import fs from 'fs'
 import path from 'path'
 
@@ -18,13 +18,15 @@ export async function POST(request: NextRequest) {
     const { message, history } = body
 
     // Save user message
-    await prisma.chatMessage.create({
-      data: {
+    await supabaseAdmin
+      .from('ChatMessage')
+      .insert({
+        id: generateId(),
         userId,
         role: 'user',
         content: message,
-      },
-    })
+        createdAt: new Date().toISOString(),
+      })
 
     // Read the ebook PDF
     const ebookPath = path.join(process.cwd(), 'public', 'Section8_Cashflow_System_English_UPDATED.pdf')
@@ -124,13 +126,15 @@ The student has access to toolkit files including market selection spreadsheets,
           }
 
           if (assistantMessage) {
-            await prisma.chatMessage.create({
-              data: {
+            await supabaseAdmin
+              .from('ChatMessage')
+              .insert({
+                id: generateId(),
                 userId,
                 role: 'assistant',
                 content: assistantMessage,
-              },
-            })
+                createdAt: new Date().toISOString(),
+              })
           }
         } catch (error) {
           console.error('Stream error:', error)
@@ -167,12 +171,17 @@ export async function GET() {
 
     const userId = (session.user as any).id
 
-    const messages = await prisma.chatMessage.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'asc' },
-    })
+    const { data: messages, error } = await supabaseAdmin
+      .from('ChatMessage')
+      .select('*')
+      .eq('userId', userId)
+      .order('createdAt', { ascending: true })
 
-    return NextResponse.json({ messages })
+    if (error) {
+      throw error
+    }
+
+    return NextResponse.json({ messages: messages || [] })
   } catch (error) {
     console.error('Error fetching chat history:', error)
     return NextResponse.json(

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import bcrypt from 'bcryptjs'
 
 /**
@@ -41,11 +41,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Get user
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    })
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', session.user.email)
+      .single()
 
-    if (!user || !user.password) {
+    if (userError || !user || !user.password) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -73,26 +75,27 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await bcrypt.hash(newPassword, 12)
 
     // Update user password and clear the mustChangePassword flag
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
+    await supabaseAdmin
+      .from('User')
+      .update({
         password: hashedPassword,
         mustChangePassword: false,
         tempPasswordHash: null,
-        updatedAt: new Date(),
-      },
-    })
+        updatedAt: new Date().toISOString(),
+      })
+      .eq('id', user.id)
 
     // Log security event
-    await prisma.securityEvent.create({
-      data: {
+    await supabaseAdmin
+      .from('SecurityEvent')
+      .insert({
+        id: generateId(),
         userId: user.id,
         eventType: 'PASSWORD_CHANGED',
         ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
         userAgent: request.headers.get('user-agent') || 'unknown',
         description: 'Password changed successfully',
-      },
-    })
+      })
 
     return NextResponse.json({
       success: true,

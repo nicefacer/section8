@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(req: Request) {
   try {
@@ -15,33 +15,39 @@ export async function POST(req: Request) {
     const { paymentMethod, amount, certificateType } = await req.json()
 
     // Verify all modules completed
-    const totalLessons = await prisma.lesson.count()
-    const completedLessons = await prisma.progress.count({
-      where: {
-        userId,
-        completed: true,
-      },
-    })
+    const { count: totalLessons } = await supabaseAdmin
+      .from('Lesson')
+      .select('*', { count: 'exact', head: true })
+    
+    const { count: completedLessons } = await supabaseAdmin
+      .from('Progress')
+      .select('*', { count: 'exact', head: true })
+      .eq('userId', userId)
+      .eq('completed', true)
 
-    const totalQuizzes = await prisma.quiz.count()
-    const passedQuizzes = await prisma.quizAttempt.groupBy({
-      by: ['quizId'],
-      where: {
-        userId,
-        passed: true,
-      },
-    })
+    const { count: totalQuizzes } = await supabaseAdmin
+      .from('Quiz')
+      .select('*', { count: 'exact', head: true })
+    
+    const { data: passedQuizzesData } = await supabaseAdmin
+      .from('QuizAttempt')
+      .select('quizId')
+      .eq('userId', userId)
+      .eq('passed', true)
+    
+    // Get unique passed quiz IDs
+    const passedQuizzes = [...new Set(passedQuizzesData?.map(q => q.quizId) || [])]
 
     // Check if user has completed all requirements
-    if (completedLessons < totalLessons || passedQuizzes.length < totalQuizzes) {
+    if ((completedLessons || 0) < (totalLessons || 0) || passedQuizzes.length < (totalQuizzes || 0)) {
       return NextResponse.json(
         { 
           error: 'You must complete all modules and pass all quizzes before requesting a certificate',
           completionStats: {
-            completedLessons,
-            totalLessons,
+            completedLessons: completedLessons || 0,
+            totalLessons: totalLessons || 0,
             passedQuizzes: passedQuizzes.length,
-            totalQuizzes
+            totalQuizzes: totalQuizzes || 0
           }
         },
         { status: 400 }
@@ -49,44 +55,61 @@ export async function POST(req: Request) {
     }
 
     // Check if certificate already exists
-    let certificate = await prisma.certificate.findFirst({
-      where: { userId },
-    })
+    const { data: existingCertificate } = await supabaseAdmin
+      .from('Certificate')
+      .select('*')
+      .eq('userId', userId)
+      .single()
 
     const certificateId = `SECTION8-${Date.now()}-${userId.slice(0, 8).toUpperCase()}`
 
-    if (certificate) {
+    let certificate
+
+    if (existingCertificate) {
       // Update existing certificate with payment info
-      certificate = await prisma.certificate.update({
-        where: { id: certificate.id },
-        data: {
+      const { data: updatedCertificate, error } = await supabaseAdmin
+        .from('Certificate')
+        .update({
           hasPaid: true,
-          paymentDate: new Date(),
+          paymentDate: new Date().toISOString(),
           paymentAmount: amount,
           paymentMethod,
           // isActive remains false until admin activates it
-        },
-      })
+        })
+        .eq('id', existingCertificate.id)
+        .select()
+        .single()
+      
+      if (error) throw error
+      certificate = updatedCertificate
     } else {
       // Create new certificate with payment info
-      certificate = await prisma.certificate.create({
-        data: {
+      const { data: newCertificate, error } = await supabaseAdmin
+        .from('Certificate')
+        .insert({
+          id: generateId(),
           userId,
           certificateId,
           studentName: session.user?.name || 'Student',
           hasPaid: true,
-          paymentDate: new Date(),
+          paymentDate: new Date().toISOString(),
           paymentAmount: amount,
           paymentMethod,
           isActive: false, // Will be activated by admin
-        },
-      })
+        })
+        .select()
+        .single()
+      
+      if (error) throw error
+      certificate = newCertificate
     }
 
     // If requesting physical certificate, create request
     if (certificateType === 'physical') {
-      await prisma.physicalCertificateRequest.create({
-        data: {
+      const { error: requestError } = await supabaseAdmin
+        .from('PhysicalCertificateRequest')
+        .insert({
+          id: generateId(),
           userId,
           certificateId: certificate.id,
           fullName: session.user?.name || 'Student',
@@ -95,8 +118,9 @@ export async function POST(req: Request) {
           state: 'Pending',
           zipCode: 'Pending',
           status: 'PENDING',
-        },
-      })
+        })
+      
+      if (requestError) throw requestError
     }
 
     return NextResponse.json({

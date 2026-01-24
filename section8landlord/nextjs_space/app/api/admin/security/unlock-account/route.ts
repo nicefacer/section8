@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
-import { prisma } from '@/lib/db'
+import { supabaseAdmin } from '@/lib/supabase-db'
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,13 +24,15 @@ export async function POST(request: NextRequest) {
     }
 
     // Unlock the account
-    await prisma.user.update({
-      where: { id: userId },
-      data: {
+    const { error } = await supabaseAdmin
+      .from('User')
+      .update({
         failedLoginAttempts: 0,
         accountLockedUntil: null,
-      },
-    })
+      })
+      .eq('id', userId)
+
+    if (error) throw error
 
     return NextResponse.json({ success: true })
   } catch (error) {

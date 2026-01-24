@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/lib/db';
+import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,18 +10,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
     const { certificateId, fullName, addressLine1, addressLine2, city, state, zipCode, country, style, additionalMessage } = await req.json();
 
-    const request = await prisma.physicalCertificateRequest.create({
-      data: {
+    const { data: request, error } = await supabaseAdmin
+      .from('PhysicalCertificateRequest')
+      .insert({
+        id: generateId(),
         userId: user.id,
         certificateId,
         fullName,
@@ -33,8 +37,11 @@ export async function POST(req: NextRequest) {
         country: country || 'USA',
         style: style || 'STANDARD',
         additionalMessage,
-      },
-    });
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
 
     return NextResponse.json({ request }, { status: 201 });
   } catch (error) {
@@ -50,21 +57,24 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
+    const { data: user, error: userError } = await supabaseAdmin
+      .from('User')
+      .select('*')
+      .eq('email', session.user.email)
+      .single();
 
-    if (!user) {
+    if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const requests = await prisma.physicalCertificateRequest.findMany({
-      where: { userId: user.id },
-      include: {
-        certificate: true,
-      },
-      orderBy: { requestedAt: 'desc' },
-    });
+    // Fetch requests with certificate data
+    const { data: requests, error } = await supabaseAdmin
+      .from('PhysicalCertificateRequest')
+      .select('*, certificate:Certificate(*)')
+      .eq('userId', user.id)
+      .order('requestedAt', { ascending: false });
+
+    if (error) throw error;
 
     return NextResponse.json({ requests });
   } catch (error) {
