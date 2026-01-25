@@ -1698,7 +1698,7 @@ export default function SalesPage() {
             <CardContent className="p-10">
               <div className="text-center mb-8">
                 <Image 
-                  src="/guarantee.png" 
+                  src="/100%25guarantee.png" 
                   alt="Qualified Property Analysis or Full Refund Guarantee" 
                   width={160} 
                   height={160} 

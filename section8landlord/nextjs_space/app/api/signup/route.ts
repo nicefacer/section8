@@ -48,6 +48,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const now = new Date().toISOString()
+    
     const { data: user, error } = await supabaseAdmin
       .from('User')
       .insert({
@@ -56,6 +58,8 @@ export async function POST(request: NextRequest) {
         password: hashedPassword,
         name,
         role: userRole,
+        createdAt: now,
+        updatedAt: now,
       })
       .select()
       .single()

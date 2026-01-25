@@ -32,8 +32,11 @@ import {
   Eye,
   ArrowUpRight,
   ArrowDownRight,
+  ArrowLeft,
+  LayoutDashboard,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Link from 'next/link'
 
 interface ReferralStats {
   referralStats: any[]
@@ -129,6 +132,22 @@ export default function AdminReferralsPage() {
 
   return (
     <div className="p-8">
+      {/* Navigation Links */}
+      <div className="flex items-center gap-4 mb-6">
+        <Link href="/admin">
+          <Button variant="outline" size="sm">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Admin
+          </Button>
+        </Link>
+        <Link href="/dashboard">
+          <Button variant="outline" size="sm">
+            <LayoutDashboard className="h-4 w-4 mr-2" />
+            Main Dashboard
+          </Button>
+        </Link>
+      </div>
+
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">Referral System Dashboard</h1>
         <p className="text-muted-foreground">

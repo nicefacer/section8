@@ -26,8 +26,12 @@ import {
   Gift,
   ArrowUpRight,
   AlertCircle,
+  ArrowLeft,
+  LayoutDashboard,
+  UserCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import Link from 'next/link'
 
 interface ReferralData {
   settings: any
@@ -271,6 +275,22 @@ export default function StudentReferralPage() {
 
   return (
     <div className="container mx-auto p-8 max-w-7xl">
+      {/* Navigation Links */}
+      <div className="flex items-center gap-4 mb-6">
+        <Link href="/dashboard">
+          <Button variant="outline" size="sm">
+            <LayoutDashboard className="h-4 w-4 mr-2" />
+            Main Dashboard
+          </Button>
+        </Link>
+        <Link href="/profile">
+          <Button variant="outline" size="sm">
+            <UserCircle className="h-4 w-4 mr-2" />
+            My Profile
+          </Button>
+        </Link>
+      </div>
+
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">My Referral Dashboard</h1>
         <p className="text-muted-foreground">

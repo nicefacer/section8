@@ -55,9 +55,10 @@ export default withAuth(
       return response
     }
 
-    // Admin routes - only INSTRUCTOR can access
+    // Admin routes - only ADMIN and INSTRUCTOR can access
     if (path.startsWith("/admin")) {
-      if (token?.role !== "INSTRUCTOR") {
+      const allowedRoles = ["ADMIN", "INSTRUCTOR"];
+      if (!allowedRoles.includes(token?.role as string)) {
         return NextResponse.redirect(new URL("/dashboard", req.url));
       }
     }

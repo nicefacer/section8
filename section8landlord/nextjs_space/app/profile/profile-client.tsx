@@ -1,17 +1,48 @@
 'use client'
 
+import { useState, useRef } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { User, Mail, Award, BookOpen, Gift, DollarSign } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { 
+  User, 
+  Mail, 
+  Award, 
+  BookOpen, 
+  Gift, 
+  DollarSign, 
+  LayoutDashboard,
+  Camera,
+  Loader2,
+  Upload,
+  Pencil,
+} from 'lucide-react'
 import Link from 'next/link'
+import { toast } from 'sonner'
 
 type Props = {
   user: any
 }
 
-export function ProfileClient({ user }: Props) {
+export function ProfileClient({ user: initialUser }: Props) {
+  const [user, setUser] = useState(initialUser)
+  const [isEditingAvatar, setIsEditingAvatar] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
   const initials = user.name
     ?.split(' ')
     .map((n: string) => n[0])
@@ -19,10 +50,127 @@ export function ProfileClient({ user }: Props) {
     .toUpperCase()
     .slice(0, 2)
 
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('File too large. Maximum size is 5MB.')
+      return
+    }
+
+    // Create preview
+    const reader = new FileReader()
+    reader.onloadend = () => {
+      setPreviewUrl(reader.result as string)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleAvatarUpload = async () => {
+    const file = fileInputRef.current?.files?.[0]
+    if (!file) {
+      toast.error('Please select an image first')
+      return
+    }
+
+    try {
+      setUploading(true)
+
+      // Get presigned URL for upload
+      const presignedRes = await fetch('/api/profile/avatar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file.name,
+          contentType: file.type,
+        }),
+      })
+
+      if (!presignedRes.ok) {
+        const error = await presignedRes.json()
+        throw new Error(error.error || 'Failed to get upload URL')
+      }
+
+      const { uploadUrl, publicUrl } = await presignedRes.json()
+
+      // Upload file to S3
+      const uploadRes = await fetch(uploadUrl, {
+        method: 'PUT',
+        body: file,
+        headers: {
+          'Content-Type': file.type,
+        },
+      })
+
+      if (!uploadRes.ok) {
+        throw new Error('Failed to upload file')
+      }
+
+      // Update profile with new avatar URL
+      const profileRes = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: publicUrl }),
+      })
+
+      if (!profileRes.ok) {
+        throw new Error('Failed to update profile')
+      }
+
+      const updatedUser = await profileRes.json()
+      setUser({ ...user, image: updatedUser.image })
+      setIsEditingAvatar(false)
+      setPreviewUrl(null)
+      toast.success('Profile photo updated successfully!')
+    } catch (error: any) {
+      console.error('Avatar upload error:', error)
+      toast.error(error.message || 'Failed to upload avatar')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleRemoveAvatar = async () => {
+    try {
+      setUploading(true)
+
+      const profileRes = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: null }),
+      })
+
+      if (!profileRes.ok) {
+        throw new Error('Failed to update profile')
+      }
+
+      setUser({ ...user, image: null })
+      setIsEditingAvatar(false)
+      setPreviewUrl(null)
+      toast.success('Profile photo removed')
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to remove avatar')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <NavHeader />
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+        {/* Navigation Links */}
+        <div className="flex items-center gap-4">
+          <Link href="/dashboard">
+            <Button variant="outline" size="sm">
+              <LayoutDashboard className="h-4 w-4 mr-2" />
+              Main Dashboard
+            </Button>
+          </Link>
+        </div>
+
         <div>
           <h1 className="text-3xl font-bold mb-2">Your Profile</h1>
           <p className="text-muted-foreground">
@@ -33,11 +181,114 @@ export function ProfileClient({ user }: Props) {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-4">
-              <Avatar className="h-20 w-20">
-                <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
-              </Avatar>
-              <div>
-                <CardTitle className="text-2xl">{user.name}</CardTitle>
+              <div className="relative group">
+                <Avatar className="h-20 w-20">
+                  {user.image ? (
+                    <AvatarImage src={user.image} alt={user.name || 'Avatar'} />
+                  ) : null}
+                  <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
+                </Avatar>
+                
+                {/* Edit Avatar Button */}
+                <Dialog open={isEditingAvatar} onOpenChange={setIsEditingAvatar}>
+                  <DialogTrigger asChild>
+                    <button
+                      className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      aria-label="Edit profile photo"
+                    >
+                      <Camera className="h-6 w-6 text-white" />
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>Update Profile Photo</DialogTitle>
+                      <DialogDescription>
+                        Upload a new profile photo. JPG, PNG, GIF or WebP. Max 5MB.
+                      </DialogDescription>
+                    </DialogHeader>
+
+                    <div className="space-y-4 py-4">
+                      {/* Preview */}
+                      <div className="flex justify-center">
+                        <Avatar className="h-32 w-32">
+                          {previewUrl ? (
+                            <AvatarImage src={previewUrl} alt="Preview" />
+                          ) : user.image ? (
+                            <AvatarImage src={user.image} alt={user.name || 'Avatar'} />
+                          ) : null}
+                          <AvatarFallback className="text-4xl">{initials}</AvatarFallback>
+                        </Avatar>
+                      </div>
+
+                      {/* File Input */}
+                      <div className="space-y-2">
+                        <Label htmlFor="avatar">Choose Image</Label>
+                        <Input
+                          ref={fileInputRef}
+                          id="avatar"
+                          type="file"
+                          accept="image/jpeg,image/png,image/gif,image/webp"
+                          onChange={handleFileSelect}
+                          className="cursor-pointer"
+                        />
+                      </div>
+                    </div>
+
+                    <DialogFooter className="flex-col sm:flex-row gap-2">
+                      {user.image && (
+                        <Button
+                          variant="outline"
+                          onClick={handleRemoveAvatar}
+                          disabled={uploading}
+                          className="text-red-600 hover:text-red-700"
+                        >
+                          Remove Photo
+                        </Button>
+                      )}
+                      <div className="flex gap-2 ml-auto">
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setIsEditingAvatar(false)
+                            setPreviewUrl(null)
+                          }}
+                          disabled={uploading}
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          onClick={handleAvatarUpload}
+                          disabled={uploading || !previewUrl}
+                        >
+                          {uploading ? (
+                            <>
+                              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                              Uploading...
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="h-4 w-4 mr-2" />
+                              Upload
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <CardTitle className="text-2xl">{user.name}</CardTitle>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsEditingAvatar(true)}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                </div>
                 <p className="text-muted-foreground capitalize">
                   {user.role.toLowerCase().replace('_', ' ')}
                 </p>

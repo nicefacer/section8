@@ -28,30 +28,22 @@ export async function POST(request: NextRequest) {
         createdAt: new Date().toISOString(),
       })
 
-    // Read the ebook PDF
+    // Try to read the ebook PDF if it exists
     const ebookPath = path.join(process.cwd(), 'public', 'Section8_Cashflow_System_English_UPDATED.pdf')
-    const ebookBuffer = fs.readFileSync(ebookPath)
-    const base64Ebook = ebookBuffer.toString('base64')
+    let base64Ebook: string | null = null
+    
+    try {
+      if (fs.existsSync(ebookPath)) {
+        const ebookBuffer = fs.readFileSync(ebookPath)
+        base64Ebook = ebookBuffer.toString('base64')
+      }
+    } catch (e) {
+      console.log('PDF not found, continuing without it')
+    }
 
-    // Prepare messages for LLM
-    const messages = [
-      {
-        role: 'system',
-        content: `You are an AI tutor for "The Section 8 Cashflow System™" course. You have access to the complete course material and can answer questions about Section 8 real estate investing, government-backed rental income, property acquisition, risk management, and all other topics covered in the course. 
-
-You should:
-- Provide clear, helpful, and accurate answers based on the course content
-- Reference specific chapters or concepts when relevant
-- Encourage students to review related lessons for more details
-- Be supportive and motivating
-- If a question is outside the scope of the course, politely redirect to the course topics
-
-The student has access to toolkit files including market selection spreadsheets, deal analysis calculators, PHA vetting checklists, and other resources. You can reference these tools when appropriate.`,
-      },
-      ...(history || []),
-      {
-        role: 'user',
-        content: [
+    // Build user message content based on whether PDF is available
+    const userMessageContent = base64Ebook
+      ? [
           {
             type: 'file',
             file: {
@@ -63,7 +55,53 @@ The student has access to toolkit files including market selection spreadsheets,
             type: 'text',
             text: message,
           },
-        ],
+        ]
+      : message
+
+    // Prepare messages for LLM
+    const messages = [
+      {
+        role: 'system',
+        content: `You are an AI tutor for "The Section 8 Cashflow System™" course. You are an expert on Section 8 housing and real estate investing. You can answer questions about:
+
+**Section 8 Housing Program Basics:**
+- How the Housing Choice Voucher Program works
+- Tenant eligibility and selection process
+- How rent payments are calculated and guaranteed by the government
+- PHA (Public Housing Authority) relationships and requirements
+
+**Real Estate Investing with Section 8:**
+- Why Section 8 provides stable, government-backed rental income
+- Property requirements and inspections (HQS standards)
+- How to find and acquire Section 8 eligible properties
+- Market selection criteria for best Section 8 opportunities
+
+**The Section 8 Cashflow System Strategy:**
+- Identifying high-demand Section 8 markets
+- Analyzing deals for positive cash flow
+- Working with PHAs and understanding payment standards
+- Tenant screening within fair housing guidelines
+- Property management best practices
+- Risk mitigation strategies
+
+**Course Resources:**
+- Market selection spreadsheets
+- Deal analysis calculators  
+- PHA vetting checklists
+- Property inspection guides
+- Tenant screening templates
+
+You should:
+- Provide clear, helpful, and accurate answers
+- Reference specific concepts and strategies when relevant
+- Encourage students to use the toolkit resources
+- Be supportive and motivating
+- If a question is outside Section 8 real estate investing, politely redirect`,
+      },
+      ...(history || []),
+      {
+        role: 'user',
+        content: userMessageContent,
       },
     ]
 

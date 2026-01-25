@@ -950,6 +950,80 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/* Video Testimonials */}
+          <div className="mb-12">
+            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
+              🎬 Hear It Directly From Our Students
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Angela Davis Video */}
+              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-video">
+                    <video 
+                      controls 
+                      className="w-full h-full object-cover"
+                      poster="/Angela Davis.mp4#t=0.1"
+                      preload="metadata"
+                    >
+                      <source src="/Angela Davis.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
+                        AD
+                      </div>
+                      <div>
+                        <p className="font-bold text-white">Angela Davis</p>
+                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 mb-2">
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Kevin Harris Video */}
+              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-video">
+                    <video 
+                      controls 
+                      className="w-full h-full object-cover"
+                      poster="/Kevin Harris.mp4#t=0.1"
+                      preload="metadata"
+                    >
+                      <source src="/Kevin Harris.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
+                        KH
+                      </div>
+                      <div>
+                        <p className="font-bold text-white">Kevin Harris</p>
+                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 mb-2">
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
           <div className="text-center">
             <Button
               onClick={() => router.push('/funnel/sales')}

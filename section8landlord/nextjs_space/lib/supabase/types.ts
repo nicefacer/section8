@@ -1229,6 +1229,61 @@ export interface Database {
           uploadedAt?: string
         }
       }
+      PortfolioReply: {
+        Row: {
+          id: string
+          submissionId: string
+          userId: string
+          message: string
+          isAdminReply: boolean
+          createdAt: string
+        }
+        Insert: {
+          id?: string
+          submissionId: string
+          userId: string
+          message: string
+          isAdminReply?: boolean
+          createdAt?: string
+        }
+        Update: {
+          id?: string
+          submissionId?: string
+          userId?: string
+          message?: string
+          isAdminReply?: boolean
+          createdAt?: string
+        }
+      }
+      PortfolioReplyFile: {
+        Row: {
+          id: string
+          replyId: string
+          fileName: string
+          fileUrl: string
+          fileType: string
+          fileSize: number
+          uploadedAt: string
+        }
+        Insert: {
+          id?: string
+          replyId: string
+          fileName: string
+          fileUrl: string
+          fileType: string
+          fileSize: number
+          uploadedAt?: string
+        }
+        Update: {
+          id?: string
+          replyId?: string
+          fileName?: string
+          fileUrl?: string
+          fileType?: string
+          fileSize?: number
+          uploadedAt?: string
+        }
+      }
       Referral: {
         Row: {
           id: string
@@ -1412,3 +1467,6 @@ export type StudyGroup = Tables<'StudyGroup'>
 export type Referral = Tables<'Referral'>
 export type ReferralEarning = Tables<'ReferralEarning'>
 export type PortfolioSubmission = Tables<'PortfolioSubmission'>
+export type PortfolioFile = Tables<'PortfolioFile'>
+export type PortfolioReply = Tables<'PortfolioReply'>
+export type PortfolioReplyFile = Tables<'PortfolioReplyFile'>

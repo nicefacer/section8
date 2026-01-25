@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -40,9 +40,19 @@ import {
   AlertCircle,
   FileText,
   Download,
-  Filter
+  Filter,
+  Send,
+  Paperclip,
+  X,
+  User,
+  Shield,
+  MessageSquare,
+  ArrowLeft,
+  LayoutDashboard
 } from 'lucide-react'
 import { NavHeader } from '@/components/nav-header'
+import { toast } from 'sonner'
+import Link from 'next/link'
 
 interface PortfolioFile {
   id: string
@@ -52,6 +62,29 @@ interface PortfolioFile {
   fileSize: number
   description?: string
   uploadedAt: string
+}
+
+interface ReplyFile {
+  id: string
+  fileName: string
+  fileUrl: string
+  fileType: string
+  fileSize: number
+  uploadedAt: string
+}
+
+interface Reply {
+  id: string
+  message: string
+  isAdminReply: boolean
+  createdAt: string
+  user: {
+    id: string
+    name: string
+    email: string
+    role: string
+  }
+  files: ReplyFile[]
 }
 
 interface PortfolioSubmission {
@@ -87,7 +120,19 @@ export default function AdminPortfoliosPage() {
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
-  // Review form
+  // Conversation state
+  const [replies, setReplies] = useState<Reply[]>([])
+  const [loadingReplies, setLoadingReplies] = useState(false)
+  const [replyMessage, setReplyMessage] = useState('')
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([])
+  const [sendingReply, setSendingReply] = useState(false)
+  const [updateStatus, setUpdateStatus] = useState(false)
+  const [newStatus, setNewStatus] = useState('')
+  const [newScore, setNewScore] = useState('')
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Review form (legacy, kept for compatibility)
   const [reviewData, setReviewData] = useState({
     status: '',
     feedback: '',
@@ -111,6 +156,22 @@ export default function AdminPortfoliosPage() {
     filterSubmissions()
   }, [submissions, statusFilter, searchQuery])
 
+  useEffect(() => {
+    if (reviewSubmission) {
+      fetchReplies(reviewSubmission.id)
+      setNewStatus(reviewSubmission.status)
+      setNewScore(reviewSubmission.score?.toString() || '')
+    }
+  }, [reviewSubmission])
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [replies])
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   const fetchSubmissions = async () => {
     try {
       const response = await fetch('/api/admin/portfolios')
@@ -122,6 +183,21 @@ export default function AdminPortfoliosPage() {
       console.error('Error fetching submissions:', error)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const fetchReplies = async (submissionId: string) => {
+    setLoadingReplies(true)
+    try {
+      const response = await fetch(`/api/portfolio/replies?submissionId=${submissionId}`)
+      if (response.ok) {
+        const data = await response.json()
+        setReplies(data)
+      }
+    } catch (error) {
+      console.error('Error fetching replies:', error)
+    } finally {
+      setLoadingReplies(false)
     }
   }
 
@@ -147,11 +223,97 @@ export default function AdminPortfoliosPage() {
 
   const handleReview = (submission: PortfolioSubmission) => {
     setReviewSubmission(submission)
+    setReplyMessage('')
+    setSelectedFiles([])
+    setUpdateStatus(false)
     setReviewData({
       status: submission.status,
       feedback: submission.feedback || '',
       score: submission.score?.toString() || ''
     })
+  }
+
+  const handleCloseReview = () => {
+    setReviewSubmission(null)
+    setReplies([])
+    setReplyMessage('')
+    setSelectedFiles([])
+    setUpdateStatus(false)
+    setNewStatus('')
+    setNewScore('')
+  }
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const newFiles = Array.from(e.target.files)
+      setSelectedFiles(prev => [...prev, ...newFiles])
+    }
+  }
+
+  const removeFile = (index: number) => {
+    setSelectedFiles(prev => prev.filter((_, i) => i !== index))
+  }
+
+  const handleSendReply = async () => {
+    if (!reviewSubmission || (!replyMessage.trim() && selectedFiles.length === 0)) {
+      toast.error('Please enter a message or attach files')
+      return
+    }
+
+    setSendingReply(true)
+    try {
+      // Create reply
+      const replyResponse = await fetch('/api/portfolio/replies', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          submissionId: reviewSubmission.id,
+          message: replyMessage.trim() || 'Attached files for review.',
+          updateStatus,
+          newStatus: updateStatus ? newStatus : null,
+          newScore: updateStatus && newScore ? parseInt(newScore) : null,
+        }),
+      })
+
+      if (!replyResponse.ok) {
+        throw new Error('Failed to send reply')
+      }
+
+      const reply = await replyResponse.json()
+
+      // Upload files if any
+      for (const file of selectedFiles) {
+        const formData = new FormData()
+        formData.append('file', file)
+        formData.append('replyId', reply.id)
+
+        await fetch('/api/portfolio/replies/upload', {
+          method: 'POST',
+          body: formData,
+        })
+      }
+
+      // Refresh replies
+      await fetchReplies(reviewSubmission.id)
+      
+      // Refresh submissions to update status
+      await fetchSubmissions()
+
+      // Update local submission state if status changed
+      if (updateStatus && newStatus) {
+        setReviewSubmission(prev => prev ? { ...prev, status: newStatus, score: newScore ? parseInt(newScore) : prev.score } : null)
+      }
+
+      setReplyMessage('')
+      setSelectedFiles([])
+      setUpdateStatus(false)
+      toast.success('Reply sent successfully')
+    } catch (error) {
+      console.error('Error sending reply:', error)
+      toast.error('Failed to send reply')
+    } finally {
+      setSendingReply(false)
+    }
   }
 
   const handleSubmitReview = async () => {
@@ -220,6 +382,22 @@ export default function AdminPortfoliosPage() {
       <NavHeader />
       
       <main className="max-w-7xl mx-auto px-4 py-8">
+        {/* Navigation Links */}
+        <div className="flex items-center gap-4 mb-6">
+          <Link href="/admin">
+            <Button variant="outline" size="sm">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Admin
+            </Button>
+          </Link>
+          <Link href="/dashboard">
+            <Button variant="outline" size="sm">
+              <LayoutDashboard className="h-4 w-4 mr-2" />
+              Main Dashboard
+            </Button>
+          </Link>
+        </div>
+
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">Portfolio Submissions</h1>
@@ -358,7 +536,7 @@ export default function AdminPortfoliosPage() {
                         size="sm"
                         onClick={() => handleReview(submission)}
                       >
-                        <Eye className="w-4 h-4 mr-1" />
+                        <MessageSquare className="w-4 h-4 mr-1" />
                         Review
                       </Button>
                     </TableCell>
@@ -370,132 +548,229 @@ export default function AdminPortfoliosPage() {
         )}
       </main>
 
-      {/* Review Dialog */}
+      {/* Review Dialog with Conversation */}
       {reviewSubmission && (
-        <Dialog open={!!reviewSubmission} onOpenChange={() => setReviewSubmission(null)}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <Dialog open={!!reviewSubmission} onOpenChange={handleCloseReview}>
+          <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
             <DialogHeader>
-              <DialogTitle>Review Portfolio Submission</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="flex items-center gap-2">
+                <MessageSquare className="w-5 h-5" />
+                Review: {reviewSubmission.title}
+              </DialogTitle>
+              <DialogDescription className="flex items-center gap-2">
                 Student: {reviewSubmission.user.name} ({reviewSubmission.user.email})
+                <span className="ml-2">{getStatusBadge(reviewSubmission.status)}</span>
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-6 py-4">
-              {/* Submission Details */}
-              <div className="bg-muted p-4 rounded-lg">
-                <h3 className="font-bold text-lg mb-3">{reviewSubmission.title}</h3>
-                
-                {reviewSubmission.description && (
-                  <div className="mb-3">
-                    <h4 className="font-semibold text-sm mb-1">Description:</h4>
-                    <p className="text-sm text-muted-foreground">{reviewSubmission.description}</p>
+            <div className="flex-1 overflow-hidden flex flex-col">
+              {/* Submission Details (Collapsible) */}
+              <details className="mb-4">
+                <summary className="cursor-pointer font-semibold text-sm mb-2 hover:text-primary">
+                  📋 View Submission Details & Files
+                </summary>
+                <div className="bg-muted p-4 rounded-lg mt-2 space-y-3">
+                  {reviewSubmission?.description && (
+                    <div>
+                      <h4 className="font-semibold text-sm">Description:</h4>
+                      <p className="text-sm text-muted-foreground">{reviewSubmission.description}</p>
+                    </div>
+                  )}
+                  <div className="grid md:grid-cols-3 gap-3 text-sm">
+                    {reviewSubmission?.propertyAddress && (
+                      <div><span className="font-semibold">Address:</span> {reviewSubmission.propertyAddress}</div>
+                    )}
+                    {reviewSubmission?.propertyType && (
+                      <div><span className="font-semibold">Type:</span> {reviewSubmission.propertyType}</div>
+                    )}
+                    {reviewSubmission?.dealValue && (
+                      <div><span className="font-semibold">Value:</span> ${reviewSubmission.dealValue.toLocaleString()}</div>
+                    )}
                   </div>
-                )}
-
-                <div className="grid md:grid-cols-3 gap-3 text-sm">
-                  {reviewSubmission.propertyAddress && (
+                  {reviewSubmission?.files && reviewSubmission.files.length > 0 && (
                     <div>
-                      <span className="font-semibold">Address:</span> {reviewSubmission.propertyAddress}
-                    </div>
-                  )}
-                  {reviewSubmission.propertyType && (
-                    <div>
-                      <span className="font-semibold">Type:</span> {reviewSubmission.propertyType}
-                    </div>
-                  )}
-                  {reviewSubmission.dealValue && (
-                    <div>
-                      <span className="font-semibold">Value:</span> ${reviewSubmission.dealValue.toLocaleString()}
+                      <h4 className="font-semibold text-sm mb-2">Original Attachments:</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {reviewSubmission.files.map((file) => (
+                          <a
+                            key={file.id}
+                            href={file.fileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 bg-background px-2 py-1 rounded text-xs hover:bg-accent"
+                          >
+                            <FileText className="w-3 h-3" />
+                            {file.fileName}
+                            <Download className="w-3 h-3" />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
-              </div>
+              </details>
 
-              {/* Files */}
-              {reviewSubmission.files.length > 0 && (
-                <div>
-                  <h4 className="font-semibold mb-3">Attachments ({reviewSubmission.files.length})</h4>
-                  <div className="space-y-2">
-                    {reviewSubmission.files.map((file) => (
-                      <div key={file.id} className="flex items-center justify-between bg-muted p-3 rounded">
-                        <div className="flex items-center gap-3">
-                          <FileText className="w-5 h-5 text-muted-foreground" />
-                          <div>
-                            <p className="text-sm font-medium">{file.fileName}</p>
-                            <p className="text-xs text-muted-foreground">
-                              {(file.fileSize / 1024).toFixed(1)} KB
-                            </p>
+              {/* Conversation Thread */}
+              <div className="flex-1 overflow-y-auto border rounded-lg p-4 bg-muted/30 min-h-[250px] max-h-[350px]">
+                {loadingReplies ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                  </div>
+                ) : replies.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+                    <MessageSquare className="w-12 h-12 mb-2 opacity-50" />
+                    <p>No messages yet. Start the review conversation below.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {replies.map((reply) => (
+                      <div
+                        key={reply.id}
+                        className={`flex ${reply.isAdminReply ? 'justify-end' : 'justify-start'}`}
+                      >
+                        <div
+                          className={`max-w-[80%] rounded-lg p-3 ${
+                            reply.isAdminReply
+                              ? 'bg-primary text-primary-foreground'
+                              : 'bg-background border'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 mb-1">
+                            {reply.isAdminReply ? (
+                              <Shield className="w-4 h-4" />
+                            ) : (
+                              <User className="w-4 h-4" />
+                            )}
+                            <span className="font-semibold text-sm">
+                              {reply.user.name || reply.user.email}
+                            </span>
+                            <span className="text-xs opacity-70">
+                              {reply.isAdminReply ? '(Instructor)' : '(Student)'}
+                            </span>
+                          </div>
+                          <p className="text-sm whitespace-pre-wrap">{reply.message}</p>
+                          {reply.files && reply.files.length > 0 && (
+                            <div className="mt-2 flex flex-wrap gap-1">
+                              {reply.files.map((file) => (
+                                <a
+                                  key={file.id}
+                                  href={file.fileUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs ${
+                                    reply.isAdminReply
+                                      ? 'bg-primary-foreground/20 hover:bg-primary-foreground/30'
+                                      : 'bg-muted hover:bg-accent'
+                                  }`}
+                                >
+                                  <Paperclip className="w-3 h-3" />
+                                  {file.fileName}
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                          <div className={`text-xs mt-1 ${reply.isAdminReply ? 'opacity-70' : 'text-muted-foreground'}`}>
+                            {new Date(reply.createdAt).toLocaleString()}
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm" asChild>
-                          <a href={file.fileUrl} target="_blank" rel="noopener noreferrer">
-                            <Download className="w-4 h-4" />
-                          </a>
-                        </Button>
+                      </div>
+                    ))}
+                    <div ref={messagesEndRef} />
+                  </div>
+                )}
+              </div>
+
+              {/* Reply Input */}
+              <div className="mt-4 space-y-3">
+                {/* Status Update Option */}
+                <div className="flex items-center gap-4 p-3 bg-muted rounded-lg">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={updateStatus}
+                      onChange={(e) => setUpdateStatus(e.target.checked)}
+                      className="rounded"
+                    />
+                    <span className="text-sm font-medium">Update Status</span>
+                  </label>
+                  {updateStatus && (
+                    <>
+                      <Select value={newStatus} onValueChange={setNewStatus}>
+                        <SelectTrigger className="w-40">
+                          <SelectValue placeholder="Status" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
+                          <SelectItem value="APPROVED">Approved</SelectItem>
+                          <SelectItem value="NEEDS_REVISION">Needs Revision</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        placeholder="Score (0-100)"
+                        value={newScore}
+                        onChange={(e) => setNewScore(e.target.value)}
+                        className="w-32"
+                      />
+                    </>
+                  )}
+                </div>
+
+                {/* Selected Files */}
+                {selectedFiles.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {selectedFiles.map((file, index) => (
+                      <div key={index} className="flex items-center gap-1 bg-muted px-2 py-1 rounded text-sm">
+                        <Paperclip className="w-3 h-3" />
+                        {file.name}
+                        <button onClick={() => removeFile(index)} className="ml-1 hover:text-destructive">
+                          <X className="w-3 h-3" />
+                        </button>
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Review Form */}
-              <div className="border-t pt-6 space-y-4">
-                <h4 className="font-semibold text-lg">Your Review</h4>
-                
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="review-status">Status *</Label>
-                    <Select 
-                      value={reviewData.status} 
-                      onValueChange={(value) => setReviewData({ ...reviewData, status: value })}
-                    >
-                      <SelectTrigger id="review-status">
-                        <SelectValue placeholder="Select status" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
-                        <SelectItem value="APPROVED">Approved</SelectItem>
-                        <SelectItem value="NEEDS_REVISION">Needs Revision</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="score">Score (0-100)</Label>
-                    <Input
-                      id="score"
-                      type="number"
-                      min="0"
-                      max="100"
-                      value={reviewData.score}
-                      onChange={(e) => setReviewData({ ...reviewData, score: e.target.value })}
-                      placeholder="85"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="feedback">Feedback</Label>
-                  <Textarea
-                    id="feedback"
-                    value={reviewData.feedback}
-                    onChange={(e) => setReviewData({ ...reviewData, feedback: e.target.value })}
-                    placeholder="Provide constructive feedback for the student..."
-                    rows={6}
+                {/* Message Input */}
+                <div className="flex gap-2">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileSelect}
+                    multiple
+                    className="hidden"
+                    accept=".pdf,.doc,.docx,.xlsx,.xls,.jpg,.jpeg,.png"
                   />
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => fileInputRef.current?.click()}
+                    title="Attach files"
+                  >
+                    <Paperclip className="w-4 h-4" />
+                  </Button>
+                  <Textarea
+                    value={replyMessage}
+                    onChange={(e) => setReplyMessage(e.target.value)}
+                    placeholder="Write your feedback or analysis report..."
+                    rows={2}
+                    className="flex-1 resize-none"
+                  />
+                  <Button
+                    onClick={handleSendReply}
+                    disabled={sendingReply || (!replyMessage.trim() && selectedFiles.length === 0)}
+                  >
+                    {sendingReply ? (
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                  </Button>
                 </div>
               </div>
             </div>
-
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setReviewSubmission(null)}>
-                Cancel
-              </Button>
-              <Button onClick={handleSubmitReview} disabled={saving || !reviewData.status}>
-                {saving ? 'Saving...' : 'Submit Review'}
-              </Button>
-            </DialogFooter>
           </DialogContent>
         </Dialog>
       )}

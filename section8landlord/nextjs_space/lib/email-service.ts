@@ -194,3 +194,22 @@ export async function sendPasswordChangeReminder(email: string, name: string): P
   // Implement similar to above
   return { success: true }
 }
+
+interface GenericEmailData {
+  to: string
+  subject: string
+  html: string
+  text?: string
+}
+
+/**
+ * Generic email sending function
+ */
+export async function sendEmail(data: GenericEmailData): Promise<EmailResult> {
+  console.log('📧 Sending email to:', data.to, 'Subject:', data.subject)
+  
+  // In production, integrate with your email provider (SendGrid, AWS SES, Resend, etc.)
+  // For now, log and return success for development
+  
+  return { success: true, messageId: `dev-${Date.now()}` }
+}

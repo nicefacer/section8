@@ -37,10 +37,14 @@ import {
   Check,
   X,
   LifeBuoy,
-  Gift
+  Gift,
+  UserPlus,
+  Shield,
+  Briefcase
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
+import Link from 'next/link'
 
 type Props = {
   userRole: string
@@ -777,6 +781,10 @@ export function AdminClient({ userRole }: Props) {
                   <Gift className="h-4 w-4 mr-2" />
                   Referrals
                 </TabsTrigger>
+                <TabsTrigger value="portfolios">
+                  <Briefcase className="h-4 w-4 mr-2" />
+                  Portfolios
+                </TabsTrigger>
               </>
             )}
             <TabsTrigger value="support">
@@ -854,6 +862,31 @@ export function AdminClient({ userRole }: Props) {
 
           {isFullAdmin && (
             <TabsContent value="users" className="space-y-6">
+              {/* Staff Management Card */}
+              <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-950/20">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-blue-600 rounded-full">
+                        <Shield className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-lg">Staff Management</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Create and manage accounts for instructors, teaching assistants, and admins
+                        </p>
+                      </div>
+                    </div>
+                    <Link href="/admin/staff">
+                      <Button>
+                        <UserPlus className="h-4 w-4 mr-2" />
+                        Manage Staff
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+
               <Card>
                 <CardHeader>
                   <CardTitle>All Users</CardTitle>
@@ -1235,6 +1268,60 @@ export function AdminClient({ userRole }: Props) {
                         <div>
                           <div className="text-2xl font-bold text-purple-600">5%</div>
                           <div className="text-xs text-muted-foreground">Level 3</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="portfolios" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Portfolio Review System</CardTitle>
+                  <CardDescription>Review student deal analysis portfolios and provide feedback</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground">
+                      Students submit their real estate deal analysis for review. Provide detailed feedback through conversations, 
+                      approve submissions, or request revisions.
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Button 
+                        onClick={() => window.location.href = '/admin/portfolios'}
+                        className="w-full"
+                      >
+                        <Briefcase className="h-4 w-4 mr-2" />
+                        Review Portfolios
+                      </Button>
+                      <Button 
+                        onClick={() => window.location.href = '/admin/portfolios'}
+                        variant="outline"
+                        className="w-full"
+                      >
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Pending Reviews
+                      </Button>
+                    </div>
+                    <div className="mt-4 p-4 bg-muted rounded-lg">
+                      <div className="grid grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-lg font-bold text-yellow-600">Submitted</div>
+                          <div className="text-xs text-muted-foreground">Awaiting Review</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-600">Under Review</div>
+                          <div className="text-xs text-muted-foreground">In Progress</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-green-600">Approved</div>
+                          <div className="text-xs text-muted-foreground">Completed</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-orange-600">Revision</div>
+                          <div className="text-xs text-muted-foreground">Needs Changes</div>
                         </div>
                       </div>
                     </div>
