@@ -6,16 +6,15 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 // Delete user
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { userId: string } }
+  { params }: { params: Promise<{ userId: string }> }
 ) {
   try {
+    const { userId } = await params
     const session = await getServerSession(authOptions)
     
     if (!session?.user || (session.user as any).role !== 'INSTRUCTOR') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    const userId = params.userId
 
     // Delete user and all related data in order
     await supabaseAdmin.from('Comment').delete().eq('userId', userId)

@@ -6,15 +6,14 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 // GET - Get a specific lesson
 export async function GET(
   request: NextRequest,
-  { params }: { params: { lessonId: string } }
+  { params }: { params: Promise<{ lessonId: string }> }
 ) {
   try {
+    const { lessonId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    const { lessonId } = params
 
     const { data: lesson, error } = await supabaseAdmin
       .from('Lesson')
@@ -42,9 +41,10 @@ export async function GET(
 // PATCH - Update a lesson
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { lessonId: string } }
+  { params }: { params: Promise<{ lessonId: string }> }
 ) {
   try {
+    const { lessonId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -54,8 +54,6 @@ export async function PATCH(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { lessonId } = params
     const body = await request.json()
     const { title, description, videoUrl, cloudStoragePath, duration, moduleId } = body
 
@@ -92,9 +90,10 @@ export async function PATCH(
 // DELETE - Delete a lesson
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { lessonId: string } }
+  { params }: { params: Promise<{ lessonId: string }> }
 ) {
   try {
+    const { lessonId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -104,8 +103,6 @@ export async function DELETE(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { lessonId } = params
 
     const { error } = await supabaseAdmin
       .from('Lesson')

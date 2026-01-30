@@ -6,9 +6,10 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 // PATCH - Update a question
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { quizId: string; questionId: string } }
+  { params }: { params: Promise<{ quizId: string; questionId: string }> }
 ) {
   try {
+    const { questionId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -18,8 +19,6 @@ export async function PATCH(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { questionId } = params
     const body = await request.json()
     const { question, type, options, correctAnswer, explanation, orderIndex } = body
 
@@ -53,9 +52,10 @@ export async function PATCH(
 // DELETE - Delete a question
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { quizId: string; questionId: string } }
+  { params }: { params: Promise<{ quizId: string; questionId: string }> }
 ) {
   try {
+    const { questionId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -65,8 +65,6 @@ export async function DELETE(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { questionId } = params
 
     const { error } = await (supabaseAdmin
       .from('Question') as any)

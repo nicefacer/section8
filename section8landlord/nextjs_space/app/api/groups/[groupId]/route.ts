@@ -5,9 +5,10 @@ import { supabaseAdmin } from '@/lib/supabase-db';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { groupId: string } }
+  { params }: { params: Promise<{ groupId: string }> }
 ) {
   try {
+    const { groupId } = await params
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -26,7 +27,7 @@ export async function GET(
           user:User(name, email)
         )
       `)
-      .eq('id', params.groupId)
+      .eq('id', groupId)
       .single();
 
     if (error || !group) {

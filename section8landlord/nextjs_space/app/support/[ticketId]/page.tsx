@@ -4,7 +4,8 @@ import { authOptions } from '@/lib/auth-options'
 import { redirect } from 'next/navigation'
 import TicketDetailClient from './ticket-detail-client'
 
-export default async function TicketDetailPage({ params }: { params: { ticketId: string } }) {
+export default async function TicketDetailPage({ params }: { params: Promise<{ ticketId: string }> }) {
+  const { ticketId } = await params
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -13,7 +14,7 @@ export default async function TicketDetailPage({ params }: { params: { ticketId:
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <TicketDetailClient ticketId={params.ticketId} />
+      <TicketDetailClient ticketId={ticketId} />
     </Suspense>
   )
 }

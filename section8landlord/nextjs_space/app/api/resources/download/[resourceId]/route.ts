@@ -18,16 +18,16 @@ const resourceFiles: Record<string, { name: string; type: string }> = {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { resourceId: string } }
+  { params }: { params: Promise<{ resourceId: string }> }
 ) {
   try {
+    const { resourceId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { resourceId } = params
     const resource = resourceFiles[resourceId]
 
     if (!resource) {

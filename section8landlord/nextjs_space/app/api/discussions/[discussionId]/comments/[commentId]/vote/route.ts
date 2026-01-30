@@ -6,9 +6,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // Vote on a comment
 export async function POST(
   request: NextRequest,
-  { params }: { params: { discussionId: string; commentId: string } }
+  { params }: { params: Promise<{ discussionId: string; commentId: string }> }
 ) {
   try {
+    const { commentId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
@@ -26,7 +27,7 @@ export async function POST(
     // Check if user already voted
     const { data: existingVote } = await (supabaseAdmin.from('Vote') as any)
       .select('*')
-      .eq('commentId', params.commentId)
+      .eq('commentId', commentId)
       .eq('userId', userId)
       .single()
 
@@ -47,7 +48,7 @@ export async function POST(
       await (supabaseAdmin.from('Vote') as any)
         .insert({
           id: generateId(),
-          commentId: params.commentId,
+          commentId,
           userId,
           value,
         })

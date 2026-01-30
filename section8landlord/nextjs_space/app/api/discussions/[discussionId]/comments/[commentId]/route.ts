@@ -6,9 +6,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // Delete a comment
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { discussionId: string; commentId: string } }
+  { params }: { params: Promise<{ discussionId: string; commentId: string }> }
 ) {
   try {
+    const { commentId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
@@ -22,7 +23,7 @@ export async function DELETE(
 
     const { data: comment, error: fetchError } = await (supabaseAdmin.from('Comment') as any)
       .select('*')
-      .eq('id', params.commentId)
+      .eq('id', commentId)
       .single()
 
     if (fetchError || !comment) {
@@ -37,7 +38,7 @@ export async function DELETE(
     // Delete votes on replies first
     const { data: replies } = await (supabaseAdmin.from('Comment') as any)
       .select('id')
-      .eq('parentId', params.commentId)
+      .eq('parentId', commentId)
 
     if (replies && replies.length > 0) {
       const replyIds = replies.map((r: any) => r.id)
@@ -45,9 +46,9 @@ export async function DELETE(
     }
 
     // Delete votes, replies, then the comment
-    await (supabaseAdmin.from('Vote') as any).delete().eq('commentId', params.commentId)
-    await (supabaseAdmin.from('Comment') as any).delete().eq('parentId', params.commentId)
-    await (supabaseAdmin.from('Comment') as any).delete().eq('id', params.commentId)
+    await (supabaseAdmin.from('Vote') as any).delete().eq('commentId', commentId)
+    await (supabaseAdmin.from('Comment') as any).delete().eq('parentId', commentId)
+    await (supabaseAdmin.from('Comment') as any).delete().eq('id', commentId)
 
     return NextResponse.json({ success: true })
   } catch (error) {

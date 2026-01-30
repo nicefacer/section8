@@ -5,10 +5,10 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
-    const { quizId } = params
+    const { quizId } = await params
 
     // Fetch quiz
     const { data: quiz, error } = await (supabaseAdmin.from('Quiz') as any)

@@ -7,8 +7,9 @@ import { CourseClient } from './course-client'
 export default async function CoursePage({
   searchParams,
 }: {
-  searchParams: { module?: string; lesson?: string }
+  searchParams: Promise<{ module?: string; lesson?: string }>
 }) {
+  const { module: moduleParam, lesson: lessonParam } = await searchParams
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -38,17 +39,17 @@ export default async function CoursePage({
   let currentModule = sortedModules[0]
   let currentLesson = currentModule?.lessons?.[0]
 
-  if (searchParams.module) {
-    const foundModule = sortedModules.find((m: any) => m.id === searchParams.module)
+  if (moduleParam) {
+    const foundModule = sortedModules.find((m: any) => m.id === moduleParam)
     if (foundModule) {
       currentModule = foundModule
       currentLesson = foundModule.lessons[0]
     }
   }
 
-  if (searchParams.lesson) {
+  if (lessonParam) {
     const foundLesson = currentModule?.lessons.find(
-      (l: any) => l.id === searchParams.lesson
+      (l: any) => l.id === lessonParam
     )
     if (foundLesson) {
       currentLesson = foundLesson

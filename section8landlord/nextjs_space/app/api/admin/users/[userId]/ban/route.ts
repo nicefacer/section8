@@ -6,16 +6,15 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 // Ban user - sets role to 'BANNED' or you could add a banned field
 export async function POST(
   request: NextRequest,
-  { params }: { params: { userId: string } }
+  { params }: { params: Promise<{ userId: string }> }
 ) {
   try {
+    const { userId } = await params
     const session = await getServerSession(authOptions)
     
     if (!session?.user || (session.user as any).role !== 'INSTRUCTOR') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    const userId = params.userId
 
     // Update user role to indicate banned status
     // Note: You might want to add a 'banned' boolean field to your schema instead

@@ -5,9 +5,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { discussionId: string } }
+  { params }: { params: Promise<{ discussionId: string }> }
 ) {
   try {
+    const { discussionId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
@@ -15,7 +16,6 @@ export async function POST(
     }
 
     const userId = (session.user as any).id
-    const { discussionId } = params
     const body = await request.json()
     const { content, parentId } = body
 

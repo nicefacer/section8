@@ -6,9 +6,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // POST - Duplicate/clone a quiz
 export async function POST(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -18,8 +19,6 @@ export async function POST(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
     const body = await request.json()
     const { targetModuleId, newTitle } = body
 

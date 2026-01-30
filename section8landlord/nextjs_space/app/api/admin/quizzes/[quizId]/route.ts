@@ -6,9 +6,10 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 // GET - Get a specific quiz
 export async function GET(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -18,8 +19,6 @@ export async function GET(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
 
     const { data: quiz, error } = await supabaseAdmin
       .from('Quiz')
@@ -60,9 +59,10 @@ export async function GET(
 // PATCH - Update a quiz
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -72,8 +72,6 @@ export async function PATCH(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
     const body = await request.json()
     const { title, description, moduleId, passingScore } = body
 
@@ -115,9 +113,10 @@ export async function PATCH(
 // DELETE - Delete a quiz
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -127,8 +126,6 @@ export async function DELETE(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
 
     const { error } = await supabaseAdmin
       .from('Quiz')

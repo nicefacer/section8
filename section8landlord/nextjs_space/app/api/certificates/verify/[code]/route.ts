@@ -3,10 +3,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function GET(
   req: Request,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const { code } = params
+    const { code } = await params
 
     // Fetch certificate with user data
     const { data: certificate, error } = await supabaseAdmin

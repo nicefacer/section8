@@ -5,9 +5,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { groupId: string } }
+  { params }: { params: Promise<{ groupId: string }> }
 ) {
   try {
+    const { groupId } = await params
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -25,7 +26,7 @@ export async function POST(
     // Get group with member count
     const { data: group, error: groupError } = await (supabaseAdmin.from('StudyGroup') as any)
       .select('*, members:StudyGroupMembership(id)')
-      .eq('id', params.groupId)
+      .eq('id', groupId)
       .single();
 
     if (groupError || !group) {
@@ -40,7 +41,7 @@ export async function POST(
     // Check if already a member
     const { data: existingMembership } = await (supabaseAdmin.from('StudyGroupMembership') as any)
       .select('id')
-      .eq('groupId', params.groupId)
+      .eq('groupId', groupId)
       .eq('userId', user.id)
       .single();
 
@@ -51,7 +52,7 @@ export async function POST(
     const { data: membership, error: createError } = await (supabaseAdmin.from('StudyGroupMembership') as any)
       .insert({
         id: generateId(),
-        groupId: params.groupId,
+        groupId,
         userId: user.id,
         role: 'MEMBER',
         joinedAt: new Date().toISOString(),

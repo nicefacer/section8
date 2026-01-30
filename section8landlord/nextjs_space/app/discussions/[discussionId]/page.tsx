@@ -8,8 +8,9 @@ import { DiscussionDetailClient } from './discussion-detail-client'
 export default async function DiscussionDetailPage({
   params,
 }: {
-  params: { discussionId: string }
+  params: Promise<{ discussionId: string }>
 }) {
+  const { discussionId } = await params
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -27,7 +28,7 @@ export default async function DiscussionDetailPage({
       user:User!Discussion_userId_fkey(id, name, email, role),
       lesson:Lesson(id, title)
     `)
-    .eq('id', params.discussionId)
+    .eq('id', discussionId)
     .single()
 
   if (!discussion) {
@@ -46,7 +47,7 @@ export default async function DiscussionDetailPage({
       user:User!Comment_userId_fkey(id, name, role),
       votes:CommentVote(*)
     `)
-    .eq('discussionId', params.discussionId)
+    .eq('discussionId', discussionId)
     .is('parentId', null)
     .order('createdAt', { ascending: true })
 

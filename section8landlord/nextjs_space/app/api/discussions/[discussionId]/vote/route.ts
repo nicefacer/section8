@@ -8,15 +8,15 @@ export const dynamic = 'force-dynamic'
 // POST - Vote on a discussion (upvote or downvote)
 export async function POST(
   request: NextRequest,
-  { params }: { params: { discussionId: string } }
+  { params }: { params: Promise<{ discussionId: string }> }
 ) {
   try {
+    const { discussionId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { discussionId } = params
     const { value } = await request.json() // 1 for upvote, -1 for downvote, 0 to remove vote
 
     const userId = (session.user as any).id

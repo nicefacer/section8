@@ -7,15 +7,16 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 export default async function DiscussionsPage({
   searchParams,
 }: {
-  searchParams: { lesson?: string }
+  searchParams: Promise<{ lesson?: string }>
 }) {
+  const { lesson: lessonParam } = await searchParams
   const session = await getServerSession(authOptions)
 
   if (!session) {
     redirect('/auth/login')
   }
 
-  const lessonId = searchParams.lesson
+  const lessonId = lessonParam
   const userId = (session.user as any).id
   const userRole = (session.user as any).role
   const isAdmin =

@@ -5,16 +5,15 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const session = await getServerSession(authOptions)
 
     if (!session || (session.user as any).role !== 'ADMIN') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    const { id } = params
     const { isActive } = await req.json()
 
     const { data: certificate, error } = await (supabaseAdmin

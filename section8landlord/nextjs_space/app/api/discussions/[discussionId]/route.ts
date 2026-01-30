@@ -6,9 +6,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // Delete a discussion (admin only)
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { discussionId: string } }
+  { params }: { params: Promise<{ discussionId: string }> }
 ) {
   try {
+    const { discussionId } = await params
     const session = await getServerSession(authOptions)
     
     if (!session?.user) {
@@ -17,7 +18,6 @@ export async function DELETE(
 
     const userRole = (session.user as any).role
     const userId = (session.user as any).id
-    const discussionId = params.discussionId
 
     const isAdmin =
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
@@ -64,16 +64,15 @@ export async function DELETE(
 // Get a specific discussion
 export async function GET(
   request: NextRequest,
-  { params }: { params: { discussionId: string } }
+  { params }: { params: Promise<{ discussionId: string }> }
 ) {
   try {
+    const { discussionId } = await params
     const session = await getServerSession(authOptions)
     const userId = (session?.user as any)?.id
     const userRole = (session?.user as any)?.role
     const isAdmin =
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
-
-    const discussionId = params.discussionId
 
     // Increment view count
     const { data: currentDiscussion } = await (supabaseAdmin.from('Discussion') as any)
@@ -156,9 +155,10 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { discussionId: string } }
+  { params }: { params: Promise<{ discussionId: string }> }
 ) {
   try {
+    const { discussionId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
@@ -182,7 +182,7 @@ export async function PATCH(
 
     const { data: updated, error } = await (supabaseAdmin.from('Discussion') as any)
       .update(updateData)
-      .eq('id', params.discussionId)
+      .eq('id', discussionId)
       .select()
       .single()
 

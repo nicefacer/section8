@@ -5,9 +5,10 @@ import { supabaseAdmin } from '@/lib/supabase-db';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { ticketId: string } }
+  { params }: { params: Promise<{ ticketId: string }> }
 ) {
   try {
+    const { ticketId } = await params
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -31,7 +32,7 @@ export async function GET(
           user:User!userId(name, role)
         )
       `)
-      .eq('id', params.ticketId)
+      .eq('id', ticketId)
       .single();
 
     if (ticketError || !ticket) {
@@ -57,9 +58,10 @@ export async function GET(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { ticketId: string } }
+  { params }: { params: Promise<{ ticketId: string }> }
 ) {
   try {
+    const { ticketId } = await params
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -84,7 +86,7 @@ export async function PATCH(
         status,
         updatedAt: new Date().toISOString(),
       })
-      .eq('id', params.ticketId)
+      .eq('id', ticketId)
       .select()
       .single();
 

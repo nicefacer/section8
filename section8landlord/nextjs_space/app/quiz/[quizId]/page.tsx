@@ -7,8 +7,9 @@ import { QuizClient } from './quiz-client'
 export default async function QuizPage({
   params,
 }: {
-  params: { quizId: string }
+  params: Promise<{ quizId: string }>
 }) {
+  const { quizId } = await params
   const session = await getServerSession(authOptions)
 
   if (!session) {
@@ -16,7 +17,6 @@ export default async function QuizPage({
   }
 
   const userId = (session.user as any).id
-  const { quizId } = params
 
   const { data: quiz } = await (supabaseAdmin.from('Quiz') as any)
     .select('*, questions:QuizQuestion(*), module:Module(*, lessons:Lesson(id))')

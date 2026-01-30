@@ -5,9 +5,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { ticketId: string } }
+  { params }: { params: Promise<{ ticketId: string }> }
 ) {
   try {
+    const { ticketId } = await params
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -34,7 +35,7 @@ export async function POST(
     const { data: reply, error: createError } = await (supabaseAdmin.from('SupportTicketReply') as any)
       .insert({
         id: generateId(),
-        ticketId: params.ticketId,
+        ticketId,
         userId: user.id,
         message,
         isStaffReply,
@@ -53,7 +54,7 @@ export async function POST(
         status: 'IN_PROGRESS',
         updatedAt: new Date().toISOString(),
       })
-      .eq('id', params.ticketId)
+      .eq('id', ticketId)
       .eq('status', 'OPEN');
 
     return NextResponse.json({ reply }, { status: 201 });

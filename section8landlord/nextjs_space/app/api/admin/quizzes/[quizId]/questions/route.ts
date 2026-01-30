@@ -6,9 +6,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // GET - Get all questions for a quiz
 export async function GET(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -18,8 +19,6 @@ export async function GET(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
 
     const { data: questions, error } = await supabaseAdmin
       .from('Question')
@@ -42,9 +41,10 @@ export async function GET(
 // POST - Create a new question
 export async function POST(
   request: NextRequest,
-  { params }: { params: { quizId: string } }
+  { params }: { params: Promise<{ quizId: string }> }
 ) {
   try {
+    const { quizId } = await params
     const session = await getServerSession(authOptions)
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -54,8 +54,6 @@ export async function POST(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { quizId } = params
     const body = await request.json()
     const { question, type, options, correctAnswer, explanation } = body
 

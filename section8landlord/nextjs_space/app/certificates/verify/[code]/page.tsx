@@ -1,5 +1,6 @@
 import { CertificateVerificationClient } from './verification-client'
 
-export default function CertificateVerificationPage({ params }: { params: { code: string } }) {
-  return <CertificateVerificationClient code={params.code} />
+export default async function CertificateVerificationPage({ params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params
+  return <CertificateVerificationClient code={code} />
 }

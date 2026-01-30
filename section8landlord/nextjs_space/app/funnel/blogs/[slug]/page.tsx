@@ -652,9 +652,10 @@ You have the absolute right to deny any applicant who doesn't meet your written 
 export async function generateMetadata({ 
   params 
 }: { 
-  params: { slug: string } 
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const article = blogArticles[params.slug]
+  const { slug } = await params
+  const article = blogArticles[slug]
   
   if (!article) {
     return {
@@ -669,8 +670,9 @@ export async function generateMetadata({
   }
 }
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
-  const article = blogArticles[params.slug]
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const article = blogArticles[slug]
 
   if (!article) {
     notFound()

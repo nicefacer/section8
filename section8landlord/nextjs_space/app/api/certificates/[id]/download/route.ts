@@ -5,9 +5,10 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const session = await getServerSession(authOptions)
 
     if (!session) {
@@ -15,7 +16,6 @@ export async function POST(
     }
 
     const userId = (session.user as any).id
-    const { id } = params
 
     // Verify the certificate belongs to the user
     const { data: certificate, error: fetchError } = await supabaseAdmin

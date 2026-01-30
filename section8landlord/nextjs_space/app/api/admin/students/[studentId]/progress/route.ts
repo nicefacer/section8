@@ -7,9 +7,10 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { studentId: string } }
+  { params }: { params: Promise<{ studentId: string }> }
 ) {
   try {
+    const { studentId } = await params
     const session = await getServerSession(authOptions)
 
     if (!session?.user) {
@@ -20,8 +21,6 @@ export async function GET(
     if (userRole !== 'INSTRUCTOR' && userRole !== 'TEACHING_ASSISTANT') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
-
-    const { studentId } = params
 
     // Get student info
     const { data: student, error: studentError } = await supabaseAdmin
