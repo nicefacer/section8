@@ -5,10 +5,11 @@ import { useSession } from 'next-auth/react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
-import { Trophy, Medal, Award, TrendingUp, ArrowLeft } from 'lucide-react'
+import { Trophy, Medal, Award, TrendingUp, ArrowLeft, Users, Flame, Activity, Circle } from 'lucide-react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import { NavHeader } from '@/components/nav-header'
+import { activityFeed, getOnlineCount } from '@/lib/seed-data'
 
 interface LeaderboardEntry {
   id: string
@@ -17,6 +18,9 @@ interface LeaderboardEntry {
   score: number
   metric: string
   rank: number
+  city?: string
+  avatar?: string
+  isMock?: boolean
 }
 
 export default function LeaderboardClient() {
@@ -24,12 +28,33 @@ export default function LeaderboardClient() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [category, setCategory] = useState('progress')
+  const [onlineUsers, setOnlineUsers] = useState(getOnlineCount())
+  const [activityIndex, setActivityIndex] = useState(0)
 
   const currentUserEmail = session?.user?.email
 
   useEffect(() => {
     fetchLeaderboard()
   }, [category])
+
+  // Simulate live online count
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setOnlineUsers(prev => {
+        const change = Math.floor(Math.random() * 3) - 1
+        return Math.max(8, Math.min(35, prev + change))
+      })
+    }, 15000)
+    return () => clearInterval(interval)
+  }, [])
+
+  // Rotate activity feed
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActivityIndex(prev => (prev + 1) % activityFeed.length)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [])
 
   const fetchLeaderboard = async () => {
     setLoading(true)
@@ -78,6 +103,45 @@ export default function LeaderboardClient() {
           </p>
         </div>
 
+        {/* Live Activity Bar */}
+        <div className="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="relative">
+                <Users className="h-8 w-8 text-green-500" />
+                <Circle className="absolute -top-1 -right-1 h-3 w-3 text-green-500 fill-green-500 animate-pulse" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400">{onlineUsers}</p>
+                <p className="text-sm text-muted-foreground">Students Online Now</p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="bg-gradient-to-r from-orange-500/10 to-amber-500/10 border-orange-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <Flame className="h-8 w-8 text-orange-500" />
+              <div>
+                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{leaderboard.length}</p>
+                <p className="text-sm text-muted-foreground">Active Members</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border-blue-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <Activity className="h-8 w-8 text-blue-500" />
+              <div className="flex-1 overflow-hidden">
+                <p className="text-sm font-medium truncate">
+                  <span className="text-blue-600 dark:text-blue-400">{activityFeed[activityIndex].user}</span>
+                  {' '}{activityFeed[activityIndex].text}
+                </p>
+                <p className="text-xs text-muted-foreground">{activityFeed[activityIndex].time}</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         <Tabs value={category} onValueChange={setCategory} className="space-y-4">
           <TabsList className="grid w-full md:w-auto md:inline-grid grid-cols-3 gap-2">
             <TabsTrigger value="progress">Course Progress</TabsTrigger>
@@ -118,26 +182,48 @@ export default function LeaderboardClient() {
                       return (
                         <div
                           key={entry.id}
-                          className={`flex items-center gap-4 p-4 rounded-lg border ${
-                            isCurrentUser ? 'bg-blue-50 dark:bg-blue-950 border-blue-300' : 'bg-card'
+                          className={`flex items-center gap-4 p-4 rounded-lg border transition-all hover:shadow-md ${
+                            isCurrentUser ? 'bg-blue-50 dark:bg-blue-950 border-blue-300 ring-2 ring-blue-500/20' : 'bg-card hover:bg-accent/50'
                           }`}
                         >
                           <div className="flex-shrink-0 w-12 flex justify-center">
                             {getRankIcon(entry.rank)}
                           </div>
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2">
-                              <h3 className="font-semibold">
+                          <div className="flex-shrink-0">
+                            {entry.avatar ? (
+                              <span className="text-3xl">{entry.avatar}</span>
+                            ) : (
+                              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                                {entry.name?.charAt(0) || '?'}
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="font-semibold truncate">
                                 {entry.name}
                                 {isCurrentUser && (
                                   <span className="ml-2 text-sm text-blue-600 font-normal">(You)</span>
                                 )}
                               </h3>
-                              {entry.rank <= 10 && (
-                                <Badge variant={getRankBadge(entry.rank)}>Top {entry.rank}</Badge>
+                              {entry.rank <= 3 && (
+                                <Badge variant={getRankBadge(entry.rank)} className="flex-shrink-0">
+                                  {entry.rank === 1 ? '🥇 Champion' : entry.rank === 2 ? '🥈 Runner-up' : '🥉 Top 3'}
+                                </Badge>
+                              )}
+                              {entry.rank > 3 && entry.rank <= 10 && (
+                                <Badge variant="secondary" className="flex-shrink-0">Top 10</Badge>
                               )}
                             </div>
-                            <p className="text-sm text-muted-foreground">{entry.metric}</p>
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                              <span>{entry.metric}</span>
+                              {entry.city && (
+                                <>
+                                  <span>•</span>
+                                  <span className="truncate">{entry.city}</span>
+                                </>
+                              )}
+                            </div>
                           </div>
                           <div className="text-2xl font-bold text-muted-foreground">
                             #{entry.rank}

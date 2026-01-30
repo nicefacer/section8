@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
+import { mockDiscussions, mockComments } from '@/lib/seed-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -94,7 +95,66 @@ export async function GET(request: NextRequest) {
       })
     )
 
-    return NextResponse.json({ discussions: discussionsWithCounts })
+    // Add mock discussions to make the community feel active
+    const mockDiscussionsFormatted = mockDiscussions
+      .filter(() => !lessonId) // Only show mock discussions on main discussions page
+      .map((mock) => ({
+        id: mock.id,
+        title: mock.title,
+        content: mock.content,
+        isPinned: mock.isPinned,
+        isHidden: false,
+        viewCount: mock.viewCount,
+        upvotes: mock.upvotes,
+        downvotes: mock.downvotes,
+        createdAt: mock.createdAt.toISOString(),
+        user: {
+          id: mock.user.id,
+          name: mock.user.name,
+          email: `${mock.user.id}@student.section8mastery.com`,
+          role: 'STUDENT',
+        },
+        lesson: null,
+        comments: [],
+        _count: {
+          comments: mock.commentsCount,
+          likes: Math.floor(mock.upvotes * 0.7),
+          votes: mock.upvotes + mock.downvotes,
+        },
+        votes: [],
+        likes: [],
+        isMock: true,
+        isTrending: mock.isTrending,
+      }))
+
+    // Combine real and mock discussions
+    const combinedDiscussions = [...discussionsWithCounts, ...mockDiscussionsFormatted]
+
+    // Sort combined discussions
+    if (sort === 'trending') {
+      combinedDiscussions.sort((a, b) => {
+        if (a.isPinned && !b.isPinned) return -1
+        if (!a.isPinned && b.isPinned) return 1
+        // Trending score: upvotes + recent activity bonus
+        const aScore = a.upvotes + (a.isTrending ? 50 : 0)
+        const bScore = b.upvotes + (b.isTrending ? 50 : 0)
+        return bScore - aScore
+      })
+    } else if (sort === 'popular') {
+      combinedDiscussions.sort((a, b) => {
+        if (a.isPinned && !b.isPinned) return -1
+        if (!a.isPinned && b.isPinned) return 1
+        return b.upvotes - a.upvotes || b.viewCount - a.viewCount
+      })
+    } else {
+      combinedDiscussions.sort((a, b) => {
+        if (a.isPinned && !b.isPinned) return -1
+        if (!a.isPinned && b.isPinned) return 1
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      })
+    }
+
+    return NextResponse.json({ discussions: combinedDiscussions })
   } catch (error) {
     console.error('Error fetching discussions:', error)
     return NextResponse.json(
@@ -116,6 +176,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { title, content, lessonId } = body
 
+    const now = new Date().toISOString()
     const { data: discussion, error } = await (supabaseAdmin.from('Discussion') as any)
       .insert({
         id: generateId(),
@@ -123,6 +184,13 @@ export async function POST(request: NextRequest) {
         content,
         lessonId: lessonId || null,
         userId,
+        isPinned: false,
+        isHidden: false,
+        upvotes: 0,
+        downvotes: 0,
+        viewCount: 0,
+        createdAt: now,
+        updatedAt: now,
       })
       .select(`
         *,

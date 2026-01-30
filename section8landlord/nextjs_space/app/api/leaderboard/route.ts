@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
 import { supabaseAdmin } from '@/lib/supabase-db';
+import { mockStudents } from '@/lib/seed-data';
 
 export async function GET(req: NextRequest) {
   try {
@@ -104,8 +105,49 @@ export async function GET(req: NextRequest) {
     // Sort by score descending
     leaderboard.sort((a: any, b: any) => b.score - a.score);
 
+    // Add mock students to make the community feel active
+    const mockLeaderboardEntries = mockStudents.map((student) => {
+      let score = 0;
+      let metric = '';
+
+      switch (category) {
+        case 'progress':
+          score = student.lessonsCompleted;
+          metric = `${score} lessons completed`;
+          break;
+        case 'quizzes':
+          score = student.quizAvg;
+          metric = `${score}% avg score`;
+          break;
+        case 'engagement':
+          score = student.discussions;
+          metric = `${score} discussions`;
+          break;
+        default:
+          score = student.lessonsCompleted;
+          metric = `${score} lessons`;
+      }
+
+      return {
+        id: student.id,
+        name: student.name,
+        email: `${student.id}@student.section8mastery.com`,
+        score,
+        metric,
+        city: student.city,
+        avatar: student.avatar,
+        isMock: true,
+      };
+    });
+
+    // Combine real and mock students
+    const combinedLeaderboard = [...leaderboard, ...mockLeaderboardEntries];
+    
+    // Sort combined leaderboard
+    combinedLeaderboard.sort((a: any, b: any) => b.score - a.score);
+
     // Add ranks
-    const rankedLeaderboard = leaderboard.map((entry: any, index: number) => ({
+    const rankedLeaderboard = combinedLeaderboard.map((entry: any, index: number) => ({
       ...entry,
       rank: index + 1,
     }));

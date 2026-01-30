@@ -133,7 +133,7 @@ export default function AdminSupportPage() {
     
     setSending(true)
     try {
-      const res = await fetch(`/api/support/tickets/${selectedTicket.id}/reply`, {
+      const res = await fetch(`/api/support/tickets/${selectedTicket.id}/replies`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: replyContent }),

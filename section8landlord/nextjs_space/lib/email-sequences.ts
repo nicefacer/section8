@@ -57,6 +57,7 @@ async function sendEmailViaSES(
       },
       Source: `${FROM_NAME} <${FROM_EMAIL}>`,
       ReplyToAddresses: [process.env.REPLY_TO_EMAIL || FROM_EMAIL],
+      ConfigurationSetName: process.env.SES_CONFIGURATION_SET || 'section8-tracking',
     })
 
     const response = await sesClient.send(command)

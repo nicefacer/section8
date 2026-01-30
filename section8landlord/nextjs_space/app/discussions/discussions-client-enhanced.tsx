@@ -31,6 +31,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { toast } from 'sonner'
 
+import { getOnlineCount, activityFeed, getTrendingDiscussions } from '@/lib/seed-data'
+
 type Discussion = {
   id: string
   title: string
@@ -56,6 +58,8 @@ type Discussion = {
   }
   votes?: { value: number }[]
   likes?: { id: string }[]
+  isMock?: boolean
+  isTrending?: boolean
 }
 
 type Props = {
@@ -72,21 +76,44 @@ export function DiscussionsClientEnhanced({ discussions: initialDiscussions, les
   const [submitting, setSubmitting] = useState(false)
   const [discussions, setDiscussions] = useState(initialDiscussions)
   const [sortBy, setSortBy] = useState<'new' | 'trending' | 'popular'>('new')
-  const [onlineUsers, setOnlineUsers] = useState(0)
+  const [onlineUsers, setOnlineUsers] = useState(getOnlineCount())
+  const [activityIndex, setActivityIndex] = useState(0)
   
   const isAdmin =
     userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
-  useEffect(() => {
-    // Simulate online users (in production, use WebSocket or real-time DB)
-    const randomUsers = Math.floor(Math.random() * 20) + 5
-    setOnlineUsers(randomUsers)
+  // Helper function for time ago
+  const getTimeAgo = (dateString: string | Date) => {
+    const date = new Date(dateString)
+    const now = new Date()
+    const seconds = Math.floor((now.getTime() - date.getTime()) / 1000)
     
-    const interval = setInterval(() => {
-      const variance = Math.floor(Math.random() * 3) - 1
-      setOnlineUsers(prev => Math.max(1, prev + variance))
-    }, 30000) // Update every 30 seconds
+    if (seconds < 60) return 'just now'
+    const minutes = Math.floor(seconds / 60)
+    if (minutes < 60) return `${minutes}m ago`
+    const hours = Math.floor(minutes / 60)
+    if (hours < 24) return `${hours}h ago`
+    const days = Math.floor(hours / 24)
+    if (days < 7) return `${days}d ago`
+    return date.toLocaleDateString()
+  }
 
+  // Live online count simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setOnlineUsers(prev => {
+        const change = Math.floor(Math.random() * 3) - 1
+        return Math.max(8, Math.min(35, prev + change))
+      })
+    }, 20000)
+    return () => clearInterval(interval)
+  }, [])
+
+  // Activity feed rotation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActivityIndex(prev => (prev + 1) % activityFeed.length)
+    }, 4000)
     return () => clearInterval(interval)
   }, [])
 
@@ -271,22 +298,54 @@ export function DiscussionsClientEnhanced({ discussions: initialDiscussions, les
           </Dialog>
         </div>
 
-        {/* Stats Bar */}
-        <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
-          <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-green-600" />
-            <span className="font-semibold">{onlineUsers} online</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-blue-600" />
-            <span className="font-semibold">{discussions.length} discussions</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <MessageCircle className="h-5 w-5 text-purple-600" />
-            <span className="font-semibold">
-              {discussions.reduce((acc, d) => acc + d._count.comments, 0)} comments
-            </span>
-          </div>
+        {/* Stats Bar with Live Activity */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <Card className="bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="relative">
+                <Users className="h-6 w-6 text-green-500" />
+                <span className="absolute -top-1 -right-1 h-2 w-2 bg-green-500 rounded-full animate-pulse" />
+              </div>
+              <div>
+                <p className="text-xl font-bold text-green-600 dark:text-green-400">{onlineUsers}</p>
+                <p className="text-xs text-muted-foreground">Online Now</p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border-blue-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <MessageSquare className="h-6 w-6 text-blue-500" />
+              <div>
+                <p className="text-xl font-bold text-blue-600 dark:text-blue-400">{discussions.length}</p>
+                <p className="text-xs text-muted-foreground">Discussions</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-purple-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <MessageCircle className="h-6 w-6 text-purple-500" />
+              <div>
+                <p className="text-xl font-bold text-purple-600 dark:text-purple-400">
+                  {discussions.reduce((acc, d) => acc + d._count.comments, 0)}
+                </p>
+                <p className="text-xs text-muted-foreground">Comments</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-r from-orange-500/10 to-amber-500/10 border-orange-500/20">
+            <CardContent className="p-4 flex items-center gap-3">
+              <Flame className="h-6 w-6 text-orange-500" />
+              <div className="flex-1 overflow-hidden">
+                <p className="text-sm font-medium truncate">
+                  <span className="text-orange-600 dark:text-orange-400">{activityFeed[activityIndex].user}</span>
+                </p>
+                <p className="text-xs text-muted-foreground truncate">{activityFeed[activityIndex].text}</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Sort Tabs */}
@@ -364,14 +423,29 @@ export function DiscussionsClientEnhanced({ discussions: initialDiscussions, les
 
                       {/* Content */}
                       <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
+                        <div className="flex items-center gap-2 mb-2 flex-wrap">
                           {discussion.isPinned && (
-                            <Pin className="h-4 w-4 text-blue-600" />
+                            <Badge variant="secondary" className="gap-1 bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
+                              <Pin className="h-3 w-3" />
+                              Pinned
+                            </Badge>
                           )}
-                          {sortBy === 'trending' && getTrendingScore(discussion) > 10 && (
-                            <Badge variant="destructive" className="gap-1">
+                          {discussion.isTrending && (
+                            <Badge variant="destructive" className="gap-1 animate-pulse">
                               <Flame className="h-3 w-3" />
-                              Hot
+                              Trending
+                            </Badge>
+                          )}
+                          {!discussion.isTrending && discussion.upvotes > 30 && (
+                            <Badge variant="outline" className="gap-1 border-orange-500 text-orange-500">
+                              <TrendingUp className="h-3 w-3" />
+                              Popular
+                            </Badge>
+                          )}
+                          {discussion._count.comments > 15 && (
+                            <Badge variant="outline" className="gap-1 border-purple-500 text-purple-500">
+                              <MessageCircle className="h-3 w-3" />
+                              Active
                             </Badge>
                           )}
                           <CardTitle className="text-lg">{discussion.title}</CardTitle>
@@ -431,7 +505,7 @@ export function DiscussionsClientEnhanced({ discussions: initialDiscussions, les
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
-                        <span>{new Date(discussion.createdAt).toLocaleDateString()}</span>
+                        <span>{getTimeAgo(discussion.createdAt)}</span>
                       </div>
                       {discussion.isHidden && isAdmin && (
                         <Badge variant="secondary">Hidden</Badge>
