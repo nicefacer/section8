@@ -82,7 +82,7 @@ export default function LandingPage() {
             <p className="text-yellow-500 font-bold text-sm mb-1">⚠️ Fair Warning:</p>
             <p className="text-slate-300 text-sm">
               This is a professional certification program, not a $97 Udemy course. 
-              Investment is <span className="font-bold text-white">$997 for February cohort</span> (increases to $1,779 in March).
+              Investment is <span className="font-bold text-white">$997 for March cohort</span> (increases to $1,779 in April).
             </p>
           </div>
           <p className="text-slate-400 text-xs mt-1">

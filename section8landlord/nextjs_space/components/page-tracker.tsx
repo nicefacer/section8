@@ -85,13 +85,12 @@ export function PageTracker({ pageType = 'other' }: PageTrackerProps) {
   // Initialize visit on mount
   useEffect(() => {
     const initVisit = async () => {
-      startTimeRef.current = Date.now()
-      
-      const response = await track('page_view', {})
-      
-      // Try to get visitId from response
       try {
-        // Since track doesn't return, we need a separate call
+        startTimeRef.current = Date.now()
+        
+        await track('page_view', {})
+        
+        // Try to get visitId from response
         const visitorId = getVisitorId()
         const sessionId = getSessionId()
         const urlParams = new URLSearchParams(window.location.search)
@@ -118,12 +117,17 @@ export function PageTracker({ pageType = 'other' }: PageTrackerProps) {
           }),
         })
         
-        const data = await res.json()
-        if (data.visitId) {
-          visitIdRef.current = data.visitId
+        if (res.ok) {
+          const data = await res.json()
+          if (data.visitId) {
+            visitIdRef.current = data.visitId
+          }
         }
       } catch (error) {
-        console.error('Failed to initialize visit:', error)
+        // Silently fail - analytics errors should not break the page
+        if (process.env.NODE_ENV === 'development') {
+          console.warn('Analytics tracking failed (this is normal during development):', error)
+        }
       }
     }
 
