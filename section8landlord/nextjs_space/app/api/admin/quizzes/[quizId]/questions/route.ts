@@ -73,12 +73,12 @@ export async function POST(
       .eq('quizId', quizId)
       .order('orderIndex', { ascending: false })
       .limit(1)
-      .single()
+      .single() as { data: { orderIndex: number } | null; error: any }
 
     const orderIndex = (lastQuestion?.orderIndex || 0) + 1
 
-    const { data: newQuestion, error } = await supabaseAdmin
-      .from('Question')
+    const { data: newQuestion, error } = await (supabaseAdmin
+      .from('Question') as any)
       .insert({
         id: generateId(),
         quizId,

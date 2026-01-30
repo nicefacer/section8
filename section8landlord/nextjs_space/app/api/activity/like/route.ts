@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       .from('User')
       .select('id')
       .eq('email', session.user.email)
-      .single();
+      .single() as { data: { id: string } | null, error: any };
 
     if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
@@ -28,17 +28,17 @@ export async function POST(req: NextRequest) {
       .select('id')
       .eq('activityId', activityId)
       .eq('userId', user.id)
-      .single();
+      .single() as { data: { id: string } | null };
 
     if (existingLike) {
-      await supabaseAdmin
-        .from('ActivityLike')
+      await (supabaseAdmin
+        .from('ActivityLike') as any)
         .delete()
         .eq('id', existingLike.id);
       return NextResponse.json({ liked: false });
     } else {
-      await supabaseAdmin
-        .from('ActivityLike')
+      await (supabaseAdmin
+        .from('ActivityLike') as any)
         .insert({
           id: generateId(),
           activityId,

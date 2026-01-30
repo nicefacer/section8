@@ -42,16 +42,16 @@ export default async function SecurityMonitorPage() {
     .from('ActiveSession')
     .select('*, user:User!ActiveSession_userId_fkey(id, name, email)')
     .gt('expiresAt', new Date().toISOString())
-    .order('lastActivity', { ascending: false })
+    .order('lastActivity', { ascending: false }) as { data: any[] | null }
 
   // Get users with multiple active sessions
-  const sessionsByUser = (activeSessions || []).reduce((acc, session) => {
+  const sessionsByUser = (activeSessions || []).reduce((acc: Record<string, any[]>, session: any) => {
     if (!acc[session.userId]) {
       acc[session.userId] = []
     }
     acc[session.userId].push(session)
     return acc
-  }, {} as Record<string, typeof activeSessions>)
+  }, {})
 
   const multipleSessionUsers = Object.entries(sessionsByUser)
     .filter(([_, sessions]) => (sessions as any[]).length > 1)

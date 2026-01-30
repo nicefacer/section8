@@ -42,7 +42,7 @@ export async function POST() {
       .from('QuizAttempt')
       .select('quizId')
       .eq('userId', userId)
-      .eq('passed', true)
+      .eq('passed', true) as { data: { quizId: string }[] | null }
     
     // Get unique passed quiz IDs
     const uniquePassedQuizIds = [...new Set(passedQuizzes?.map(q => q.quizId) || [])]
@@ -59,7 +59,7 @@ export async function POST() {
       .from('Certificate')
       .select('*')
       .eq('userId', userId)
-      .single()
+      .single() as { data: any; error?: any }
 
     if (existingCertificate) {
       return NextResponse.json({ certificate: existingCertificate })
@@ -69,8 +69,8 @@ export async function POST() {
     const certificateId = randomBytes(16).toString('hex')
 
     // Create certificate
-    const { data: certificate, error } = await supabaseAdmin
-      .from('Certificate')
+    const { data: certificate, error } = await (supabaseAdmin
+      .from('Certificate') as any)
       .insert({
         id: generateId(),
         userId,

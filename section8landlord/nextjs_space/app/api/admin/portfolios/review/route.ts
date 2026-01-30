@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single()
+      .single() as { data: { id: string; role: string; email: string } | null; error: any }
 
     if (userError || !user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
@@ -29,8 +29,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    const { data: submission, error } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: submission, error } = await (supabaseAdmin
+      .from('PortfolioSubmission') as any)
       .update({
         status,
         feedback,

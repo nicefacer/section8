@@ -78,8 +78,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user already exists
-    const { data: existingUser } = await supabaseAdmin
-      .from('User')
+    const { data: existingUser } = await (supabaseAdmin.from('User') as any)
       .select('*')
       .eq('email', studentEmail)
       .single()
@@ -92,8 +91,7 @@ export async function POST(request: NextRequest) {
       // User exists - update payment status
       console.log('Existing user found, updating payment status:', studentEmail)
       
-      const { data: updatedUser } = await supabaseAdmin
-        .from('User')
+      const { data: updatedUser } = await (supabaseAdmin.from('User') as any)
         .update({
           hasPaid: true,
           paidAt: new Date().toISOString(),
@@ -113,8 +111,7 @@ export async function POST(request: NextRequest) {
 
       console.log('Creating new user:', studentEmail)
 
-      const { data: newUser, error: createError } = await supabaseAdmin
-        .from('User')
+      const { data: newUser, error: createError } = await (supabaseAdmin.from('User') as any)
         .insert({
           id: generateId(),
           email: studentEmail,
@@ -159,6 +156,22 @@ export async function POST(request: NextRequest) {
       await processReferralFromPayment(user.id, studentEmail, paymentAmount, referral_code)
     }
 
+    // Record sale in tracking system
+    await recordSale({
+      userId: user.id,
+      customerEmail: studentEmail,
+      customerName: studentName,
+      amount: paymentAmount,
+      paymentId: paymentReference,
+      referralCode: referral_code,
+      priceType: paymentData.price_type || paymentData.priceType,
+      utmSource: paymentData.utm_source,
+      utmMedium: paymentData.utm_medium,
+      utmCampaign: paymentData.utm_campaign,
+      visitorId: paymentData.visitor_id || paymentData.visitorId,
+      sessionId: paymentData.session_id || paymentData.sessionId,
+    })
+
     console.log('✅ Payment processed successfully for:', studentEmail)
 
     return NextResponse.json({
@@ -190,15 +203,13 @@ async function processReferralFromPayment(
 ) {
   try {
     // Find the referral entry by code
-    const { data: referralByCode } = await supabaseAdmin
-      .from('Referral')
+    const { data: referralByCode } = await (supabaseAdmin.from('Referral') as any)
       .select('*, referrer:User!referrerId(*)')
       .eq('referralCode', referralCode)
       .single()
 
     // Find the referral entry by email
-    const { data: referralByEmail } = await supabaseAdmin
-      .from('Referral')
+    const { data: referralByEmail } = await (supabaseAdmin.from('Referral') as any)
       .select('*, referrer:User!referrerId(*)')
       .eq('referredEmail', email.toLowerCase())
       .single()
@@ -211,8 +222,7 @@ async function processReferralFromPayment(
     }
 
     // Update referral with payment info
-    await supabaseAdmin
-      .from('Referral')
+    await (supabaseAdmin.from('Referral') as any)
       .update({
         referredUserId: userId,
         status: 'PAID',
@@ -222,15 +232,13 @@ async function processReferralFromPayment(
       .eq('id', referral.id)
 
     // Update referrer's settings - get current values first
-    const { data: currentSettings } = await supabaseAdmin
-      .from('UserReferralSettings')
+    const { data: currentSettings } = await (supabaseAdmin.from('UserReferralSettings') as any)
       .select('paidReferrals, pendingReferrals')
       .eq('userId', referral.referrerId)
       .single()
 
     if (currentSettings) {
-      await supabaseAdmin
-        .from('UserReferralSettings')
+      await (supabaseAdmin.from('UserReferralSettings') as any)
         .update({
           paidReferrals: (currentSettings.paidReferrals || 0) + 1,
           pendingReferrals: Math.max((currentSettings.pendingReferrals || 0) - 1, 0),
@@ -242,8 +250,7 @@ async function processReferralFromPayment(
     await createCommission(referral.referrerId, referral.id, paymentAmount, 1, 20)
 
     // Find parent referral for Level 2
-    const { data: level2Referral } = await supabaseAdmin
-      .from('Referral')
+    const { data: level2Referral } = await (supabaseAdmin.from('Referral') as any)
       .select('*')
       .eq('referredUserId', referral.referrerId)
       .eq('status', 'PAID')
@@ -254,8 +261,7 @@ async function processReferralFromPayment(
       await createCommission(level2Referral.referrerId, referral.id, paymentAmount, 2, 10)
 
       // Find parent referral for Level 3
-      const { data: level3Referral } = await supabaseAdmin
-        .from('Referral')
+      const { data: level3Referral } = await (supabaseAdmin.from('Referral') as any)
         .select('*')
         .eq('referredUserId', level2Referral.referrerId)
         .eq('status', 'PAID')
@@ -285,8 +291,7 @@ async function createCommission(
 ) {
   const amount = (baseAmount * percentage) / 100
 
-  await supabaseAdmin
-    .from('ReferralEarning')
+  await (supabaseAdmin.from('ReferralEarning') as any)
     .insert({
       id: generateId(),
       userId,
@@ -300,15 +305,13 @@ async function createCommission(
     })
 
   // Update user's referral settings - get current values first
-  const { data: currentSettings } = await supabaseAdmin
-    .from('UserReferralSettings')
+  const { data: currentSettings } = await (supabaseAdmin.from('UserReferralSettings') as any)
     .select('totalEarnings, pendingEarnings')
     .eq('userId', userId)
     .single()
 
   if (currentSettings) {
-    await supabaseAdmin
-      .from('UserReferralSettings')
+    await (supabaseAdmin.from('UserReferralSettings') as any)
       .update({
         totalEarnings: (currentSettings.totalEarnings || 0) + amount,
         pendingEarnings: (currentSettings.pendingEarnings || 0) + amount,
@@ -324,4 +327,75 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ challenge })
   }
   return NextResponse.json({ status: 'Dodo webhook endpoint active' })
+}
+
+/**
+ * Record sale in tracking system
+ */
+async function recordSale(data: {
+  userId: string
+  customerEmail: string
+  customerName?: string
+  amount: number
+  paymentId: string
+  referralCode?: string
+  priceType?: string
+  utmSource?: string
+  utmMedium?: string
+  utmCampaign?: string
+  visitorId?: string
+  sessionId?: string
+}) {
+  try {
+    // Insert sale record
+    await (supabaseAdmin.from('Sale') as any)
+      .insert({
+        id: generateId(),
+        userId: data.userId,
+        customerEmail: data.customerEmail,
+        customerName: data.customerName,
+        amount: data.amount,
+        paymentId: data.paymentId,
+        paymentStatus: 'completed',
+        productType: 'course',
+        priceType: data.priceType || 'standard',
+        referralCode: data.referralCode,
+        utmSource: data.utmSource,
+        utmMedium: data.utmMedium,
+        utmCampaign: data.utmCampaign,
+        visitorId: data.visitorId,
+        sessionId: data.sessionId,
+        paidAt: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+
+    // Mark any button clicks from this visitor as converted
+    if (data.visitorId) {
+      await (supabaseAdmin.from('PaymentButtonClick') as any)
+        .update({
+          converted: true,
+          convertedAt: new Date().toISOString(),
+        })
+        .eq('visitorId', data.visitorId)
+        .eq('converted', false)
+    }
+
+    // Update cart abandonment status if exists
+    if (data.visitorId) {
+      await (supabaseAdmin.from('CartAbandonment') as any)
+        .update({
+          status: 'purchased',
+          recoveredAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('visitorId', data.visitorId)
+        .eq('status', 'abandoned')
+    }
+
+    console.log('✅ Sale recorded in tracking system:', data.paymentId)
+  } catch (error) {
+    console.error('Error recording sale:', error)
+    // Don't throw - sale tracking failure shouldn't break the main flow
+  }
 }

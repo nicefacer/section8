@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
                   <li><strong>Object:</strong> Object to processing of your personal information</li>
                 </ul>
                 <p className="mt-4">
-                  To exercise these rights, contact us at <a href="mailto:privacy@section8landlordcourse.com" className="text-yellow-400 hover:underline">privacy@section8landlordcourse.com</a>
+                  To exercise these rights, contact us at <a href="mailto:privacy@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">privacy@mail.section8landlordcourse.online</a>
                 </p>
               </section>
 
@@ -181,8 +181,8 @@ export default function PrivacyPolicyPage() {
                 <p>If you have questions about this Privacy Policy or our privacy practices, contact us at:</p>
                 <div className="bg-slate-900 p-4 rounded-lg mt-4">
                   <p><strong>The Section 8 Landlord Cashflow Academy™</strong></p>
-                  <p>Email: <a href="mailto:privacy@section8landlordcourse.com" className="text-yellow-400 hover:underline">privacy@section8landlordcourse.com</a></p>
-                  <p>Support: <a href="mailto:support@section8landlordcourse.com" className="text-yellow-400 hover:underline">support@section8landlordcourse.com</a></p>
+                  <p>Email: <a href="mailto:privacy@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">privacy@mail.section8landlordcourse.online</a></p>
+                  <p>Support: <a href="mailto:support@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">support@mail.section8landlordcourse.online</a></p>
                 </div>
               </section>
             </div>

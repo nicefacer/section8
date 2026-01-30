@@ -13,8 +13,7 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: group, error } = await supabaseAdmin
-      .from('StudyGroup')
+    const { data: group, error } = await (supabaseAdmin.from('StudyGroup') as any)
       .select(`
         *,
         createdBy:User!createdById(name, email),
@@ -38,8 +37,7 @@ export async function GET(
     const memberIds = group.members?.map((m: any) => m.user?.id).filter(Boolean) || [];
     
     if (memberIds.length > 0) {
-      const { data: progressData } = await supabaseAdmin
-        .from('Progress')
+      const { data: progressData } = await (supabaseAdmin.from('Progress') as any)
         .select('userId, lessonId')
         .in('userId', memberIds)
         .eq('completed', true);

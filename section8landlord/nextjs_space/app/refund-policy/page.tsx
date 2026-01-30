@@ -112,7 +112,7 @@ export default function RefundPolicyPage() {
                 <h3 className="text-xl font-semibold text-white mb-3">Step-by-Step Process</h3>
                 <ol className="list-decimal pl-6 space-y-4 mt-4">
                   <li>
-                    <strong className="text-white">Send an Email:</strong> Contact us at <a href="mailto:support@section8landlordcourse.com" className="text-yellow-400 hover:underline">support@section8landlordcourse.com</a> with the subject line "Refund Request - [Your Name]"
+                    <strong className="text-white">Send an Email:</strong> Contact us at <a href="mailto:support@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">support@mail.section8landlordcourse.online</a> with the subject line "Refund Request - [Your Name]"
                   </li>
                   <li>
                     <strong className="text-white">Include Required Information:</strong>
@@ -186,7 +186,7 @@ export default function RefundPolicyPage() {
                   <li>May be reported to fraud prevention databases</li>
                 </ul>
                 <p className="mt-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 text-white">
-                  <strong>Please Note:</strong> We have a fair and generous refund policy. There is no need to file a chargeback. Simply email us at support@section8landlordcourse.com and we will work with you in good faith.
+                  <strong>Please Note:</strong> We have a fair and generous refund policy. There is no need to file a chargeback. Simply email us at support@mail.section8landlordcourse.online and we will work with you in good faith.
                 </p>
               </section>
 
@@ -197,7 +197,7 @@ export default function RefundPolicyPage() {
                 </p>
                 <div className="bg-slate-900 p-4 rounded-lg mt-4">
                   <p><strong>The Section 8 Landlord Cashflow Academy™ Support</strong></p>
-                  <p>Email: <a href="mailto:support@section8landlordcourse.com" className="text-yellow-400 hover:underline">support@section8landlordcourse.com</a></p>
+                  <p>Email: <a href="mailto:support@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">support@mail.section8landlordcourse.online</a></p>
                   <p className="mt-2 text-sm text-slate-400">Response Time: Within 24-48 hours</p>
                 </div>
               </section>

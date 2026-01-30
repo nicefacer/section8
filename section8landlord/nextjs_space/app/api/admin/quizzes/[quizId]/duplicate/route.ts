@@ -31,7 +31,7 @@ export async function POST(
         questions:Question (*)
       `)
       .eq('id', quizId)
-      .single()
+      .single() as { data: { moduleId: string; title: string; description: string; passingScore: number; questions: any[] } | null; error: any }
 
     if (quizError || !originalQuiz) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 })
@@ -46,14 +46,14 @@ export async function POST(
       .eq('moduleId', moduleId)
       .order('orderIndex', { ascending: false })
       .limit(1)
-      .single()
+      .single() as { data: { orderIndex: number } | null; error: any }
 
     const orderIndex = (lastQuiz?.orderIndex || 0) + 1
     const newQuizId = generateId()
 
     // Create the duplicated quiz
-    const { data: newQuiz, error: createError } = await supabaseAdmin
-      .from('Quiz')
+    const { data: newQuiz, error: createError } = await (supabaseAdmin
+      .from('Quiz') as any)
       .insert({
         id: newQuizId,
         title: newTitle || `${originalQuiz.title} (Copy)`,
@@ -86,8 +86,8 @@ export async function POST(
         orderIndex: idx,
       }))
 
-      const { data: insertedQuestions, error: questionsError } = await supabaseAdmin
-        .from('Question')
+      const { data: insertedQuestions, error: questionsError } = await (supabaseAdmin
+        .from('Question') as any)
         .insert(questionsToInsert)
         .select()
 

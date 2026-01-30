@@ -1,7 +1,26 @@
 /**
  * Email service for sending course-related emails
- * Using a simple approach - you can integrate with SendGrid, AWS SES, or Resend
+ * Using AWS SES (Simple Email Service)
  */
+
+import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
+import { canSendEmail, recordEmailSent, getEmailStats } from './email-rate-limit'
+
+// Initialize SES client
+const sesClient = new SESClient({
+  region: process.env.AWS_REGION || 'us-east-1',
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+  },
+})
+
+// Email sender configuration
+const FROM_EMAIL = process.env.FROM_EMAIL || 'non-reply@section8landlordmastery.com'
+const FROM_NAME = process.env.FROM_NAME || 'Section 8 Landlord Cashflow Academy'
+
+// Set to true to enable actual email sending (false for development/testing)
+const ENABLE_EMAIL_SENDING = process.env.ENABLE_EMAIL_SENDING === 'true'
 
 interface WelcomeEmailData {
   email: string
@@ -130,60 +149,13 @@ The Section 8 Landlord Mastery Team
     `
   }
   
-  // TODO: Integrate with your email provider
-  // Options: SendGrid, AWS SES, Resend, Postmark, etc.
-  
-  // For now, log the email (replace with actual email sending)
-  console.log('📧 Sending welcome email to:', email)
-  console.log('Password:', password)
-  
-  // Example SendGrid integration (uncomment and configure):
-  /*
-  const sgMail = require('@sendgrid/mail')
-  sgMail.setApiKey(process.env.SENDGRID_API_KEY)
-  
-  try {
-    const response = await sgMail.send({
-      to: emailContent.to,
-      from: process.env.FROM_EMAIL || 'noreply@section8landlordmastery.com',
-      subject: emailContent.subject,
-      html: emailContent.html,
-      text: emailContent.text,
-    })
-    return { success: true, messageId: response[0].headers['x-message-id'] }
-  } catch (error) {
-    console.error('Email sending failed:', error)
-    return { success: false, error: error.message }
-  }
-  */
-  
-  // Example AWS SES integration (uncomment and configure):
-  /*
-  const { SESClient, SendEmailCommand } = require('@aws-sdk/client-ses')
-  const sesClient = new SESClient({ region: process.env.AWS_REGION })
-  
-  try {
-    const command = new SendEmailCommand({
-      Destination: { ToAddresses: [emailContent.to] },
-      Message: {
-        Body: {
-          Html: { Data: emailContent.html },
-          Text: { Data: emailContent.text },
-        },
-        Subject: { Data: emailContent.subject },
-      },
-      Source: process.env.FROM_EMAIL || 'noreply@section8landlordmastery.com',
-    })
-    const response = await sesClient.send(command)
-    return { success: true, messageId: response.MessageId }
-  } catch (error) {
-    console.error('Email sending failed:', error)
-    return { success: false, error: error.message }
-  }
-  */
-  
-  // Placeholder - returns success for development
-  return { success: true, messageId: `dev-${Date.now()}` }
+  // Send via AWS SES
+  return await sendEmailViaSES({
+    to: emailContent.to,
+    subject: emailContent.subject,
+    html: emailContent.html,
+    text: emailContent.text,
+  })
 }
 
 /**
@@ -191,8 +163,23 @@ The Section 8 Landlord Mastery Team
  */
 export async function sendPasswordChangeReminder(email: string, name: string): Promise<EmailResult> {
   console.log('📧 Sending password change reminder to:', email)
-  // Implement similar to above
-  return { success: true }
+  
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+      <h2 style="color: #667eea;">Password Change Reminder</h2>
+      <p>Hi ${name || 'there'},</p>
+      <p>This is a friendly reminder to change your temporary password for security purposes.</p>
+      <p>Please log in and update your password in your profile settings.</p>
+      <p>Best regards,<br>The Section 8 Landlord Mastery Team</p>
+    </div>
+  `
+  
+  return await sendEmailViaSES({
+    to: email,
+    subject: '🔐 Reminder: Please Change Your Password - Section 8 Landlord Mastery',
+    html,
+    text: `Hi ${name || 'there'}, This is a reminder to change your temporary password. Please log in and update your password in your profile settings.`,
+  })
 }
 
 interface GenericEmailData {
@@ -200,16 +187,129 @@ interface GenericEmailData {
   subject: string
   html: string
   text?: string
+  emailType?: 'marketing' | 'transactional' | 'sequence'
 }
 
 /**
- * Generic email sending function
+ * Core function to send email via AWS SES
+ */
+async function sendEmailViaSES(data: GenericEmailData): Promise<EmailResult> {
+  const { to, subject, html, text, emailType = 'transactional' } = data
+  
+  // Check rate limits before sending
+  const rateLimitCheck = canSendEmail(emailType, to)
+  if (!rateLimitCheck.allowed) {
+    console.log(`⚠️ Rate limit: ${rateLimitCheck.reason}`)
+    return { 
+      success: false, 
+      error: rateLimitCheck.reason || 'Rate limit exceeded'
+    }
+  }
+  
+  // Development mode - just log
+  if (!ENABLE_EMAIL_SENDING) {
+    console.log('📧 [DEV MODE] Would send email to:', to)
+    console.log('📧 [DEV MODE] Subject:', subject)
+    recordEmailSent(emailType, to) // Still record for testing
+    return { success: true, messageId: `dev-${Date.now()}` }
+  }
+  
+  try {
+    const command = new SendEmailCommand({
+      Destination: {
+        ToAddresses: [to],
+      },
+      Message: {
+        Body: {
+          Html: { Data: html, Charset: 'UTF-8' },
+          Text: { Data: text || html.replace(/<[^>]*>/g, ''), Charset: 'UTF-8' },
+        },
+        Subject: { Data: subject, Charset: 'UTF-8' },
+      },
+      Source: `${FROM_NAME} <${FROM_EMAIL}>`,
+      ReplyToAddresses: [process.env.REPLY_TO_EMAIL || FROM_EMAIL],
+      // Configuration Set for email tracking (bounces, opens, clicks, etc.)
+      ConfigurationSetName: process.env.SES_CONFIGURATION_SET || 'section8-tracking',
+    })
+    
+    const response = await sesClient.send(command)
+    console.log('✅ Email sent successfully to:', to, 'MessageId:', response.MessageId)
+    
+    // Record successful send for rate limiting
+    recordEmailSent(emailType, to)
+    
+    return { success: true, messageId: response.MessageId }
+    
+  } catch (error: any) {
+    console.error('❌ Email sending failed:', error)
+    return { 
+      success: false, 
+      error: error.message || 'Failed to send email via AWS SES'
+    }
+  }
+}
+
+/**
+ * Generic email sending function (public wrapper)
  */
 export async function sendEmail(data: GenericEmailData): Promise<EmailResult> {
   console.log('📧 Sending email to:', data.to, 'Subject:', data.subject)
-  
-  // In production, integrate with your email provider (SendGrid, AWS SES, Resend, etc.)
-  // For now, log and return success for development
-  
-  return { success: true, messageId: `dev-${Date.now()}` }
+  return await sendEmailViaSES(data)
 }
+
+/**
+ * Send bulk emails (for announcements, marketing campaigns, etc.)
+ * Uses 'marketing' rate limits by default
+ */
+export async function sendBulkEmail(
+  recipients: string[],
+  subject: string,
+  html: string,
+  text?: string,
+  emailType: 'marketing' | 'transactional' | 'sequence' = 'marketing'
+): Promise<{ sent: number; failed: number; skipped: number; errors: string[] }> {
+  const results = { sent: 0, failed: 0, skipped: 0, errors: [] as string[] }
+  
+  console.log(`📧 Starting bulk email to ${recipients.length} recipients (type: ${emailType})`)
+  
+  // SES has a limit of 50 recipients per call, send individually for better tracking
+  for (const recipient of recipients) {
+    // Check rate limit before attempting
+    const rateLimitCheck = canSendEmail(emailType, recipient)
+    if (!rateLimitCheck.allowed) {
+      results.skipped++
+      results.errors.push(`${recipient}: ${rateLimitCheck.reason}`)
+      continue
+    }
+    
+    // Replace {{email}} placeholder with actual recipient email for unsubscribe links
+    const personalizedHtml = html.replace(/\{\{email\}\}/g, encodeURIComponent(recipient))
+    const personalizedText = text?.replace(/\{\{email\}\}/g, recipient)
+    
+    const result = await sendEmailViaSES({ 
+      to: recipient, 
+      subject, 
+      html: personalizedHtml, 
+      text: personalizedText,
+      emailType 
+    })
+    
+    if (result.success) {
+      results.sent++
+    } else {
+      results.failed++
+      results.errors.push(`${recipient}: ${result.error}`)
+    }
+    
+    // Small delay to respect AWS SES rate limits (avoid hitting 14/second limit)
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  
+  console.log(`📧 Bulk email complete: ${results.sent} sent, ${results.failed} failed, ${results.skipped} skipped (rate limited)`)
+  return results
+}
+
+/**
+ * Get current email sending statistics for monitoring
+ */
+export { getEmailStats, canSendEmail, recordEmailSent } from './email-rate-limit'

@@ -19,8 +19,8 @@ export async function POST(
 
     // Update user role to indicate banned status
     // Note: You might want to add a 'banned' boolean field to your schema instead
-    const { error } = await supabaseAdmin
-      .from('User')
+    const { error } = await (supabaseAdmin
+      .from('User') as any)
       .update({ role: 'STUDENT' })
       .eq('id', userId)
     

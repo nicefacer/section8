@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Unlock the account
-    const { error } = await supabaseAdmin
-      .from('User')
+    const { error } = await (supabaseAdmin
+      .from('User') as any)
       .update({
         failedLoginAttempts: 0,
         accountLockedUntil: null,

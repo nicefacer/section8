@@ -13,8 +13,7 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id, role')
       .eq('email', session.user.email)
       .single();
@@ -32,8 +31,7 @@ export async function POST(
     const isStaffReply =
       user.role === 'INSTRUCTOR' || user.role === 'TEACHING_ASSISTANT' || user.role === 'ADMIN';
 
-    const { data: reply, error: createError } = await supabaseAdmin
-      .from('SupportTicketReply')
+    const { data: reply, error: createError } = await (supabaseAdmin.from('SupportTicketReply') as any)
       .insert({
         id: generateId(),
         ticketId: params.ticketId,
@@ -50,8 +48,7 @@ export async function POST(
     }
 
     // Update ticket status to IN_PROGRESS if it's OPEN
-    await supabaseAdmin
-      .from('SupportTicket')
+    await (supabaseAdmin.from('SupportTicket') as any)
       .update({ 
         status: 'IN_PROGRESS',
         updatedAt: new Date().toISOString(),

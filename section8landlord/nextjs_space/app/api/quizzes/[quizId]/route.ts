@@ -11,8 +11,7 @@ export async function GET(
     const { quizId } = params
 
     // Fetch quiz
-    const { data: quiz, error } = await supabaseAdmin
-      .from('Quiz')
+    const { data: quiz, error } = await (supabaseAdmin.from('Quiz') as any)
       .select('*')
       .eq('id', quizId)
       .single()
@@ -22,8 +21,7 @@ export async function GET(
     }
 
     // Fetch questions separately
-    const { data: questions } = await supabaseAdmin
-      .from('Question')
+    const { data: questions } = await (supabaseAdmin.from('Question') as any)
       .select('*')
       .eq('quizId', quizId)
       .order('orderIndex', { ascending: true })

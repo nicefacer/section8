@@ -12,8 +12,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -23,8 +22,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Get or create user referral settings
-    let { data: settings, error: settingsError } = await supabaseAdmin
-      .from('UserReferralSettings')
+    let { data: settings, error: settingsError } = await (supabaseAdmin.from('UserReferralSettings') as any)
       .select('*')
       .eq('userId', user.id)
       .single()
@@ -33,8 +31,7 @@ export async function GET(request: NextRequest) {
       // Generate unique referral code
       const referralCode = `REF${Math.random().toString(36).substring(2, 10).toUpperCase()}`
       
-      const { data: newSettings, error: createError } = await supabaseAdmin
-        .from('UserReferralSettings')
+      const { data: newSettings, error: createError } = await (supabaseAdmin.from('UserReferralSettings') as any)
         .insert({
           id: generateId(),
           userId: user.id,
@@ -58,8 +55,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Get user's direct referrals (Level 1)
-    const { data: level1Referrals } = await supabaseAdmin
-      .from('Referral')
+    const { data: level1Referrals } = await (supabaseAdmin.from('Referral') as any)
       .select(`
         *,
         referredUser:User!referredUserId(id, name, email, createdAt),
@@ -73,8 +69,7 @@ export async function GET(request: NextRequest) {
 
     // Get Level 2 referrals (referrals from their referrals)
     const { data: level2Referrals } = level1Ids.length > 0 
-      ? await supabaseAdmin
-          .from('Referral')
+      ? await (supabaseAdmin.from('Referral') as any)
           .select(`
             *,
             referredUser:User!referredUserId(id, name, email),
@@ -89,8 +84,7 @@ export async function GET(request: NextRequest) {
 
     // Get Level 3 referrals
     const { data: level3Referrals } = level2Ids.length > 0
-      ? await supabaseAdmin
-          .from('Referral')
+      ? await (supabaseAdmin.from('Referral') as any)
           .select(`
             *,
             referredUser:User!referredUserId(id, name, email),
@@ -102,8 +96,7 @@ export async function GET(request: NextRequest) {
       : { data: [] }
 
     // Get all earnings for this user
-    const { data: allEarnings } = await supabaseAdmin
-      .from('ReferralEarning')
+    const { data: allEarnings } = await (supabaseAdmin.from('ReferralEarning') as any)
       .select(`
         *,
         referral:Referral(referredEmail, referredName, level)
@@ -146,8 +139,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -167,8 +159,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if email already referred
-    const { data: existing } = await supabaseAdmin
-      .from('Referral')
+    const { data: existing } = await (supabaseAdmin.from('Referral') as any)
       .select('id')
       .eq('referrerId', user.id)
       .eq('referredEmail', referredEmail.toLowerCase())
@@ -186,8 +177,7 @@ export async function POST(request: NextRequest) {
     const referralCode = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
 
     // Create referral
-    const { data: referral, error: createError } = await supabaseAdmin
-      .from('Referral')
+    const { data: referral, error: createError } = await (supabaseAdmin.from('Referral') as any)
       .insert({
         id: generateId(),
         referrerId: user.id,
@@ -207,15 +197,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Update user settings - get current values first
-    const { data: currentSettings } = await supabaseAdmin
-      .from('UserReferralSettings')
+    const { data: currentSettings } = await (supabaseAdmin.from('UserReferralSettings') as any)
       .select('totalReferrals, pendingReferrals')
       .eq('userId', user.id)
       .single()
 
     if (currentSettings) {
-      await supabaseAdmin
-        .from('UserReferralSettings')
+      await (supabaseAdmin.from('UserReferralSettings') as any)
         .update({
           totalReferrals: (currentSettings.totalReferrals || 0) + 1,
           pendingReferrals: (currentSettings.pendingReferrals || 0) + 1,

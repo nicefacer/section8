@@ -23,8 +23,7 @@ export async function DELETE(
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
     // Get the discussion first
-    const { data: discussion, error: fetchError } = await supabaseAdmin
-      .from('Discussion')
+    const { data: discussion, error: fetchError } = await (supabaseAdmin.from('Discussion') as any)
       .select('*')
       .eq('id', discussionId)
       .single()
@@ -40,21 +39,20 @@ export async function DELETE(
 
     // Delete related data first, then the discussion
     // Delete votes on comments first
-    const { data: comments } = await supabaseAdmin
-      .from('Comment')
+    const { data: comments } = await (supabaseAdmin.from('Comment') as any)
       .select('id')
       .eq('discussionId', discussionId)
 
     if (comments && comments.length > 0) {
       const commentIds = comments.map((c: any) => c.id)
-      await supabaseAdmin.from('Vote').delete().in('commentId', commentIds)
+      await (supabaseAdmin.from('Vote') as any).delete().in('commentId', commentIds)
     }
 
     // Delete comments, votes, likes, then discussion
-    await supabaseAdmin.from('Comment').delete().eq('discussionId', discussionId)
-    await supabaseAdmin.from('DiscussionVote').delete().eq('discussionId', discussionId)
-    await supabaseAdmin.from('DiscussionLike').delete().eq('discussionId', discussionId)
-    await supabaseAdmin.from('Discussion').delete().eq('id', discussionId)
+    await (supabaseAdmin.from('Comment') as any).delete().eq('discussionId', discussionId)
+    await (supabaseAdmin.from('DiscussionVote') as any).delete().eq('discussionId', discussionId)
+    await (supabaseAdmin.from('DiscussionLike') as any).delete().eq('discussionId', discussionId)
+    await (supabaseAdmin.from('Discussion') as any).delete().eq('id', discussionId)
 
     return NextResponse.json({ success: true, message: 'Discussion deleted' })
   } catch (error) {
@@ -78,22 +76,19 @@ export async function GET(
     const discussionId = params.discussionId
 
     // Increment view count
-    const { data: currentDiscussion } = await supabaseAdmin
-      .from('Discussion')
+    const { data: currentDiscussion } = await (supabaseAdmin.from('Discussion') as any)
       .select('viewCount')
       .eq('id', discussionId)
       .single()
 
     if (currentDiscussion) {
-      await supabaseAdmin
-        .from('Discussion')
+      await (supabaseAdmin.from('Discussion') as any)
         .update({ viewCount: (currentDiscussion.viewCount || 0) + 1 })
         .eq('id', discussionId)
     }
 
     // Fetch discussion with related data
-    const { data: discussion, error } = await supabaseAdmin
-      .from('Discussion')
+    const { data: discussion, error } = await (supabaseAdmin.from('Discussion') as any)
       .select(`
         *,
         user:User!Discussion_userId_fkey(id, name, email, role),
@@ -118,9 +113,9 @@ export async function GET(
 
     // Get counts
     const [commentsCount, likesCount, votesCount] = await Promise.all([
-      supabaseAdmin.from('Comment').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
-      supabaseAdmin.from('DiscussionLike').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
-      supabaseAdmin.from('DiscussionVote').select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+      (supabaseAdmin.from('Comment') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+      (supabaseAdmin.from('DiscussionLike') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
+      (supabaseAdmin.from('DiscussionVote') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussionId),
     ])
 
     // Get user's vote and like if logged in
@@ -128,8 +123,8 @@ export async function GET(
     let userLikes: any[] = []
     if (userId) {
       const [voteResult, likeResult] = await Promise.all([
-        supabaseAdmin.from('DiscussionVote').select('value').eq('discussionId', discussionId).eq('userId', userId),
-        supabaseAdmin.from('DiscussionLike').select('id').eq('discussionId', discussionId).eq('userId', userId),
+        (supabaseAdmin.from('DiscussionVote') as any).select('value').eq('discussionId', discussionId).eq('userId', userId),
+        (supabaseAdmin.from('DiscussionLike') as any).select('id').eq('discussionId', discussionId).eq('userId', userId),
       ])
       userVotes = voteResult.data || []
       userLikes = likeResult.data || []
@@ -185,8 +180,7 @@ export async function PATCH(
       updateData.isHidden = isHidden
     }
 
-    const { data: updated, error } = await supabaseAdmin
-      .from('Discussion')
+    const { data: updated, error } = await (supabaseAdmin.from('Discussion') as any)
       .update(updateData)
       .eq('id', params.discussionId)
       .select()

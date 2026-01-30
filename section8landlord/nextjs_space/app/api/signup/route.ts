@@ -20,8 +20,7 @@ export async function POST(request: NextRequest) {
     const normalizedEmail = email.toLowerCase().trim()
 
     // Check if user exists
-    const { data: existingUser } = await supabaseAdmin
-      .from('User')
+    const { data: existingUser } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', normalizedEmail)
       .single()
@@ -50,8 +49,7 @@ export async function POST(request: NextRequest) {
 
     const now = new Date().toISOString()
     
-    const { data: user, error } = await supabaseAdmin
-      .from('User')
+    const { data: user, error } = await (supabaseAdmin.from('User') as any)
       .insert({
         id: generateId(),
         email: normalizedEmail,

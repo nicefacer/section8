@@ -22,7 +22,7 @@ export async function POST(
       .from('Certificate')
       .select('*')
       .eq('id', id)
-      .single()
+      .single() as { data: any; error?: any }
 
     if (fetchError || !certificate || certificate.userId !== userId) {
       return NextResponse.json({ error: 'Certificate not found' }, { status: 404 })
@@ -33,8 +33,8 @@ export async function POST(
     }
 
     // Update download count
-    const { error: updateError } = await supabaseAdmin
-      .from('Certificate')
+    const { error: updateError } = await (supabaseAdmin
+      .from('Certificate') as any)
       .update({
         downloadCount: (certificate.downloadCount || 0) + 1,
         lastDownloaded: new Date().toISOString(),

@@ -2,6 +2,7 @@
 
 import { useSession, signOut } from 'next-auth/react'
 import Link from 'next/link'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -11,12 +12,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen } from 'lucide-react'
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen, Menu } from 'lucide-react'
 import { ModeToggle } from './mode-toggle'
 
 export function NavHeader() {
   const { data: session, status } = useSession() || {}
   const userRole = (session?.user as any)?.role
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   if (status === 'loading') {
     return null
@@ -26,10 +29,121 @@ export function NavHeader() {
     return null
   }
 
+  const NavLinks = ({ onClick }: { onClick?: () => void }) => {
+    if (userRole === 'INSTRUCTOR' || userRole === 'ADMIN') {
+      return (
+        <>
+          <Link href="/admin" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <LayoutDashboard className="h-4 w-4 mr-2" />
+              Admin Dashboard
+            </Button>
+          </Link>
+          <Link href="/admin/portfolios" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Portfolios
+            </Button>
+          </Link>
+          <Link href="/course" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <BookOpen className="h-4 w-4 mr-2" />
+              Course Preview
+            </Button>
+          </Link>
+        </>
+      )
+    } else if (userRole === 'TEACHING_ASSISTANT') {
+      return (
+        <>
+          <Link href="/admin" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <Users className="h-4 w-4 mr-2" />
+              TA Panel
+            </Button>
+          </Link>
+          <Link href="/support" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Support
+            </Button>
+          </Link>
+          <Link href="/discussions" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Discussions
+            </Button>
+          </Link>
+        </>
+      )
+    } else {
+      return (
+        <>
+          <Link href="/dashboard" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <LayoutDashboard className="h-4 w-4 mr-2" />
+              Dashboard
+            </Button>
+          </Link>
+          <Link href="/course" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <BookOpen className="h-4 w-4 mr-2" />
+              Course
+            </Button>
+          </Link>
+          <Link href="/portfolio" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Portfolio
+            </Button>
+          </Link>
+          <Link href="/toolkits" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Toolkits
+            </Button>
+          </Link>
+          <Link href="/discussions" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Discussions
+            </Button>
+          </Link>
+          <Link href="/leaderboard" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Leaderboard
+            </Button>
+          </Link>
+          <Link href="/certificates" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Certificates
+            </Button>
+          </Link>
+          <Link href="/support" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Support
+            </Button>
+          </Link>
+        </>
+      )
+    }
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 md:gap-6">
+          {/* Mobile Menu Button */}
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 mt-4">
+                <NavLinks onClick={() => setMobileMenuOpen(false)} />
+              </nav>
+            </SheetContent>
+          </Sheet>
+
           <Link href="/dashboard" className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
               S8
@@ -39,99 +153,13 @@ export function NavHeader() {
             </span>
           </Link>
 
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2">
-            {userRole === 'INSTRUCTOR' ? (
-              // Admin Navigation
-              <>
-                <Link href="/admin">
-                  <Button variant="ghost" size="sm">
-                    <LayoutDashboard className="h-4 w-4 mr-2" />
-                    Admin Dashboard
-                  </Button>
-                </Link>
-                <Link href="/admin/portfolios">
-                  <Button variant="ghost" size="sm">
-                    Portfolios
-                  </Button>
-                </Link>
-                <Link href="/course">
-                  <Button variant="ghost" size="sm">
-                    <BookOpen className="h-4 w-4 mr-2" />
-                    Course Preview
-                  </Button>
-                </Link>
-              </>
-            ) : userRole === 'TEACHING_ASSISTANT' ? (
-              // TA Navigation
-              <>
-                <Link href="/admin">
-                  <Button variant="ghost" size="sm">
-                    <Users className="h-4 w-4 mr-2" />
-                    TA Panel
-                  </Button>
-                </Link>
-                <Link href="/support">
-                  <Button variant="ghost" size="sm">
-                    Support
-                  </Button>
-                </Link>
-                <Link href="/discussions">
-                  <Button variant="ghost" size="sm">
-                    Discussions
-                  </Button>
-                </Link>
-              </>
-            ) : (
-              // Student Navigation
-              <>
-                <Link href="/dashboard">
-                  <Button variant="ghost" size="sm">
-                    <LayoutDashboard className="h-4 w-4 mr-2" />
-                    Dashboard
-                  </Button>
-                </Link>
-                <Link href="/course">
-                  <Button variant="ghost" size="sm">
-                    <BookOpen className="h-4 w-4 mr-2" />
-                    Course
-                  </Button>
-                </Link>
-                <Link href="/portfolio">
-                  <Button variant="ghost" size="sm">
-                    Portfolio
-                  </Button>
-                </Link>
-                <Link href="/toolkits">
-                  <Button variant="ghost" size="sm">
-                    Toolkits
-                  </Button>
-                </Link>
-                <Link href="/discussions">
-                  <Button variant="ghost" size="sm">
-                    Discussions
-                  </Button>
-                </Link>
-                <Link href="/leaderboard">
-                  <Button variant="ghost" size="sm">
-                    Leaderboard
-                  </Button>
-                </Link>
-                <Link href="/certificates">
-                  <Button variant="ghost" size="sm">
-                    Certificates
-                  </Button>
-                </Link>
-                <Link href="/support">
-                  <Button variant="ghost" size="sm">
-                    Support
-                  </Button>
-                </Link>
-              </>
-            )}
+            <NavLinks />
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           <ModeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

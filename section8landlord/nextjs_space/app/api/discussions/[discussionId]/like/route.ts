@@ -20,8 +20,7 @@ export async function POST(
     const userId = (session.user as any).id
 
     // Check if user has already liked
-    const { data: existingLike } = await supabaseAdmin
-      .from('DiscussionLike')
+    const { data: existingLike } = await (supabaseAdmin.from('DiscussionLike') as any)
       .select('*')
       .eq('discussionId', discussionId)
       .eq('userId', userId)
@@ -29,14 +28,12 @@ export async function POST(
 
     if (existingLike) {
       // Unlike
-      await supabaseAdmin
-        .from('DiscussionLike')
+      await (supabaseAdmin.from('DiscussionLike') as any)
         .delete()
         .eq('id', existingLike.id)
     } else {
       // Like
-      await supabaseAdmin
-        .from('DiscussionLike')
+      await (supabaseAdmin.from('DiscussionLike') as any)
         .insert({
           id: generateId(),
           discussionId,
@@ -45,8 +42,7 @@ export async function POST(
     }
 
     // Get updated like count
-    const { count: likeCount } = await supabaseAdmin
-      .from('DiscussionLike')
+    const { count: likeCount } = await (supabaseAdmin.from('DiscussionLike') as any)
       .select('id', { count: 'exact', head: true })
       .eq('discussionId', discussionId)
 

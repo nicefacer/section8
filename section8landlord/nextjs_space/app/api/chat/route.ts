@@ -18,8 +18,8 @@ export async function POST(request: NextRequest) {
     const { message, history } = body
 
     // Save user message
-    await supabaseAdmin
-      .from('ChatMessage')
+    await (supabaseAdmin
+      .from('ChatMessage') as any)
       .insert({
         id: generateId(),
         userId,
@@ -164,8 +164,8 @@ You should:
           }
 
           if (assistantMessage) {
-            await supabaseAdmin
-              .from('ChatMessage')
+            await (supabaseAdmin
+              .from('ChatMessage') as any)
               .insert({
                 id: generateId(),
                 userId,

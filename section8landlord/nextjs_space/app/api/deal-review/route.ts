@@ -16,8 +16,7 @@ export async function POST(request: NextRequest) {
 
     // In a production app, you'd save this to a DealReview table
     // For now, we'll use the support ticket system
-    const { data: ticket, error: createError } = await supabaseAdmin
-      .from('SupportTicket')
+    const { data: ticket, error: createError } = await (supabaseAdmin.from('SupportTicket') as any)
       .insert({
         id: generateId(),
         userId,

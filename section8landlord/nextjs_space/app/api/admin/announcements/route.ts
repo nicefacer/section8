@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       const { data: students, error: studentsError } = await supabaseAdmin
         .from('User')
         .select('id')
-        .eq('role', 'STUDENT')
+        .eq('role', 'STUDENT') as { data: { id: string }[] | null, error: any }
 
       if (studentsError) throw studentsError
 
@@ -38,8 +38,8 @@ export async function POST(request: NextRequest) {
           priority: 1
         }))
 
-        const { error: insertError } = await supabaseAdmin
-          .from('SupportTicket')
+        const { error: insertError } = await (supabaseAdmin
+          .from('SupportTicket') as any)
           .insert(ticketsToInsert)
 
         if (insertError) throw insertError

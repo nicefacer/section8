@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -26,6 +26,46 @@ import {
   CreditCard,
   ShieldCheck
 } from 'lucide-react'
+
+// Simple UUID generator
+function generateUUID(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    const r = Math.random() * 16 | 0
+    const v = c === 'x' ? r : (r & 0x3 | 0x8)
+    return v.toString(16)
+  })
+}
+
+// Get or create persistent visitor ID
+function getVisitorId(): string {
+  if (typeof window === 'undefined') return ''
+  let visitorId = localStorage.getItem('visitorId')
+  if (!visitorId) {
+    visitorId = generateUUID()
+    localStorage.setItem('visitorId', visitorId)
+  }
+  return visitorId
+}
+
+// Get or create session ID
+function getSessionId(): string {
+  if (typeof window === 'undefined') return ''
+  let sessionId = sessionStorage.getItem('sessionId')
+  if (!sessionId) {
+    sessionId = generateUUID()
+    sessionStorage.setItem('sessionId', sessionId)
+  }
+  return sessionId
+}
+
+// Get device type
+function getDeviceType(): string {
+  if (typeof window === 'undefined') return 'unknown'
+  const ua = navigator.userAgent
+  if (/tablet|ipad|playbook|silk/i.test(ua)) return 'tablet'
+  if (/mobile|iphone|ipod|android|blackberry|opera mini|iemobile/i.test(ua)) return 'mobile'
+  return 'desktop'
+}
 
 // Trust Badges Component
 const TrustBadges = () => (
@@ -90,6 +130,21 @@ const TrustBadges = () => (
 export default function SalesPage() {
   const [showVideo, setShowVideo] = useState(false)
   const [enrollmentNumber, setEnrollmentNumber] = useState(15)
+  const pageLoadTimeRef = useRef<number>(Date.now())
+  const scrollPercentRef = useRef<number>(0)
+  
+  // Track scroll percent
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPercent = Math.round(
+        (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+      )
+      scrollPercentRef.current = scrollPercent
+    }
+    
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
   
   useEffect(() => {
     // Get or set enrollment tracking
@@ -123,14 +178,46 @@ export default function SalesPage() {
   const price = 997
   const nextCohortPrice = 1779
 
-  const handleEnrollClick = async () => {
+  // Track button click and navigate to checkout
+  const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string = 'Enroll Now') => {
+    const visitorId = getVisitorId()
+    const sessionId = getSessionId()
+    const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
+    
+    // Get UTM params
+    const urlParams = new URLSearchParams(window.location.search)
+    
+    // Track button click (fire and forget)
+    fetch('/api/analytics/button-click', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        visitorId,
+        sessionId,
+        buttonId,
+        buttonLabel,
+        buttonPosition,
+        priceType: 'cohort',
+        scrollPercent: scrollPercentRef.current,
+        timeOnPageSeconds,
+        deviceType: getDeviceType(),
+        utmSource: urlParams.get('utm_source'),
+        utmMedium: urlParams.get('utm_medium'),
+        utmCampaign: urlParams.get('utm_campaign'),
+      }),
+    }).catch(console.error)
+
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ priceType: 'cohort' }),
+        body: JSON.stringify({ 
+          priceType: 'cohort',
+          visitorId,
+          sessionId,
+        }),
       })
       
       const data = await response.json()
@@ -233,7 +320,7 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={handleEnrollClick}
+              onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN FEBRUARY COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
@@ -415,7 +502,7 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={handleEnrollClick}
+              onClick={() => handleEnrollClick('btn-comparison', 'comparison', 'JOIN FEBRUARY COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
@@ -517,7 +604,7 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="text-center mb-12">
             <button
-              onClick={handleEnrollClick}
+              onClick={() => handleEnrollClick('btn-toolkit-preview', 'toolkit-preview', `JOIN FEBRUARY COHORT - $${price}`)}
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all animate-pulse cursor-pointer inline-flex items-center gap-3"
             >
               <DollarSign className="w-8 h-8" />
@@ -1010,7 +1097,7 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={handleEnrollClick}
+            onClick={() => handleEnrollClick('btn-testimonials', 'testimonials', 'JOIN FEBRUARY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
@@ -1168,7 +1255,7 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={handleEnrollClick}
+            onClick={() => handleEnrollClick('btn-cohort-details', 'cohort-details', 'JOIN FEBRUARY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
@@ -1483,7 +1570,7 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={handleEnrollClick}
+            onClick={() => handleEnrollClick('btn-guarantee', 'guarantee', 'JOIN FEBRUARY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
@@ -1655,7 +1742,7 @@ export default function SalesPage() {
               </div>
 
               <button
-                onClick={handleEnrollClick}
+                onClick={() => handleEnrollClick('btn-pricing', 'pricing', `JOIN FEBRUARY COHORT - $${price}`)}
                 className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-3xl px-20 py-12 rounded-lg shadow-2xl transform hover:scale-105 transition-all cursor-pointer"
               >
                 JOIN FEBRUARY COHORT - ${price}
@@ -1787,7 +1874,7 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={handleEnrollClick}
+            onClick={() => handleEnrollClick('btn-final-cta', 'final-cta', 'JOIN FEBRUARY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >

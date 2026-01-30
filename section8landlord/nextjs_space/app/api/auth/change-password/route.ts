@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single()
+      .single() as { data: any; error: any }
 
     if (userError || !user || !user.password) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
@@ -75,8 +75,8 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await bcrypt.hash(newPassword, 12)
 
     // Update user password and clear the mustChangePassword flag
-    await supabaseAdmin
-      .from('User')
+    await (supabaseAdmin
+      .from('User') as any)
       .update({
         password: hashedPassword,
         mustChangePassword: false,
@@ -86,8 +86,8 @@ export async function POST(request: NextRequest) {
       .eq('id', user.id)
 
     // Log security event
-    await supabaseAdmin
-      .from('SecurityEvent')
+    await (supabaseAdmin
+      .from('SecurityEvent') as any)
       .insert({
         id: generateId(),
         userId: user.id,

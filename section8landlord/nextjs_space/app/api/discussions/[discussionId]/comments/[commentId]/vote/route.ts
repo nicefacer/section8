@@ -24,8 +24,7 @@ export async function POST(
     }
 
     // Check if user already voted
-    const { data: existingVote } = await supabaseAdmin
-      .from('Vote')
+    const { data: existingVote } = await (supabaseAdmin.from('Vote') as any)
       .select('*')
       .eq('commentId', params.commentId)
       .eq('userId', userId)
@@ -34,21 +33,18 @@ export async function POST(
     if (existingVote) {
       if (existingVote.value === value) {
         // Same vote - remove it (toggle off)
-        await supabaseAdmin
-          .from('Vote')
+        await (supabaseAdmin.from('Vote') as any)
           .delete()
           .eq('id', existingVote.id)
       } else {
         // Different vote - update it
-        await supabaseAdmin
-          .from('Vote')
+        await (supabaseAdmin.from('Vote') as any)
           .update({ value })
           .eq('id', existingVote.id)
       }
     } else {
       // New vote
-      await supabaseAdmin
-        .from('Vote')
+      await (supabaseAdmin.from('Vote') as any)
         .insert({
           id: generateId(),
           commentId: params.commentId,

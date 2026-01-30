@@ -12,8 +12,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -22,8 +21,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    const { data: submissions, error: submissionsError } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: submissions, error: submissionsError } = await (supabaseAdmin.from('PortfolioSubmission') as any)
       .select('*, files:PortfolioFile(*)')
       .eq('userId', user.id)
       .order('createdAt', { ascending: false })
@@ -48,8 +46,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -61,8 +58,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const { title, description, propertyAddress, propertyType, dealValue, status } = body
 
-    const { data: submission, error: createError } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: submission, error: createError } = await (supabaseAdmin.from('PortfolioSubmission') as any)
       .insert({
         id: generateId(),
         userId: user.id,
@@ -99,8 +95,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -113,8 +108,7 @@ export async function PATCH(req: NextRequest) {
     const { id, ...updateData } = body
 
     // Verify ownership
-    const { data: existing, error: existingError } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: existing, error: existingError } = await (supabaseAdmin.from('PortfolioSubmission') as any)
       .select('*')
       .eq('id', id)
       .single()
@@ -123,8 +117,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Not found or unauthorized' }, { status: 404 })
     }
 
-    const { data: submission, error: updateError } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: submission, error: updateError } = await (supabaseAdmin.from('PortfolioSubmission') as any)
       .update({
         ...updateData,
         submittedAt: updateData.status === 'SUBMITTED' && !existing.submittedAt 

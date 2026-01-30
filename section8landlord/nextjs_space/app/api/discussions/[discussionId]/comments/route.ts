@@ -19,8 +19,7 @@ export async function POST(
     const body = await request.json()
     const { content, parentId } = body
 
-    const { data: comment, error } = await supabaseAdmin
-      .from('Comment')
+    const { data: comment, error } = await (supabaseAdmin.from('Comment') as any)
       .insert({
         id: generateId(),
         content,

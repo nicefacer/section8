@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       .from('QuizAttempt')
       .select('quizId')
       .eq('userId', userId)
-      .eq('passed', true)
+      .eq('passed', true) as { data: { quizId: string }[] | null }
     
     // Get unique passed quiz IDs
     const passedQuizzes = [...new Set(passedQuizzesData?.map(q => q.quizId) || [])]
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
       .from('Certificate')
       .select('*')
       .eq('userId', userId)
-      .single()
+      .single() as { data: any; error?: any }
 
     const certificateId = `SECTION8-${Date.now()}-${userId.slice(0, 8).toUpperCase()}`
 
@@ -67,8 +67,8 @@ export async function POST(req: Request) {
 
     if (existingCertificate) {
       // Update existing certificate with payment info
-      const { data: updatedCertificate, error } = await supabaseAdmin
-        .from('Certificate')
+      const { data: updatedCertificate, error } = await (supabaseAdmin
+        .from('Certificate') as any)
         .update({
           hasPaid: true,
           paymentDate: new Date().toISOString(),
@@ -84,8 +84,8 @@ export async function POST(req: Request) {
       certificate = updatedCertificate
     } else {
       // Create new certificate with payment info
-      const { data: newCertificate, error } = await supabaseAdmin
-        .from('Certificate')
+      const { data: newCertificate, error } = await (supabaseAdmin
+        .from('Certificate') as any)
         .insert({
           id: generateId(),
           userId,
@@ -106,8 +106,8 @@ export async function POST(req: Request) {
 
     // If requesting physical certificate, create request
     if (certificateType === 'physical') {
-      const { error: requestError } = await supabaseAdmin
-        .from('PhysicalCertificateRequest')
+      const { error: requestError } = await (supabaseAdmin
+        .from('PhysicalCertificateRequest') as any)
         .insert({
           id: generateId(),
           userId,

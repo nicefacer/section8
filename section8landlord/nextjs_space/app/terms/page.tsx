@@ -120,7 +120,7 @@ export default function TermsPage() {
                   <li>You must have used the provided tools and resources</li>
                   <li>You must have made a good-faith effort to implement the strategies taught</li>
                   <li>Request must be made within 90 days of purchase</li>
-                  <li>Request must be submitted via email to support@section8cashflowacademy.com</li>
+                  <li>Request must be submitted via email to support@mail.section8landlordcourse.online</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Refund Exclusions</h3>
@@ -305,8 +305,8 @@ export default function TermsPage() {
                 <p>For questions about these Terms, contact us at:</p>
                 <div className="bg-slate-900 p-4 rounded-lg mt-4">
                   <p><strong>The Section 8 Landlord Cashflow Academy™</strong></p>
-                  <p>Email: <a href="mailto:legal@section8landlordcourse.com" className="text-yellow-400 hover:underline">legal@section8landlordcourse.com</a></p>
-                  <p>Support: <a href="mailto:support@section8landlordcourse.com" className="text-yellow-400 hover:underline">support@section8landlordcourse.com</a></p>
+                  <p>Email: <a href="mailto:legal@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">legal@mail.section8landlordcourse.online</a></p>
+                  <p>Support: <a href="mailto:support@mail.section8landlordcourse.online" className="text-yellow-400 hover:underline">support@mail.section8landlordcourse.online</a></p>
                 </div>
               </section>
 

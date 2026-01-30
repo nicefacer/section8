@@ -45,7 +45,7 @@ export async function GET() {
     // Get quiz statistics
     const { data: quizAttempts } = await supabaseAdmin
       .from('QuizAttempt')
-      .select('score, passed')
+      .select('score, passed') as { data: { score: number; passed: boolean }[] | null }
 
     const averageQuizScore =
       quizAttempts && quizAttempts.length > 0

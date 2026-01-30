@@ -16,8 +16,7 @@ export async function GET() {
     const userId = (session.user as any).id
 
     // Fetch progress with lesson and module data
-    const { data: progress, error } = await supabaseAdmin
-      .from('Progress')
+    const { data: progress, error } = await (supabaseAdmin.from('Progress') as any)
       .select(`
         *,
         lesson:Lesson(
@@ -58,8 +57,7 @@ export async function POST(request: NextRequest) {
     const { lessonId, completed, watchTime, lastPosition } = body
 
     // Check if progress exists
-    const { data: existingProgress } = await supabaseAdmin
-      .from('Progress')
+    const { data: existingProgress } = await (supabaseAdmin.from('Progress') as any)
       .select('*')
       .eq('userId', userId)
       .eq('lessonId', lessonId)
@@ -68,8 +66,7 @@ export async function POST(request: NextRequest) {
     let progress
     if (existingProgress) {
       // Update existing progress
-      const { data, error } = await supabaseAdmin
-        .from('Progress')
+      const { data, error } = await (supabaseAdmin.from('Progress') as any)
         .update({
           completed: completed ?? existingProgress.completed,
           watchTime: watchTime ?? existingProgress.watchTime,
@@ -85,8 +82,7 @@ export async function POST(request: NextRequest) {
       progress = data
     } else {
       // Create new progress
-      const { data, error } = await supabaseAdmin
-        .from('Progress')
+      const { data, error } = await (supabaseAdmin.from('Progress') as any)
         .insert({
           id: generateId(),
           userId,

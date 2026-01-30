@@ -19,8 +19,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Find the user
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('*')
       .eq('id', userId)
       .single()
@@ -55,15 +54,13 @@ async function processReferralCommissions(
 ) {
   try {
     // Find the referral entry by code
-    const { data: referralByCode } = await supabaseAdmin
-      .from('Referral')
+    const { data: referralByCode } = await (supabaseAdmin.from('Referral') as any)
       .select('*, referrer:User!referrerId(*)')
       .eq('referralCode', referralCode)
       .single()
 
     // Find the referral entry by email
-    const { data: referralByEmail } = await supabaseAdmin
-      .from('Referral')
+    const { data: referralByEmail } = await (supabaseAdmin.from('Referral') as any)
       .select('*, referrer:User!referrerId(*)')
       .eq('referredEmail', email.toLowerCase())
       .single()
@@ -76,8 +73,7 @@ async function processReferralCommissions(
     }
 
     // Update referral with payment info
-    await supabaseAdmin
-      .from('Referral')
+    await (supabaseAdmin.from('Referral') as any)
       .update({
         referredUserId: userId,
         status: 'PAID',
@@ -87,15 +83,13 @@ async function processReferralCommissions(
       .eq('id', referral.id)
 
     // Update referrer's settings - get current values first
-    const { data: currentSettings } = await supabaseAdmin
-      .from('UserReferralSettings')
+    const { data: currentSettings } = await (supabaseAdmin.from('UserReferralSettings') as any)
       .select('paidReferrals, pendingReferrals')
       .eq('userId', referral.referrerId)
       .single()
 
     if (currentSettings) {
-      await supabaseAdmin
-        .from('UserReferralSettings')
+      await (supabaseAdmin.from('UserReferralSettings') as any)
         .update({
           paidReferrals: (currentSettings.paidReferrals || 0) + 1,
           pendingReferrals: Math.max((currentSettings.pendingReferrals || 0) - 1, 0),
@@ -129,8 +123,7 @@ async function processReferralCommissions(
  * Find the referral record where this user was referred
  */
 async function findReferrerReferral(userId: string) {
-  const { data } = await supabaseAdmin
-    .from('Referral')
+  const { data } = await (supabaseAdmin.from('Referral') as any)
     .select('*')
     .eq('referredUserId', userId)
     .eq('status', 'PAID')
@@ -153,8 +146,7 @@ async function createCommission(
   const amount = (baseAmount * percentage) / 100
 
   // Create the earning
-  await supabaseAdmin
-    .from('ReferralEarning')
+  await (supabaseAdmin.from('ReferralEarning') as any)
     .insert({
       id: generateId(),
       userId,
@@ -168,15 +160,13 @@ async function createCommission(
     })
 
   // Update user's referral settings - get current values first
-  const { data: currentSettings } = await supabaseAdmin
-    .from('UserReferralSettings')
+  const { data: currentSettings } = await (supabaseAdmin.from('UserReferralSettings') as any)
     .select('totalEarnings, pendingEarnings')
     .eq('userId', userId)
     .single()
 
   if (currentSettings) {
-    await supabaseAdmin
-      .from('UserReferralSettings')
+    await (supabaseAdmin.from('UserReferralSettings') as any)
       .update({
         totalEarnings: (currentSettings.totalEarnings || 0) + amount,
         pendingEarnings: (currentSettings.pendingEarnings || 0) + amount,

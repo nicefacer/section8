@@ -13,8 +13,7 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single();
@@ -24,8 +23,7 @@ export async function POST(
     }
 
     // Get group with member count
-    const { data: group, error: groupError } = await supabaseAdmin
-      .from('StudyGroup')
+    const { data: group, error: groupError } = await (supabaseAdmin.from('StudyGroup') as any)
       .select('*, members:StudyGroupMembership(id)')
       .eq('id', params.groupId)
       .single();
@@ -40,8 +38,7 @@ export async function POST(
     }
 
     // Check if already a member
-    const { data: existingMembership } = await supabaseAdmin
-      .from('StudyGroupMembership')
+    const { data: existingMembership } = await (supabaseAdmin.from('StudyGroupMembership') as any)
       .select('id')
       .eq('groupId', params.groupId)
       .eq('userId', user.id)
@@ -51,8 +48,7 @@ export async function POST(
       return NextResponse.json({ error: 'Already a member' }, { status: 400 });
     }
 
-    const { data: membership, error: createError } = await supabaseAdmin
-      .from('StudyGroupMembership')
+    const { data: membership, error: createError } = await (supabaseAdmin.from('StudyGroupMembership') as any)
       .insert({
         id: generateId(),
         groupId: params.groupId,

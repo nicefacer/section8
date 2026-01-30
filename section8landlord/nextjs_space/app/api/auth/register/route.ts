@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       .from('User')
       .select('id')
       .eq('email', email.toLowerCase())
-      .single()
+      .single() as { data: any; error?: any }
 
     if (existingUser) {
       return NextResponse.json(
@@ -34,8 +34,8 @@ export async function POST(request: NextRequest) {
 
     // Create user
     const userId = generateId()
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin
+      .from('User') as any)
       .insert({
         id: userId,
         email: email.toLowerCase(),
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
         name,
       })
       .select()
-      .single()
+      .single() as { data: any; error?: any }
 
     if (userError) {
       console.error('Error creating user:', userError)
@@ -55,8 +55,8 @@ export async function POST(request: NextRequest) {
 
     // Create user's referral settings
     const userReferralCode = `REF${Math.random().toString(36).substring(2, 10).toUpperCase()}`
-    await supabaseAdmin
-      .from('UserReferralSettings')
+    await (supabaseAdmin
+      .from('UserReferralSettings') as any)
       .insert({
         id: generateId(),
         userId: user.id,
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
         .from('UserReferralSettings')
         .select('*')
         .eq('referralCode', referralCode)
-        .single()
+        .single() as { data: any; error?: any }
 
       if (referrerSettings) {
         // Check if referral already exists
@@ -79,12 +79,12 @@ export async function POST(request: NextRequest) {
           .select('*')
           .eq('referrerId', referrerSettings.userId)
           .eq('referredEmail', email.toLowerCase())
-          .single()
+          .single() as { data: any; error?: any }
 
         if (existingReferral) {
           // Update existing referral
-          await supabaseAdmin
-            .from('Referral')
+          await (supabaseAdmin
+            .from('Referral') as any)
             .update({
               referredUserId: user.id,
               referredName: name,
@@ -95,8 +95,8 @@ export async function POST(request: NextRequest) {
           // Create new referral
           const newReferralCode = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
           
-          await supabaseAdmin
-            .from('Referral')
+          await (supabaseAdmin
+            .from('Referral') as any)
             .insert({
               id: generateId(),
               referrerId: referrerSettings.userId,
@@ -110,8 +110,8 @@ export async function POST(request: NextRequest) {
             })
 
           // Update referrer's stats
-          await supabaseAdmin
-            .from('UserReferralSettings')
+          await (supabaseAdmin
+            .from('UserReferralSettings') as any)
             .update({
               totalReferrals: referrerSettings.totalReferrals + 1,
               pendingReferrals: referrerSettings.pendingReferrals + 1,
@@ -157,14 +157,14 @@ async function createMultiLevelReferrals(
       .select('*')
       .eq('referredUserId', level1ReferrerId)
       .eq('status', 'PAID')
-      .single()
+      .single() as { data: any; error?: any }
 
     if (level1Referral) {
       // Create Level 2 referral
       const level2Code = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
       
-      const { data: level2Ref } = await supabaseAdmin
-        .from('Referral')
+      const { data: level2Ref } = await (supabaseAdmin
+        .from('Referral') as any)
         .insert({
           id: generateId(),
           referrerId: level1Referral.referrerId,
@@ -178,7 +178,7 @@ async function createMultiLevelReferrals(
           status: 'PENDING',
         })
         .select()
-        .single()
+        .single() as { data: any; error?: any }
 
       if (level2Ref) {
         // Find if Level 2 referrer was referred by someone (Level 3)
@@ -187,14 +187,14 @@ async function createMultiLevelReferrals(
           .select('*')
           .eq('referredUserId', level1Referral.referrerId)
           .eq('status', 'PAID')
-          .single()
+          .single() as { data: any; error?: any }
 
         if (level2Referral) {
           // Create Level 3 referral
           const level3Code = `REF${Math.random().toString(36).substring(2, 12).toUpperCase()}`
           
-          await supabaseAdmin
-            .from('Referral')
+          await (supabaseAdmin
+            .from('Referral') as any)
             .insert({
               id: generateId(),
               referrerId: level2Referral.referrerId,

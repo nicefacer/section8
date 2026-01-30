@@ -24,12 +24,12 @@ export async function GET(request: NextRequest) {
         id, title, chapterNumber, description, orderIndex,
         lessons:Lesson (id, title, description, videoUrl, cloudStoragePath, duration, orderIndex)
       `)
-      .order('orderIndex', { ascending: true })
+      .order('orderIndex', { ascending: true }) as { data: any[] | null, error: any }
 
     if (error) throw error
 
     // Sort lessons within each module
-    const modulesWithSortedLessons = (modules || []).map(mod => ({
+    const modulesWithSortedLessons = (modules || []).map((mod: any) => ({
       ...mod,
       lessons: (mod.lessons || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex)
     }))
@@ -74,12 +74,12 @@ export async function POST(request: NextRequest) {
       .eq('moduleId', moduleId)
       .order('orderIndex', { ascending: false })
       .limit(1)
-      .single()
+      .single() as { data: { orderIndex: number } | null }
 
     const orderIndex = (lastLesson?.orderIndex || 0) + 1
 
-    const { data: lesson, error } = await supabaseAdmin
-      .from('Lesson')
+    const { data: lesson, error } = await (supabaseAdmin
+      .from('Lesson') as any)
       .insert({
         id: generateId(),
         title,

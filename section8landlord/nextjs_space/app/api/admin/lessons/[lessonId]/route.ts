@@ -67,8 +67,8 @@ export async function PATCH(
     if (duration !== undefined) updateData.duration = duration
     if (moduleId) updateData.moduleId = moduleId
 
-    const { data: lesson, error } = await supabaseAdmin
-      .from('Lesson')
+    const { data: lesson, error } = await (supabaseAdmin
+      .from('Lesson') as any)
       .update(updateData)
       .eq('id', lessonId)
       .select(`

@@ -22,8 +22,7 @@ export default async function DiscussionsPage({
     userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
   // Build query for discussions
-  let query = supabaseAdmin
-    .from('Discussion')
+  let query = (supabaseAdmin.from('Discussion') as any)
     .select(`
       *,
       user:User!Discussion_userId_fkey(id, name, role),
@@ -45,25 +44,21 @@ export default async function DiscussionsPage({
 
   // Fetch counts, votes, and likes for each discussion
   const discussionsWithCounts = await Promise.all(
-    (discussions || []).map(async (discussion) => {
-      const { count: commentsCount } = await supabaseAdmin
-        .from('Comment')
+    (discussions || []).map(async (discussion: any) => {
+      const { count: commentsCount } = await (supabaseAdmin.from('Comment') as any)
         .select('id', { count: 'exact', head: true })
         .eq('discussionId', discussion.id)
 
-      const { count: likesCount } = await supabaseAdmin
-        .from('DiscussionLike')
+      const { count: likesCount } = await (supabaseAdmin.from('DiscussionLike') as any)
         .select('id', { count: 'exact', head: true })
         .eq('discussionId', discussion.id)
 
-      const { data: votes } = await supabaseAdmin
-        .from('DiscussionVote')
+      const { data: votes } = await (supabaseAdmin.from('DiscussionVote') as any)
         .select('value')
         .eq('discussionId', discussion.id)
         .eq('userId', userId)
 
-      const { data: likes } = await supabaseAdmin
-        .from('DiscussionLike')
+      const { data: likes } = await (supabaseAdmin.from('DiscussionLike') as any)
         .select('id')
         .eq('discussionId', discussion.id)
         .eq('userId', userId)

@@ -26,8 +26,7 @@ export async function trackLoginAttempt(params: {
   successful: boolean
   userId?: string
 }) {
-  await supabaseAdmin
-    .from('LoginAttempt')
+  await (supabaseAdmin.from('LoginAttempt') as any)
     .insert({
       id: generateId(),
       email: params.email,
@@ -38,8 +37,7 @@ export async function trackLoginAttempt(params: {
     })
 
   if (!params.successful && params.userId) {
-    const { data: user } = await supabaseAdmin
-      .from('User')
+    const { data: user } = await (supabaseAdmin.from('User') as any)
       .select('failedLoginAttempts')
       .eq('id', params.userId)
       .single()
@@ -48,8 +46,7 @@ export async function trackLoginAttempt(params: {
       const newCount = user.failedLoginAttempts + 1
       const shouldLock = newCount >= defaultSecurityConfig.maxFailedAttempts
 
-      await supabaseAdmin
-        .from('User')
+      await (supabaseAdmin.from('User') as any)
         .update({
           failedLoginAttempts: newCount,
           accountLockedUntil: shouldLock
@@ -70,8 +67,7 @@ export async function trackLoginAttempt(params: {
     }
   } else if (params.successful && params.userId) {
     // Reset failed attempts on successful login
-    await supabaseAdmin
-      .from('User')
+    await (supabaseAdmin.from('User') as any)
       .update({
         failedLoginAttempts: 0,
         accountLockedUntil: null,
@@ -86,8 +82,7 @@ export async function trackLoginAttempt(params: {
  * Check if account is locked
  */
 export async function isAccountLocked(userId: string): Promise<boolean> {
-  const { data: user } = await supabaseAdmin
-    .from('User')
+  const { data: user } = await (supabaseAdmin.from('User') as any)
     .select('accountLockedUntil')
     .eq('id', userId)
     .single()
@@ -99,8 +94,7 @@ export async function isAccountLocked(userId: string): Promise<boolean> {
   }
 
   // Lock expired, reset
-  await supabaseAdmin
-    .from('User')
+  await (supabaseAdmin.from('User') as any)
     .update({
       accountLockedUntil: null,
       failedLoginAttempts: 0,
@@ -121,8 +115,7 @@ export async function createActiveSession(params: {
   deviceInfo?: string
 }) {
   // Check concurrent session limit
-  const { data: activeSessions } = await supabaseAdmin
-    .from('ActiveSession')
+  const { data: activeSessions } = await (supabaseAdmin.from('ActiveSession') as any)
     .select('*')
     .eq('userId', params.userId)
     .gt('expiresAt', new Date().toISOString())
@@ -133,8 +126,7 @@ export async function createActiveSession(params: {
   // If at limit, remove oldest session
   if (sessions.length >= defaultSecurityConfig.maxConcurrentSessions) {
     const oldestSession = sessions[0]
-    await supabaseAdmin
-      .from('ActiveSession')
+    await (supabaseAdmin.from('ActiveSession') as any)
       .delete()
       .eq('id', oldestSession.id)
 
@@ -151,8 +143,7 @@ export async function createActiveSession(params: {
   const expiresAt = new Date()
   expiresAt.setHours(expiresAt.getHours() + defaultSecurityConfig.sessionTimeout)
 
-  const { data: newSession } = await supabaseAdmin
-    .from('ActiveSession')
+  const { data: newSession } = await (supabaseAdmin.from('ActiveSession') as any)
     .insert({
       id: generateId(),
       userId: params.userId,
@@ -173,8 +164,7 @@ export async function createActiveSession(params: {
  */
 export async function updateSessionActivity(sessionToken: string) {
   try {
-    await supabaseAdmin
-      .from('ActiveSession')
+    await (supabaseAdmin.from('ActiveSession') as any)
       .update({ lastActivity: new Date().toISOString() })
       .eq('sessionToken', sessionToken)
   } catch (error) {
@@ -186,8 +176,7 @@ export async function updateSessionActivity(sessionToken: string) {
  * Get user's active sessions
  */
 export async function getUserActiveSessions(userId: string) {
-  const { data } = await supabaseAdmin
-    .from('ActiveSession')
+  const { data } = await (supabaseAdmin.from('ActiveSession') as any)
     .select('*')
     .eq('userId', userId)
     .gt('expiresAt', new Date().toISOString())
@@ -200,13 +189,11 @@ export async function getUserActiveSessions(userId: string) {
  * Logout from all devices
  */
 export async function logoutAllDevices(userId: string) {
-  await supabaseAdmin
-    .from('ActiveSession')
+  await (supabaseAdmin.from('ActiveSession') as any)
     .delete()
     .eq('userId', userId)
 
-  await supabaseAdmin
-    .from('Session')
+  await (supabaseAdmin.from('Session') as any)
     .delete()
     .eq('userId', userId)
 }
@@ -215,8 +202,7 @@ export async function logoutAllDevices(userId: string) {
  * Logout from specific device
  */
 export async function logoutDevice(sessionId: string) {
-  await supabaseAdmin
-    .from('ActiveSession')
+  await (supabaseAdmin.from('ActiveSession') as any)
     .delete()
     .eq('id', sessionId)
 }
@@ -232,8 +218,7 @@ export async function logSecurityEvent(params: {
   userAgent?: string
   metadata?: any
 }) {
-  const { data } = await supabaseAdmin
-    .from('SecurityEvent')
+  const { data } = await (supabaseAdmin.from('SecurityEvent') as any)
     .insert({
       id: generateId(),
       userId: params.userId,
@@ -256,8 +241,7 @@ export async function detectSuspiciousActivity(userId: string, ipAddress: string
   // Check for rapid IP changes
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
   
-  const { data: recentLogins } = await supabaseAdmin
-    .from('LoginAttempt')
+  const { data: recentLogins } = await (supabaseAdmin.from('LoginAttempt') as any)
     .select('ipAddress, createdAt')
     .eq('userId', userId)
     .eq('successful', true)
@@ -266,7 +250,7 @@ export async function detectSuspiciousActivity(userId: string, ipAddress: string
     .limit(5)
 
   const logins = recentLogins || []
-  const uniqueIPs = new Set(logins.map((l) => l.ipAddress))
+  const uniqueIPs = new Set(logins.map((l: any) => l.ipAddress))
   
   if (uniqueIPs.size >= 3) {
     await logSecurityEvent({
@@ -286,8 +270,7 @@ export async function detectSuspiciousActivity(userId: string, ipAddress: string
  * Clean up expired sessions
  */
 export async function cleanupExpiredSessions() {
-  await supabaseAdmin
-    .from('ActiveSession')
+  await (supabaseAdmin.from('ActiveSession') as any)
     .delete()
     .lt('expiresAt', new Date().toISOString())
 }

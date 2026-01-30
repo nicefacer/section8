@@ -10,8 +10,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: groups, error } = await supabaseAdmin
-      .from('StudyGroup')
+    const { data: groups, error } = await (supabaseAdmin.from('StudyGroup') as any)
       .select(`
         *,
         createdBy:User!createdById(name, email),
@@ -50,8 +49,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single();
@@ -65,8 +63,7 @@ export async function POST(req: NextRequest) {
     const groupId = generateId();
     
     // Create the group
-    const { data: group, error: createError } = await supabaseAdmin
-      .from('StudyGroup')
+    const { data: group, error: createError } = await (supabaseAdmin.from('StudyGroup') as any)
       .insert({
         id: groupId,
         name,
@@ -85,8 +82,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Create the membership for the creator
-    await supabaseAdmin
-      .from('StudyGroupMembership')
+    await (supabaseAdmin.from('StudyGroupMembership') as any)
       .insert({
         id: generateId(),
         groupId: groupId,
@@ -96,8 +92,7 @@ export async function POST(req: NextRequest) {
       });
 
     // Get the group with members
-    const { data: groupWithMembers } = await supabaseAdmin
-      .from('StudyGroup')
+    const { data: groupWithMembers } = await (supabaseAdmin.from('StudyGroup') as any)
       .select('*, createdBy:User!createdById(name), members:StudyGroupMembership(*)')
       .eq('id', groupId)
       .single();

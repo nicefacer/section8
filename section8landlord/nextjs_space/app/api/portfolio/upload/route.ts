@@ -20,8 +20,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -40,8 +39,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify submission ownership
-    const { data: submission, error: submissionError } = await supabaseAdmin
-      .from('PortfolioSubmission')
+    const { data: submission, error: submissionError } = await (supabaseAdmin.from('PortfolioSubmission') as any)
       .select('*')
       .eq('id', submissionId)
       .single()
@@ -71,8 +69,7 @@ export async function POST(req: NextRequest) {
     const fileUrl = `https://${process.env.AWS_S3_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${fileName}`
 
     // Save file record to database
-    const { data: portfolioFile, error: createError } = await supabaseAdmin
-      .from('PortfolioFile')
+    const { data: portfolioFile, error: createError } = await (supabaseAdmin.from('PortfolioFile') as any)
       .insert({
         id: generateId(),
         submissionId,
@@ -106,8 +103,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single()
@@ -124,8 +120,7 @@ export async function DELETE(req: NextRequest) {
     }
 
     // Verify ownership through submission
-    const { data: file, error: fileError } = await supabaseAdmin
-      .from('PortfolioFile')
+    const { data: file, error: fileError } = await (supabaseAdmin.from('PortfolioFile') as any)
       .select('*, submission:PortfolioSubmission(*)')
       .eq('id', fileId)
       .single()
@@ -134,8 +129,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'File not found' }, { status: 404 })
     }
 
-    await supabaseAdmin
-      .from('PortfolioFile')
+    await (supabaseAdmin.from('PortfolioFile') as any)
       .delete()
       .eq('id', fileId)
 

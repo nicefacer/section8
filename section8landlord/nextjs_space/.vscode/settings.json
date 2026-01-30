@@ -1,0 +1,18 @@
+{
+  "files.associations": {
+    "*.sql": "postgres",
+    "**/supabase/*.sql": "postgres",
+    "**/supabase/**/*.sql": "postgres"
+  },
+  "mssql.connections": [],
+  "mssql.intelliSense.enableIntellisense": false,
+  "mssql.resultsFontSize": 12,
+  "[sql]": {
+    "editor.defaultFormatter": null
+  },
+  "[postgres]": {
+    "editor.defaultFormatter": null
+  },
+  "sql.linter.executablePath": "",
+  "sql.linting.enabled": false
+}

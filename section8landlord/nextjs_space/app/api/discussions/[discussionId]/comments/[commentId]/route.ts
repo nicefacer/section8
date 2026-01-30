@@ -20,8 +20,7 @@ export async function DELETE(
     const isAdmin =
       userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
-    const { data: comment, error: fetchError } = await supabaseAdmin
-      .from('Comment')
+    const { data: comment, error: fetchError } = await (supabaseAdmin.from('Comment') as any)
       .select('*')
       .eq('id', params.commentId)
       .single()
@@ -36,20 +35,19 @@ export async function DELETE(
     }
 
     // Delete votes on replies first
-    const { data: replies } = await supabaseAdmin
-      .from('Comment')
+    const { data: replies } = await (supabaseAdmin.from('Comment') as any)
       .select('id')
       .eq('parentId', params.commentId)
 
     if (replies && replies.length > 0) {
       const replyIds = replies.map((r: any) => r.id)
-      await supabaseAdmin.from('Vote').delete().in('commentId', replyIds)
+      await (supabaseAdmin.from('Vote') as any).delete().in('commentId', replyIds)
     }
 
     // Delete votes, replies, then the comment
-    await supabaseAdmin.from('Vote').delete().eq('commentId', params.commentId)
-    await supabaseAdmin.from('Comment').delete().eq('parentId', params.commentId)
-    await supabaseAdmin.from('Comment').delete().eq('id', params.commentId)
+    await (supabaseAdmin.from('Vote') as any).delete().eq('commentId', params.commentId)
+    await (supabaseAdmin.from('Comment') as any).delete().eq('parentId', params.commentId)
+    await (supabaseAdmin.from('Comment') as any).delete().eq('id', params.commentId)
 
     return NextResponse.json({ success: true })
   } catch (error) {

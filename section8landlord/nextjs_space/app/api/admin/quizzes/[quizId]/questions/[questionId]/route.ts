@@ -31,8 +31,8 @@ export async function PATCH(
     if (explanation !== undefined) updateData.explanation = explanation
     if (orderIndex !== undefined) updateData.orderIndex = orderIndex
 
-    const { data: updatedQuestion, error } = await supabaseAdmin
-      .from('Question')
+    const { data: updatedQuestion, error } = await (supabaseAdmin
+      .from('Question') as any)
       .update(updateData)
       .eq('id', questionId)
       .select()
@@ -68,8 +68,8 @@ export async function DELETE(
 
     const { questionId } = params
 
-    const { error } = await supabaseAdmin
-      .from('Question')
+    const { error } = await (supabaseAdmin
+      .from('Question') as any)
       .delete()
       .eq('id', questionId)
 

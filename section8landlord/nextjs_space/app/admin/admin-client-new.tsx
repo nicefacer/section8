@@ -10,6 +10,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { 
   Users, 
   BarChart3, 
@@ -40,11 +46,19 @@ import {
   Gift,
   UserPlus,
   Shield,
-  Briefcase
+  Briefcase,
+  Target,
+  UsersRound,
+  DollarSign,
+  CreditCard,
+  ShoppingCart,
+  TrendingUp,
+  MousePointer
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import { LeadsManagement } from './components/leads-management'
 
 type Props = {
   userRole: string
@@ -136,6 +150,43 @@ interface SupportTicket {
   replies: SupportReply[]
 }
 
+// Community dropdown component for grouping Support, Discussions, and Leaderboard
+function CommunityDropdown() {
+  const [isOpen, setIsOpen] = useState(false)
+  
+  return (
+    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3 data-[state=open]:bg-accent">
+          <UsersRound className="h-4 w-4 sm:mr-2" />
+          <span className="hidden sm:inline">Community</span>
+          <ChevronDown className="h-3 w-3 ml-1" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-48">
+        <DropdownMenuItem asChild>
+          <a href="/admin/support" className="w-full flex items-center cursor-pointer" onClick={() => setIsOpen(false)}>
+            <LifeBuoy className="h-4 w-4 mr-2" />
+            Support
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <a href="/admin/discussions" className="w-full flex items-center cursor-pointer" onClick={() => setIsOpen(false)}>
+            <MessageSquare className="h-4 w-4 mr-2" />
+            Discussions
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <a href="/admin/leaderboard" className="w-full flex items-center cursor-pointer" onClick={() => setIsOpen(false)}>
+            <Trophy className="h-4 w-4 mr-2" />
+            Leaderboard
+          </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 export function AdminClient({ userRole }: Props) {
   const [analytics, setAnalytics] = useState<any>(null)
   const [users, setUsers] = useState<User[]>([])
@@ -158,6 +209,10 @@ export function AdminClient({ userRole }: Props) {
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({})
   const [updatingTicketId, setUpdatingTicketId] = useState<string | null>(null)
   const [replyingTicketId, setReplyingTicketId] = useState<string | null>(null)
+  
+  // Sales tracking state
+  const [salesData, setSalesData] = useState<any>(null)
+  const [salesPeriod, setSalesPeriod] = useState<'today' | 'week' | 'month' | 'year' | 'all'>('month')
   
   // Content management state
   const [modules, setModules] = useState<Module[]>([])
@@ -203,13 +258,14 @@ export function AdminClient({ userRole }: Props) {
 
   const fetchData = async () => {
     try {
-      const [analyticsRes, usersRes, discussionsRes, modulesRes, quizzesRes, supportRes] = await Promise.all([
+      const [analyticsRes, usersRes, discussionsRes, modulesRes, quizzesRes, supportRes, salesRes] = await Promise.all([
         fetch('/api/admin/analytics'),
         isFullAdmin ? fetch('/api/admin/users') : Promise.resolve({ json: () => ({ users: [] }) }),
         fetch('/api/discussions'),
         isFullAdmin ? fetch('/api/admin/lessons') : Promise.resolve({ json: () => ({ modules: [] }) }),
         isFullAdmin ? fetch('/api/admin/quizzes') : Promise.resolve({ json: () => ({ quizzes: [] }) }),
         fetch('/api/support/tickets'),
+        isFullAdmin ? fetch(`/api/admin/sales?period=${salesPeriod}`) : Promise.resolve({ json: () => ({}) }),
       ])
 
       const analyticsData = await analyticsRes.json()
@@ -218,6 +274,7 @@ export function AdminClient({ userRole }: Props) {
       const modulesData = isFullAdmin ? await modulesRes.json() : { modules: [] }
       const quizzesData = isFullAdmin ? await quizzesRes.json() : { quizzes: [] }
       const supportData = await supportRes.json()
+      const salesDataRes = isFullAdmin ? await salesRes.json() : {}
 
       setAnalytics(analyticsData)
       setUsers(usersData.users || [])
@@ -225,6 +282,7 @@ export function AdminClient({ userRole }: Props) {
       setModules(modulesData.modules || [])
       setQuizzes(quizzesData.quizzes || [])
       setSupportTickets(supportData.tickets || [])
+      setSalesData(salesDataRes)
       
       // Debug: Log modules to verify they're loaded
       console.log('Modules loaded:', modulesData.modules?.length || 0, modulesData.modules)
@@ -730,71 +788,79 @@ export function AdminClient({ userRole }: Props) {
     <div className="min-h-screen bg-background">
       <NavHeader />
       <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
-        <div className="flex justify-between items-start">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
           <div>
-            <h1 className="text-3xl font-bold mb-2">
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2">
               {isFullAdmin ? 'Admin Dashboard' : 'Teaching Assistant Panel'}
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm sm:text-base">
               Manage course content, students, and view analytics
             </p>
           </div>
           {isFullAdmin && (
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={() => setShowAnnouncementModal(true)}>
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+              <Button variant="outline" size="sm" className="flex-1 sm:flex-none" onClick={() => setShowAnnouncementModal(true)}>
                 <Bell className="h-4 w-4 mr-2" />
-                Send Announcement
+                <span className="hidden xs:inline">Send</span> Announcement
               </Button>
-              <Button variant="outline" onClick={() => setShowProductModal(true)}>
+              <Button variant="outline" size="sm" className="flex-1 sm:flex-none" onClick={() => setShowProductModal(true)}>
                 <ShoppingBag className="h-4 w-4 mr-2" />
-                Add Product
+                <span className="hidden xs:inline">Add</span> Product
               </Button>
             </div>
           )}
         </div>
 
         <Tabs defaultValue="analytics" className="space-y-6">
-          <TabsList className="flex flex-wrap">
-            <TabsTrigger value="analytics">
-              <BarChart3 className="h-4 w-4 mr-2" />
-              Analytics
+          <TabsList className="flex flex-wrap h-auto gap-1 p-1 overflow-x-auto">
+            <TabsTrigger value="analytics" className="text-xs sm:text-sm">
+              <BarChart3 className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">Analytics</span>
             </TabsTrigger>
             {isFullAdmin && (
               <>
-                <TabsTrigger value="users">
-                  <Users className="h-4 w-4 mr-2" />
-                  Users
+                <TabsTrigger value="sales" className="text-xs sm:text-sm">
+                  <DollarSign className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Sales</span>
                 </TabsTrigger>
-                <TabsTrigger value="content">
-                  <Upload className="h-4 w-4 mr-2" />
-                  Content
+                <TabsTrigger value="users" className="text-xs sm:text-sm">
+                  <Users className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Users</span>
                 </TabsTrigger>
-                <TabsTrigger value="leaderboard">
-                  <Trophy className="h-4 w-4 mr-2" />
-                  Leaderboard
+                <TabsTrigger value="content" className="text-xs sm:text-sm">
+                  <Upload className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Content</span>
                 </TabsTrigger>
-                <TabsTrigger value="certificates">
-                  <Award className="h-4 w-4 mr-2" />
-                  Certificates
+                <TabsTrigger value="certificates" className="text-xs sm:text-sm">
+                  <Award className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Certificates</span>
                 </TabsTrigger>
-                <TabsTrigger value="referrals">
-                  <Gift className="h-4 w-4 mr-2" />
-                  Referrals
+                <TabsTrigger value="referrals" className="text-xs sm:text-sm">
+                  <Gift className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Referrals</span>
                 </TabsTrigger>
-                <TabsTrigger value="portfolios">
-                  <Briefcase className="h-4 w-4 mr-2" />
-                  Portfolios
+                <TabsTrigger value="portfolios" className="text-xs sm:text-sm">
+                  <Briefcase className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Portfolios</span>
                 </TabsTrigger>
+                <TabsTrigger value="leads" className="text-xs sm:text-sm">
+                  <UserPlus className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Leads</span>
+                </TabsTrigger>
+                <TabsTrigger value="funnel-tracking" className="text-xs sm:text-sm">
+                  <Target className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Funnel Tracking</span>
+                </TabsTrigger>
+                <Link href="/admin/email-analytics">
+                  <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3">
+                    <Mail className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Email</span>
+                  </Button>
+                </Link>
               </>
             )}
-            <TabsTrigger value="support">
-              <LifeBuoy className="h-4 w-4 mr-2" />
-              Support
-            </TabsTrigger>
-            <TabsTrigger value="discussions">
-              <FileText className="h-4 w-4 mr-2" />
-              Discussions
-            </TabsTrigger>
+            {/* Community Dropdown */}
+            <CommunityDropdown />
           </TabsList>
 
           <TabsContent value="analytics" className="space-y-6">
@@ -860,6 +926,211 @@ export function AdminClient({ userRole }: Props) {
             </Card>
           </TabsContent>
 
+          {/* Sales Tab */}
+          {isFullAdmin && (
+            <TabsContent value="sales" className="space-y-6">
+              {/* Period Filter */}
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <h2 className="text-xl font-bold">Sales Dashboard</h2>
+                <Select value={salesPeriod} onValueChange={(v) => { setSalesPeriod(v as any); }}>
+                  <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="Select period" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="today">Today</SelectItem>
+                    <SelectItem value="week">This Week</SelectItem>
+                    <SelectItem value="month">This Month</SelectItem>
+                    <SelectItem value="year">This Year</SelectItem>
+                    <SelectItem value="all">All Time</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Sales Summary Cards */}
+              <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
+                <Card className="border-green-500/50 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-green-600" />
+                      Total Revenue
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-green-600">${salesData?.summary?.totalRevenue || '0.00'}</div>
+                    <p className="text-xs text-muted-foreground">{salesData?.summary?.totalSales || 0} sales</p>
+                  </CardContent>
+                </Card>
+                
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <CreditCard className="h-4 w-4 text-blue-500" />
+                      Avg Order Value
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">${salesData?.summary?.averageOrderValue || '0.00'}</div>
+                  </CardContent>
+                </Card>
+                
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <MousePointer className="h-4 w-4 text-purple-500" />
+                      Button Clicks
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{salesData?.summary?.totalButtonClicks || 0}</div>
+                    <p className="text-xs text-muted-foreground">{salesData?.summary?.uniqueClickers || 0} unique visitors</p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-orange-500/50 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-950 dark:to-orange-900">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-orange-600" />
+                      Conversion Rate
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-orange-600">{salesData?.summary?.conversionRate || '0'}%</div>
+                    <p className="text-xs text-muted-foreground">{salesData?.summary?.totalAbandoned || 0} abandoned carts</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Button Click Analytics */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <MousePointer className="h-5 w-5" />
+                    Button Click Analytics
+                  </CardTitle>
+                  <CardDescription>Which payment buttons are getting the most clicks</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {salesData?.buttonAnalytics?.topButtons?.length > 0 ? (
+                    <div className="space-y-3">
+                      {salesData.buttonAnalytics.topButtons.map((btn: any, idx: number) => (
+                        <div key={idx} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <Badge variant={idx === 0 ? 'default' : 'secondary'}>{idx + 1}</Badge>
+                            <span className="font-medium capitalize">{btn.position.replace(/-/g, ' ')}</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="font-bold">{btn.clicks}</span>
+                            <span className="text-muted-foreground text-sm ml-1">clicks</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground text-center py-8">No button click data yet</p>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Two Column Layout */}
+              <div className="grid gap-4 md:grid-cols-2">
+                {/* Recent Sales */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Recent Sales
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {salesData?.recentSales?.length > 0 ? (
+                      <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                        {salesData.recentSales.map((sale: any) => (
+                          <div key={sale.id} className="flex items-center justify-between p-3 border rounded-lg">
+                            <div>
+                              <p className="font-medium text-sm">{sale.customerEmail}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {new Date(sale.paidAt).toLocaleDateString()} • {sale.utmSource || 'Direct'}
+                              </p>
+                            </div>
+                            <Badge variant="default" className="bg-green-600">
+                              ${sale.amount}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-muted-foreground text-center py-8">No sales recorded yet</p>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Cart Abandonment / Retargeting */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <ShoppingCart className="h-5 w-5 text-orange-500" />
+                      Hot Retargeting Leads
+                    </CardTitle>
+                    <CardDescription>Visitors who clicked but didn't purchase</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {salesData?.highEngagementAbandonments?.length > 0 ? (
+                      <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                        {salesData.highEngagementAbandonments.map((lead: any) => (
+                          <div key={lead.id} className="p-3 border rounded-lg space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium truncate">
+                                {lead.email || `Visitor ${lead.id.slice(-6)}`}
+                              </span>
+                              <Badge variant="outline" className="text-xs">
+                                {lead.totalButtonClicks} clicks
+                              </Badge>
+                            </div>
+                            <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+                              <span>📍 {lead.lastButtonPosition || 'Unknown'}</span>
+                              <span>📱 {lead.deviceType || 'Unknown'}</span>
+                              <span>🎯 {lead.maxScrollPercent || 0}% scrolled</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                              Last seen: {new Date(lead.lastSeenAt).toLocaleString()}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-muted-foreground text-center py-8">No abandonment data yet</p>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Link to dedicated Sales page */}
+              <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-950/20">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-blue-600 rounded-full">
+                        <BarChart3 className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-lg">Advanced Sales Analytics</h3>
+                        <p className="text-sm text-muted-foreground">
+                          View detailed charts, export data, and manage retargeting campaigns
+                        </p>
+                      </div>
+                    </div>
+                    <Link href="/admin/sales">
+                      <Button>
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View Full Dashboard
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
+
           {isFullAdmin && (
             <TabsContent value="users" className="space-y-6">
               {/* Staff Management Card */}
@@ -895,16 +1166,16 @@ export function AdminClient({ userRole }: Props) {
                 <CardContent>
                   <div className="space-y-2">
                     {users.map((user) => (
-                      <div key={user.id} className="flex items-center justify-between py-3 px-4 border rounded-lg hover:bg-muted/50 transition-colors">
+                      <div key={user.id} className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-4 border rounded-lg hover:bg-muted/50 transition-colors gap-3">
                         <div 
-                          className="flex-1 cursor-pointer"
+                          className="flex-1 cursor-pointer min-w-0"
                           onClick={() => { setSelectedUser(user); setShowUserModal(true) }}
                         >
-                          <p className="font-medium">{user.name || 'No Name'}</p>
-                          <p className="text-sm text-muted-foreground">{user.email}</p>
+                          <p className="font-medium truncate">{user.name || 'No Name'}</p>
+                          <p className="text-sm text-muted-foreground truncate">{user.email}</p>
                         </div>
-                        <div className="flex items-center gap-4">
-                          <div className="text-right mr-4">
+                        <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4">
+                          <div className="text-left sm:text-right sm:mr-4">
                             <Badge variant={user.role === 'INSTRUCTOR' ? 'default' : 'secondary'}>
                               {user.role.toLowerCase().replace('_', ' ')}
                             </Badge>
@@ -1461,6 +1732,48 @@ export function AdminClient({ userRole }: Props) {
                     ))}
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Leads Management Tab */}
+          <TabsContent value="leads" className="space-y-6">
+            <LeadsManagement />
+          </TabsContent>
+
+          <TabsContent value="funnel-tracking" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Target className="h-5 w-5" />
+                  Funnel & Page Tracking Analytics
+                </CardTitle>
+                <CardDescription>
+                  Track landing page visits, email lead capture, sales page conversions, and more
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  Access detailed analytics for your marketing funnel including:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+                  <li>Landing page visits and bounce rates</li>
+                  <li>Scroll popup performance and conversions</li>
+                  <li>Exit intent popup analytics</li>
+                  <li>Email lead capture rates</li>
+                  <li>Sales page visits and purchase conversions</li>
+                  <li>Device breakdown and traffic sources</li>
+                  <li>Daily trends and funnel conversion rates</li>
+                </ul>
+                <div className="pt-4">
+                  <Link href="/admin/analytics">
+                    <Button className="w-full sm:w-auto">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Open Full Funnel Analytics Dashboard
+                      <ExternalLink className="h-4 w-4 ml-2" />
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>

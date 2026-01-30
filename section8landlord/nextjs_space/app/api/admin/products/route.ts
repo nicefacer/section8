@@ -20,8 +20,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Name and price are required' }, { status: 400 })
     }
 
-    const { data: product, error } = await supabaseAdmin
-      .from('Product')
+    const { data: product, error } = await (supabaseAdmin
+      .from('Product') as any)
       .insert({
         id: generateId(),
         name,

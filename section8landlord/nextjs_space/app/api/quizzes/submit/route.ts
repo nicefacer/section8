@@ -16,8 +16,7 @@ export async function POST(request: NextRequest) {
     const { quizId, answers } = body
 
     // Get quiz
-    const { data: quiz, error: quizError } = await supabaseAdmin
-      .from('Quiz')
+    const { data: quiz, error: quizError } = await (supabaseAdmin.from('Quiz') as any)
       .select('*')
       .eq('id', quizId)
       .single()
@@ -27,8 +26,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Get questions
-    const { data: questions } = await supabaseAdmin
-      .from('Question')
+    const { data: questions } = await (supabaseAdmin.from('Question') as any)
       .select('*')
       .eq('quizId', quizId)
 
@@ -41,7 +39,7 @@ export async function POST(request: NextRequest) {
     const answerResults = []
 
     for (const answer of answers) {
-      const question = questions.find((q) => q.id === answer.questionId)
+      const question = questions.find((q: any) => q.id === answer.questionId)
       if (!question) continue
 
       const isCorrect = answer.selectedAnswer === question.correctAnswer
@@ -59,8 +57,7 @@ export async function POST(request: NextRequest) {
 
     // Create quiz attempt
     const attemptId = generateId()
-    const { data: attempt, error: attemptError } = await supabaseAdmin
-      .from('QuizAttempt')
+    const { data: attempt, error: attemptError } = await (supabaseAdmin.from('QuizAttempt') as any)
       .insert({
         id: attemptId,
         userId,
@@ -85,8 +82,7 @@ export async function POST(request: NextRequest) {
       isCorrect: result.isCorrect,
     }))
 
-    const { error: answersError } = await supabaseAdmin
-      .from('QuizAnswer')
+    const { error: answersError } = await (supabaseAdmin.from('QuizAnswer') as any)
       .insert(answerInserts)
 
     if (answersError) {
@@ -94,8 +90,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Fetch answers with questions for response
-    const { data: attemptAnswers } = await supabaseAdmin
-      .from('QuizAnswer')
+    const { data: attemptAnswers } = await (supabaseAdmin.from('QuizAnswer') as any)
       .select(`
         *,
         question:Question(*)

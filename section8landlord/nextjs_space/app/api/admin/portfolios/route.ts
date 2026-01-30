@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single()
+      .single() as { data: { id: string; role: string; email: string } | null; error: any }
 
     if (userError || !user || (user.role !== 'INSTRUCTOR' && user.role !== 'ADMIN')) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })

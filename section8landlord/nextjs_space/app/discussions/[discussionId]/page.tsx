@@ -21,8 +21,7 @@ export default async function DiscussionDetailPage({
   const isAdmin =
     userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' || userRole === 'ADMIN'
 
-  const { data: discussion } = await supabaseAdmin
-    .from('Discussion')
+  const { data: discussion } = await (supabaseAdmin.from('Discussion') as any)
     .select(`
       *,
       user:User!Discussion_userId_fkey(id, name, email, role),
@@ -41,8 +40,7 @@ export default async function DiscussionDetailPage({
   }
 
   // Fetch top-level comments with user, votes, and replies
-  const { data: comments } = await supabaseAdmin
-    .from('Comment')
+  const { data: comments } = await (supabaseAdmin.from('Comment') as any)
     .select(`
       *,
       user:User!Comment_userId_fkey(id, name, role),
@@ -54,9 +52,8 @@ export default async function DiscussionDetailPage({
 
   // Fetch replies for each comment
   const commentsWithReplies = await Promise.all(
-    (comments || []).map(async (comment) => {
-      const { data: replies } = await supabaseAdmin
-        .from('Comment')
+    (comments || []).map(async (comment: any) => {
+      const { data: replies } = await (supabaseAdmin.from('Comment') as any)
         .select(`
           *,
           user:User!Comment_userId_fkey(id, name, role),

@@ -22,8 +22,7 @@ export const authOptions: NextAuthOptions = {
             throw new Error('Invalid credentials')
           }
 
-          const { data: user, error } = await supabaseAdmin
-            .from('User')
+          const { data: user, error } = await (supabaseAdmin.from('User') as any)
             .select('*')
             .eq('email', credentials.email.toLowerCase())
             .single()
@@ -116,8 +115,7 @@ export const authOptions: NextAuthOptions = {
       
       // Update token when session is updated (e.g., after password change)
       if (trigger === 'update') {
-        const { data: dbUser } = await supabaseAdmin
-          .from('User')
+        const { data: dbUser } = await (supabaseAdmin.from('User') as any)
           .select('mustChangePassword, hasPaid, role')
           .eq('id', token.id as string)
           .single()

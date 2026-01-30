@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -16,13 +17,22 @@ import {
   BookOpen,
   Video,
   Calendar,
-  DollarSign
+  DollarSign,
+  FileText,
+  Download,
+  ArrowRight
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 export default function ThankYouPage() {
+  const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [referralsSent, setReferralsSent] = useState(0)
+  
+  // Check if this is a lead confirmation or purchase thank you
+  const confirmationStatus = searchParams.get('status')
+  const confirmationMessage = searchParams.get('message')
+  const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
   
   // Unique referral link for this user
   const referralLink = "https://yourdomain.com/funnel/landing?ref=USER_ID"
@@ -46,6 +56,12 @@ export default function ThankYouPage() {
     setEmail('')
   }
 
+  // If this is a lead confirmation, show the lead thank you page
+  if (isLeadConfirmation) {
+    return <LeadConfirmationThankYou status={confirmationStatus} message={confirmationMessage} />
+  }
+
+  // Otherwise show the purchase thank you page
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-900 via-slate-900 to-slate-900">
       {/* Success Header */}
@@ -367,6 +383,116 @@ export default function ThankYouPage() {
           <p>© 2026 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <p className="mt-2">You're now part of an elite community of recession-proof investors.</p>
         </div>
+      </div>
+    </div>
+  )
+}
+
+// Lead Confirmation Thank You Component
+function LeadConfirmationThankYou({ status, message }: { status: string | null; message: string | null }) {
+  const isSuccess = status === 'success' || status === 'already_confirmed'
+  
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center px-4">
+      <div className="max-w-2xl w-full">
+        <Card className="bg-slate-800/80 border-slate-700 backdrop-blur-sm shadow-2xl">
+          <CardContent className="p-8 md:p-12 text-center">
+            {isSuccess ? (
+              <>
+                {/* Success Icon */}
+                <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+                  <CheckCircle className="w-12 h-12 text-green-500" />
+                </div>
+                
+                {/* Title */}
+                <h1 className="text-3xl md:text-4xl font-black text-white mb-4">
+                  🎉 You're All Set!
+                </h1>
+                
+                <p className="text-xl text-slate-300 mb-8">
+                  {message || 'Your email has been confirmed!'}
+                </p>
+                
+                {/* Download Box */}
+                <div className="bg-gradient-to-r from-yellow-500/20 to-yellow-400/10 border border-yellow-500/30 rounded-xl p-6 mb-8">
+                  <div className="flex items-center justify-center gap-3 mb-4">
+                    <FileText className="w-8 h-8 text-yellow-500" />
+                    <h3 className="text-xl font-bold text-white">Your Free Checklist</h3>
+                  </div>
+                  <p className="text-slate-300 mb-4">
+                    Check your email — we've sent you the download link for your <strong className="text-yellow-400">HQS Inspection Readiness Checklist</strong>.
+                  </p>
+                  <div className="text-sm text-slate-400">
+                    📧 Can't find it? Check your spam/promotions folder.
+                  </div>
+                </div>
+                
+                {/* What's Next */}
+                <div className="text-left bg-slate-900/50 rounded-xl p-6 mb-8">
+                  <h4 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <Mail className="w-5 h-5 text-blue-400" />
+                    What's Coming to Your Inbox:
+                  </h4>
+                  <ul className="space-y-3 text-slate-300">
+                    <li className="flex items-start gap-3">
+                      <span className="bg-blue-500/20 text-blue-400 text-xs font-bold px-2 py-1 rounded">TODAY</span>
+                      <span>Your download link + getting started tips</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="bg-purple-500/20 text-purple-400 text-xs font-bold px-2 py-1 rounded">DAY 1</span>
+                      <span>The #1 reason investors fail inspections (avoid this)</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded">DAY 2</span>
+                      <span>Real case study: $40K to $6,200/month cash flow</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                {/* CTA */}
+                <div className="space-y-4">
+                  <p className="text-slate-400 text-sm">Ready to take Section 8 seriously?</p>
+                  <Button 
+                    onClick={() => window.location.href = '/funnel/sales'}
+                    className="bg-gradient-to-r from-yellow-500 to-yellow-400 hover:from-yellow-400 hover:to-yellow-300 text-slate-900 font-bold text-lg px-8 py-6 rounded-xl shadow-lg shadow-yellow-500/30"
+                  >
+                    See Our Full Program
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Error State */}
+                <div className="w-24 h-24 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <span className="text-5xl">😕</span>
+                </div>
+                
+                <h1 className="text-3xl font-bold text-white mb-4">
+                  Something Went Wrong
+                </h1>
+                
+                <p className="text-xl text-slate-300 mb-8">
+                  {message || 'The confirmation link may have expired or is invalid.'}
+                </p>
+                
+                <div className="space-y-4">
+                  <Button 
+                    onClick={() => window.location.href = '/funnel/landing'}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl"
+                  >
+                    Try Again
+                  </Button>
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
+        
+        {/* Footer */}
+        <p className="text-center text-slate-500 text-sm mt-8">
+          © {new Date().getFullYear()} Section 8 Landlord Mastery. All rights reserved.
+        </p>
       </div>
     </div>
   )

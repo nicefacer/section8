@@ -13,7 +13,7 @@ export async function GET(
       .from('Certificate')
       .select('*, user:User(name, email)')
       .eq('verificationCode', code)
-      .single()
+      .single() as { data: any; error?: any }
 
     if (error || !certificate) {
       return NextResponse.json(

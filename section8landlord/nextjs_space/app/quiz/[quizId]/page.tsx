@@ -18,8 +18,7 @@ export default async function QuizPage({
   const userId = (session.user as any).id
   const { quizId } = params
 
-  const { data: quiz } = await supabaseAdmin
-    .from('Quiz')
+  const { data: quiz } = await (supabaseAdmin.from('Quiz') as any)
     .select('*, questions:QuizQuestion(*), module:Module(*, lessons:Lesson(id))')
     .eq('id', quizId)
     .single()
@@ -36,8 +35,7 @@ export default async function QuizPage({
   
   let completedLessons = 0
   if (moduleLessonIds.length > 0) {
-    const { count } = await supabaseAdmin
-      .from('Progress')
+    const { count } = await (supabaseAdmin.from('Progress') as any)
       .select('id', { count: 'exact', head: true })
       .eq('userId', userId)
       .eq('completed', true)
@@ -48,8 +46,7 @@ export default async function QuizPage({
   const moduleCompleted = moduleLessonIds.length > 0 && completedLessons >= moduleLessonIds.length
 
   // Get previous attempts
-  const { data: attempts } = await supabaseAdmin
-    .from('QuizAttempt')
+  const { data: attempts } = await (supabaseAdmin.from('QuizAttempt') as any)
     .select('*')
     .eq('userId', userId)
     .eq('quizId', quizId)

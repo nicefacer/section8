@@ -6,8 +6,7 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   try {
     // Fetch modules with their lessons and quizzes
-    const { data: modules, error } = await supabaseAdmin
-      .from('Module')
+    const { data: modules, error } = await (supabaseAdmin.from('Module') as any)
       .select(`
         *,
         lessons:Lesson(*)
@@ -23,13 +22,12 @@ export async function GET() {
     }
 
     // Fetch quizzes separately and attach to modules
-    const { data: quizzes } = await supabaseAdmin
-      .from('Quiz')
+    const { data: quizzes } = await (supabaseAdmin.from('Quiz') as any)
       .select('*')
       .order('orderIndex', { ascending: true })
 
     // Sort lessons and attach quizzes to modules
-    const modulesWithData = modules?.map(module => ({
+    const modulesWithData = modules?.map((module: any) => ({
       ...module,
       lessons: (module.lessons || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex),
       quizzes: (quizzes || []).filter((q: any) => q.moduleId === module.id),

@@ -141,18 +141,18 @@ export function DashboardClient({
         {/* Professional Toolkit Quick Access */}
         <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800">
           <CardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-full bg-blue-600 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                   <Package className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl">Professional Toolkit</CardTitle>
-                  <CardDescription>10 essential tools for building your Section 8 portfolio</CardDescription>
+                  <CardTitle className="text-lg sm:text-xl">Professional Toolkit</CardTitle>
+                  <CardDescription className="text-sm">10 essential tools for building your Section 8 portfolio</CardDescription>
                 </div>
               </div>
-              <Link href="/toolkits">
-                <Button>
+              <Link href="/toolkits" className="w-full sm:w-auto">
+                <Button className="w-full sm:w-auto">
                   View All Toolkits
                 </Button>
               </Link>
@@ -186,10 +186,10 @@ export function DashboardClient({
 
         {/* Course Modules */}
         <div>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Course Modules</h2>
-            <Link href="/course">
-              <Button>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold">Course Modules</h2>
+            <Link href="/course" className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto">
                 <Play className="mr-2 h-4 w-4" />
                 Continue Learning
               </Button>

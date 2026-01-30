@@ -17,8 +17,8 @@ export async function POST(
     const { id } = params
     const { isActive } = await req.json()
 
-    const { data: certificate, error } = await supabaseAdmin
-      .from('Certificate')
+    const { data: certificate, error } = await (supabaseAdmin
+      .from('Certificate') as any)
       .update({
         isActive,
         activatedBy: (session.user as any).id,

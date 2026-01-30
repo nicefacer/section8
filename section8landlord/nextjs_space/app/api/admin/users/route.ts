@@ -22,13 +22,13 @@ export async function GET() {
     const { data: users, error: usersError } = await supabaseAdmin
       .from('User')
       .select('id, name, email, role, createdAt')
-      .order('createdAt', { ascending: false })
+      .order('createdAt', { ascending: false }) as { data: any[] | null; error: any }
 
     if (usersError) throw usersError
 
     // Get counts for each user
     const usersWithCounts = await Promise.all(
-      (users || []).map(async (user) => {
+      (users || []).map(async (user: any) => {
         const [progressResult, quizAttemptsResult, discussionsResult] = await Promise.all([
           supabaseAdmin.from('Progress').select('id', { count: 'exact', head: true }).eq('userId', user.id),
           supabaseAdmin.from('QuizAttempt').select('id', { count: 'exact', head: true }).eq('userId', user.id),

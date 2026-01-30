@@ -20,8 +20,7 @@ export async function POST(
     const { value } = body
 
     // Check if vote exists
-    const { data: existingVote } = await supabaseAdmin
-      .from('Vote')
+    const { data: existingVote } = await (supabaseAdmin.from('Vote') as any)
       .select('*')
       .eq('commentId', commentId)
       .eq('userId', userId)
@@ -30,8 +29,7 @@ export async function POST(
     let vote
     if (existingVote) {
       // Update existing vote
-      const { data, error } = await supabaseAdmin
-        .from('Vote')
+      const { data, error } = await (supabaseAdmin.from('Vote') as any)
         .update({ value })
         .eq('id', existingVote.id)
         .select()
@@ -41,8 +39,7 @@ export async function POST(
       vote = data
     } else {
       // Create new vote
-      const { data, error } = await supabaseAdmin
-        .from('Vote')
+      const { data, error } = await (supabaseAdmin.from('Vote') as any)
         .insert({
           id: generateId(),
           commentId,

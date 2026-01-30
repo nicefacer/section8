@@ -13,8 +13,7 @@ export default async function ProfilePage() {
 
   const userId = (session.user as any).id
 
-  const { data: user } = await supabaseAdmin
-    .from('User')
+  const { data: user } = await (supabaseAdmin.from('User') as any)
     .select('*, certificates:Certificate(*)')
     .eq('id', userId)
     .single()
@@ -24,13 +23,11 @@ export default async function ProfilePage() {
   }
 
   // Get counts for progress and quiz attempts
-  const { count: progressCount } = await supabaseAdmin
-    .from('Progress')
+  const { count: progressCount } = await (supabaseAdmin.from('Progress') as any)
     .select('id', { count: 'exact', head: true })
     .eq('userId', userId)
 
-  const { count: quizAttemptsCount } = await supabaseAdmin
-    .from('QuizAttempt')
+  const { count: quizAttemptsCount } = await (supabaseAdmin.from('QuizAttempt') as any)
     .select('id', { count: 'exact', head: true })
     .eq('userId', userId)
 

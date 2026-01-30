@@ -13,8 +13,7 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id, role')
       .eq('email', session.user.email)
       .single();
@@ -23,8 +22,7 @@ export async function GET(
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const { data: ticket, error: ticketError } = await supabaseAdmin
-      .from('SupportTicket')
+    const { data: ticket, error: ticketError } = await (supabaseAdmin.from('SupportTicket') as any)
       .select(`
         *,
         user:User!userId(name, email),
@@ -67,8 +65,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id, role')
       .eq('email', session.user.email)
       .single();
@@ -82,8 +79,7 @@ export async function PATCH(
 
     const { status } = await req.json();
 
-    const { data: ticket, error: updateError } = await supabaseAdmin
-      .from('SupportTicket')
+    const { data: ticket, error: updateError } = await (supabaseAdmin.from('SupportTicket') as any)
       .update({ 
         status,
         updatedAt: new Date().toISOString(),

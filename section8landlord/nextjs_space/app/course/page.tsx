@@ -18,21 +18,19 @@ export default async function CoursePage({
   const userId = (session.user as any).id
 
   // Fetch all modules with lessons and quizzes
-  const { data: modules } = await supabaseAdmin
-    .from('Module')
+  const { data: modules } = await (supabaseAdmin.from('Module') as any)
     .select('*, lessons:Lesson(*), quizzes:Quiz(*)')
     .order('orderIndex', { ascending: true })
 
   // Sort lessons and quizzes within each module
-  const sortedModules = (modules || []).map(module => ({
+  const sortedModules = (modules || []).map((module: any) => ({
     ...module,
     lessons: (module.lessons || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex),
     quizzes: (module.quizzes || []).sort((a: any, b: any) => a.orderIndex - b.orderIndex)
   }))
 
   // Fetch user progress
-  const { data: progress } = await supabaseAdmin
-    .from('Progress')
+  const { data: progress } = await (supabaseAdmin.from('Progress') as any)
     .select('*')
     .eq('userId', userId)
 
@@ -41,7 +39,7 @@ export default async function CoursePage({
   let currentLesson = currentModule?.lessons?.[0]
 
   if (searchParams.module) {
-    const foundModule = sortedModules.find((m) => m.id === searchParams.module)
+    const foundModule = sortedModules.find((m: any) => m.id === searchParams.module)
     if (foundModule) {
       currentModule = foundModule
       currentLesson = foundModule.lessons[0]
@@ -60,8 +58,7 @@ export default async function CoursePage({
   // Find lesson progress
   let lessonProgress = null
   if (currentLesson) {
-    const { data } = await supabaseAdmin
-      .from('Progress')
+    const { data } = await (supabaseAdmin.from('Progress') as any)
       .select('*')
       .eq('userId', userId)
       .eq('lessonId', currentLesson.id)

@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
         user:User!userId (id, name, email)
       `)
       .eq('userId', userId)
-      .single()
+      .single() as { data: any; error: any }
 
     if (settingsError || !userSettings) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })

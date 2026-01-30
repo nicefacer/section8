@@ -7,6 +7,7 @@ import { VideoPlayer } from '@/components/video-player'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useRouter } from 'next/navigation'
 import {
   ChevronRight,
@@ -14,6 +15,8 @@ import {
   Circle,
   BookOpen,
   PlayCircle,
+  Menu,
+  X,
 } from 'lucide-react'
 
 type Module = {
@@ -63,7 +66,7 @@ export function CourseClient({
   lessonProgress,
 }: Props) {
   const router = useRouter()
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const progressMap = new Map(progress.map((p) => [p.lessonId, p]))
 
@@ -142,12 +145,88 @@ export function CourseClient({
     <div className="min-h-screen bg-background">
       <NavHeader />
       <div className="flex h-[calc(100vh-4rem)]">
-        {/* Sidebar */}
-        {sidebarOpen && (
-          <aside className="w-80 border-r overflow-y-auto">
-            <div className="p-4 border-b">
-              <h2 className="font-bold text-lg">Course Content</h2>
+        {/* Mobile Sidebar Toggle */}
+        <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+          <SheetTrigger asChild className="lg:hidden fixed bottom-4 right-4 z-50">
+            <Button size="icon" className="rounded-full shadow-lg h-12 w-12">
+              <Menu className="h-5 w-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-80 p-0">
+            <SheetHeader className="p-4 border-b">
+              <SheetTitle>Course Content</SheetTitle>
+            </SheetHeader>
+            <div className="p-4 space-y-4 overflow-y-auto h-[calc(100vh-5rem)]">
+              {modules.map((module) => {
+                const completedLessons = module.lessons.filter((lesson) =>
+                  progressMap.get(lesson.id)?.completed
+                ).length
+                const moduleProgress =
+                  (completedLessons / module.lessons.length) * 100
+
+                return (
+                  <div key={module.id} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-semibold text-sm">
+                        {module.chapterNumber}. {module.title}
+                      </h3>
+                    </div>
+                    <Progress value={moduleProgress} className="h-1" />
+                    <div className="space-y-1">
+                      {module.lessons.map((lesson) => {
+                        const isCompleted = progressMap.get(lesson.id)?.completed
+                        const isCurrent = lesson.id === currentLesson?.id
+
+                        return (
+                          <button
+                            key={lesson.id}
+                            onClick={() => {
+                              handleLessonSelect(module.id, lesson.id)
+                              setSidebarOpen(false)
+                            }}
+                            className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors ${
+                              isCurrent
+                                ? 'bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100'
+                                : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                            }`}
+                          >
+                            {isCompleted ? (
+                              <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                            ) : (
+                              <Circle className="h-4 w-4 text-slate-400 flex-shrink-0" />
+                            )}
+                            <span className="flex-1 line-clamp-2">
+                              {lesson.title}
+                            </span>
+                          </button>
+                        )
+                      })}
+                      {module.quizzes.map((quiz) => (
+                        <button
+                          key={quiz.id}
+                          onClick={() => {
+                            router.push(`/quiz/${quiz.id}`)
+                            setSidebarOpen(false)
+                          }}
+                          className="w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        >
+                          <BookOpen className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                          <span className="flex-1">{quiz.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
             </div>
+          </SheetContent>
+        </Sheet>
+
+        {/* Desktop Sidebar */}
+        <aside className="hidden lg:block w-80 border-r overflow-y-auto">
+          <div className="p-4 border-b">
+            <h2 className="font-bold text-lg">Course Content</h2>
+          </div>
             <div className="p-4 space-y-4">
               {modules.map((module) => {
                 const completedLessons = module.lessons.filter((lesson) =>
@@ -206,7 +285,6 @@ export function CourseClient({
               })}
             </div>
           </aside>
-        )}
 
         {/* Main Content */}
         <main className="flex-1 overflow-y-auto">

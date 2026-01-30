@@ -6,23 +6,23 @@ import { Card, CardContent } from '@/components/ui/card'
 import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star, FileText } from 'lucide-react'
 import Image from 'next/image'
 import { Badge } from '@/components/ui/badge'
-import Script from 'next/script'
+import { LeadCapturePopup } from '@/components/lead-capture-popup'
+import { ExitIntentPopup } from '@/components/exit-intent-popup'
+import { PageTracker } from '@/components/page-tracker'
 
 export default function LandingPage() {
   const router = useRouter()
 
   return (
     <>
-      {/* Mailchimp Lead Capture Script */}
-      <Script
-        id="mcjs"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            !function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/55dab64febd458f0331026584/ae69fc8defc11ff82f04be2ae.js");
-          `,
-        }}
-      />
+      {/* Page Analytics Tracker */}
+      <PageTracker pageType="landing" />
+      
+      {/* Lead Capture Popup - triggers on 5% scroll */}
+      <LeadCapturePopup scrollThreshold={5} delayMs={500} />
+      
+      {/* Exit Intent Popup - triggers when user tries to leave */}
+      <ExitIntentPopup />
       
       <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
       {/* Hero Section */}
@@ -47,11 +47,11 @@ export default function LandingPage() {
           </p>
 
           {/* Social Proof */}
-          <div className="flex items-center justify-center gap-6 mb-10 text-white">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-10 text-white">
             <div className="flex items-center gap-2">
               <div className="flex -space-x-2">
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-white flex items-center justify-center text-xs font-bold">
+                  <div key={i} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-white flex items-center justify-center text-xs font-bold">
                     {String.fromCharCode(64 + i)}
                   </div>
                 ))}
@@ -60,7 +60,7 @@ export default function LandingPage() {
             </div>
             <div className="hidden md:block w-px h-8 bg-slate-500" />
             <div className="flex items-center gap-2">
-              <Award className="w-6 h-6 text-yellow-400" />
+              <Award className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" />
               <span className="text-sm font-semibold">Professional Certification</span>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function LandingPage() {
           <Button
             onClick={() => router.push('/funnel/sales')}
             size="lg"
-            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-xl px-12 py-8 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-4"
+            className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-lg sm:text-xl px-8 sm:px-12 py-6 sm:py-8 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-4 w-full sm:w-auto"
           >
             YES! SHOW ME HOW THIS WORKS →
           </Button>

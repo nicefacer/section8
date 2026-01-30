@@ -41,16 +41,16 @@ export async function GET(request: NextRequest) {
     if (userId) query = query.eq('referrerId', userId)
     if (level) query = query.eq('level', parseInt(level))
 
-    const { data: referrals, error: referralsError } = await query
+    const { data: referrals, error: referralsError } = await query as { data: any[] | null; error: any }
 
     if (referralsError) throw referralsError
 
     // Get summary statistics - referral stats by status
     const { data: allReferrals } = await supabaseAdmin
       .from('Referral')
-      .select('status, paymentAmount')
+      .select('status, paymentAmount') as { data: { status: string; paymentAmount: number }[] | null }
 
-    const referralStats = (allReferrals || []).reduce((acc: any[], ref) => {
+    const referralStats = (allReferrals || []).reduce((acc: any[], ref: any) => {
       const existing = acc.find(s => s.status === ref.status)
       if (existing) {
         existing._count++
@@ -68,9 +68,9 @@ export async function GET(request: NextRequest) {
     // Get earnings stats by status
     const { data: allEarnings } = await supabaseAdmin
       .from('ReferralEarning')
-      .select('status, amount')
+      .select('status, amount') as { data: { status: string; amount: number }[] | null }
 
-    const earningsStats = (allEarnings || []).reduce((acc: any[], earning) => {
+    const earningsStats = (allEarnings || []).reduce((acc: any[], earning: any) => {
       const existing = acc.find(s => s.status === earning.status)
       if (existing) {
         existing._count++
@@ -91,11 +91,11 @@ export async function GET(request: NextRequest) {
       .select(`
         id, name, email,
         referralSettings:UserReferralSettings (*)
-      `)
+      `) as { data: any[] | null }
 
     // Count referrals for each user
     const topReferrers = await Promise.all(
-      (usersWithReferrals || []).map(async (user) => {
+      (usersWithReferrals || []).map(async (user: any) => {
         const { count } = await supabaseAdmin
           .from('Referral')
           .select('id', { count: 'exact', head: true })

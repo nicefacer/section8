@@ -23,8 +23,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Update earnings to paid
-    const { data: updatedEarnings, error: updateError } = await supabaseAdmin
-      .from('ReferralEarning')
+    const { data: updatedEarnings, error: updateError } = await (supabaseAdmin
+      .from('ReferralEarning') as any)
       .update({
         status: 'PAID',
         paidAt: new Date().toISOString(),
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
         .from('ReferralEarning')
         .select('userId, amount')
         .eq('id', earningId)
-        .single()
+        .single() as { data: { userId: string; amount: number } | null }
 
       if (earning) {
         // Get current settings
@@ -51,11 +51,11 @@ export async function POST(request: NextRequest) {
           .from('UserReferralSettings')
           .select('pendingEarnings, paidEarnings')
           .eq('userId', earning.userId)
-          .single()
+          .single() as { data: { pendingEarnings: number; paidEarnings: number } | null }
 
         if (settings) {
-          await supabaseAdmin
-            .from('UserReferralSettings')
+          await (supabaseAdmin
+            .from('UserReferralSettings') as any)
             .update({
               pendingEarnings: Math.max(0, (settings.pendingEarnings || 0) - earning.amount),
               paidEarnings: (settings.paidEarnings || 0) + earning.amount,

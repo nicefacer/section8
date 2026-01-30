@@ -24,8 +24,7 @@ export async function POST(request: NextRequest) {
     if (lessonId) {
       const videoUrl = await getFileUrl(cloudStoragePath, isPublic || false)
 
-      await supabaseAdmin
-        .from('Lesson')
+      await (supabaseAdmin.from('Lesson') as any)
         .update({
           cloudStoragePath,
           videoUrl,

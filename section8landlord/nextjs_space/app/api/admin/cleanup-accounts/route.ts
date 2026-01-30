@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       .eq('hasPaid', false)
       .eq('createdByAdmin', false)
       .eq('role', 'STUDENT')
-      .lt('createdAt', cutoffDate.toISOString())
+      .lt('createdAt', cutoffDate.toISOString()) as { data: { id: string; email: string; createdAt: string }[] | null, error: any }
 
     if (fetchError) throw fetchError
 
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     const { data: attempts } = await supabaseAdmin
       .from('QuizAttempt')
       .select('id')
-      .in('userId', userIds)
+      .in('userId', userIds) as { data: { id: string }[] | null }
     
     if (attempts && attempts.length > 0) {
       const attemptIds = attempts.map(a => a.id)
@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
     const { data: submissions } = await supabaseAdmin
       .from('PortfolioSubmission')
       .select('id')
-      .in('userId', userIds)
+      .in('userId', userIds) as { data: { id: string }[] | null }
     
     if (submissions && submissions.length > 0) {
       const submissionIds = submissions.map(s => s.id)
@@ -168,18 +168,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       pendingCleanup: pendingCleanup || 0,
       recentUnauthorized: recentUnauthorized || 0,
-      gracePeriodHours: 24,
-    })
-
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to get status' }, { status: 500 })
-  }
-}
-    })
-
-    return NextResponse.json({
-      pendingCleanup,
-      recentUnauthorized,
       gracePeriodHours: 24,
     })
 

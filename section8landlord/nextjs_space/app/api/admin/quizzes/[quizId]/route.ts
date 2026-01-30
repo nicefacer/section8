@@ -29,7 +29,7 @@ export async function GET(
         questions:Question (*)
       `)
       .eq('id', quizId)
-      .single()
+      .single() as { data: any; error: any }
 
     if (error || !quiz) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 })
@@ -83,8 +83,8 @@ export async function PATCH(
     if (moduleId) updateData.moduleId = moduleId
     if (passingScore !== undefined) updateData.passingScore = passingScore
 
-    const { data: quiz, error } = await supabaseAdmin
-      .from('Quiz')
+    const { data: quiz, error } = await (supabaseAdmin
+      .from('Quiz') as any)
       .update(updateData)
       .eq('id', quizId)
       .select(`

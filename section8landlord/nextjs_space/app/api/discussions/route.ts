@@ -18,8 +18,7 @@ export async function GET(request: NextRequest) {
     const sort = searchParams.get('sort') || 'new' // new, trending, popular
 
     // Build query with Supabase
-    let query = supabaseAdmin
-      .from('Discussion')
+    let query = (supabaseAdmin.from('Discussion') as any)
       .select(`
         *,
         user:User!Discussion_userId_fkey(id, name, email, role),
@@ -65,9 +64,9 @@ export async function GET(request: NextRequest) {
       (discussions || []).map(async (discussion: any) => {
         // Get counts
         const [commentsCount, likesCount, votesCount] = await Promise.all([
-          supabaseAdmin.from('Comment').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
-          supabaseAdmin.from('DiscussionLike').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
-          supabaseAdmin.from('DiscussionVote').select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+          (supabaseAdmin.from('Comment') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+          (supabaseAdmin.from('DiscussionLike') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
+          (supabaseAdmin.from('DiscussionVote') as any).select('id', { count: 'exact', head: true }).eq('discussionId', discussion.id),
         ])
 
         // Get user's vote and like if logged in
@@ -75,8 +74,8 @@ export async function GET(request: NextRequest) {
         let userLikes: any[] = []
         if (userId) {
           const [voteResult, likeResult] = await Promise.all([
-            supabaseAdmin.from('DiscussionVote').select('value').eq('discussionId', discussion.id).eq('userId', userId),
-            supabaseAdmin.from('DiscussionLike').select('id').eq('discussionId', discussion.id).eq('userId', userId),
+            (supabaseAdmin.from('DiscussionVote') as any).select('value').eq('discussionId', discussion.id).eq('userId', userId),
+            (supabaseAdmin.from('DiscussionLike') as any).select('id').eq('discussionId', discussion.id).eq('userId', userId),
           ])
           userVotes = voteResult.data || []
           userLikes = likeResult.data || []
@@ -117,8 +116,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { title, content, lessonId } = body
 
-    const { data: discussion, error } = await supabaseAdmin
-      .from('Discussion')
+    const { data: discussion, error } = await (supabaseAdmin.from('Discussion') as any)
       .insert({
         id: generateId(),
         title,

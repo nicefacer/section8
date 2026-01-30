@@ -10,8 +10,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id, role')
       .eq('email', session.user.email)
       .single();
@@ -21,8 +20,7 @@ export async function GET(req: NextRequest) {
     }
 
     // If student, show only their tickets. If instructor/TA, show all tickets
-    let query = supabaseAdmin
-      .from('SupportTicket')
+    let query = (supabaseAdmin.from('SupportTicket') as any)
       .select(`
         *,
         user:User!userId(name, email),
@@ -65,8 +63,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: user, error: userError } = await supabaseAdmin
-      .from('User')
+    const { data: user, error: userError } = await (supabaseAdmin.from('User') as any)
       .select('id')
       .eq('email', session.user.email)
       .single();
@@ -81,8 +78,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Subject and description are required' }, { status: 400 });
     }
 
-    const { data: ticket, error: createError } = await supabaseAdmin
-      .from('SupportTicket')
+    const { data: ticket, error: createError } = await (supabaseAdmin.from('SupportTicket') as any)
       .insert({
         id: generateId(),
         userId: user.id,

@@ -14,15 +14,15 @@ export async function GET(req: NextRequest) {
       .from('GlobalSettings')
       .select('*')
       .eq('id', 'global')
-      .single();
+      .single() as { data: { offlineModeEnabled?: boolean } | null; error: any };
 
     if (error || !settings) {
       // Create default settings if not exists
-      const { data: newSettings, error: createError } = await supabaseAdmin
-        .from('GlobalSettings')
+      const { data: newSettings, error: createError } = await (supabaseAdmin
+        .from('GlobalSettings') as any)
         .insert({ id: 'global', offlineModeEnabled: false })
         .select()
-        .single();
+        .single() as { data: { offlineModeEnabled?: boolean } | null; error: any };
       
       if (createError) throw createError;
       settings = newSettings;
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single();
+      .single() as { data: any; error: any };
 
     if (userError || !user || user.role !== 'INSTRUCTOR') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
@@ -59,12 +59,12 @@ export async function POST(req: NextRequest) {
       .from('GlobalSettings')
       .select('id')
       .eq('id', 'global')
-      .single();
+      .single() as { data: any; error: any };
 
     let settings;
     if (existingSettings) {
-      const { data, error } = await supabaseAdmin
-        .from('GlobalSettings')
+      const { data, error } = await (supabaseAdmin
+        .from('GlobalSettings') as any)
         .update({ offlineModeEnabled: enabled })
         .eq('id', 'global')
         .select()
@@ -73,8 +73,8 @@ export async function POST(req: NextRequest) {
       if (error) throw error;
       settings = data;
     } else {
-      const { data, error } = await supabaseAdmin
-        .from('GlobalSettings')
+      const { data, error } = await (supabaseAdmin
+        .from('GlobalSettings') as any)
         .insert({ id: 'global', offlineModeEnabled: enabled })
         .select()
         .single();

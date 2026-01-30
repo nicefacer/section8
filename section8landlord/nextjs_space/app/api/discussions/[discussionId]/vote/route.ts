@@ -22,16 +22,14 @@ export async function POST(
     const userId = (session.user as any).id
 
     // Check if user has already voted
-    const { data: existingVote } = await supabaseAdmin
-      .from('DiscussionVote')
+    const { data: existingVote } = await (supabaseAdmin.from('DiscussionVote') as any)
       .select('*')
       .eq('discussionId', discussionId)
       .eq('userId', userId)
       .single()
 
     // Get current discussion counts
-    const { data: discussion } = await supabaseAdmin
-      .from('Discussion')
+    const { data: discussion } = await (supabaseAdmin.from('Discussion') as any)
       .select('upvotes, downvotes')
       .eq('id', discussionId)
       .single()
@@ -41,43 +39,37 @@ export async function POST(
 
     if (value === 0 && existingVote) {
       // Remove vote
-      await supabaseAdmin
-        .from('DiscussionVote')
+      await (supabaseAdmin.from('DiscussionVote') as any)
         .delete()
         .eq('id', existingVote.id)
 
       // Update counts
       if (existingVote.value === 1) {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({ upvotes: Math.max(0, currentUpvotes - 1) })
           .eq('id', discussionId)
       } else {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({ downvotes: Math.max(0, currentDownvotes - 1) })
           .eq('id', discussionId)
       }
     } else if (existingVote) {
       // Update existing vote
       const oldValue = existingVote.value
-      await supabaseAdmin
-        .from('DiscussionVote')
+      await (supabaseAdmin.from('DiscussionVote') as any)
         .update({ value })
         .eq('id', existingVote.id)
 
       // Update counts
       if (oldValue === 1 && value === -1) {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({
             upvotes: Math.max(0, currentUpvotes - 1),
             downvotes: currentDownvotes + 1,
           })
           .eq('id', discussionId)
       } else if (oldValue === -1 && value === 1) {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({
             upvotes: currentUpvotes + 1,
             downvotes: Math.max(0, currentDownvotes - 1),
@@ -86,8 +78,7 @@ export async function POST(
       }
     } else {
       // Create new vote
-      await supabaseAdmin
-        .from('DiscussionVote')
+      await (supabaseAdmin.from('DiscussionVote') as any)
         .insert({
           id: generateId(),
           discussionId,
@@ -97,13 +88,11 @@ export async function POST(
 
       // Update counts
       if (value === 1) {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({ upvotes: currentUpvotes + 1 })
           .eq('id', discussionId)
       } else {
-        await supabaseAdmin
-          .from('Discussion')
+        await (supabaseAdmin.from('Discussion') as any)
           .update({ downvotes: currentDownvotes + 1 })
           .eq('id', discussionId)
       }

@@ -13,8 +13,7 @@ export default async function CertificatesPage() {
 
   const userId = (session.user as any).id
 
-  const { data: certificateData } = await supabaseAdmin
-    .from('Certificate')
+  const { data: certificateData } = await (supabaseAdmin.from('Certificate') as any)
     .select('*')
     .eq('userId', userId)
     .order('completionDate', { ascending: false })
@@ -35,28 +34,24 @@ export default async function CertificatesPage() {
   } : null
 
   // Check if user is eligible for a certificate
-  const { count: totalLessons } = await supabaseAdmin
-    .from('Lesson')
+  const { count: totalLessons } = await (supabaseAdmin.from('Lesson') as any)
     .select('id', { count: 'exact', head: true })
 
-  const { count: completedLessons } = await supabaseAdmin
-    .from('Progress')
+  const { count: completedLessons } = await (supabaseAdmin.from('Progress') as any)
     .select('id', { count: 'exact', head: true })
     .eq('userId', userId)
     .eq('completed', true)
 
-  const { count: totalQuizzes } = await supabaseAdmin
-    .from('Quiz')
+  const { count: totalQuizzes } = await (supabaseAdmin.from('Quiz') as any)
     .select('id', { count: 'exact', head: true })
 
   // Get distinct passed quizzes for user
-  const { data: passedQuizzesData } = await supabaseAdmin
-    .from('QuizAttempt')
+  const { data: passedQuizzesData } = await (supabaseAdmin.from('QuizAttempt') as any)
     .select('quizId')
     .eq('userId', userId)
     .eq('passed', true)
 
-  const passedQuizzes = [...new Set((passedQuizzesData || []).map(q => q.quizId))]
+  const passedQuizzes = [...new Set((passedQuizzesData || []).map((q: any) => q.quizId))]
 
   const isEligible =
     (completedLessons || 0) >= (totalLessons || 0) && passedQuizzes.length >= (totalQuizzes || 0)

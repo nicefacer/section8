@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single();
+      .single() as { data: any; error?: any };
 
     if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
@@ -22,8 +22,8 @@ export async function POST(req: NextRequest) {
 
     const { certificateId, fullName, addressLine1, addressLine2, city, state, zipCode, country, style, additionalMessage } = await req.json();
 
-    const { data: request, error } = await supabaseAdmin
-      .from('PhysicalCertificateRequest')
+    const { data: request, error } = await (supabaseAdmin
+      .from('PhysicalCertificateRequest') as any)
       .insert({
         id: generateId(),
         userId: user.id,
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
       .from('User')
       .select('*')
       .eq('email', session.user.email)
-      .single();
+      .single() as { data: any; error?: any };
 
     if (userError || !user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });

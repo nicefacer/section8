@@ -20,8 +20,8 @@ export async function POST(request: NextRequest) {
 
     // Create a support ticket or notification from admin
     // Using support ticket system to store admin messages
-    const { error } = await supabaseAdmin
-      .from('SupportTicket')
+    const { error } = await (supabaseAdmin
+      .from('SupportTicket') as any)
       .insert({
         id: generateId(),
         userId,

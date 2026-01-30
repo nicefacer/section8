@@ -26,13 +26,13 @@ export async function GET(request: NextRequest) {
         questions:Question (*)
       `)
       .order('moduleId', { ascending: true })
-      .order('orderIndex', { ascending: true })
+      .order('orderIndex', { ascending: true }) as { data: any[] | null; error: any }
 
     if (error) throw error
 
     // Sort questions by orderIndex and get attempt counts
     const quizzesWithCounts = await Promise.all(
-      (quizzes || []).map(async (quiz) => {
+      (quizzes || []).map(async (quiz: any) => {
         const { count } = await supabaseAdmin
           .from('QuizAttempt')
           .select('id', { count: 'exact', head: true })
@@ -86,14 +86,14 @@ export async function POST(request: NextRequest) {
       .eq('moduleId', moduleId)
       .order('orderIndex', { ascending: false })
       .limit(1)
-      .single()
+      .single() as { data: { orderIndex: number } | null }
 
     const orderIndex = (lastQuiz?.orderIndex || 0) + 1
     const quizId = generateId()
 
     // Create the quiz
-    const { data: quiz, error: quizError } = await supabaseAdmin
-      .from('Quiz')
+    const { data: quiz, error: quizError } = await (supabaseAdmin
+      .from('Quiz') as any)
       .insert({
         id: quizId,
         title,
