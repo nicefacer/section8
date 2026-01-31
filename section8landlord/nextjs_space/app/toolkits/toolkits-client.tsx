@@ -5,7 +5,8 @@ import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Download, FileSpreadsheet, FileText, Package } from 'lucide-react'
+import { Download, FileSpreadsheet, FileText, Package, Calculator, ArrowRight, Zap } from 'lucide-react'
+import Link from 'next/link'
 
 type Toolkit = {
   id: string
@@ -360,6 +361,44 @@ export function ToolkitsClient() {
             Complete implementation resources for building your Section 8 portfolio
           </p>
         </div>
+
+        {/* Interactive Deal Calculator CTA */}
+        <Card className="bg-gradient-to-r from-primary/10 via-primary/5 to-background border-primary/30 overflow-hidden">
+          <CardContent className="py-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-primary/20 rounded-lg">
+                  <Calculator className="h-8 w-8 text-primary" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="text-xl font-bold">Interactive Deal Calculator</h3>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500 text-white">
+                      <Zap className="h-3 w-3 mr-1" />
+                      NEW
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground max-w-xl">
+                    Analyze any Section 8 property in 30 seconds. Get instant cash flow projections, ROI calculations, 
+                    expense breakdowns, sensitivity analysis, and 10-year wealth projections.
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    <span className="text-xs bg-muted px-2 py-1 rounded">Section 8 FMR Integration</span>
+                    <span className="text-xs bg-muted px-2 py-1 rounded">Utility Allowance Calculator</span>
+                    <span className="text-xs bg-muted px-2 py-1 rounded">Deal Rating System</span>
+                    <span className="text-xs bg-muted px-2 py-1 rounded">Stress Testing</span>
+                  </div>
+                </div>
+              </div>
+              <Button asChild size="lg" className="shrink-0">
+                <Link href="/toolkits/deal-calculator">
+                  Open Calculator
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* System Toolkit Section */}
         <div className="space-y-4">

@@ -1,0 +1,12 @@
+// Export all deal calculator components
+export { default as PropertyInfoSection } from './property-info'
+export { default as AcquisitionSection } from './acquisition-costs'
+export { default as FinancingSection } from './financing-module'
+export { default as IncomeSection } from './income-calculator'
+export { default as ExpensesSection } from './expenses-module'
+export { default as CashFlowDashboard } from './cash-flow-dashboard'
+export { default as MetricsDisplay } from './metrics-display'
+export { default as DealRating } from './deal-rating'
+export { default as SensitivityAnalysis } from './sensitivity-analysis'
+export { default as ProjectionCharts } from './projection-charts'
+export { default as QuickAnalysis } from './quick-analysis'
