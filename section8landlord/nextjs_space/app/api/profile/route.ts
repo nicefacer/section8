@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 
     const { data: user, error } = await supabaseAdmin
       .from('User')
-      .select('id, name, email, image, role, createdAt')
+      .select('id, name, email, image, role, createdAt, phone, address, zipCode')
       .eq('id', userId)
       .single()
 
@@ -43,7 +43,7 @@ export async function PATCH(request: NextRequest) {
 
     const userId = (session.user as any).id
     const body = await request.json()
-    const { name, image } = body
+    const { name, image, phone, address, zipCode } = body
 
     const updates: Record<string, any> = {
       updatedAt: new Date().toISOString(),
@@ -57,11 +57,23 @@ export async function PATCH(request: NextRequest) {
       updates.image = image
     }
 
+    if (phone !== undefined) {
+      updates.phone = phone
+    }
+
+    if (address !== undefined) {
+      updates.address = address
+    }
+
+    if (zipCode !== undefined) {
+      updates.zipCode = zipCode
+    }
+
     const { data: updatedUser, error } = await (supabaseAdmin
       .from('User') as any)
       .update(updates)
       .eq('id', userId)
-      .select('id, name, email, image, role')
+      .select('id, name, email, image, role, phone, address, zipCode')
       .single()
 
     if (error) throw error

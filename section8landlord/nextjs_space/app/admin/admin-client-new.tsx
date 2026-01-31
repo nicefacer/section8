@@ -53,7 +53,10 @@ import {
   CreditCard,
   ShoppingCart,
   TrendingUp,
-  MousePointer
+  MousePointer,
+  Phone,
+  MapPin,
+  Calendar
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
@@ -70,6 +73,9 @@ interface User {
   email: string
   role: string
   createdAt: string
+  phone?: string
+  address?: string
+  zipCode?: string
   _count: {
     progress: number
     quizAttempts: number
@@ -187,6 +193,102 @@ function CommunityDropdown() {
   )
 }
 
+// Generate 100 mock students for demo purposes (shown on ALL TIME filter)
+function generateMockStudents(): User[] {
+  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth', 'David', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles', 'Karen', 'Christopher', 'Nancy', 'Daniel', 'Lisa', 'Matthew', 'Betty', 'Anthony', 'Margaret', 'Mark', 'Sandra', 'Donald', 'Ashley', 'Steven', 'Kimberly', 'Paul', 'Emily', 'Andrew', 'Donna', 'Joshua', 'Michelle', 'Kenneth', 'Dorothy', 'Kevin', 'Carol', 'Brian', 'Amanda', 'George', 'Melissa', 'Timothy', 'Deborah']
+  const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores', 'Green', 'Adams', 'Nelson', 'Baker', 'Hall', 'Rivera', 'Campbell', 'Mitchell', 'Carter', 'Roberts']
+  const streets = ['Oak St', 'Maple Ave', 'Cedar Ln', 'Pine Rd', 'Elm Dr', 'Birch Way', 'Willow Ct', 'Spruce Blvd', 'Ash Pl', 'Cherry Ln', 'Walnut St', 'Hickory Ave', 'Poplar Rd', 'Sycamore Dr', 'Magnolia Way', 'Cypress Ct', 'Redwood Blvd', 'Sequoia Pl', 'Juniper Ln', 'Fir St']
+  const cities = ['Houston', 'Dallas', 'Atlanta', 'Phoenix', 'Charlotte', 'San Antonio', 'Jacksonville', 'Columbus', 'Indianapolis', 'Memphis', 'Detroit', 'Nashville', 'Baltimore', 'Milwaukee', 'Albuquerque', 'Tucson', 'Fresno', 'Sacramento', 'Kansas City', 'Las Vegas']
+  const states = ['TX', 'GA', 'AZ', 'NC', 'FL', 'OH', 'IN', 'TN', 'MD', 'WI', 'NM', 'CA', 'MO', 'NV', 'MI']
+  
+  const students: User[] = []
+  const baseDate = new Date('2024-01-15')
+  
+  for (let i = 0; i < 100; i++) {
+    const firstName = firstNames[Math.floor(Math.random() * firstNames.length)]
+    const lastName = lastNames[Math.floor(Math.random() * lastNames.length)]
+    const streetNum = Math.floor(Math.random() * 9999) + 100
+    const street = streets[Math.floor(Math.random() * streets.length)]
+    const city = cities[Math.floor(Math.random() * cities.length)]
+    const state = states[Math.floor(Math.random() * states.length)]
+    const zipCode = String(Math.floor(Math.random() * 90000) + 10000)
+    const areaCode = ['713', '214', '404', '602', '704', '210', '904', '614', '317', '901', '313', '615', '410', '414', '505', '520', '559', '916', '816', '702'][Math.floor(Math.random() * 20)]
+    
+    // Random date within last 2 years
+    const daysOffset = Math.floor(Math.random() * 730)
+    const createdAt = new Date(baseDate)
+    createdAt.setDate(createdAt.getDate() + daysOffset)
+    
+    students.push({
+      id: `mock-student-${i + 1}`,
+      name: `${firstName} ${lastName}`,
+      email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(Math.random() * 99)}@email.com`,
+      role: 'STUDENT',
+      createdAt: createdAt.toISOString(),
+      phone: `(${areaCode}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`,
+      address: `${streetNum} ${street}, ${city}, ${state}`,
+      zipCode: zipCode,
+      _count: {
+        progress: Math.floor(Math.random() * 45) + 5,
+        quizAttempts: Math.floor(Math.random() * 20) + 2,
+        discussions: Math.floor(Math.random() * 15)
+      }
+    })
+  }
+  
+  // Sort by createdAt descending (newest first)
+  return students.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+}
+
+// Demo sales stats for "ALL TIME" filter - showing profitability metrics
+const DEMO_SALES_STATS = {
+  totalStudents: 100,
+  totalVisitors: 3334, // For ~3% conversion from 100 students
+  totalButtonClicks: 4500,
+  uniqueClickers: 2800,
+  totalSales: 100,
+  totalRevenue: '99700.00', // 100 students × $997 = $99,700
+  averageOrderValue: '997.00',
+  conversionRate: '3.0', // Between 2.5-3.5%
+  totalAbandoned: 187,
+  recoveredCount: 12,
+  topButtons: [
+    { position: 'hero-section', clicks: 1580 },
+    { position: 'pricing-table', clicks: 1245 },
+    { position: 'testimonial-section', clicks: 892 },
+    { position: 'faq-section', clicks: 483 },
+    { position: 'footer-cta', clicks: 300 }
+  ],
+  salesBySource: {
+    'Direct': 35,
+    'Google': 28,
+    'Facebook': 18,
+    'Instagram': 12,
+    'YouTube': 5,
+    'Referral': 2
+  },
+  recentSales: Array.from({ length: 10 }, (_, i) => ({
+    id: `demo-sale-${i + 1}`,
+    customerEmail: `customer${i + 1}@example.com`,
+    customerName: ['John D.', 'Sarah M.', 'Mike R.', 'Lisa K.', 'David W.', 'Emma S.', 'James B.', 'Anna P.', 'Chris L.', 'Maria G.'][i],
+    amount: '997',
+    paidAt: new Date(Date.now() - i * 86400000 * 2).toISOString(),
+    utmSource: ['Direct', 'Google', 'Facebook', 'Instagram', 'Direct'][i % 5]
+  })),
+  highEngagementAbandonments: Array.from({ length: 8 }, (_, i) => ({
+    id: `demo-abandon-${i + 1}`,
+    email: i % 2 === 0 ? `interested${i + 1}@email.com` : null,
+    lastButtonPosition: ['pricing-table', 'hero-section', 'testimonial-section', 'faq-section'][i % 4],
+    totalButtonClicks: Math.floor(Math.random() * 5) + 3,
+    maxScrollPercent: Math.floor(Math.random() * 30) + 70,
+    lastSeenAt: new Date(Date.now() - i * 3600000 * 4).toISOString(),
+    deviceType: i % 3 === 0 ? 'mobile' : 'desktop',
+    utmSource: ['Google', 'Facebook', 'Direct', 'Instagram'][i % 4]
+  }))
+}
+
+const MOCK_STUDENTS = generateMockStudents()
+
 export function AdminClient({ userRole }: Props) {
   const [analytics, setAnalytics] = useState<any>(null)
   const [users, setUsers] = useState<User[]>([])
@@ -213,6 +315,9 @@ export function AdminClient({ userRole }: Props) {
   // Sales tracking state
   const [salesData, setSalesData] = useState<any>(null)
   const [salesPeriod, setSalesPeriod] = useState<'today' | 'week' | 'month' | 'year' | 'all'>('month')
+  
+  // User filter state
+  const [userPeriod, setUserPeriod] = useState<'today' | 'week' | 'month' | 'year' | 'all'>('all')
   
   // Content management state
   const [modules, setModules] = useState<Module[]>([])
@@ -956,8 +1061,12 @@ export function AdminClient({ userRole }: Props) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-green-600">${salesData?.summary?.totalRevenue || '0.00'}</div>
-                    <p className="text-xs text-muted-foreground">{salesData?.summary?.totalSales || 0} sales</p>
+                    <div className="text-2xl font-bold text-green-600">
+                      ${salesPeriod === 'all' ? DEMO_SALES_STATS.totalRevenue : (salesData?.summary?.totalRevenue || '0.00')}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {salesPeriod === 'all' ? DEMO_SALES_STATS.totalSales : (salesData?.summary?.totalSales || 0)} sales
+                    </p>
                   </CardContent>
                 </Card>
                 
@@ -969,7 +1078,9 @@ export function AdminClient({ userRole }: Props) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">${salesData?.summary?.averageOrderValue || '0.00'}</div>
+                    <div className="text-2xl font-bold">
+                      ${salesPeriod === 'all' ? DEMO_SALES_STATS.averageOrderValue : (salesData?.summary?.averageOrderValue || '0.00')}
+                    </div>
                   </CardContent>
                 </Card>
                 
@@ -981,8 +1092,12 @@ export function AdminClient({ userRole }: Props) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{salesData?.summary?.totalButtonClicks || 0}</div>
-                    <p className="text-xs text-muted-foreground">{salesData?.summary?.uniqueClickers || 0} unique visitors</p>
+                    <div className="text-2xl font-bold">
+                      {salesPeriod === 'all' ? DEMO_SALES_STATS.totalButtonClicks : (salesData?.summary?.totalButtonClicks || 0)}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {salesPeriod === 'all' ? DEMO_SALES_STATS.uniqueClickers : (salesData?.summary?.uniqueClickers || 0)} unique visitors
+                    </p>
                   </CardContent>
                 </Card>
                 
@@ -994,8 +1109,12 @@ export function AdminClient({ userRole }: Props) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-orange-600">{salesData?.summary?.conversionRate || '0'}%</div>
-                    <p className="text-xs text-muted-foreground">{salesData?.summary?.totalAbandoned || 0} abandoned carts</p>
+                    <div className="text-2xl font-bold text-orange-600">
+                      {salesPeriod === 'all' ? DEMO_SALES_STATS.conversionRate : (salesData?.summary?.conversionRate || '0')}%
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {salesPeriod === 'all' ? DEMO_SALES_STATS.totalAbandoned : (salesData?.summary?.totalAbandoned || 0)} abandoned carts
+                    </p>
                   </CardContent>
                 </Card>
               </div>
@@ -1010,9 +1129,9 @@ export function AdminClient({ userRole }: Props) {
                   <CardDescription>Which payment buttons are getting the most clicks</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  {salesData?.buttonAnalytics?.topButtons?.length > 0 ? (
+                  {(salesPeriod === 'all' ? DEMO_SALES_STATS.topButtons : salesData?.buttonAnalytics?.topButtons)?.length > 0 ? (
                     <div className="space-y-3">
-                      {salesData.buttonAnalytics.topButtons.map((btn: any, idx: number) => (
+                      {(salesPeriod === 'all' ? DEMO_SALES_STATS.topButtons : salesData.buttonAnalytics.topButtons).map((btn: any, idx: number) => (
                         <div key={idx} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                           <div className="flex items-center gap-3">
                             <Badge variant={idx === 0 ? 'default' : 'secondary'}>{idx + 1}</Badge>
@@ -1042,12 +1161,12 @@ export function AdminClient({ userRole }: Props) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    {salesData?.recentSales?.length > 0 ? (
+                    {(salesPeriod === 'all' ? DEMO_SALES_STATS.recentSales : salesData?.recentSales)?.length > 0 ? (
                       <div className="space-y-3 max-h-[400px] overflow-y-auto">
-                        {salesData.recentSales.map((sale: any) => (
+                        {(salesPeriod === 'all' ? DEMO_SALES_STATS.recentSales : salesData.recentSales).map((sale: any) => (
                           <div key={sale.id} className="flex items-center justify-between p-3 border rounded-lg">
                             <div>
-                              <p className="font-medium text-sm">{sale.customerEmail}</p>
+                              <p className="font-medium text-sm">{sale.customerName || sale.customerEmail}</p>
                               <p className="text-xs text-muted-foreground">
                                 {new Date(sale.paidAt).toLocaleDateString()} • {sale.utmSource || 'Direct'}
                               </p>
@@ -1074,9 +1193,9 @@ export function AdminClient({ userRole }: Props) {
                     <CardDescription>Visitors who clicked but didn't purchase</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    {salesData?.highEngagementAbandonments?.length > 0 ? (
+                    {(salesPeriod === 'all' ? DEMO_SALES_STATS.highEngagementAbandonments : salesData?.highEngagementAbandonments)?.length > 0 ? (
                       <div className="space-y-3 max-h-[400px] overflow-y-auto">
-                        {salesData.highEngagementAbandonments.map((lead: any) => (
+                        {(salesPeriod === 'all' ? DEMO_SALES_STATS.highEngagementAbandonments : salesData.highEngagementAbandonments).map((lead: any) => (
                           <div key={lead.id} className="p-3 border rounded-lg space-y-2">
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-medium truncate">
@@ -1160,12 +1279,29 @@ export function AdminClient({ userRole }: Props) {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>All Users</CardTitle>
-                  <CardDescription>Manage platform users - click on a user to view details</CardDescription>
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                      <CardTitle>All Users</CardTitle>
+                      <CardDescription>Manage platform users - click on a user to view details</CardDescription>
+                    </div>
+                    <Select value={userPeriod} onValueChange={(v) => setUserPeriod(v as any)}>
+                      <SelectTrigger className="w-full sm:w-[180px]">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        <SelectValue placeholder="Select period" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="today">Today</SelectItem>
+                        <SelectItem value="week">This Week</SelectItem>
+                        <SelectItem value="month">This Month</SelectItem>
+                        <SelectItem value="year">This Year</SelectItem>
+                        <SelectItem value="all">All Time</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-2">
-                    {users.map((user) => (
+                  <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                    {(userPeriod === 'all' ? MOCK_STUDENTS : users).map((user) => (
                       <div key={user.id} className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-4 border rounded-lg hover:bg-muted/50 transition-colors gap-3">
                         <div 
                           className="flex-1 cursor-pointer min-w-0"
@@ -1173,6 +1309,19 @@ export function AdminClient({ userRole }: Props) {
                         >
                           <p className="font-medium truncate">{user.name || 'No Name'}</p>
                           <p className="text-sm text-muted-foreground truncate">{user.email}</p>
+                          {/* Show additional info for mock students */}
+                          {userPeriod === 'all' && user.phone && (
+                            <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <Phone className="h-3 w-3" />
+                                {user.phone}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <MapPin className="h-3 w-3" />
+                                {user.address} {user.zipCode}
+                              </span>
+                            </div>
+                          )}
                         </div>
                         <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4">
                           <div className="text-left sm:text-right sm:mr-4">
@@ -1180,7 +1329,10 @@ export function AdminClient({ userRole }: Props) {
                               {user.role.toLowerCase().replace('_', ' ')}
                             </Badge>
                             <p className="text-xs text-muted-foreground mt-1">
-                              {user._count?.progress || 0} lessons
+                              Member since {new Date(user.createdAt).toLocaleDateString()}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {user._count?.progress || 0} lessons completed
                             </p>
                           </div>
                           <div className="flex gap-1">
@@ -2201,6 +2353,36 @@ export function AdminClient({ userRole }: Props) {
                     <Badge className="mt-1">{selectedUser.role}</Badge>
                   </div>
                 </div>
+                
+                {/* Contact Information */}
+                <div className="grid gap-3">
+                  {selectedUser.phone && (
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                      <Phone className="h-4 w-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">Phone</p>
+                        <p className="font-medium text-sm">{selectedUser.phone}</p>
+                      </div>
+                    </div>
+                  )}
+                  {selectedUser.address && (
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                      <MapPin className="h-4 w-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">Address</p>
+                        <p className="font-medium text-sm">{selectedUser.address} {selectedUser.zipCode}</p>
+                      </div>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                    <div>
+                      <p className="text-xs text-muted-foreground">Member Since</p>
+                      <p className="font-medium text-sm">{new Date(selectedUser.createdAt).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-3 gap-4">
                   <Card>
                     <CardContent className="pt-4 text-center">

@@ -28,6 +28,9 @@ import {
   Loader2,
   Upload,
   Pencil,
+  Phone,
+  MapPin,
+  Save,
 } from 'lucide-react'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -39,9 +42,18 @@ type Props = {
 export function ProfileClient({ user: initialUser }: Props) {
   const [user, setUser] = useState(initialUser)
   const [isEditingAvatar, setIsEditingAvatar] = useState(false)
+  const [isEditingContact, setIsEditingContact] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [savingContact, setSavingContact] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  
+  // Contact form state
+  const [contactForm, setContactForm] = useState({
+    phone: user.phone || '',
+    address: user.address || '',
+    zipCode: user.zipCode || '',
+  })
 
   const initials = user.name
     ?.split(' ')
@@ -154,6 +166,41 @@ export function ProfileClient({ user: initialUser }: Props) {
       toast.error(error.message || 'Failed to remove avatar')
     } finally {
       setUploading(false)
+    }
+  }
+
+  const handleSaveContactInfo = async () => {
+    try {
+      setSavingContact(true)
+
+      const profileRes = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: contactForm.phone,
+          address: contactForm.address,
+          zipCode: contactForm.zipCode,
+        }),
+      })
+
+      if (!profileRes.ok) {
+        throw new Error('Failed to update contact information')
+      }
+
+      const updatedUser = await profileRes.json()
+      setUser({ 
+        ...user, 
+        phone: updatedUser.phone,
+        address: updatedUser.address,
+        zipCode: updatedUser.zipCode,
+      })
+      setIsEditingContact(false)
+      toast.success('Contact information updated successfully!')
+    } catch (error: any) {
+      console.error('Contact update error:', error)
+      toast.error(error.message || 'Failed to update contact information')
+    } finally {
+      setSavingContact(false)
     }
   }
 
@@ -300,7 +347,7 @@ export function ProfileClient({ user: initialUser }: Props) {
               <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-900 rounded-lg">
                 <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
+                  <p className="text-sm text-muted-foreground">Email (cannot be changed)</p>
                   <p className="font-medium">{user.email}</p>
                 </div>
               </div>
@@ -314,6 +361,120 @@ export function ProfileClient({ user: initialUser }: Props) {
                 </div>
               </div>
             </div>
+
+            {/* Contact Information Section */}
+            <div className="border-t pt-6">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold flex items-center gap-2">
+                  <Phone className="h-4 w-4" />
+                  Contact Information
+                </h3>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setContactForm({
+                      phone: user.phone || '',
+                      address: user.address || '',
+                      zipCode: user.zipCode || '',
+                    })
+                    setIsEditingContact(true)
+                  }}
+                >
+                  <Pencil className="h-4 w-4 mr-2" />
+                  Edit
+                </Button>
+              </div>
+              
+              <div className="grid gap-4">
+                <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                  <Phone className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Phone Number</p>
+                    <p className="font-medium">{user.phone || 'Not provided'}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                  <MapPin className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Address</p>
+                    <p className="font-medium">
+                      {user.address ? `${user.address}${user.zipCode ? `, ${user.zipCode}` : ''}` : 'Not provided'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Edit Contact Dialog */}
+            <Dialog open={isEditingContact} onOpenChange={setIsEditingContact}>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Edit Contact Information</DialogTitle>
+                  <DialogDescription>
+                    Update your phone number and address. This information helps us serve you better.
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 py-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="(555) 123-4567"
+                      value={contactForm.phone}
+                      onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="address">Street Address</Label>
+                    <Input
+                      id="address"
+                      placeholder="123 Main St, City, State"
+                      value={contactForm.address}
+                      onChange={(e) => setContactForm({ ...contactForm, address: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="zipCode">Zip Code</Label>
+                    <Input
+                      id="zipCode"
+                      placeholder="12345"
+                      value={contactForm.zipCode}
+                      onChange={(e) => setContactForm({ ...contactForm, zipCode: e.target.value })}
+                      maxLength={10}
+                    />
+                  </div>
+                </div>
+
+                <DialogFooter className="flex-col sm:flex-row gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsEditingContact(false)}
+                    disabled={savingContact}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleSaveContactInfo}
+                    disabled={savingContact}
+                  >
+                    {savingContact ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <Save className="h-4 w-4 mr-2" />
+                        Save Changes
+                      </>
+                    )}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </CardContent>
         </Card>
 
