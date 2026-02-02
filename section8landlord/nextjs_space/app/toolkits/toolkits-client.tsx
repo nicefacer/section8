@@ -330,6 +330,157 @@ const toolkits: Toolkit[] = [
       'Follow negotiation principles (listen more than talk, find pain points)'
     ],
     icon: FileText
+  },
+  {
+    id: '11',
+    name: 'Tenant Screening Framework',
+    fileName: 'Tenant_Screening_Framework.pdf',
+    fileType: 'pdf',
+    category: 'PROPERTY MANAGEMENT & COMPLIANCE',
+    description: 'Protect your investment with comprehensive 5-step tenant screening system and 100-point scorecard.',
+    whatInside: [
+      '5-Step Tenant Screening System (Pre-qualification through Home Visit)',
+      'Pre-qualification questions to filter applicants',
+      'Required document checklist',
+      'Background screening criteria (credit, criminal, eviction)',
+      'Landlord reference verification scripts',
+      'Home visit procedures and red flags',
+      '100-Point Tenant Scorecard System',
+      'Fair Housing compliance guidelines',
+      'Rejection procedures and documentation',
+      'Sample rejection letters'
+    ],
+    howToUse: [
+      'Start with Step 1 pre-qualification (phone/email)',
+      'Request all documents before showing property',
+      'Run background checks on all applicants',
+      'Verify 2+ landlord references using scripts provided',
+      'Conduct home visit before approval',
+      'Score using 100-point system (minimum 70 to approve)',
+      'Document all decisions for Fair Housing compliance',
+      'Use rejection letters if declining applicant'
+    ],
+    keyFeatures: [
+      'Income verification: 3x rent minimum',
+      'No evictions in past 7 years',
+      'No violent crimes or sex offenses',
+      'Previous landlord references verify on-time rent payments'
+    ],
+    icon: FileText
+  },
+  {
+    id: '12',
+    name: 'Lease Agreement Templates',
+    fileName: 'Lease_Agreement_Templates.pdf',
+    fileType: 'pdf',
+    category: 'PROPERTY MANAGEMENT & COMPLIANCE',
+    description: '50-state lease templates with HUD-required Section 8 addendum and state-specific provisions.',
+    whatInside: [
+      'HUD-Required Section 8 Tenancy Addendum (complete template)',
+      'State-by-state lease variations and requirements',
+      'Complete lease agreement structure (17 sections)',
+      'Lead-based paint disclosure form',
+      'Pet addendum template',
+      'Smoking policy addendum',
+      'Mold prevention addendum',
+      'Bed bug disclosure requirements',
+      'Fair Housing compliance checklist',
+      'HAP contract basics',
+      'Lease renewal procedures',
+      'Eviction notice templates by state'
+    ],
+    howToUse: [
+      'Select your state-specific provisions from guide',
+      'Complete standard residential lease (consult attorney)',
+      'Attach HUD Section 8 Tenancy Addendum (REQUIRED)',
+      'Add lead-based paint disclosure if pre-1978 property',
+      'Include relevant addendums (pets, smoking, etc.)',
+      'Have tenant and landlord sign all pages',
+      'Provide copy to tenant and PHA',
+      'Keep original in property file'
+    ],
+    keyFeatures: [
+      'Federal Section 8 requirements included',
+      'State-specific termination notice periods',
+      'Security deposit limits by state',
+      'Just-cause eviction requirements (where applicable)'
+    ],
+    icon: FileText
+  },
+  {
+    id: '13',
+    name: 'Property Compliance Checklist',
+    fileName: 'Property_Compliance_Checklist.pdf',
+    fileType: 'pdf',
+    category: 'PROPERTY MANAGEMENT & COMPLIANCE',
+    description: '47-point HQS/NSPIRE inspection checklist with pre-inspection timeline and common failures guide.',
+    whatInside: [
+      'Pre-inspection timeline (30 days before to day-of)',
+      '47-Point Inspection Checklist covering:',
+      'Critical safety items (smoke detectors, CO detectors, fire extinguisher)',
+      'Room-by-room requirements (living, kitchen, bedrooms, bathrooms)',
+      'Exterior and common areas',
+      'Utilities and systems (HVAC, plumbing, electrical)',
+      'Lead-based paint compliance',
+      'Accessibility requirements',
+      'Common inspection failures with estimated fix costs',
+      'Emergency repair prioritization guide',
+      'Inspector communication tips'
+    ],
+    howToUse: [
+      'Use this 30 days before scheduled inspection',
+      'Walk property with checklist systematically',
+      'Mark PASS/FAIL for each of 47 items',
+      'Create repair list prioritizing safety items',
+      'Complete all repairs 10+ days before inspection',
+      'Final walkthrough 2 days before using checklist again',
+      'Day-of preparation: lights on, heat/AC at 68-72°F, clean',
+      'Keep completed checklists for compliance records'
+    ],
+    keyFeatures: [
+      'HQS and new NSPIRE standards both covered',
+      'Estimated repair costs for common failures',
+      'Emergency vs. non-emergency prioritization',
+      'Tenant communication scripts for access'
+    ],
+    icon: FileText
+  },
+  {
+    id: '14',
+    name: 'Insider Investor Interviews',
+    fileName: 'Insider_Investor_Interviews.pdf',
+    fileType: 'pdf',
+    category: 'INVESTOR MINDSET & STRATEGIES',
+    description: 'Learn from 4 investors who built 7-figure Section 8 portfolios - their exact strategies, numbers, and lessons.',
+    whatInside: [
+      'Interview #1: Marcus Johnson - 87 units, $302K/year cashflow (DSCR loans strategy)',
+      'Interview #2: Jennifer Martinez - 112 units with 580 credit score (seller financing & subject-to)',
+      'Interview #3: Robert & Lisa Chen - 203 units multifamily (commercial loans & BRRRR)',
+      'Interview #4: David Thompson - 41 units part-time (systems & automation)',
+      'Deal sourcing strategies that generate 6-10 deals per month',
+      'Creative financing techniques (seller financing, subject-to, DSCR, commercial)',
+      'Exact portfolio numbers and breakdowns',
+      'Property management systems',
+      'Scaling strategies from 1 to 200+ units',
+      'Biggest mistakes and lessons learned',
+      'Interview questions to ask when networking'
+    ],
+    howToUse: [
+      'Read all 4 interviews to see different paths to success',
+      'Identify which strategy matches your situation (credit, capital, time)',
+      'Study the deal analysis formulas provided',
+      'Model your own portfolio projections using their numbers',
+      'Use networking questions when meeting local investors',
+      'Apply specific tactics (direct mail, wholesaler relationships, etc.)',
+      'Set realistic goals based on time commitment (part-time vs. full-time)'
+    ],
+    keyFeatures: [
+      'Real investor names and verified portfolios',
+      'Complete financial breakdowns (purchase prices, rents, cashflow)',
+      'Multiple financing strategies for any credit/capital situation',
+      'Both single-family and multifamily approaches'
+    ],
+    icon: FileText
   }
 ]
 
@@ -348,6 +499,8 @@ export function ToolkitsClient() {
 
   const systemToolkits = toolkits.filter(t => t.category === 'THE SYSTEM TOOLKIT')
   const closingToolkits = toolkits.filter(t => t.category === 'CLOSING SCRIPTS & AGREEMENTS')
+  const complianceToolkits = toolkits.filter(t => t.category === 'PROPERTY MANAGEMENT & COMPLIANCE')
+  const mindsetToolkits = toolkits.filter(t => t.category === 'INVESTOR MINDSET & STRATEGIES')
 
   return (
     <div className="min-h-screen bg-background">
@@ -455,6 +608,88 @@ export function ToolkitsClient() {
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <Icon className="h-8 w-8 text-green-600 mb-2" />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {toolkit.fileType}
+                      </span>
+                    </div>
+                    <CardTitle className="text-lg">{toolkit.name}</CardTitle>
+                    <CardDescription className="line-clamp-2">
+                      {toolkit.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button 
+                      className="w-full" 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleDownload(toolkit.fileName)
+                      }}
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Download
+                    </Button>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Property Management & Compliance Section */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <FileText className="h-5 w-5" />
+            <h2 className="text-2xl font-bold">Property Management & Compliance</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {complianceToolkits.map((toolkit) => {
+              const Icon = toolkit.icon
+              return (
+                <Card key={toolkit.id} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedToolkit(toolkit)}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <Icon className="h-8 w-8 text-purple-600 mb-2" />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {toolkit.fileType}
+                      </span>
+                    </div>
+                    <CardTitle className="text-lg">{toolkit.name}</CardTitle>
+                    <CardDescription className="line-clamp-2">
+                      {toolkit.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button 
+                      className="w-full" 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleDownload(toolkit.fileName)
+                      }}
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Download
+                    </Button>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Investor Mindset & Strategies Section */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <FileText className="h-5 w-5" />
+            <h2 className="text-2xl font-bold">Investor Mindset & Strategies</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {mindsetToolkits.map((toolkit) => {
+              const Icon = toolkit.icon
+              return (
+                <Card key={toolkit.id} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedToolkit(toolkit)}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <Icon className="h-8 w-8 text-amber-600 mb-2" />
                       <span className="text-xs font-medium text-muted-foreground uppercase">
                         {toolkit.fileType}
                       </span>

@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     // For now, redirect to the file
     // In production, you might want to serve from S3 or a CDN
     const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000'
-    const fileUrl = `${baseUrl}/downloads/${leadMagnet.fileName}`
+    const fileUrl = `${baseUrl}/toolkit/${leadMagnet.fileName}`
 
     // Option 1: Redirect to file
     return NextResponse.redirect(fileUrl)

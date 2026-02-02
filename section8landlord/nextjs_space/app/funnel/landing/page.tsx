@@ -18,33 +18,50 @@ export default function LandingPage() {
       {/* Page Analytics Tracker */}
       <PageTracker pageType="landing" />
       
-      {/* Lead Capture Popup - triggers on 5% scroll */}
-      <LeadCapturePopup scrollThreshold={5} delayMs={500} />
-      
-      {/* Exit Intent Popup - triggers when user tries to leave */}
-      <ExitIntentPopup />
+      {/* Lead Capture and Exit Intent popups disabled for Google Ads compliance */}
+      {/* <LeadCapturePopup scrollThreshold={5} delayMs={500} /> */}
+      {/* <ExitIntentPopup /> */}
       
       <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-5xl mx-auto text-center">
+          {/* Risk Disclaimer - Above the fold for Google Ads compliance */}
+          <div className="text-xs text-slate-400 text-center mb-4 max-w-2xl mx-auto">
+            *Results not typical. Real estate investing involves risk including loss of capital. 
+            Not affiliated with HUD or any government housing program.
+          </div>
+          
+          {/* Trust Signals */}
+          <div className="flex justify-center items-center gap-4 mb-6">
+            <div className="flex items-center gap-1">
+              <Shield className="w-4 h-4 text-green-400" />
+              <span className="text-xs text-slate-400">Secure Checkout</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <BadgeCheck className="w-4 h-4 text-blue-400" />
+              <span className="text-xs text-slate-400">Verified Business</span>
+            </div>
+          </div>
+          
           {/* Pre-Headline */}
           <div className="inline-block bg-yellow-500 text-slate-900 px-6 py-2 rounded-full font-bold text-sm mb-6 animate-pulse">
-            ⚡ GOVERNMENT-BACKED INCOME STREAM
+            ⚡ SECTION 8 REAL ESTATE EDUCATION
           </div>
 
           {/* Main Headline */}
           <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
-            How Savvy Investors Are Building<br />
-            <span className="text-yellow-400">$10K-$25K Monthly Cash Flow</span><br />
-            With Government-Subsidized Rent Checks
+            How Some Investors Are Building<br />
+            <span className="text-yellow-400">Supplemental Income</span><br />
+            With Section 8 Properties
           </h1>
 
           {/* Sub-Headline */}
           <p className="text-xl md:text-2xl text-slate-200 mb-8 font-medium">
-            Discover the recession-proof real estate strategy that eliminates vacancy risk 
-            and delivers predictable income—even when the market crashes
+            Learn a real estate strategy that may help reduce vacancy concerns 
+            and potentially provide more predictable rental income*
           </p>
+          <p className="text-xs text-slate-400 mb-4">*Individual results vary. Investing involves risk.</p>
 
           {/* Social Proof */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-10 text-white">
@@ -61,7 +78,7 @@ export default function LandingPage() {
             <div className="hidden md:block w-px h-8 bg-slate-500" />
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" />
-              <span className="text-sm font-semibold">Professional Certification</span>
+              <span className="text-sm font-semibold">Course Completion Certificate</span>
             </div>
           </div>
 
@@ -75,19 +92,41 @@ export default function LandingPage() {
           </Button>
           
           <p className="text-slate-400 text-sm font-semibold mb-3">
-            🔒 First Deal or Full Refund Guarantee
+            🔒 90-Day Course Satisfaction Guarantee
           </p>
           
+          {/* What's Included */}
+          <div className="bg-slate-800/50 rounded-lg p-4 mb-6 max-w-md mx-auto">
+            <p className="text-white font-bold mb-2">What's Included:</p>
+            <ul className="text-slate-300 text-sm space-y-1 text-left">
+              <li>✓ 45+ Step-by-Step Video Training</li>
+              <li>✓ Deal Calculator & 10+ Tool Templates</li>
+              <li>✓ Private Community Access</li>
+              <li>✓ Monthly Coaching Calls</li>
+              <li>✓ Deals Reviews Support</li>
+              <li>✓ 24/7 Superior Support</li>
+              <li>✓ Access to Dashboard Forever</li>
+            </ul>
+          </div>
+          
           <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 max-w-2xl mx-auto">
-            <p className="text-yellow-500 font-bold text-sm mb-1">⚠️ Fair Warning:</p>
+            <p className="text-yellow-500 font-bold text-sm mb-1">⚠️ Important Notice:</p>
             <p className="text-slate-300 text-sm">
-              This is a professional certification program, not a $97 Udemy course. 
-              Investment is <span className="font-bold text-white">$997 for March cohort</span> (increases to $1,779 in April).
+              This is a comprehensive educational program, not a $97 Udemy course. 
+              Program fee: <span className="font-bold text-white">$997</span>
             </p>
           </div>
           <p className="text-slate-400 text-xs mt-1">
-            ⏱️ Limited spots • No credit card required
+            No credit card required to watch presentation
           </p>
+          
+          {/* Investment Risk Warning */}
+          <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-3 max-w-2xl mx-auto mt-4">
+            <p className="text-red-400 text-xs">
+              ⚠️ <strong>RISK DISCLOSURE:</strong> Real estate investing involves substantial risk, including loss of principal. 
+              Past performance does not guarantee future results. Results shown are not typical.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -151,7 +190,7 @@ export default function LandingPage() {
                 <div className="text-slate-400 text-sm">Section 8 Units Owned</div>
               </div>
               <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
-                <div className="text-yellow-500 font-black text-3xl mb-2">$7M+</div>
+                <div className="text-yellow-500 font-black text-3xl mb-2">$17M+</div>
                 <div className="text-slate-400 text-sm">Portfolio Value</div>
               </div>
               <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
@@ -168,19 +207,25 @@ export default function LandingPage() {
           {/* Portfolio Showcase */}
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
-              Actual Properties From My <span className="text-yellow-500">Section 8 Portfolio</span>
+              Example Properties From a <span className="text-yellow-500">Section 8 Portfolio</span>
             </h2>
-            <p className="text-center text-slate-400 mb-10 text-lg">
-              These are real deals I've closed. Real addresses (city-level for privacy). Real numbers.
+            <p className="text-center text-slate-400 mb-2 text-lg">
+              Sample deals showing actual transaction details (city-level for privacy).
+            </p>
+            <p className="text-center text-yellow-500/80 text-xs mb-10">
+              *Cash flow figures represent specific properties and circumstances. Your results will vary based on market, financing, and other factors.
             </p>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
               {/* Property 1 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Cleveland Duplex.png"
+                    alt="Cleveland Duplex"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -213,9 +258,12 @@ export default function LandingPage() {
               {/* Property 2 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Atlanta Single-Family.png"
+                    alt="Atlanta Single-Family"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -248,9 +296,12 @@ export default function LandingPage() {
               {/* Property 3 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Midwest Triplex.png"
+                    alt="Midwest Triplex"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -283,9 +334,12 @@ export default function LandingPage() {
               {/* Property 4 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Midwest Quadplex.webp"
+                    alt="Midwest Quadplex"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -318,9 +372,12 @@ export default function LandingPage() {
               {/* Property 5 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Ohio Two-Triplex.webp"
+                    alt="Ohio Two-Triplex"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -353,9 +410,12 @@ export default function LandingPage() {
               {/* Property 6 */}
               <div className="bg-slate-900 rounded-xl overflow-hidden border border-slate-700 hover:border-yellow-500/50 transition-all">
                 <div className="aspect-video bg-slate-800 relative">
-                  <div className="absolute inset-0 flex items-center justify-center text-slate-600">
-                    <FileText className="w-16 h-16" />
-                  </div>
+                  <Image
+                    src="/houses/Ohio Triplex.webp"
+                    alt="Ohio Triplex"
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute top-3 right-3">
                     <Badge className="bg-green-600">100% Occupied</Badge>
                   </div>
@@ -391,38 +451,33 @@ export default function LandingPage() {
               <h3 className="text-2xl font-bold text-white mb-6 text-center">
                 📋 Documentation Overload (Because You Deserve Proof)
               </h3>
-              <div className="grid md:grid-cols-3 gap-6">
+              <p className="text-center text-slate-400 mb-6 text-sm italic">
+                * These are sample documents, you will learn more about them in your dashboard
+              </p>
+              <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
                 <div className="text-center">
-                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
-                    <div className="text-slate-600">
-                      <FileText className="w-16 h-16 mx-auto mb-2" />
-                      <p className="text-sm">Redacted Closing Statement</p>
-                    </div>
+                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 overflow-hidden border border-slate-700 relative">
+                    <Image
+                      src="/houses/Sample Closing Disclosure.jpg"
+                      alt="Sample Closing Disclosure"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  <p className="text-sm text-slate-400">Actual HUD-1 Settlement from Ohio triplex purchase</p>
+                  <p className="text-sm text-slate-400">Sample HUD-1 Settlement form</p>
                 </div>
                 <div className="text-center">
-                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
-                    <div className="text-slate-600">
-                      <CheckCircle className="w-16 h-16 mx-auto mb-2" />
-                      <p className="text-sm">HUD Voucher Approval</p>
-                    </div>
+                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 overflow-hidden border border-slate-700 relative">
+                    <Image
+                      src="/houses/Sample HUD Voucher Approval letter.png"
+                      alt="HUD Voucher Approval Letter"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  <p className="text-sm text-slate-400">Government approval letter (personal info redacted)</p>
-                </div>
-                <div className="text-center">
-                  <div className="aspect-[3/4] bg-slate-800 rounded-lg mb-3 flex items-center justify-center border border-slate-700">
-                    <div className="text-slate-600">
-                      <DollarSign className="w-16 h-16 mx-auto mb-2" />
-                      <p className="text-sm">Bank Deposit Screenshot</p>
-                    </div>
-                  </div>
-                  <p className="text-sm text-slate-400">$4,200 HUD payment - direct deposit confirmation</p>
+                  <p className="text-sm text-slate-400">Sample Government approval letter</p>
                 </div>
               </div>
-              <p className="text-center text-slate-400 mt-6 text-sm italic">
-                * All personal information redacted for privacy. Numbers and property details are 100% accurate.
-              </p>
             </div>
 
             {/* CTA Button Before Dashboard */}
@@ -435,17 +490,20 @@ export default function LandingPage() {
                 I'M READY - SHOW ME THE SYSTEM →
               </Button>
               <p className="text-slate-300 text-sm font-semibold mt-4">
-                🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+                🔒 90-Day Course Satisfaction Guarantee
               </p>
             </div>
 
             {/* Student Portfolio Dashboard */}
             <div className="mt-12 bg-gradient-to-br from-blue-900/20 to-purple-900/20 rounded-xl p-8 border border-blue-500/30">
               <h3 className="text-2xl font-bold text-white mb-3 text-center">
-                🎓 Student Portfolio Dashboard
+                🎓 Example Student Portfolio
               </h3>
-              <p className="text-center text-yellow-500 font-semibold mb-6">
-                Actual student portfolio after 18 months in the program
+              <p className="text-center text-yellow-500 font-semibold mb-2">
+                One student's portfolio after 18 months*
+              </p>
+              <p className="text-center text-slate-400 text-xs mb-6">
+                *This represents one student's results. Results are NOT typical and vary significantly.
               </p>
               <div className="bg-slate-900/50 rounded-lg p-6 backdrop-blur-sm">
                 <div className="grid md:grid-cols-2 gap-4 mb-4">
@@ -503,7 +561,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-center text-xs text-slate-500 mt-4">
-                  Screenshot from actual student dashboard • Names and exact addresses blurred for privacy
+                  Example from one student • Names and addresses anonymized • <strong>Results NOT typical</strong>
                 </p>
               </div>
             </div>
@@ -620,7 +678,7 @@ export default function LandingPage() {
             I'M READY - SHOW ME THE SYSTEM →
           </Button>
           <p className="text-slate-300 text-sm font-semibold mt-4">
-            🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+            🔒 90-Day Course Satisfaction Guarantee
           </p>
         </div>
       </div>
@@ -637,53 +695,53 @@ export default function LandingPage() {
               {[
                 {
                   icon: <DollarSign className="w-8 h-8" />,
-                  question: "Want to keep your job AND earn $10K-$25K extra per month?",
-                  answer: "Section 8 is passive income. Our students manage their properties part-time while maintaining their careers—no need to quit your job."
+                  question: "Want to keep your job AND potentially build supplemental income?",
+                  answer: "Many Section 8 landlords manage their properties part-time while maintaining their careers. Results vary based on market, capital, and effort."
                 },
                 {
                   icon: <Shield className="w-8 h-8" />,
-                  question: "Worried about bad tenants destroying your property?",
-                  answer: "We teach you the exact Tenant Scorecard System to screen for quality Section 8 tenants—many are working professionals who treat properties better than market-rate renters."
+                  question: "Worried about tenant screening challenges?",
+                  answer: "We teach tenant screening best practices. Many Section 8 tenants are working professionals, though individual experiences vary."
                 },
                 {
                   icon: <TrendingUp className="w-8 h-8" />,
-                  question: "Afraid of vacancy eating your profits?",
-                  answer: "Section 8 has historically high occupancy rates (92%+). Government-subsidized rent checks arrive every month like clockwork—even if the tenant can't pay their portion."
+                  question: "Concerned about vacancy periods?",
+                  answer: "Section 8 programs historically have strong demand. Government-assisted rent payments can provide more predictability, though vacancies can still occur."
                 },
                 {
                   icon: <CheckCircle className="w-8 h-8" />,
-                  question: "Don't know how to find profitable Section 8 deals?",
-                  answer: "Our Deal Calculator Tool instantly shows you which properties will cash flow $500-$2,000/month. No guessing, no spreadsheets—just copy our formula."
+                  question: "Don't know how to analyze Section 8 deals?",
+                  answer: "Our Deal Calculator Tool helps you analyze potential cash flow scenarios. Learn our analysis framework to make more informed decisions."
                 },
                 {
                   icon: <Award className="w-8 h-8" />,
-                  question: "Scared of making expensive legal or compliance mistakes?",
-                  answer: "We break down every HUD requirement, inspection checklist, and Fair Housing rule so you never face fines, lawsuits, or program violations."
+                  question: "Concerned about legal or compliance requirements?",
+                  answer: "We cover HUD requirements, inspection preparation, and Fair Housing guidelines to help you understand the regulatory landscape."
                 },
                 {
                   icon: <Shield className="w-8 h-8" />,
-                  question: "Think real estate is too risky in this economy?",
-                  answer: "Section 8 is COUNTER-CYCLICAL. When the economy crashes, more people need housing assistance—your income actually becomes MORE stable."
+                  question: "Concerned about economic uncertainty?",
+                  answer: "Section 8 demand has historically remained strong during economic downturns, though all real estate investments carry risk regardless of market conditions."
                 },
                 {
                   icon: <DollarSign className="w-8 h-8" />,
                   question: "Concerned you don't have enough capital to start?",
-                  answer: "Most students start with $15K-$30K. We show you creative financing, partnerships, and leverage strategies to acquire properties with less money down."
+                  answer: "We discuss various financing approaches and strategies. Capital requirements vary by market—we help you understand the options available."
                 },
                 {
                   icon: <TrendingUp className="w-8 h-8" />,
-                  question: "Tired of chasing rent payments every month?",
-                  answer: "With Section 8, 70-100% of rent comes directly from the housing authority via direct deposit. No more awkward conversations or eviction threats."
+                  question: "Looking for more predictable rent collection?",
+                  answer: "With Section 8, a significant portion of rent typically comes directly from the housing authority. This can reduce—but doesn't eliminate—collection challenges."
                 },
                 {
                   icon: <CheckCircle className="w-8 h-8" />,
-                  question: "Don't have time to become a 'real estate expert'?",
-                  answer: "You don't need to be. Follow our proven framework step-by-step and you'll acquire your first property in 60-90 days—even as a complete beginner."
+                  question: "New to real estate investing?",
+                  answer: "Our step-by-step framework is designed for beginners. Timelines vary based on your market, capital, and effort level."
                 },
                 {
                   icon: <Award className="w-8 h-8" />,
-                  question: "Wondering if Section 8 actually works in your area?",
-                  answer: "Section 8 exists in all 50 states. We teach you our 5-Factor Market Analysis to identify the BEST cities and neighborhoods for maximum ROI—even if you invest remotely."
+                  question: "Wondering if Section 8 is available in your area?",
+                  answer: "Section 8 exists in all 50 states. We teach market analysis to help you identify areas that may fit your investment criteria."
                 },
               ].map((item, index) => (
                 <Card key={index} className="bg-slate-700 border-slate-600 p-6">
@@ -713,7 +771,7 @@ export default function LandingPage() {
                 I'M READY - SHOW ME THE SYSTEM →
               </Button>
               <p className="text-slate-300 text-sm font-semibold mt-4">
-                🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+                🔒 90-Day Course Satisfaction Guarantee
               </p>
             </div>
           </div>
@@ -723,9 +781,13 @@ export default function LandingPage() {
       {/* Proof Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-12">
-            Real Results From Real Investors Like You
+          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+            Results From Section 8 Investors
           </h2>
+          <p className="text-center text-slate-400 text-sm mb-8">
+            *Results not typical. Individual results vary based on effort, market conditions, and capital. 
+            Stock photos used for privacy—names and details represent real student experiences.
+          </p>
 
           {/* Scrolling Testimonials */}
           <div className="mb-12 overflow-hidden">
@@ -752,7 +814,7 @@ export default function LandingPage() {
                   {[
                     {
                       name: "Patricia Anderson",
-                      image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop",
+                      image: "/testimonials/Patricia Anderson.webp",
                       result: "$18,500/mo Cash Flow",
                       properties: "8 Properties in 2 Years",
                       quote: "The course literally changed my family's financial future. We're building generational wealth now.",
@@ -760,7 +822,7 @@ export default function LandingPage() {
                     },
                     {
                       name: "Carlos Martinez",
-                      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+                      image: "/testimonials/Carlos Martinez.webp",
                       result: "100% Occupancy Rate",
                       properties: "6 Units, Zero Vacancies",
                       quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
@@ -768,23 +830,15 @@ export default function LandingPage() {
                     },
                     {
                       name: "Nicole Johnson",
-                      image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop",
+                      image: "/testimonials/Nicole Johnson.webp",
                       result: "$412K Portfolio Value",
                       properties: "5 Properties Acquired",
                       quote: "Started with my first duplex 16 months ago. Now I own five cash-flowing properties. Mind-blowing!",
                       rating: 5
                     },
                     {
-                      name: "Brandon Lewis",
-                      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
-                      result: "$12,800/mo Passive Income",
-                      properties: "7 Section 8 Units",
-                      quote: "Quit my 9-5 last month. The rent checks cover all my living expenses plus reinvestment capital.",
-                      rating: 5
-                    },
-                    {
                       name: "Samantha White",
-                      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
+                      image: "/testimonials/Samantha White.webp",
                       result: "$235K Equity Gained",
                       properties: "3 Properties in 14 Months",
                       quote: "The deal calculator helped me avoid bad deals and find hidden gems. Best $997 I ever spent.",
@@ -792,7 +846,7 @@ export default function LandingPage() {
                     },
                     {
                       name: "Kevin Harris",
-                      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+                      image: "/testimonials/Kevin Harris.webp",
                       result: "Zero Maintenance Headaches",
                       properties: "4 Properties, Smooth Operations",
                       quote: "The property management system templates saved me thousands. Everything runs on autopilot.",
@@ -800,15 +854,15 @@ export default function LandingPage() {
                     },
                     {
                       name: "Rachel Stevens",
-                      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
-                      result: "$16,200/mo Guaranteed Rent",
+                      image: "/testimonials/Rachel Stevens.webp",
+                      result: "$16,200/mo Rental Income",
                       properties: "9 Units Fully Leased",
                       quote: "Teacher salary: $4,500/mo. Section 8 income: $16,200/mo. I teach because I love it, not because I have to.",
                       rating: 5
                     },
                     {
                       name: "Derek Thompson",
-                      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
+                      image: "/testimonials/Derek Thompson.webp",
                       result: "$548K Total Portfolio",
                       properties: "6 Properties, Remote Investor",
                       quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
@@ -816,24 +870,16 @@ export default function LandingPage() {
                     },
                     {
                       name: "Angela Davis",
-                      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+                      image: "/testimonials/Angela Davis.webp",
                       result: "Replaced Husband's Income",
                       properties: "5 Properties in 18 Months",
                       quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
-                      rating: 5
-                    },
-                    {
-                      name: "Christopher Young",
-                      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop",
-                      result: "$21,400/mo Cash Flow",
-                      properties: "10 Properties in 2.5 Years",
-                      quote: "Military veteran here. This course gave me a mission after service. Building an empire now.",
                       rating: 5
                     },
                     // Duplicate set for seamless loop
                     {
                       name: "Patricia Anderson",
-                      image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop",
+                      image: "/testimonials/Patricia Anderson.webp",
                       result: "$18,500/mo Cash Flow",
                       properties: "8 Properties in 2 Years",
                       quote: "The course literally changed my family's financial future. We're building generational wealth now.",
@@ -841,7 +887,7 @@ export default function LandingPage() {
                     },
                     {
                       name: "Carlos Martinez",
-                      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
+                      image: "/testimonials/Carlos Martinez.webp",
                       result: "100% Occupancy Rate",
                       properties: "6 Units, Zero Vacancies",
                       quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
@@ -849,23 +895,15 @@ export default function LandingPage() {
                     },
                     {
                       name: "Nicole Johnson",
-                      image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop",
+                      image: "/testimonials/Nicole Johnson.webp",
                       result: "$412K Portfolio Value",
                       properties: "5 Properties Acquired",
                       quote: "Started with my first duplex 16 months ago. Now I own five cash-flowing properties. Mind-blowing!",
                       rating: 5
                     },
                     {
-                      name: "Brandon Lewis",
-                      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
-                      result: "$12,800/mo Passive Income",
-                      properties: "7 Section 8 Units",
-                      quote: "Quit my 9-5 last month. The rent checks cover all my living expenses plus reinvestment capital.",
-                      rating: 5
-                    },
-                    {
                       name: "Samantha White",
-                      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
+                      image: "/testimonials/Samantha White.webp",
                       result: "$235K Equity Gained",
                       properties: "3 Properties in 14 Months",
                       quote: "The deal calculator helped me avoid bad deals and find hidden gems. Best $997 I ever spent.",
@@ -873,7 +911,7 @@ export default function LandingPage() {
                     },
                     {
                       name: "Kevin Harris",
-                      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+                      image: "/testimonials/Kevin Harris.webp",
                       result: "Zero Maintenance Headaches",
                       properties: "4 Properties, Smooth Operations",
                       quote: "The property management system templates saved me thousands. Everything runs on autopilot.",
@@ -881,15 +919,15 @@ export default function LandingPage() {
                     },
                     {
                       name: "Rachel Stevens",
-                      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
-                      result: "$16,200/mo Guaranteed Rent",
+                      image: "/testimonials/Rachel Stevens.webp",
+                      result: "$16,200/mo Rental Income",
                       properties: "9 Units Fully Leased",
                       quote: "Teacher salary: $4,500/mo. Section 8 income: $16,200/mo. I teach because I love it, not because I have to.",
                       rating: 5
                     },
                     {
                       name: "Derek Thompson",
-                      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
+                      image: "/testimonials/Derek Thompson.webp",
                       result: "$548K Total Portfolio",
                       properties: "6 Properties, Remote Investor",
                       quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
@@ -897,18 +935,10 @@ export default function LandingPage() {
                     },
                     {
                       name: "Angela Davis",
-                      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
+                      image: "/testimonials/Angela Davis.webp",
                       result: "Replaced Husband's Income",
                       properties: "5 Properties in 18 Months",
                       quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
-                      rating: 5
-                    },
-                    {
-                      name: "Christopher Young",
-                      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop",
-                      result: "$21,400/mo Cash Flow",
-                      properties: "10 Properties in 2.5 Years",
-                      quote: "Military veteran here. This course gave me a mission after service. Building an empire now.",
                       rating: 5
                     },
                   ].map((testimonial, index) => (
@@ -921,7 +951,7 @@ export default function LandingPage() {
                           <img 
                             src={testimonial.image} 
                             alt={testimonial.name}
-                            className="w-12 h-12 rounded-full object-cover border-2 border-slate-600"
+                            className="w-16 h-16 rounded-full object-cover border-2 border-slate-600"
                           />
                           <div>
                             <div className="font-bold text-white flex items-center gap-1">
@@ -937,11 +967,12 @@ export default function LandingPage() {
                         </div>
                         
                         <div className="bg-slate-900/50 p-3 rounded mb-4 border border-slate-700">
-                          <div className="text-xl font-black text-green-400 mb-1">{testimonial.result}</div>
+                          <div className="text-xl font-black text-green-400 mb-1">{testimonial.result}*</div>
                           <div className="text-xs text-slate-400 uppercase tracking-wide">{testimonial.properties}</div>
                         </div>
                         
-                        <p className="text-slate-300 italic">"{testimonial.quote}"</p>
+                        <p className="text-slate-300 italic text-sm">"{testimonial.quote}"</p>
+                        <p className="text-slate-500 text-xs mt-2 italic">*Results not typical.</p>
                       </CardContent>
                     </Card>
                   ))}
@@ -952,11 +983,14 @@ export default function LandingPage() {
 
           {/* Video Testimonials */}
           <div className="mb-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
-              🎬 Hear It Directly From Our Students
+            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-4">
+              🎬 Hear From Program Participants
             </h3>
+            <p className="text-center text-slate-400 text-xs mb-8">
+              Videos used with permission. Results shown are not typical and may not be representative of all students.
+            </p>
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Angela Davis Video */}
+              {/* Kerry Furrow Video */}
               <Card className="bg-slate-800 border-slate-700 overflow-hidden">
                 <CardContent className="p-0">
                   <div className="aspect-video">
@@ -973,10 +1007,10 @@ export default function LandingPage() {
                   <div className="p-4">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
-                        AD
+                        KF
                       </div>
                       <div>
-                        <p className="font-bold text-white">Angela Davis</p>
+                        <p className="font-bold text-white">Kerry Furrow</p>
                         <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
                       </div>
                     </div>
@@ -985,11 +1019,12 @@ export default function LandingPage() {
                         <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
+                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Kevin Harris Video */}
+              {/* Nelson Sand Video */}
               <Card className="bg-slate-800 border-slate-700 overflow-hidden">
                 <CardContent className="p-0">
                   <div className="aspect-video">
@@ -1006,10 +1041,10 @@ export default function LandingPage() {
                   <div className="p-4">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
-                        KH
+                        NS
                       </div>
                       <div>
-                        <p className="font-bold text-white">Kevin Harris</p>
+                        <p className="font-bold text-white">Nelson Sand</p>
                         <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
                       </div>
                     </div>
@@ -1018,6 +1053,7 @@ export default function LandingPage() {
                         <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
+                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
                   </div>
                 </CardContent>
               </Card>
@@ -1033,7 +1069,7 @@ export default function LandingPage() {
               ACCESS THE COMPLETE TRAINING NOW →
             </Button>
             <p className="text-slate-300 text-sm font-semibold mt-4">
-              🔒 90-Day Risk-Free DEAL-FINDING Guarantee
+              🔒 90-Day Course Satisfaction Guarantee
             </p>
             <p className="text-slate-400 text-xs mt-1">
               ⚡ Watch the full presentation (no opt-in required)
@@ -1045,14 +1081,51 @@ export default function LandingPage() {
       {/* Footer */}
       <div className="border-t border-slate-700 py-8">
         <div className="container mx-auto px-4 text-center text-slate-400 text-sm">
+          {/* Business Information - Required for Google Ads compliance */}
+          <div className="mb-6 p-4 bg-slate-800 rounded-lg max-w-xl mx-auto">
+            <p className="font-semibold text-white">DedeNice LLC</p>
+            <p>2709 North Hayden Island Drive, STE 911606</p>
+            <p>Portland, Oregon 97217</p>
+            <p className="mt-2">
+              <a href="mailto:support@mail.section8landlordcourse.online" className="hover:text-white">support@mail.section8landlordcourse.online</a>
+              {" | "}
+              <a href="tel:5304471922" className="hover:text-white">(530) 447-1922</a>
+            </p>
+          </div>
+          
           <p>© 2026 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <p className="mt-2">This is an educational program for real estate investment training.</p>
+          
+          {/* Government Affiliation Disclaimer */}
+          <div className="mt-4 p-3 bg-red-900/20 border border-red-500/30 rounded-lg max-w-3xl mx-auto">
+            <p className="text-red-400 text-xs font-semibold">
+              ⚠️ NOT AFFILIATED WITH HUD OR ANY GOVERNMENT AGENCY: This course is an independent educational program. 
+              We are not endorsed by, affiliated with, or sponsored by the U.S. Department of Housing and Urban Development (HUD), 
+              any Public Housing Authority, or any other government agency.
+            </p>
+          </div>
+          
+          {/* Investment Risk Disclaimer */}
+          <div className="mt-4 p-3 bg-yellow-900/20 border border-yellow-500/30 rounded-lg max-w-3xl mx-auto">
+            <p className="text-yellow-400 text-xs font-semibold">
+              ⚠️ INVESTMENT RISK WARNING: Real estate investing involves substantial risk, including the potential loss of principal. 
+              Past performance does not guarantee future results. There is no guarantee that any investment strategy will be successful.
+            </p>
+          </div>
           
           {/* Earnings Disclaimer */}
           <div className="mt-6 max-w-4xl mx-auto text-xs text-slate-500 leading-relaxed">
             <p className="font-semibold text-slate-400 mb-2">EARNINGS DISCLAIMER:</p>
             <p>
-              The figures stated on this page are our personal results and the results of select students. We are not implying that you will be able to duplicate these results. The average person who purchases any "how-to" information gets little to no results. We are using these references for example purposes only. Your results will vary and depend on many factors including but not limited to your background, experience, work ethic, market conditions, and available capital. All business entails risk as well as consistent effort and action. If you're not willing to accept that, this program is not for you. This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc.
+              The figures stated on this page represent our personal results and the results of select students. <strong>Results are NOT typical.</strong> 
+              We are not implying that you will be able to duplicate these results. The average person who purchases any "how-to" information gets little to no results. 
+              Your results will vary and depend on many factors including but not limited to your background, experience, work ethic, market conditions, and available capital. 
+              All real estate investing entails risk including loss of capital. This program does not guarantee any specific results or income.
+            </p>
+            <p className="mt-2">
+              This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. 
+              FACEBOOK™ is a trademark of FACEBOOK™, Inc. This site is not a part of the Google™ website or Alphabet Inc. 
+              Additionally, this site is NOT endorsed by Google™ in any way. GOOGLE™ is a trademark of ALPHABET™, Inc.
             </p>
           </div>
           

@@ -285,5 +285,8 @@ ws4.column_dimensions['A'].width = 80
 ws4.column_dimensions['B'].width = 40
 
 # Save workbook
-wb.save('/home/ubuntu/toolkit/Market_Selection_Spreadsheet.xlsx')
+import os
+output_dir = os.path.join(os.path.dirname(__file__), 'section8landlord', 'nextjs_space', 'public', 'toolkit')
+os.makedirs(output_dir, exist_ok=True)
+wb.save(os.path.join(output_dir, 'Market_Selection_Spreadsheet.xlsx'))
 print("✓ Market Selection Spreadsheet created successfully!")

@@ -194,7 +194,7 @@ export function NavHeader() {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => signOut({ callbackUrl: '/' })}
+                onClick={() => signOut({ callbackUrl: '/home' })}
                 className="cursor-pointer text-red-600 dark:text-red-400"
               >
                 <LogOut className="mr-2 h-4 w-4" />

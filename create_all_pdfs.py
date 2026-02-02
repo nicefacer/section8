@@ -371,7 +371,10 @@ inspection_html = '''<!DOCTYPE html>
 </body>
 </html>'''
 
-with open('/home/ubuntu/toolkit/Inspection_Readiness_Checklist.html', 'w') as f:
+import os
+output_dir = os.path.join(os.path.dirname(__file__), 'section8landlord', 'nextjs_space', 'public', 'toolkit')
+os.makedirs(output_dir, exist_ok=True)
+with open(os.path.join(output_dir, 'Inspection_Readiness_Checklist.html'), 'w', encoding='utf-8') as f:
     f.write(inspection_html)
 
 print("✓ Created Inspection Readiness Checklist HTML")

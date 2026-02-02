@@ -154,7 +154,7 @@ export const authOptions: NextAuthOptions = {
     },
   },
   pages: {
-    signIn: '/auth/login',
+    signIn: '/auth/student-login',
   },
   session: {
     strategy: 'jwt',

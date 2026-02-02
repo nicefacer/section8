@@ -138,13 +138,17 @@ export async function POST(request: NextRequest) {
 
     // Send welcome email with credentials (only for new users)
     if (isNewUser && autoPassword) {
-      const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordmastery.com'
+      const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordcourse.online'
+      
+      // Encode student name for URL
+      const encodedName = encodeURIComponent(studentName)
+      const encodedEmail = encodeURIComponent(studentEmail)
       
       await sendWelcomeEmail({
         email: studentEmail,
         name: studentName,
         password: autoPassword,
-        loginUrl: `${baseUrl}/auth/signin`,
+        loginUrl: `${baseUrl}/auth/student-login?name=${encodedName}&email=${encodedEmail}`,
         coursePortalUrl: `${baseUrl}/dashboard`,
       })
       

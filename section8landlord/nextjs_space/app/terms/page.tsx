@@ -99,7 +99,7 @@ export default function TermsPage() {
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Payment Processing</h3>
                 <p>
-                  Payments are processed securely through third-party payment processors (including dodo.pe and other authorized payment gateways). By providing payment information, you represent that you are authorized to use the payment method.
+                  Payments are processed securely through third-party payment processors (including Dodo Payment and other authorized payment gateways). By providing payment information, you represent that you are authorized to use the payment method.
                 </p>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Taxes</h3>
@@ -157,6 +157,16 @@ export default function TermsPage() {
                   <li>Modify, adapt, or create derivative works</li>
                   <li>Use course content to create competing products or services</li>
                   <li>Remove copyright notices or proprietary markings</li>
+                  <li>Use automated tools, bots, or scripts to access or download content</li>
+                  <li>Reverse engineer, decompile, or disassemble any software or technology on the Platform</li>
+                  <li>Use the Platform for any illegal, fraudulent, or unauthorized purpose</li>
+                  <li>Impersonate any person, business, or entity, including Platform staff</li>
+                  <li>Upload or transmit viruses, malware, or any malicious code</li>
+                  <li>Attempt to gain unauthorized access to Platform systems or user accounts</li>
+                  <li>Use course materials to train, develop, or improve artificial intelligence or machine learning models</li>
+                  <li>Publicly disparage or defame the Platform, its content, or its instructors without factual basis</li>
+                  <li>Engage in any activity that disrupts or interferes with Platform services</li>
+                  <li>Use course strategies to engage in predatory, unethical, or discriminatory housing practices</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Ownership</h3>
@@ -178,6 +188,11 @@ export default function TermsPage() {
                   <li>Not share spam, promotional content, or solicitations</li>
                   <li>Not disclose personal or confidential information</li>
                   <li>Respect the privacy and intellectual property of others</li>
+                  <li>Not post false, misleading, or defamatory statements about other users, staff, or third parties</li>
+                  <li>Not recruit or solicit other users for competing platforms, courses, or business opportunities</li>
+                  <li>Not share advice that violates fair housing laws, anti-discrimination regulations, or tenant rights</li>
+                  <li>Not engage in personal attacks, bullying, or targeted harassment of any community member</li>
+                  <li>Report any violations of community guidelines to Platform moderators promptly</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Content License</h3>
@@ -198,6 +213,11 @@ export default function TermsPage() {
                   <li>The success of any real estate investment strategy</li>
                   <li>Market conditions or government program availability</li>
                   <li>The accuracy, completeness, or timeliness of course content</li>
+                  <li>The legality of any investment strategy in your specific jurisdiction—you are solely responsible for compliance with all local, state, and federal laws</li>
+                  <li>Protection from lawsuits, legal claims, or disputes arising from your real estate activities—you assume all legal risks associated with property investment</li>
+                  <li>The behavior, reliability, or performance of tenants, contractors, property managers, or any third parties you engage</li>
+                  <li>The outcome of any PHA inspections, housing authority decisions, or government program applications</li>
+                  <li>That strategies taught will prevent foreclosure, bankruptcy, litigation, or any adverse financial or legal outcome</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Investment Risks</h3>
@@ -228,6 +248,11 @@ export default function TermsPage() {
                   <li>Investment losses or financial damages</li>
                   <li>Damages resulting from your use of course content or strategies</li>
                   <li>Damages exceeding the amount you paid for the course</li>
+                  <li>Legal fees, court costs, or expenses arising from any lawsuit, claim, or legal action you face related to your real estate activities</li>
+                  <li>Damages arising from tenant disputes, evictions, property damage, or personal injury claims on your properties</li>
+                  <li>Losses due to fraud, misrepresentation, or illegal activities by third parties you engage based on course recommendations</li>
+                  <li>Regulatory fines, penalties, or sanctions imposed by housing authorities, government agencies, or courts</li>
+                  <li>Any claims arising from your failure to obtain proper insurance, permits, licenses, or professional advice</li>
                 </ul>
               </section>
 
@@ -265,17 +290,54 @@ export default function TermsPage() {
                 
                 <h3 className="text-xl font-semibold text-white mb-3">Governing Law</h3>
                 <p>
-                  These Terms shall be governed by and construed in accordance with the laws of WY, US, without regard to its conflict of law provisions.
+                  These Terms shall be governed by and construed in accordance with the laws of Wyoming, United States, without regard to its conflict of law provisions.
                 </p>
 
-                <h3 className="text-xl font-semibold text-white mb-3 mt-6">Dispute Resolution</h3>
+                <h3 className="text-xl font-semibold text-white mb-3 mt-6">Mandatory Direct Resolution (No Litigation Agreement)</h3>
+                <p className="font-semibold text-yellow-400 mb-4">
+                  BY USING THIS PLATFORM, YOU EXPRESSLY AGREE TO THE FOLLOWING DISPUTE RESOLUTION PROCESS AND WAIVE YOUR RIGHT TO PURSUE LITIGATION:
+                </p>
+                <p className="mb-4">
+                  Both parties agree that any dispute, claim, or controversy arising out of or relating to these Terms, your use of the Platform, course content, or any services provided shall be resolved exclusively through direct, good-faith negotiation between you and The Section 8 Landlord Cashflow Academy™.
+                </p>
+                <p className="font-semibold text-white mb-2">You expressly agree that:</p>
+                <ul className="list-disc pl-6 space-y-2 mb-4">
+                  <li><strong>No Lawsuits:</strong> You will not initiate, file, or participate in any lawsuit, legal action, or court proceeding against The Section 8 Landlord Cashflow Academy™, its owners, officers, directors, employees, agents, or affiliates for any reason whatsoever</li>
+                  <li><strong>Direct Communication Only:</strong> All disputes must be communicated directly to us via email at legal@mail.section8landlordcourse.online before any other action is taken</li>
+                  <li><strong>No Third-Party Involvement:</strong> You agree not to involve any third party, including but not limited to attorneys, collection agencies, regulatory bodies, or consumer protection agencies, without first attempting direct resolution with us for a minimum of 60 days</li>
+                  <li><strong>Refund as Resolution:</strong> We commit to resolving disputes quickly and fairly, including issuing full or partial refunds where warranted, provided you agree to settle the matter privately and directly without legal action</li>
+                  <li><strong>Confidential Settlement:</strong> Any resolution, refund, or settlement reached shall be confidential and you agree not to publicly disclose the terms or details of any settlement</li>
+                  <li><strong>Waiver of Court Rights:</strong> You voluntarily and knowingly waive your right to sue, bring legal claims, or seek judicial remedies against the Platform in any court of law</li>
+                  <li><strong>60-Day Resolution Period:</strong> Both parties agree to a mandatory 60-day direct negotiation period before any other dispute resolution method may be considered</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mb-3 mt-6">Binding Arbitration (If Direct Resolution Fails)</h3>
                 <p>
-                  Any disputes arising from these Terms or your use of the Platform shall be resolved through binding arbitration, except that either party may seek injunctive relief in court for intellectual property violations.
+                  If direct negotiation does not resolve the dispute within 60 days, both parties agree to submit the dispute to binding arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules. The arbitration shall be conducted in Wyoming, United States, and the arbitrator's decision shall be final and binding. Each party shall bear their own costs, and the arbitrator may not award punitive damages.
                 </p>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">Class Action Waiver</h3>
                 <p>
-                  You agree to resolve disputes on an individual basis only. You waive any right to participate in class actions or class-wide arbitration.
+                  You agree to resolve disputes on an individual basis only. You expressly waive any right to participate in class actions, class-wide arbitration, representative actions, or any consolidated proceedings against the Platform.
+                </p>
+
+                <h3 className="text-xl font-semibold text-white mb-3 mt-6">Liquidated Damages for Breach</h3>
+                <p>
+                  If you breach this dispute resolution agreement by initiating legal proceedings without following the mandatory direct resolution process, you agree to pay The Section 8 Landlord Cashflow Academy™ liquidated damages of $10,000 USD, plus all attorney fees, court costs, and expenses incurred in defending against such action. This amount represents a reasonable estimate of damages and is not intended as a penalty.
+                </p>
+
+                <h3 className="text-xl font-semibold text-white mb-3 mt-6">Our Commitment to Fair Resolution</h3>
+                <p>
+                  We are committed to treating all users fairly. If you have a legitimate complaint or concern, we promise to:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Respond to your concern within 48 hours of receipt</li>
+                  <li>Investigate the matter thoroughly and in good faith</li>
+                  <li>Offer a fair resolution, including refunds where appropriate</li>
+                  <li>Work with you to reach a mutually satisfactory outcome</li>
+                </ul>
+                <p className="mt-4 text-yellow-400">
+                  Contact us at: legal@mail.section8landlordcourse.online or support@mail.section8landlordcourse.online
                 </p>
               </section>
 

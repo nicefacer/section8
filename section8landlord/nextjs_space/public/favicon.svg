@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- House shape -->
+  <path d="M50 10 L90 40 L90 90 L10 90 L10 40 Z" fill="url(#gradient)"/>
+  <!-- Roof -->
+  <path d="M50 5 L95 42 L88 42 L50 12 L12 42 L5 42 Z" fill="#1e3a8a"/>
+  <!-- Door -->
+  <rect x="40" y="55" width="20" height="35" fill="#fbbf24" rx="2"/>
+  <!-- Windows -->
+  <rect x="22" y="50" width="12" height="12" fill="#fbbf24" rx="1"/>
+  <rect x="66" y="50" width="12" height="12" fill="#fbbf24" rx="1"/>
+  <!-- Section 8 text -->
+  <text x="50" y="78" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">S8</text>
+</svg>

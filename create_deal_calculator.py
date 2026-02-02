@@ -597,5 +597,9 @@ for row_idx, row_data in enumerate(instructions, 1):
 
 ws2.column_dimensions['A'].width = 80
 
-wb.save('/home/ubuntu/toolkit/Deal_Analysis_Calculator.xlsx')
+# Save workbook
+import os
+output_dir = os.path.join(os.path.dirname(__file__), 'section8landlord', 'nextjs_space', 'public', 'toolkit')
+os.makedirs(output_dir, exist_ok=True)
+wb.save(os.path.join(output_dir, 'Deal_Analysis_Calculator.xlsx'))
 print("✓ Deal Analysis Calculator created successfully!")

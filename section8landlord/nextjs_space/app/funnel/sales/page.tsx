@@ -276,8 +276,9 @@ export default function SalesPage() {
               🏆 Professional Certification Program
             </Badge>
             <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
-              How to Build $10K-$25K Monthly Cash Flow<br />
-              <span className="text-yellow-400">With Government-Subsidized Rent Checks</span>
+              How Savvy Investors Are Building<br />
+              $10K-$25K Monthly Cash Flow<br />
+              <span className="text-yellow-400">With Government-Subsidized Rent Checks And You Too Can—Even When The Market Crashes</span>
             </h1>
             <p className="text-xl text-slate-200 mb-6">
               The Complete Section 8 Real Estate Certification System—Recession-Proof, Predictable, Passive Income
@@ -729,8 +730,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900">$497</Badge>
                   </div>
                   <p className="text-slate-300 mb-4">Analyze any property in 30 seconds. Instant cash flow projections, ROI calculations, expense breakdowns.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
-                    📹 30-Second Demo Video
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Deal Calculator.png" alt="Deal Calculator Tool" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -739,8 +740,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900">$597</Badge>
                   </div>
                   <p className="text-slate-300 mb-4">50 pre-ranked Section 8 markets. Sort by cash flow, appreciation, voucher demand. Find your goldmine.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
-                    📹 30-Second Demo Video
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Market Selection Spreadsheet.png" alt="Market Selection Spreadsheet" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -761,8 +762,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900 text-xs">$297</Badge>
                   </div>
                   <p className="text-slate-300 text-sm mb-4">47-point inspection checklist. Pass HUD inspections first time, every time.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
-                    📹 Demo
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Property Compliance Checklist.png" alt="Property Compliance Checklist" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -771,8 +772,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900 text-xs">$397</Badge>
                   </div>
                   <p className="text-slate-300 text-sm mb-4">Scorecard system. Zero evictions. Only quality tenants.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
-                    📹 Demo
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Tenant Screening Framework.png" alt="Tenant Screening Framework" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -781,8 +782,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900 text-xs">$497</Badge>
                   </div>
                   <p className="text-slate-300 text-sm mb-4">50-state templates. HUD-approved. Attorney-reviewed.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-xs">
-                    📹 Demo
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Lease Agreement Templates.png" alt="Lease Agreement Templates" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -803,8 +804,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900">$297</Badge>
                   </div>
                   <p className="text-slate-300 mb-4">LLC setup blueprint for asset protection. Shield your properties from lawsuits.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
-                    📹 30-Second Demo Video
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Entity Structure Diagram.png" alt="Entity Structure Diagram" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -813,8 +814,8 @@ export default function SalesPage() {
                     <Badge className="bg-yellow-500 text-slate-900">$997</Badge>
                   </div>
                   <p className="text-slate-300 mb-4">7-figure portfolio owners share strategies. Learn from those who've done it.</p>
-                  <div className="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-600 text-sm">
-                    📹 Interview Clips
+                  <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
+                    <img src="/sales/Insider Interview.png" alt="Insider Investor Interviews" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -895,164 +896,132 @@ export default function SalesPage() {
               <div className="scroll-content flex gap-6" style={{ width: 'max-content' }}>
                 {[
                   {
-                    name: "Marcus Thompson",
-                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
-                    result: "$14,200/mo Cash Flow",
-                    properties: "6 Properties in 18 Months",
-                    quote: "I quit my corporate job after building this portfolio. Section 8 changed my life completely.",
+                    name: "Patricia Anderson",
+                    image: "/testimonials/Patricia Anderson.webp",
+                    result: "$18,500/mo Cash Flow",
+                    properties: "8 Properties in 2 Years",
+                    quote: "The course literally changed my family's financial future. We're building generational wealth now.",
                     rating: 5
                   },
                   {
-                    name: "Jennifer Kim",
-                    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-                    result: "92%+ Occupancy for 3+ Years",
-                    properties: "5 Properties, Never Empty",
-                    quote: "Government checks on auto-pay. I sleep soundly knowing rent is guaranteed every month.",
+                    name: "Carlos Martinez",
+                    image: "/testimonials/Carlos Martinez.webp",
+                    result: "100% Occupancy Rate",
+                    properties: "6 Units, Zero Vacancies",
+                    quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
                     rating: 5
                   },
                   {
-                    name: "David Rodriguez",
-                    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
-                    result: "$287K Equity Built",
-                    properties: "4 Properties in 2 Years",
-                    quote: "Best investment I've ever made. Wish I found this system 5 years ago. Game changer.",
-                    rating: 5
-                  },
-                  {
-                    name: "Sarah Mitchell",
-                    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
-                    result: "$9,500/mo Passive Income",
-                    properties: "3 Properties, Working Part-Time",
-                    quote: "I was skeptical at first, but the Deal Calculator alone paid for the course. Now I'm financially free.",
-                    rating: 5
-                  },
-                  {
-                    name: "James Washington",
-                    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
-                    result: "$182K First Year Revenue",
-                    properties: "2 Multi-Unit Properties",
-                    quote: "Started with zero real estate experience. Now I teach my friends. The step-by-step system works.",
-                    rating: 5
-                  },
-                  {
-                    name: "Lisa Chen",
-                    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop",
-                    result: "Replaced Full-Time Income",
-                    properties: "4 Properties in 14 Months",
-                    quote: "I used to work 60-hour weeks. Now I manage my portfolio in 5 hours a month. Life-changing.",
-                    rating: 5
-                  },
-                  {
-                    name: "Michael Brown",
-                    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
-                    result: "$425K Portfolio Value",
+                    name: "Nicole Johnson",
+                    image: "/testimonials/Nicole Johnson.webp",
+                    result: "$412K Portfolio Value",
                     properties: "5 Properties Acquired",
-                    quote: "The Market Selection Tool helped me find undervalued markets. My properties appreciated 23% in year one.",
+                    quote: "Started with my first duplex 16 months ago. Now I own five cash-flowing properties. Mind-blowing!",
                     rating: 5
                   },
                   {
-                    name: "Amanda Lopez",
-                    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
-                    result: "$11,800/mo Cash Flow",
-                    properties: "7 Section 8 Units",
-                    quote: "Single mom of two. This gave me financial security I never thought possible. Forever grateful.",
+                    name: "Samantha White",
+                    image: "/testimonials/Samantha White.webp",
+                    result: "$235K Equity Gained",
+                    properties: "3 Properties in 14 Months",
+                    quote: "The deal calculator helped me avoid bad deals and find hidden gems. Best $997 I ever spent.",
                     rating: 5
                   },
                   {
-                    name: "Robert Taylor",
-                    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop",
-                    result: "Zero Evictions in 2 Years",
-                    properties: "6 Properties, 100% Occupied",
-                    quote: "The tenant screening process is gold. I've never had a single issue. Rent comes like clockwork.",
+                    name: "Kevin Harris",
+                    image: "/testimonials/Kevin Harris.webp",
+                    result: "Zero Maintenance Headaches",
+                    properties: "4 Properties, Smooth Operations",
+                    quote: "The property management system templates saved me thousands. Everything runs on autopilot.",
                     rating: 5
                   },
                   {
-                    name: "Emily Parker",
-                    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
-                    result: "$316K Equity in 18 Months",
-                    properties: "3 Properties, Refinanced 2x",
-                    quote: "Started with $15K. Now my portfolio is worth over $900K. The BRRRR strategy is insane.",
+                    name: "Rachel Stevens",
+                    image: "/testimonials/Rachel Stevens.webp",
+                    result: "$16,200/mo Rental Income",
+                    properties: "9 Units Fully Leased",
+                    quote: "Teacher salary: $4,500/mo. Section 8 income: $16,200/mo. I teach because I love it, not because I have to.",
+                    rating: 5
+                  },
+                  {
+                    name: "Derek Thompson",
+                    image: "/testimonials/Derek Thompson.webp",
+                    result: "$548K Total Portfolio",
+                    properties: "6 Properties, Remote Investor",
+                    quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
+                    rating: 5
+                  },
+                  {
+                    name: "Angela Davis",
+                    image: "/testimonials/Angela Davis.webp",
+                    result: "Replaced Husband's Income",
+                    properties: "5 Properties in 18 Months",
+                    quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
                     rating: 5
                   },
                   // Duplicate set for seamless loop
                   {
-                    name: "Marcus Thompson",
-                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
-                    result: "$14,200/mo Cash Flow",
-                    properties: "6 Properties in 18 Months",
-                    quote: "I quit my corporate job after building this portfolio. Section 8 changed my life completely.",
+                    name: "Patricia Anderson",
+                    image: "/testimonials/Patricia Anderson.webp",
+                    result: "$18,500/mo Cash Flow",
+                    properties: "8 Properties in 2 Years",
+                    quote: "The course literally changed my family's financial future. We're building generational wealth now.",
                     rating: 5
                   },
                   {
-                    name: "Jennifer Kim",
-                    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-                    result: "92%+ Occupancy for 3+ Years",
-                    properties: "5 Properties, Never Empty",
-                    quote: "Government checks on auto-pay. I sleep soundly knowing rent is guaranteed every month.",
+                    name: "Carlos Martinez",
+                    image: "/testimonials/Carlos Martinez.webp",
+                    result: "100% Occupancy Rate",
+                    properties: "6 Units, Zero Vacancies",
+                    quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
                     rating: 5
                   },
                   {
-                    name: "David Rodriguez",
-                    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop",
-                    result: "$287K Equity Built",
-                    properties: "4 Properties in 2 Years",
-                    quote: "Best investment I've ever made. Wish I found this system 5 years ago. Game changer.",
-                    rating: 5
-                  },
-                  {
-                    name: "Sarah Mitchell",
-                    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop",
-                    result: "$9,500/mo Passive Income",
-                    properties: "3 Properties, Working Part-Time",
-                    quote: "I was skeptical at first, but the Deal Calculator alone paid for the course. Now I'm financially free.",
-                    rating: 5
-                  },
-                  {
-                    name: "James Washington",
-                    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop",
-                    result: "$182K First Year Revenue",
-                    properties: "2 Multi-Unit Properties",
-                    quote: "Started with zero real estate experience. Now I teach my friends. The step-by-step system works.",
-                    rating: 5
-                  },
-                  {
-                    name: "Lisa Chen",
-                    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop",
-                    result: "Replaced Full-Time Income",
-                    properties: "4 Properties in 14 Months",
-                    quote: "I used to work 60-hour weeks. Now I manage my portfolio in 5 hours a month. Life-changing.",
-                    rating: 5
-                  },
-                  {
-                    name: "Michael Brown",
-                    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
-                    result: "$425K Portfolio Value",
+                    name: "Nicole Johnson",
+                    image: "/testimonials/Nicole Johnson.webp",
+                    result: "$412K Portfolio Value",
                     properties: "5 Properties Acquired",
-                    quote: "The Market Selection Tool helped me find undervalued markets. My properties appreciated 23% in year one.",
+                    quote: "Started with my first duplex 16 months ago. Now I own five cash-flowing properties. Mind-blowing!",
                     rating: 5
                   },
                   {
-                    name: "Amanda Lopez",
-                    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop",
-                    result: "$11,800/mo Cash Flow",
-                    properties: "7 Section 8 Units",
-                    quote: "Single mom of two. This gave me financial security I never thought possible. Forever grateful.",
+                    name: "Samantha White",
+                    image: "/testimonials/Samantha White.webp",
+                    result: "$235K Equity Gained",
+                    properties: "3 Properties in 14 Months",
+                    quote: "The deal calculator helped me avoid bad deals and find hidden gems. Best $997 I ever spent.",
                     rating: 5
                   },
                   {
-                    name: "Robert Taylor",
-                    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop",
-                    result: "Zero Evictions in 2 Years",
-                    properties: "6 Properties, 100% Occupied",
-                    quote: "The tenant screening process is gold. I've never had a single issue. Rent comes like clockwork.",
+                    name: "Kevin Harris",
+                    image: "/testimonials/Kevin Harris.webp",
+                    result: "Zero Maintenance Headaches",
+                    properties: "4 Properties, Smooth Operations",
+                    quote: "The property management system templates saved me thousands. Everything runs on autopilot.",
                     rating: 5
                   },
                   {
-                    name: "Emily Parker",
-                    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop",
-                    result: "$316K Equity in 18 Months",
-                    properties: "3 Properties, Refinanced 2x",
-                    quote: "Started with $15K. Now my portfolio is worth over $900K. The BRRRR strategy is insane.",
+                    name: "Rachel Stevens",
+                    image: "/testimonials/Rachel Stevens.webp",
+                    result: "$16,200/mo Rental Income",
+                    properties: "9 Units Fully Leased",
+                    quote: "Teacher salary: $4,500/mo. Section 8 income: $16,200/mo. I teach because I love it, not because I have to.",
+                    rating: 5
+                  },
+                  {
+                    name: "Derek Thompson",
+                    image: "/testimonials/Derek Thompson.webp",
+                    result: "$548K Total Portfolio",
+                    properties: "6 Properties, Remote Investor",
+                    quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
+                    rating: 5
+                  },
+                  {
+                    name: "Angela Davis",
+                    image: "/testimonials/Angela Davis.webp",
+                    result: "Replaced Husband's Income",
+                    properties: "5 Properties in 18 Months",
+                    quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
                     rating: 5
                   },
                 ].map((testimonial, index) => (
@@ -1065,7 +1034,7 @@ export default function SalesPage() {
                         <img 
                           src={testimonial.image} 
                           alt={testimonial.name}
-                          className="w-12 h-12 rounded-full object-cover border-2 border-slate-600"
+                          className="w-16 h-16 rounded-full object-cover border-2 border-slate-600"
                         />
                         <div>
                           <div className="font-bold text-white flex items-center gap-1">
@@ -1090,6 +1059,85 @@ export default function SalesPage() {
                   </Card>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Video Testimonials */}
+          <div className="mt-12 mb-12">
+            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-4">
+              🎬 Hear From Program Participants
+            </h3>
+            <p className="text-center text-slate-400 text-xs mb-8">
+              Videos used with permission. Results shown are not typical and may not be representative of all students.
+            </p>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* Kerry Furrow Video */}
+              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-video">
+                    <video 
+                      controls 
+                      className="w-full h-full object-cover"
+                      poster="/Angela Davis.mp4#t=0.1"
+                      preload="metadata"
+                    >
+                      <source src="/Angela Davis.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
+                        KF
+                      </div>
+                      <div>
+                        <p className="font-bold text-white">Kerry Furrow</p>
+                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 mb-2">
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Nelson Sand Video */}
+              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-video">
+                    <video 
+                      controls 
+                      className="w-full h-full object-cover"
+                      poster="/Kevin Harris.mp4#t=0.1"
+                      preload="metadata"
+                    >
+                      <source src="/Kevin Harris.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
+                        NS
+                      </div>
+                      <div>
+                        <p className="font-bold text-white">Nelson Sand</p>
+                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 mb-2">
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
