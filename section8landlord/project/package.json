@@ -126,5 +126,8 @@
     "> 0.5%",
     "last 2 versions",
     "not dead"
-  ]
+  ],
+  "overrides": {
+    "fast-xml-parser": "^5.3.4"
+  }
 }
