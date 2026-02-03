@@ -1,0 +1,60 @@
+┌─────────────────────────────────────────────────────────────────────┐
+│                  WYOMING HOLDING COMPANY LLC                        │
+│                  (Parent Entity - Level 1)                          │
+├─────────────────────────────────────────────────────────────────────┤
+│ • No state income tax (Wyoming)                                     │
+│ • Strong privacy protection (member anonymity)                      │
+│ • Asset protection from subsidiary liabilities                      │
+│ • Holds 100% ownership of all subsidiary LLCs                       │
+│                                                                     │
+│ ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐  │
+│ │  BANK ACCOUNTS  │    │  BANK ACCOUNTS  │    │  BANK ACCOUNTS  │  │
+│ ├─────────────────┤    ├─────────────────┤    ├─────────────────┤  │
+│ │ • Primary Bus.  │    │ • Reserve Funds │    │ • Tax/Insurance │  │
+│ │   Checking      │    │ • Security Dep. │    │   Escrow        │  │
+│ │ • Money Market  │    │ • High-Yield    │    │ • Quarterly     │  │
+│ │   (Excess Cash) │    │   Savings       │    │   Distributions │  │
+│ └─────────────────┘    └─────────────────┘    └─────────────────┘  │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │ (Owns 100%)
+        ┌───────────────────────┼───────────────────────┐
+        │                       │                       │
+        ▼                       ▼                       ▼
+┌───────────────┐      ┌───────────────┐      ┌───────────────┐
+│  TEXAS LLC    │      │ FLORIDA LLC   │      │ [STATE] LLC   │
+│  (Level 2)    │      │  (Level 2)    │      │  (Level 2)    │
+├───────────────┤      ├───────────────┤      ├───────────────┤
+│ • Formed in TX│      │ • Formed in FL│      │ • Formed in   │
+│ • Holds all TX│      │ • Holds all FL│      │   state of    │
+│   properties  │      │   properties  │      │   operation   │
+│ • Liability   │      │ • Liability   │      │ • Liability   │
+│   firewall    │      │   firewall    │      │   firewall    │
+│   between     │      │   between     │      │   between     │
+│   states      │      │   states      │      │   states      │
+│               │      │               │      │               │
+│ ┌───────────┐ │      │ ┌───────────┐ │      │ ┌───────────┐ │
+│ │ STATE BANK│ │      │ │ STATE BANK│ │      │ │ STATE BANK│ │
+│ │ ACCOUNTS  │ │      │ │ ACCOUNTS  │ │      │ │ ACCOUNTS  │ │
+│ ├───────────┤ │      │ ├───────────┤ │      │ ├───────────┤ │
+│ │ • Operating│ │      │ │ • Operating│ │      │ │ • Operating│ │
+│ │   Account │ │      │ │   Account │ │      │ │   Account │ │
+│ │ • Security │ │      │ │ • Security │ │      │ │ • Security │ │
+│ │   Deposits│ │      │ │   Deposits│ │      │ │   Deposits│ │
+│ │ • Local    │ │      │ │ • Local    │ │      │ │ • Local    │ │
+│ │   Expenses│ │      │ │   Expenses│ │      │ │   Expenses│ │
+│ └───────────┘ │      │ └───────────┘ │      │ └───────────┘ │
+└───────┬───────┘      └───────┬───────┘      └───────┬───────┘
+        │                       │                       │
+        ▼                       ▼                       ▼
+┌───────────────┐      ┌───────────────┐      ┌───────────────┐
+│ PROPERTY A    │      │ PROPERTY X    │      │ PROPERTY 1    │
+│ 123 Main St   │      │ 456 Beach Ave │      │ 789 Local Rd  │
+│ (Level 3)     │      │ (Level 3)     │      │ (Level 3)     │
+├───────────────┤      ├───────────────┤      ├───────────────┤
+│ • Individual  │      │ • Individual  │      │ • Individual  │
+│   insurance   │      │   insurance   │      │   insurance   │
+│   policy      │      │   policy      │      │   policy      │
+│ • Separate    │      │ • Separate    │      │ • Separate    │
+│   leases      │      │   leases      │      │   leases      │
+│   & records   │      │   & records   │      │   & records   │
+└───────────────┘      └───────────────┘      └───────────────┘
