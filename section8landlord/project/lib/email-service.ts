@@ -1,22 +1,17 @@
 /**
  * Email service for sending course-related emails
- * Using AWS SES (Simple Email Service)
+ * Using Mailtrap for transactional and marketing emails
+ * 
+ * Mailtrap handles sending while this service handles:
+ * - Transactional emails (welcome, receipts, password reset)
+ * - Marketing sends (drip campaigns, sequences)
  */
 
-import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 import { canSendEmail, recordEmailSent, getEmailStats } from './email-rate-limit'
-
-// Initialize SES client
-const sesClient = new SESClient({
-  region: process.env.AWS_REGION || 'us-east-1',
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-  },
-})
+import { sendMailtrapEmail } from './mailtrap-client'
 
 // Email sender configuration
-const FROM_EMAIL = process.env.FROM_EMAIL || 'non-reply@section8landlordmastery.com'
+const FROM_EMAIL = process.env.FROM_EMAIL || 'hello@section8landlordmastery.com'
 const FROM_NAME = process.env.FROM_NAME || 'Section 8 Landlord Cashflow Academy'
 
 // Set to true to enable actual email sending (false for development/testing)
@@ -149,8 +144,8 @@ The Section 8 Landlord Mastery Team
     `
   }
   
-  // Send via AWS SES
-  return await sendEmailViaSES({
+  // Send via Mailtrap
+  return await sendEmailViaMailtrap({
     to: emailContent.to,
     subject: emailContent.subject,
     html: emailContent.html,
@@ -174,7 +169,7 @@ export async function sendPasswordChangeReminder(email: string, name: string): P
     </div>
   `
   
-  return await sendEmailViaSES({
+  return await sendEmailViaMailtrap({
     to: email,
     subject: '🔐 Reminder: Please Change Your Password - Section 8 Landlord Mastery',
     html,
@@ -191,9 +186,9 @@ interface GenericEmailData {
 }
 
 /**
- * Core function to send email via AWS SES
+ * Core function to send email via Mailtrap
  */
-async function sendEmailViaSES(data: GenericEmailData): Promise<EmailResult> {
+async function sendEmailViaMailtrap(data: GenericEmailData): Promise<EmailResult> {
   const { to, subject, html, text, emailType = 'transactional' } = data
   
   // Check rate limits before sending
@@ -214,39 +209,103 @@ async function sendEmailViaSES(data: GenericEmailData): Promise<EmailResult> {
     return { success: true, messageId: `dev-${Date.now()}` }
   }
   
-  try {
-    const command = new SendEmailCommand({
-      Destination: {
-        ToAddresses: [to],
-      },
-      Message: {
-        Body: {
-          Html: { Data: html, Charset: 'UTF-8' },
-          Text: { Data: text || html.replace(/<[^>]*>/g, ''), Charset: 'UTF-8' },
-        },
-        Subject: { Data: subject, Charset: 'UTF-8' },
-      },
-      Source: `${FROM_NAME} <${FROM_EMAIL}>`,
-      ReplyToAddresses: [process.env.REPLY_TO_EMAIL || FROM_EMAIL],
-      // Configuration Set for email tracking (bounces, opens, clicks, etc.)
-      ConfigurationSetName: process.env.SES_CONFIGURATION_SET || 'section8-tracking',
-    })
-    
-    const response = await sesClient.send(command)
-    console.log('✅ Email sent successfully to:', to, 'MessageId:', response.MessageId)
-    
-    // Record successful send for rate limiting
+  const result = await sendMailtrapEmail({
+    to,
+    subject,
+    html,
+    text: text || html.replace(/<[^>]*>/g, ''),
+    category: emailType,
+  })
+
+  if (result.success) {
     recordEmailSent(emailType, to)
-    
-    return { success: true, messageId: response.MessageId }
-    
-  } catch (error: any) {
-    console.error('❌ Email sending failed:', error)
-    return { 
-      success: false, 
-      error: error.message || 'Failed to send email via AWS SES'
-    }
+    return { success: true, messageId: result.messageId }
   }
+
+  return {
+    success: false,
+    error: result.error || 'Failed to send email via Mailtrap',
+  }
+}
+
+/**
+ * Backward-compatible template send wrapper.
+ * Mailtrap SMTP does not use provider-side transactional template IDs,
+ * so we map data variables to a direct email send.
+ */
+export async function sendLoopsTemplateEmail(
+  to: string,
+  transactionalId: string,
+  dataVariables: Record<string, string | number>,
+  emailType: 'marketing' | 'transactional' | 'sequence' = 'transactional'
+): Promise<EmailResult> {
+  // Check rate limits
+  const rateLimitCheck = canSendEmail(emailType, to)
+  if (!rateLimitCheck.allowed) {
+    return { success: false, error: rateLimitCheck.reason || 'Rate limit exceeded' }
+  }
+  
+  if (!ENABLE_EMAIL_SENDING) {
+    console.log('📧 [DEV MODE] Would send Mailtrap template-wrapper email to:', to, 'Template:', transactionalId)
+    recordEmailSent(emailType, to)
+    return { success: true, messageId: `dev-template-${Date.now()}` }
+  }
+
+  const subject = String(dataVariables.subject || `Template: ${transactionalId}`)
+  const html = String(dataVariables.htmlContent || '<p>No HTML content provided.</p>')
+  const text = String(dataVariables.textContent || html.replace(/<[^>]*>/g, ''))
+
+  const result = await sendMailtrapEmail({
+    to,
+    subject,
+    html,
+    text,
+    category: `template-${emailType}`,
+  })
+
+  if (result.success) {
+    recordEmailSent(emailType, to)
+    return { success: true, messageId: result.messageId }
+  }
+
+  return { success: false, error: result.error || 'Mailtrap template-wrapper send failed' }
+}
+
+/**
+ * Backward-compatible no-op for former Loops audience sync.
+ * Contact/audience management should be handled in Mailtrap dashboard/workflows.
+ */
+export async function addToLoopsAudience(
+  email: string,
+  properties: {
+    firstName?: string
+    lastName?: string
+    userGroup?: string
+    source?: string
+    [key: string]: string | number | boolean | undefined
+  }
+): Promise<{ success: boolean; error?: string }> {
+  console.log('ℹ️ addToLoopsAudience called after Mailtrap migration. No provider-side contact sync performed for:', email)
+  if (properties && Object.keys(properties).length > 0) {
+    console.log('ℹ️ Contact properties received:', Object.keys(properties))
+  }
+  return { success: true }
+}
+
+/**
+ * Backward-compatible no-op for former Loops event triggers.
+ */
+export async function triggerLoopsEvent(
+  email: string,
+  eventName: string,
+  eventProperties?: Record<string, string | number | boolean>
+): Promise<{ success: boolean; error?: string }> {
+  console.log('ℹ️ triggerLoopsEvent called after Mailtrap migration. Event not forwarded:', {
+    email,
+    eventName,
+    eventProperties,
+  })
+  return { success: true }
 }
 
 /**
@@ -254,7 +313,7 @@ async function sendEmailViaSES(data: GenericEmailData): Promise<EmailResult> {
  */
 export async function sendEmail(data: GenericEmailData): Promise<EmailResult> {
   console.log('📧 Sending email to:', data.to, 'Subject:', data.subject)
-  return await sendEmailViaSES(data)
+  return await sendEmailViaMailtrap(data)
 }
 
 /**
@@ -286,7 +345,7 @@ export async function sendBulkEmail(
     const personalizedHtml = html.replace(/\{\{email\}\}/g, encodeURIComponent(recipient))
     const personalizedText = text?.replace(/\{\{email\}\}/g, recipient)
     
-    const result = await sendEmailViaSES({ 
+    const result = await sendEmailViaMailtrap({ 
       to: recipient, 
       subject, 
       html: personalizedHtml, 
@@ -301,7 +360,7 @@ export async function sendBulkEmail(
       results.errors.push(`${recipient}: ${result.error}`)
     }
     
-    // Small delay to respect AWS SES rate limits (avoid hitting 14/second limit)
+    // Small delay to avoid rate limits
     await new Promise(resolve => setTimeout(resolve, 100))
   }
   

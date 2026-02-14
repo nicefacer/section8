@@ -1,0 +1,627 @@
+MODULE 4 - LESSON 3: MAKING WINNING OFFERS & NEGOTIATION
+Duration: 22 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You found a property. Numbers work. Now what?
+
+Most investors either:
+1. Offer asking price (overpay)
+2. Lowball aggressively (get rejected)
+3. Hesitate too long (lose the deal)
+
+In this lesson, I'm teaching you the exact offer strategy I use to:
+- Get 60% of my offers accepted
+- Buy properties 5-15% below asking price on average
+- Protect myself with contingencies (so I can walk away if needed)
+
+This is the art AND science of deal-making.
+
+SECTION 1: UNDERSTANDING SELLER MOTIVATION (3 minutes)
+------------------------------------------------------
+The key to every negotiation: Why are they selling?
+
+SELLER TYPE #1: RETAIL SELLER
+WHO: Homeowner selling their primary residence
+MOTIVATION: Get highest price, emotional attachment
+TIMELINE: Flexible (not urgent usually)
+STRATEGY: Offer 90-95% of asking (unless overpriced)
+
+SELLER TYPE #2: TIRED LANDLORD
+WHO: Investor cashing out after years of ownership
+MOTIVATION: Done dealing with tenants, wants out
+TIMELINE: Moderate urgency (3-6 months)
+STRATEGY: Offer 85-92% of asking, emphasize quick close
+
+SELLER TYPE #3: ESTATE SALE / INHERITED
+WHO: Heirs selling property they don't want
+MOTIVATION: Liquidate quickly, split proceeds
+TIMELINE: High urgency (want it done)
+STRATEGY: Offer 80-88% of asking, cash, fast close
+
+SELLER TYPE #4: DISTRESSED SELLER
+WHO: Facing foreclosure, divorce, job loss, etc.
+MOTIVATION: Need to sell FAST
+TIMELINE: Extreme urgency (30-60 days)
+STRATEGY: Offer 70-85% of asking, all cash, 14-day close
+
+SELLER TYPE #5: FLIPPER / WHOLESALER
+WHO: Investor who bought to resell
+MOTIVATION: Get it sold, move on to next deal
+TIMELINE: Moderate to high urgency
+STRATEGY: Offer 85-90% of asking, negotiate on repairs
+
+HOW TO IDENTIFY SELLER TYPE:
+
+ASK YOUR AGENT:
+- "Why is the seller selling?"
+- "How long have they owned the property?"
+- "Are they moving? Downsizing? Inherited?"
+- "Any deadline they're working toward?"
+
+LISTING CLUES:
+- "Bring all offers!" = Motivated
+- "Estate sale" = Inherited property
+- "Long-time rental" = Tired landlord
+- "Investor special" = Flipper or wholesaler
+- "Priced to sell!" = Motivated
+
+DAYS ON MARKET:
+- 0-14 days: Seller testing market (less motivated)
+- 15-45 days: Open to negotiation
+- 45-90 days: Motivated
+- 90+ days: Very motivated (aggressive offers work here)
+
+UNDERSTANDING MOTIVATION = COMPETITIVE ADVANTAGE
+
+SECTION 2: DETERMINING YOUR OFFER PRICE (4 minutes)
+---------------------------------------------------
+How much should you offer?
+
+STEP 1: ESTABLISH MAXIMUM PRICE (What you CAN'T exceed)
+
+FORMULA:
+Maximum Price = Price where numbers still work
+
+EXAMPLE:
+- Property asking: $95,000
+- You ran numbers at $95K: Cash flow $197/month (acceptable)
+- You run numbers at $100K: Cash flow $75/month (too thin)
+
+MAXIMUM PRICE: $95,000
+(Above this, deal doesn't work)
+
+---
+
+STEP 2: DETERMINE ARV (AFTER REPAIR VALUE)
+
+Find comparable sales (comps):
+- Same neighborhood
+- Similar size (within 200 sqft)
+- Similar bed/bath count
+- Sold in last 3-6 months
+- Similar condition
+
+EXAMPLE COMPS:
+- 124 Oak St: 3BR/1BA, 1,150 sqft, sold $108,000
+- 89 Elm St: 3BR/1BA, 1,200 sqft, sold $112,000
+- 456 Pine St: 3BR/1BA, 1,100 sqft, sold $106,000
+
+AVERAGE: $108,667
+ARV (After Repair Value): ~$109,000
+
+---
+
+STEP 3: CALCULATE REPAIR COSTS
+
+Based on inspection or contractor estimate:
+- Paint interior: $1,500
+- Carpet replacement: $2,000
+- Appliances: $1,200
+- Minor plumbing: $500
+- Misc repairs: $800
+TOTAL: $6,000
+
+ADD 20% BUFFER: $6,000 × 1.2 = $7,200
+
+---
+
+STEP 4: DETERMINE OFFER USING 70% RULE (Optional for heavy rehabs)
+
+FOR FLIP FORMULA:
+Maximum Offer = (ARV × 70%) - Repairs
+
+FOR SECTION 8 (Modified):
+We're not flipping, we're holding.
+We can pay MORE than flippers because we profit from cash flow.
+
+FORMULA:
+Maximum Offer = (ARV × 80-85%) - Repairs
+
+OUR EXAMPLE:
+($109,000 × 85%) - $7,200 = $92,650 - $7,200 = $85,450
+
+OFFER RANGE: $83,000 - $89,000
+
+---
+
+STEP 5: FACTOR IN SELLER MOTIVATION
+
+ASKING PRICE: $95,000
+YOUR CALCULATED MAXIMUM: $89,000
+SELLER TYPE: Tired landlord (Days on market: 67)
+
+OFFER STRATEGY:
+Start at 88% of asking: $95,000 × 88% = $83,600
+Round up: $84,000 first offer
+
+RATIONALE:
+- Leaves room to negotiate to $87-89K
+- Shows you're serious (not insulting lowball)
+- Motivated seller will likely counter
+
+---
+
+THE OFFER LADDER:
+
+FIRST OFFER: 85-88% of asking (for motivated sellers)
+EXPECT: Counteroffer at 92-95% of asking
+YOUR COUNTER: 90-92% of asking
+FINAL: Settle at 90-93% of asking
+
+EXAMPLE:
+- Asking: $95,000
+- Your offer: $84,000
+- Seller counter: $91,000
+- Your counter: $88,000
+- Final: $89,500 (split the difference)
+
+RESULT: 5.8% below asking, within your maximum
+
+SECTION 3: STRUCTURING YOUR OFFER (5 minutes)
+---------------------------------------------
+Price is just one component. Terms matter too.
+
+OFFER COMPONENT #1: PRICE
+We covered this above.
+
+OFFER COMPONENT #2: EARNEST MONEY DEPOSIT (EMD)
+What it is: Deposit showing you're serious
+Amount: Usually $500-2,000
+Held by: Title company or attorney (escrow)
+Refundable? Yes, if contingencies not met
+
+RECOMMENDATION:
+Offer $1,000 EMD (standard, shows seriousness)
+
+NOTE: You get this back at closing (applied to purchase price) or if you walk away due to inspection issues.
+
+---
+
+OFFER COMPONENT #3: CONTINGENCIES
+Your safety net to walk away without losing EMD.
+
+CONTINGENCY #1: INSPECTION CONTINGENCY
+"Buyer may terminate contract if inspection reveals defects costing more than $X to repair"
+
+TIMELINE: Usually 7-14 days
+RECOMMENDATION: Always include, no exceptions
+
+WORDING:
+"Offer contingent on satisfactory home inspection within 10 days. Buyer may terminate if inspection reveals repairs exceeding $3,000, or renegotiate repair costs."
+
+---
+
+CONTINGENCY #2: FINANCING CONTINGENCY
+"Offer contingent on buyer obtaining financing"
+
+TIMELINE: 30-45 days
+WHEN TO INCLUDE: If you're financing (not paying cash)
+
+WORDING:
+"Offer contingent on buyer obtaining financing within 30 days at interest rate not exceeding 8.5%."
+
+IF PAYING CASH: Remove this (makes offer stronger)
+
+---
+
+CONTINGENCY #3: APPRAISAL CONTINGENCY
+"Offer contingent on property appraising for purchase price"
+
+WHY IT MATTERS:
+- You offer $89,000
+- Bank requires appraisal
+- Property appraises at $82,000
+- Bank will only lend on $82,000 (not $89,000)
+- You'd need $7,000 more cash to close
+
+APPRAISAL CONTINGENCY allows you to:
+A) Renegotiate price to $82,000
+B) Walk away if seller won't reduce
+
+RECOMMENDATION: Include if financing
+
+---
+
+CONTINGENCY #4: TITLE CONTINGENCY
+"Offer contingent on clear title"
+
+WHAT IT IS: Ensures property has no liens, judgments, or ownership disputes
+
+TIMELINE: Title search completed within 5-7 days
+
+RECOMMENDATION: Always include (standard in most contracts)
+
+---
+
+OFFER COMPONENT #4: CLOSING TIMELINE
+
+SELLER PREFERENCE:
+- Motivated sellers: FAST (14-30 days)
+- Retail sellers: Standard (45-60 days)
+
+YOUR STRATEGY:
+CASH BUYERS: Offer 14-21 day close (strong advantage)
+FINANCING: Offer 30-45 day close (standard)
+
+EXAMPLE:
+"Proposed closing date: [21 days from acceptance]"
+
+FAST CLOSING = COMPETITIVE ADVANTAGE
+Many sellers choose slightly lower cash offer with 14-day close over higher financed offer with 60-day close.
+
+---
+
+OFFER COMPONENT #5: REPAIRS / AS-IS
+
+THREE OPTIONS:
+
+OPTION A: SELLER MAKES REPAIRS
+"Seller to complete repairs identified in inspection report prior to closing"
+- Seller pays for fixes
+- You close on move-in ready property
+
+OPTION B: SELLER GIVES CREDIT
+"Seller to provide $5,000 credit at closing for buyer to complete repairs"
+- Reduces purchase price by credit amount
+- You handle repairs after closing
+- Preferred (you control quality/cost)
+
+OPTION C: AS-IS PURCHASE
+"Property sold as-is. Buyer acknowledges property condition and waives seller repairs."
+- You buy property in current condition
+- Seller makes no repairs
+- Usually results in lower purchase price
+- PREFERRED for investors (you handle everything)
+
+RECOMMENDATION FOR SECTION 8 INVESTORS:
+Offer AS-IS with inspection contingency
+- Keeps price down
+- You control repairs
+- Still protected by inspection contingency (can walk if major issues)
+
+---
+
+OFFER COMPONENT #6: POSSESSION DATE
+When do you get the keys?
+
+STANDARD: Day of closing
+ALTERNATIVE: Rent-back (seller stays after closing)
+
+RENT-BACK SCENARIO:
+- You close on March 1
+- Seller needs 30 days to move out
+- Seller pays you rent for March
+- You take possession April 1
+
+WHEN TO OFFER RENT-BACK:
+If it helps close the deal (seller needs time)
+Charge rent = your PITI + $100
+
+SECTION 4: PUTTING IT ALL TOGETHER - SAMPLE OFFER (3 minutes)
+-------------------------------------------------------------
+Let's write an actual offer.
+
+PROPERTY:
+- Address: 123 Maple St, Memphis, TN
+- Asking price: $95,000
+- ARV: $109,000
+- Needed repairs: $7,000
+- Seller: Tired landlord, 67 days on market
+
+YOUR OFFER:
+
+PURCHASE PRICE: $86,000
+EARNEST MONEY: $1,000 (held in escrow)
+FINANCING: Cash (no financing contingency)
+CLOSING DATE: 18 days from acceptance
+INSPECTION CONTINGENCY: Yes, 10 days
+AS-IS PURCHASE: Yes
+POSSESSION: Day of closing
+
+OFFER LETTER (Your agent submits):
+
+---
+PURCHASE OFFER
+
+Property: 123 Maple St, Memphis, TN 38104
+Offered Purchase Price: $86,000
+Earnest Money Deposit: $1,000 (held by ABC Title Company)
+Financing: Cash purchase (no financing contingency)
+Proposed Closing Date: [18 days from acceptance]
+
+Contingencies:
+1. Home Inspection: Buyer shall have 10 days from acceptance to complete home inspection. Buyer may terminate agreement if inspection reveals material defects or necessary repairs exceeding $5,000.
+
+2. Title: Clear and marketable title required.
+
+Property Condition: Property purchased AS-IS. Seller makes no repairs or warranties. Buyer acknowledges property condition.
+
+Possession: Day of closing.
+
+Closing Costs: Buyer and seller to pay customary closing costs for the area.
+
+Offer valid until: [48 hours from submission]
+
+Respectfully submitted,
+[Your name]
+[Your agent]
+---
+
+WHY THIS WORKS:
+✓ Price: 9.5% below asking (aggressive but not insulting)
+✓ Cash: No financing risk for seller
+✓ Fast close: 18 days (seller gets money fast)
+✓ As-is: Seller doesn't need to do anything
+✓ Inspection contingency: You're still protected
+
+SELLER LIKELY RESPONSE:
+- Counter at $90,000-92,000
+- You counter at $88,000
+- Settle at $89,000-90,000
+
+RESULT: 5-6% below asking, both parties happy
+
+SECTION 5: NEGOTIATION TACTICS (4 minutes)
+------------------------------------------
+How to respond to counters and close the deal.
+
+TACTIC #1: ANCHOR LOW (But not insulting)
+PSYCHOLOGY: First number sets the range
+
+EXAMPLE:
+- Asking: $95,000
+- You offer: $86,000 (90% of asking)
+- Even if seller counters high, final price will be below asking
+
+IF YOU START TOO HIGH:
+- You offer: $93,000
+- Seller counters: $95,000
+- You counter: $94,000
+- You overpay
+
+START LOW, NEGOTIATE UP. Not the other way around.
+
+---
+
+TACTIC #2: FIND THE WIN-WIN
+What does the seller care about most?
+
+SOME SELLERS: Price (want highest number)
+- You: Offer higher price, negotiate on repairs/credits
+
+SOME SELLERS: Speed (need money fast)
+- You: Offer fast close (14 days), all cash
+
+SOME SELLERS: Certainty (don't want deal to fall through)
+- You: Remove contingencies (if comfortable), offer earnest money
+
+EXAMPLE:
+Seller counters at $92,000 (you offered $86,000)
+
+YOU RESPOND:
+"I can meet you at $90,000 if we close in 14 days, all cash, as-is."
+
+SELLER WINS: Faster close, no repairs
+YOU WIN: $2,000 price reduction from counter
+
+---
+
+TACTIC #3: USE INSPECTION AS LEVERAGE
+The inspection is your second chance to negotiate.
+
+PROCESS:
+1. Offer accepted at $89,000
+2. Get property inspected
+3. Inspector finds: Old HVAC (3-5 years left), roof needs $2,000 in repairs, plumbing leak $500
+
+STRATEGY A: RENEGOTIATE PRICE
+"Inspection revealed $6,000 in needed repairs. I'd like to reduce purchase price to $85,000 to account for this."
+
+STRATEGY B: REQUEST REPAIRS
+"Please complete roof and plumbing repairs prior to closing."
+
+STRATEGY C: REQUEST CREDIT
+"Please provide $3,000 credit at closing for repairs."
+
+STRATEGY D: WALK AWAY
+If seller refuses to negotiate and issues are serious: Walk away (you have inspection contingency)
+
+MOST LIKELY: Seller agrees to $1,000-2,000 credit, you proceed
+
+---
+
+TACTIC #4: BE WILLING TO WALK AWAY
+Your strongest position: You don't NEED this property.
+
+PSYCHOLOGY:
+Desperate buyers overpay.
+Indifferent buyers get good deals.
+
+IF NUMBERS DON'T WORK: Walk away.
+IF SELLER WON'T NEGOTIATE: Walk away.
+IF INSPECTION REVEALS MAJOR ISSUES: Walk away.
+
+There are always more properties.
+
+---
+
+TACTIC #5: SPLIT THE DIFFERENCE (When close)
+If you're $2,000-3,000 apart, split it.
+
+EXAMPLE:
+- You offered: $86,000
+- Seller countered: $91,000
+- You're $5,000 apart
+
+YOU COUNTER: $88,500 (split the difference)
+SELLER LIKELY: Accepts or counters at $90,000
+YOU: Accept $89,500 (splitting that difference)
+
+FINAL: $89,500 (Both feel they negotiated well)
+
+---
+
+TACTIC #6: TIME PRESSURE (Use Carefully)
+Motivated sellers respond to deadlines.
+
+EXAMPLE:
+"I have another property I'm looking at this weekend. If we can agree on $88,000 by Friday, I'll move forward with this one."
+
+CAUTION: Only use if true. Don't bluff.
+
+SECTION 6: MULTIPLE OFFER SITUATIONS (2 minutes)
+------------------------------------------------
+What if there are competing offers?
+
+HOW TO COMPETE:
+
+STRATEGY #1: INCREASE PRICE (Slightly)
+Add $2,000-5,000 to your offer
+But stay within your maximum
+
+STRATEGY #2: REMOVE CONTINGENCIES (If comfortable)
+Remove inspection contingency = stronger offer
+(Only if you're confident in property condition)
+
+STRATEGY #3: INCREASE EARNEST MONEY
+Offer $2,000-3,000 EMD instead of $1,000
+Shows you're serious
+
+STRATEGY #4: FASTER CLOSE
+Offer 10-14 day close (if paying cash)
+Sellers love certainty and speed
+
+STRATEGY #5: ESCALATION CLAUSE
+"I offer $86,000, or $1,000 above highest competing offer up to maximum of $91,000"
+
+This automatically beats other offers without overpaying.
+
+EXAMPLE:
+- Your escalation offer: $86,000, escalates $1,000 above highest offer, max $91,000
+- Competing offer: $88,000
+- Your offer automatically becomes: $89,000
+- You win
+
+WHEN TO USE ESCALATION: Hot markets, desirable properties
+
+---
+
+SHOULD YOU COMPETE?
+DEPENDS:
+- If property is truly great (rare find): Yes, compete
+- If it's one of many options: No, move to next property
+
+Don't get emotional. Stick to your numbers.
+
+SECTION 7: CLOSING THE DEAL (2 minutes)
+---------------------------------------
+Offer accepted. Now what?
+
+STEP 1: REVIEW PURCHASE AGREEMENT
+Your agent sends contract
+Read every line
+Ensure all terms match your offer
+Sign
+
+STEP 2: SUBMIT EARNEST MONEY
+Wire $1,000 to title company/attorney
+Get receipt
+
+STEP 3: SCHEDULE INSPECTION (Immediately)
+Call inspector same day
+Schedule within 3-5 days
+Attend if possible (or agent attends)
+
+STEP 4: REVIEW INSPECTION REPORT
+Inspector sends 40-60 page report
+Review carefully
+Identify major issues vs minor
+
+STEP 5: RENEGOTIATE (If Needed)
+Major issues found: Request price reduction or repairs
+Minor issues: Proceed as-is
+Serious issues: Walk away
+
+STEP 6: SCHEDULE APPRAISAL (If Financing)
+Lender orders appraisal
+Appraiser visits property
+Report sent to lender (3-7 days)
+
+STEP 7: FINAL WALK-THROUGH (Day Before Closing)
+Verify property condition
+Ensure seller completed any agreed repairs
+Check appliances still present
+
+STEP 8: CLOSING DAY
+Review closing disclosure (3 days prior)
+Wire remaining funds
+Sign documents
+Receive keys
+
+TIMELINE:
+- Day 0: Offer accepted
+- Day 1-5: Inspection
+- Day 6-10: Renegotiation (if needed)
+- Day 10-15: Appraisal, title work
+- Day 16-18: Final walkthrough
+- Day 18-21: Closing
+
+YOU'RE NOW A PROPERTY OWNER.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+WINNING OFFER FORMULA:
+
+✓ Understand seller motivation (determines strategy)
+✓ Calculate maximum price (run the numbers)
+✓ Offer 85-92% of asking (depending on motivation)
+✓ Include contingencies (protect yourself)
+✓ Emphasize strengths (cash, fast close, as-is)
+✓ Negotiate confidently (use inspection as leverage)
+✓ Be willing to walk away (plenty of properties out there)
+
+THE MATH:
+- 10 offers submitted
+- 6 accepted (60% success rate)
+- 3 fall through in inspection
+- 3 close successfully
+= 1 property acquired per month
+
+THIS IS THE GAME. Play it systematically.
+
+Next up: Module 5 - PHA Relationships & Compliance. You've bought a property. Now let's get it Section 8 approved and build relationships with the housing authority.
+
+ACTION STEP:
+This week:
+1. Find a property that meets your criteria
+2. Run the numbers (verify it works)
+3. Determine seller motivation (ask agent)
+4. Calculate your offer (85-90% of asking)
+5. Submit your first offer (or next offer if you've already started)
+
+Don't overthink it. Take action.
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

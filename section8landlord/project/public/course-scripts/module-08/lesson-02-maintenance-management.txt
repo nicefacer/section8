@@ -1,0 +1,691 @@
+MODULE 8 - LESSON 2: MAINTENANCE MANAGEMENT
+Duration: 21 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+3am. Phone rings. Tenant: "The water heater burst!"
+
+How you handle this determines whether you succeed or fail as a landlord.
+
+Maintenance isn't optional. Things break. Systems fail. Emergencies happen.
+
+The difference between profitable landlords and broke landlords? Systems.
+
+In this lesson:
+- The three types of maintenance (emergency, routine, preventive)
+- Building your contractor network
+- Handling maintenance requests efficiently
+- Cost control strategies
+- When to DIY vs hire out
+
+This is your complete maintenance management system.
+
+SECTION 1: THE THREE TYPES OF MAINTENANCE (3 minutes)
+-----------------------------------------------------
+
+TYPE #1: EMERGENCY MAINTENANCE
+
+DEFINITION:
+Issues that pose immediate health/safety risk or cause property damage.
+
+EXAMPLES:
+- Water heater burst (flooding)
+- No heat in winter
+- No AC in extreme heat (over 95°F)
+- Burst pipes
+- Gas leak
+- Sewer backup
+- Roof leak (active during storm)
+- Electrical fire hazard
+- Broken locks (security issue)
+- Broken windows (security/weather)
+
+RESPONSE TIME: Immediately to 4 hours
+
+COST: $200-2,000+ (often unpredictable)
+
+YOUR PROTOCOL:
+- 24/7 availability (you or property manager)
+- Pre-vetted emergency contractors
+- Authorization to spend up to $500 without approval (emergency HVAC, plumber)
+- Follow up within 24 hours to verify resolution
+
+---
+
+TYPE #2: ROUTINE/REACTIVE MAINTENANCE
+
+DEFINITION:
+Non-emergency repairs that need attention but aren't urgent.
+
+EXAMPLES:
+- Leaky faucet (slow drip)
+- Running toilet
+- Broken cabinet door
+- Garbage disposal not working
+- Outlet not working
+- Window won't open/close
+- Stove burner not working
+- Door hinge squeaking
+- Fence section damaged
+- Gutter sagging
+
+RESPONSE TIME: 24-72 hours (acknowledge request), 3-7 days (repair completed)
+
+COST: $50-500 typically
+
+YOUR PROTOCOL:
+- Acknowledge receipt of request within 24 hours
+- Assess severity (schedule accordingly)
+- Dispatch contractor or handyman
+- Follow up to verify tenant satisfaction
+
+---
+
+TYPE #3: PREVENTIVE MAINTENANCE
+
+DEFINITION:
+Scheduled maintenance to prevent breakdowns.
+
+EXAMPLES:
+- HVAC filter changes (monthly)
+- HVAC professional service (annual)
+- Gutter cleaning (bi-annual)
+- Smoke detector battery replacement (annual)
+- Water heater flush (annual)
+- Pest control (quarterly)
+- Roof inspection (annual)
+- Exterior paint touch-up (as needed)
+
+RESPONSE TIME: Scheduled in advance
+
+COST: $500-1,500/year total
+
+YOUR PROTOCOL:
+- Calendar-based schedule
+- Pre-book contractors
+- Notify tenant in advance
+- Track completion
+
+SECTION 2: BUILDING YOUR CONTRACTOR NETWORK (5 minutes)
+-------------------------------------------------------
+
+YOU NEED: RELIABLE CONTRACTORS IN EACH CATEGORY
+
+CATEGORY #1: GENERAL HANDYMAN
+
+DOES:
+- Minor repairs (drywall, painting, door repairs)
+- Basic plumbing (faucet replacement, toilet repair)
+- Basic electrical (outlet replacement, light fixtures)
+- Carpentry
+- General odd jobs
+
+WHEN TO USE: 70% of maintenance requests
+
+COST: $50-100/hour typically
+
+HOW TO FIND:
+- Thumbtack.com (search "handyman" in your area)
+- TaskRabbit
+- Nextdoor neighborhood recommendations
+- Other landlords (REIA meetings, Facebook groups)
+
+VETTING PROCESS:
+1. Call 3-5 handymen
+2. Ask: "Do you work with rental property owners?"
+3. Give small test job ($100-200 project)
+4. Evaluate: Quality, price, timeliness, communication
+5. Keep best 2-3 on your list
+
+---
+
+CATEGORY #2: LICENSED PLUMBER
+
+DOES:
+- Major plumbing (pipe replacement, sewer line)
+- Water heater installation
+- Complex leak repairs
+- Fixture installation
+
+WHEN TO USE: Major plumbing issues, emergencies
+
+COST: $100-150/hour + materials
+
+HOW TO FIND:
+- Yelp/Google reviews (4.5+ stars, 50+ reviews)
+- Angi (formerly Angie's List)
+- HomeAdvisor
+- Ask property managers for recommendations
+
+VETTING:
+- Verify licensed and insured
+- Check reviews (look for: responsive, fair pricing, quality work)
+- Get quote for first job
+- Add to emergency contact list
+
+NEED: 1-2 plumbers (primary + backup for emergencies)
+
+---
+
+CATEGORY #3: LICENSED ELECTRICIAN
+
+DOES:
+- Panel/breaker work
+- Rewiring
+- Complex electrical repairs
+- Electrical code compliance
+
+WHEN TO USE: Major electrical issues, safety concerns
+
+COST: $100-150/hour + materials
+
+HOW TO FIND: Same as plumber (Yelp, Google, referrals)
+
+VETTING: Same process as plumber
+
+NEED: 1-2 electricians
+
+---
+
+CATEGORY #4: HVAC TECHNICIAN
+
+DOES:
+- AC/heat repair
+- System replacement
+- Seasonal maintenance
+- Refrigerant charging
+
+WHEN TO USE: HVAC issues, annual maintenance
+
+COST: $100-150 service call + repairs ($200-2,000)
+
+HOW TO FIND:
+- Local HVAC companies
+- Yelp/Google reviews
+- Ask neighbors/other landlords
+
+VETTING:
+- Get quotes from 3 companies for annual maintenance contract
+- Test with one-time service call first
+- Evaluate responsiveness (critical for emergency no-heat/no-AC calls)
+
+NEED: 1 HVAC company with annual maintenance contract
+
+---
+
+CATEGORY #5: ROOFING CONTRACTOR
+
+DOES:
+- Roof leak repairs
+- Shingle replacement
+- Full roof replacement
+- Gutter work
+
+WHEN TO USE: Roof issues, every 15-25 years (replacement)
+
+COST: $200-1,000 for repairs, $5,000-12,000 for replacement
+
+HOW TO FIND:
+- Local roofing companies
+- Multiple quotes for big jobs
+- Avoid door-to-door storm chasers
+
+VETTING:
+- Licensed and insured (critical - roof work is dangerous)
+- Check Better Business Bureau
+- Verify warranty offered
+- Get 3 quotes for any job over $1,000
+
+NEED: 1-2 roofers
+
+---
+
+CATEGORY #6: PEST CONTROL
+
+DOES:
+- Termite treatment
+- Rodent removal
+- Insect control (roaches, bedbugs, ants)
+- Preventive treatments
+
+WHEN TO USE: Pest issues, preventive (quarterly or annually)
+
+COST: $50-150 per treatment, $300-600/year contract
+
+HOW TO FIND:
+- Local pest control companies
+- Orkin, Terminix (national chains)
+- Reviews
+
+VETTING:
+- Get quotes for annual contract
+- Ask about guarantee (will they re-treat if pests return?)
+- Environmentally safe options (important for families with children)
+
+NEED: 1 pest control company
+
+---
+
+CATEGORY #7: APPLIANCE REPAIR
+
+DOES:
+- Refrigerator, stove, washer, dryer repair
+
+WHEN TO USE: Appliance breakdowns
+
+COST: $100-300 per repair
+
+HOW TO FIND:
+- Sears Home Services
+- Local appliance repair companies
+- Manufacturer service centers
+
+VETTING:
+- Check reviews
+- Get service call fee cost upfront
+- Compare repair cost vs replacement cost
+
+DECISION RULE:
+- Appliance under 5 years old: Repair
+- Appliance 5-10 years old: Repair if under $300
+- Appliance 10+ years old: Replace (repair often not worth it)
+
+---
+
+YOUR CONTRACTOR CONTACT LIST:
+
+Create spreadsheet:
+
+| Category | Name | Phone | Email | Cost | Notes |
+|----------|------|-------|-------|------|-------|
+| Handyman | John Smith | 555-1234 | john@email.com | $75/hr | Reliable, fast |
+| Plumber | ABC Plumbing | 555-5678 | abc@plumb.com | $125/hr | 24/7 emergency |
+| Electrician | XYZ Electric | 555-9012 | xyz@electric.com | $100/hr | Licensed |
+| HVAC | Cool Air Co | 555-3456 | service@coolair.com | $150/visit | Annual contract |
+
+KEEP THIS HANDY:
+- Phone
+- Property management folder
+- Share with property manager (if using one)
+
+SECTION 3: HANDLING MAINTENANCE REQUESTS (4 minutes)
+----------------------------------------------------
+
+THE REQUEST PROCESS:
+
+STEP 1: TENANT REPORTS ISSUE
+
+HOW THEY REPORT:
+- Text message (preferred - creates record)
+- Email
+- Phone call (for emergencies)
+- Maintenance request portal (if using PM software)
+
+YOUR RESPONSE TIME:
+- Emergency: Immediate response
+- Routine: Within 24 hours
+
+---
+
+STEP 2: ASSESS THE ISSUE
+
+QUESTIONS TO ASK:
+
+For plumbing: "Is water actively leaking? How much? Where?"
+For electrical: "Are outlets/lights completely non-functional or intermittent?"
+For HVAC: "Is there no heat/AC at all, or is it just not working well?"
+
+PURPOSE:
+Determine severity (emergency vs routine).
+
+REQUEST PHOTO:
+"Can you text me a photo of the issue?"
+
+HELPS:
+- Diagnose remotely
+- Determine which contractor to send
+- Provide photo to contractor before they arrive (saves time)
+
+---
+
+STEP 3: RESPOND & SCHEDULE
+
+FOR EMERGENCY:
+"I'm calling emergency plumber right now. They'll be there within 2 hours. Plumber will call you to confirm ETA."
+
+FOR ROUTINE:
+"Thanks for reporting. I'll have handyman out on Thursday between 10am-2pm. Please ensure access."
+
+---
+
+STEP 4: DISPATCH CONTRACTOR
+
+CONTACT CONTRACTOR:
+"Hi John, I have a leaky faucet at [property address]. Tenant says it's a slow drip under bathroom sink. Can you go out Thursday morning?"
+
+PROVIDE:
+- Property address
+- Tenant phone number
+- Description of issue
+- Photo if available
+
+CONTRACTOR CONFIRMS:
+"Yes, I'll be there Thursday 11am."
+
+NOTIFY TENANT:
+"John the handyman will be there Thursday around 11am. His number: 555-1234. Please be available or provide access."
+
+---
+
+STEP 5: FOLLOW UP
+
+AFTER REPAIR:
+Contact tenant: "Did John fix the faucet? Everything working now?"
+
+Verify tenant satisfaction.
+
+TRACK:
+- Issue reported: [date]
+- Contractor dispatched: [date]
+- Repair completed: [date]
+- Cost: $[amount]
+- Invoice: [file]
+
+UPDATE SPREADSHEET:
+Property maintenance log.
+
+SECTION 4: COST CONTROL STRATEGIES (4 minutes)
+----------------------------------------------
+
+HOW TO AVOID OVERPAYING:
+
+STRATEGY #1: PREVENTIVE MAINTENANCE (ALREADY COVERED)
+$1,000/year preventive maintenance saves $5,000+ in emergency repairs.
+
+---
+
+STRATEGY #2: GET MULTIPLE QUOTES (FOR BIG JOBS)
+
+RULE:
+Repairs over $500: Get 2-3 quotes
+
+EXAMPLE:
+Water heater replacement.
+
+Quote 1: $1,800
+Quote 2: $1,400
+Quote 3: $1,200
+
+Choose: Quote 3 (verified they're licensed, good reviews)
+Savings: $600
+
+TIME SPENT: 2 hours getting quotes
+VALUE: $300/hour (worth it)
+
+---
+
+STRATEGY #3: BUILD CONTRACTOR RELATIONSHIPS
+
+GIVE REPEAT BUSINESS TO RELIABLE CONTRACTORS:
+- They know your properties
+- They give you priority scheduling
+- Often discount prices for repeat customers
+
+EXAMPLE:
+Regular handyman charges $75/hour.
+After 10 jobs: Offers you $65/hour (contractor rate).
+
+10 hours of work per year: Saves $100/year per property.
+10 properties: $1,000/year savings.
+
+---
+
+STRATEGY #4: DIY SIMPLE REPAIRS (IF LOCAL & CAPABLE)
+
+WHAT YOU CAN DIY:
+- Toilet repairs (flapper replacement, wax ring)
+- Faucet replacement
+- Outlet/switch replacement (if you know electrical)
+- Door hardware replacement
+- Caulking
+- Minor drywall patching
+- Painting
+
+COST: $20-50 in materials + your time (2-3 hours)
+VS CONTRACTOR: $150-300
+
+SAVINGS: $100-250 per repair
+
+HOW MANY REPAIRS PER YEAR: 5-10 per property
+ANNUAL SAVINGS: $500-2,500 per property
+
+YOUR TIME VALUE:
+If you make $25/hour at your job: DIY makes sense
+If you make $100+/hour: Hire it out (your time is worth more)
+
+ALSO CONSIDER:
+Your skill level. Bad DIY can cost more to fix than hiring professional initially.
+
+MY RECOMMENDATION:
+- 1-5 properties: DIY what you can
+- 5-10 properties: DIY only very simple tasks
+- 10+ properties: Hire everything out (focus on acquisition)
+
+---
+
+STRATEGY #5: BUY MATERIALS YOURSELF (FOR BIG JOBS)
+
+SOME CONTRACTORS:
+Mark up materials 20-50%.
+
+EXAMPLE:
+Water heater replacement:
+- Water heater at Home Depot: $500
+- Labor: $700
+- Total if you buy: $1,200
+
+Contractor quote: $1,800
+(They're charging $800 for water heater you can buy for $500)
+
+STRATEGY:
+"I'll purchase the water heater. I just need you to install. What's your labor cost?"
+
+Contractor: "$700 labor"
+
+You buy water heater: $500
+Total: $1,200
+
+SAVINGS: $600
+
+WHEN THIS WORKS:
+- Big ticket items (water heaters, appliances)
+- You have time to shop
+- Contractor is okay with it (some insist on providing materials for warranty reasons)
+
+---
+
+STRATEGY #6: ANNUAL MAINTENANCE CONTRACTS
+
+FOR HVAC, PEST CONTROL, LAWN CARE:
+Annual contracts often cheaper than individual service calls.
+
+EXAMPLE:
+HVAC:
+- Individual service calls: $150 each × 2 per year = $300
+- Annual contract: $200/year (includes 2 visits)
+- Savings: $100/year
+
+PLUS:
+Priority service (contract customers get faster response).
+
+---
+
+STRATEGY #7: KEEP INVENTORY OF COMMON PARTS
+
+BUY IN BULK:
+- HVAC filters (12-pack)
+- Smoke detector batteries (24-pack)
+- Light bulbs (variety pack)
+- Toilet flappers (3-pack)
+- Outlet covers (10-pack)
+
+COST: $100-150 upfront
+SAVES: Trips to hardware store, contractor markup, time
+
+STORE:
+In your garage or storage unit.
+
+SECTION 5: DIY VS HIRE OUT DECISION TREE (3 minutes)
+----------------------------------------------------
+
+WHEN TO DIY:
+
+✓ You have the skill (done it before successfully)
+✓ You have the time (won't delay repair)
+✓ It's safe (not dangerous work)
+✓ Your time is worth less than contractor cost
+✓ Property is local (you can get there easily)
+✓ It's a simple repair (<2 hours)
+
+DIY EXAMPLES:
+- Toilet flapper replacement (15 minutes, $10 part)
+- Faucet aerator cleaning (5 minutes, free)
+- Light fixture replacement (30 minutes, $20-50)
+- Door handle replacement (20 minutes, $25)
+- Caulking (1 hour, $5)
+
+---
+
+WHEN TO HIRE:
+
+✓ You don't have the skill
+✓ It requires licensing (electrical, plumbing, HVAC in most states)
+✓ It's dangerous (electrical, roof work, gas line)
+✓ Your time is worth more than contractor cost
+✓ Property is remote (travel time > repair time)
+✓ Warranty is important (contractors often guarantee work)
+✓ It's complex (might take you 10 hours but contractor 2 hours)
+
+HIRE EXAMPLES:
+- HVAC repair (licensed, refrigerant handling)
+- Electrical panel work (dangerous, licensed)
+- Water heater installation (gas line, code compliance)
+- Roof leak repair (dangerous, skill required)
+- Sewer line repair (specialized equipment)
+
+---
+
+THE CALCULATION:
+
+SCENARIO:
+Toilet is running (needs new flapper).
+
+DIY:
+- Parts: $10
+- Time: 30 minutes
+- Total cost: $10 + (0.5 hours × your hourly value)
+
+If you value your time at $50/hour:
+$10 + $25 = $35
+
+HIRE:
+- Plumber service call: $150
+
+DECISION: DIY saves $115
+
+---
+
+SCENARIO 2:
+HVAC not cooling.
+
+DIY:
+You're not HVAC certified. Refrigerant is involved. You'd spend 8 hours troubleshooting (maybe), might not fix it.
+
+HIRE:
+HVAC tech: $150 service call + $200 repair = $350
+Fixed in 2 hours.
+
+DECISION: Hire (worth the $350 to get it done right)
+
+SECTION 6: MAINTENANCE DOCUMENTATION (2 minutes)
+------------------------------------------------
+
+WHY DOCUMENT:
+
+REASON #1: TAX DEDUCTIONS
+All maintenance is tax-deductible expense.
+Receipts required.
+
+REASON #2: PROPERTY HISTORY
+Track what's been replaced/repaired.
+Helps with future troubleshooting.
+
+REASON #3: TENANT DISPUTES
+Tenant claims: "I reported that 3 months ago!"
+You: "Here's my log showing I addressed it on [date]."
+
+---
+
+WHAT TO DOCUMENT:
+
+FOR EACH REPAIR:
+
+□ Date reported
+□ Issue description
+□ Date repaired
+□ Contractor name
+□ Cost
+□ Invoice/receipt
+□ Photos (before/after if major repair)
+
+SYSTEM:
+
+OPTION A: SPREADSHEET
+| Date | Issue | Contractor | Cost | Invoice |
+|------|-------|------------|------|---------|
+| 2/1/26 | Leaky faucet | John - Handyman | $85 | File #123 |
+
+OPTION B: PROPERTY MANAGEMENT SOFTWARE
+Stessa, Buildium, etc. have built-in maintenance tracking.
+
+OPTION C: FOLDER SYSTEM
+- Create folder for each property
+- Subfolder: "Maintenance"
+- File receipts chronologically
+
+MINIMUM:
+Keep all receipts + basic spreadsheet log.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+MAINTENANCE MANAGEMENT SYSTEM:
+
+✓ Understand three types (emergency, routine, preventive)
+✓ Build contractor network (handyman, plumber, electrician, HVAC, roofer, pest control)
+✓ Respond to requests quickly (24 hours routine, immediate emergency)
+✓ Control costs (multiple quotes, DIY simple tasks, preventive maintenance)
+✓ Document everything (receipts, logs, photos)
+
+THE FORMULA:
+Preventive maintenance + Reliable contractors + Quick response = Happy tenants + Lower costs
+
+ANNUAL MAINTENANCE COST:
+Budget 10% of rent ($1,300 rent = $130/month = $1,560/year)
+
+This covers routine maintenance and builds reserve for emergencies.
+
+Next lesson: Compliance & Documentation - keeping detailed records, passing annual inspections, and legal protection.
+
+ACTION STEP:
+This week:
+1. Create contractor contact list template
+2. Find and vet 3 handymen (call, give test job to best)
+3. Find 1 licensed plumber (emergency contact)
+4. Find 1 HVAC company (get annual maintenance quote)
+5. Create maintenance log spreadsheet
+6. Buy basic maintenance supplies (filters, batteries, common parts)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

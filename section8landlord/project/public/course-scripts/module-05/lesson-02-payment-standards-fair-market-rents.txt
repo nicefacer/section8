@@ -1,0 +1,617 @@
+MODULE 5 - LESSON 2: PAYMENT STANDARDS & FAIR MARKET RENTS (FMR)
+Duration: 20 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+How much rent can you charge for a Section 8 property?
+
+The answer determines your entire business model.
+
+Too many investors guess, hope, or rely on outdated information - then wonder why their property won't rent or why they're leaving $200/month on the table.
+
+In this lesson, I'm teaching you:
+- How Fair Market Rents (FMR) are calculated
+- What Payment Standards are and how they differ from FMR
+- How to find YOUR PHA's payment standards
+- Legal strategies to maximize rent
+- How to request rent increases
+
+This is about maximizing your income while staying compliant.
+
+SECTION 1: UNDERSTANDING FAIR MARKET RENT (FMR) (4 minutes)
+-----------------------------------------------------------
+The foundation of Section 8 rent calculations.
+
+WHAT IS FMR?
+
+DEFINITION:
+Fair Market Rent (FMR) = HUD's estimate of what a modest rental housing unit would cost in a specific area.
+
+SET BY: U.S. Department of Housing and Urban Development (HUD)
+UPDATED: Annually (released October 1 each year)
+BASED ON: Market surveys, Census data, rental market analysis
+
+PURPOSE:
+Establish baseline rent limits for Housing Choice Voucher program.
+
+---
+
+HOW HUD CALCULATES FMR:
+
+DATA SOURCES:
+- American Community Survey (Census Bureau)
+- Private rental market surveys
+- Local market analysis
+- Historical rent data
+
+METHODOLOGY:
+1. Analyze rental prices for area (MSA or county)
+2. Find 40th percentile rent (rent that 40% of units fall below)
+3. Adjust for inflation
+4. Publish annually
+
+WHY 40th PERCENTILE?
+Ensures voucher holders can access "modest" housing without being limited to bottom-tier properties.
+
+---
+
+FMR GEOGRAPHIC AREAS:
+
+METRO AREAS:
+FMR calculated for Metropolitan Statistical Areas (MSA)
+- Example: Memphis, TN-MS-AR MSA
+
+NON-METRO AREAS:
+FMR calculated by county
+- Example: Rural counties use county-wide FMR
+
+SOME LARGE CITIES:
+Zip code-level FMR (Small Area FMRs)
+- Example: Dallas, Houston, Los Angeles
+- Allows higher FMR in expensive neighborhoods within same metro
+
+CHECK: Does your city use metro-wide FMR or Small Area FMR?
+
+---
+
+2024-2025 FMR EXAMPLES (Released October 2024):
+
+MEMPHIS, TN-MS-AR MSA:
+- Studio: $725
+- 1BR: $775
+- 2BR: $995
+- 3BR: $1,225
+- 4BR: $1,425
+
+CLEVELAND-ELYRIA, OH MSA:
+- Studio: $650
+- 1BR: $720
+- 2BR: $895
+- 3BR: $1,150
+- 4BR: $1,350
+
+INDIANAPOLIS-CARMEL-ANDERSON, IN MSA:
+- Studio: $750
+- 1BR: $805
+- 2BR: $1,015
+- 3BR: $1,240
+- 4BR: $1,450
+
+KANSAS CITY, MO-KS MSA:
+- Studio: $785
+- 1BR: $850
+- 2BR: $1,065
+- 3BR: $1,390
+- 4BR: $1,680
+
+WHERE TO FIND FMR:
+
+METHOD 1: HUD.gov
+- Visit: HUD.gov/program_offices/public_indian_housing/programs/hcv/landlord/fmr
+- Search by: State → County or MSA
+- Download: FMR spreadsheet
+
+METHOD 2: HUD User
+- HUDUser.gov → FMR Data
+- Interactive maps and tables
+
+METHOD 3: Google
+- Search: "[City] FMR 2025"
+- Usually first result is HUD data
+
+---
+
+KEY POINT:
+FMR is the STARTING POINT.
+PHAs use FMR to calculate Payment Standards (which is what really matters).
+
+SECTION 2: PAYMENT STANDARDS EXPLAINED (4 minutes)
+--------------------------------------------------
+This is the number that determines your rent.
+
+WHAT IS A PAYMENT STANDARD?
+
+DEFINITION:
+Payment Standard = The maximum subsidy a PHA will pay for a unit of a given bedroom size.
+
+SET BY: Each individual PHA (not HUD)
+RANGE: 90% to 110% of FMR (HUD allows this range)
+EXCEPTIONS: PHAs can request exception payment standards (up to 120% FMR) for high-cost areas
+
+FORMULA:
+Payment Standard = FMR × (90% to 110%)
+
+---
+
+WHY PAYMENT STANDARDS VARY:
+
+PHA DISCRETION:
+Each PHA sets payment standard based on local market conditions.
+
+EXAMPLE:
+
+MEMPHIS, TN:
+- 3BR FMR: $1,225
+- Memphis Housing Authority Payment Standard: 110% of FMR
+- Payment Standard: $1,225 × 1.10 = $1,348/month
+
+CLEVELAND, OH:
+- 3BR FMR: $1,150
+- Cuyahoga Metropolitan Housing Authority Payment Standard: 105% of FMR
+- Payment Standard: $1,150 × 1.05 = $1,208/month
+
+SAME BEDROOM COUNT, DIFFERENT PAYMENT STANDARDS.
+
+THIS IS WHY you must check YOUR PHA's specific payment standard.
+
+---
+
+HOW PAYMENT STANDARD AFFECTS RENT:
+
+SCENARIO 1: RENT AT OR BELOW PAYMENT STANDARD
+
+Payment Standard (3BR): $1,348
+Your rent: $1,300
+Tenant income: $2,500/month
+
+CALCULATION:
+- Tenant pays: 30% of income = $750
+- PHA pays: $1,300 - $750 = $550
+
+YOU RECEIVE: $1,300/month total
+TENANT BURDEN: 30% of income (standard)
+
+SCENARIO 2: RENT ABOVE PAYMENT STANDARD
+
+Payment Standard (3BR): $1,348
+Your rent: $1,450
+Tenant income: $2,500/month
+
+CALCULATION:
+- PHA maximum: $1,348
+- Tenant pays 30% of income: $750
+- PHA pays: $1,348 - $750 = $598
+- Remaining: $1,450 - $1,348 = $102
+
+TENANT MUST PAY: $750 + $102 = $852 total (34% of income)
+
+YOU RECEIVE: $1,450/month total ($598 from PHA, $852 from tenant)
+TENANT BURDEN: 34% of income (above standard 30%)
+
+PROBLEM: Most tenants can't afford over 30% burden.
+RESULT: Hard to find tenant willing to pay above payment standard.
+
+---
+
+PHA POLICIES ON ABOVE-PAYMENT-STANDARD RENTS:
+
+SOME PHAS: Allow tenants to pay up to 40% of income
+SOME PHAS: Prohibit initial leases above payment standard (only allow on renewals)
+SOME PHAS: Require PHA approval for above-standard rents
+
+CHECK YOUR PHA POLICY: "What is your policy on rents exceeding payment standard?"
+
+---
+
+STRATEGIC RECOMMENDATION:
+
+SET RENT AT OR JUST BELOW PAYMENT STANDARD.
+
+WHY?
+✓ Faster tenant placement (more tenants qualify)
+✓ PHA approves easily
+✓ Tenant pays standard 30% burden
+✓ Maximizes occupancy
+
+EXAMPLE:
+Payment Standard: $1,348
+Set rent: $1,345
+Result: Tenant pays 30%, you get fast approval, property fills quickly
+
+DON'T leave money on table by pricing too low.
+DON'T price above payment standard and sit vacant.
+
+SWEET SPOT: 95-100% of payment standard.
+
+SECTION 3: FINDING YOUR PHA'S PAYMENT STANDARDS (3 minutes)
+-----------------------------------------------------------
+How to get the actual numbers for your market.
+
+METHOD 1: PHA WEBSITE
+
+STEPS:
+1. Google: "[City] Housing Authority Payment Standards"
+2. Navigate to website
+3. Look for:
+   - "Landlord Resources"
+   - "Payment Standard Schedule"
+   - "Rent Limits"
+4. Download PDF or view table
+
+EXAMPLE - Memphis Housing Authority:
+- Website: memphisha.org
+- Section: Landlords → Rent Information
+- Document: "2025 Payment Standard Schedule"
+
+---
+
+METHOD 2: CALL PHA DIRECTLY
+
+SCRIPT:
+"Hi, I'm a landlord with a 3-bedroom property in [neighborhood]. What is your current payment standard for a 3-bedroom unit?"
+
+THEY WILL TELL YOU: "$1,348 per month"
+
+ALSO ASK:
+- "Is this for the entire city or does it vary by zip code?"
+- "When do payment standards typically change?" (Usually annually, October)
+- "Do you allow rents above payment standard?"
+
+---
+
+METHOD 3: LANDLORD PORTAL (If PHA has one)
+
+SOME PHAs HAVE:
+Online landlord portals with:
+- Payment standard schedules
+- Property listing tools
+- Inspection scheduling
+- Payment history
+
+EXAMPLES:
+- Landlord Source (used by many PHAs)
+- GoSection8.com integration
+- PHA custom portals
+
+CHECK: "Does your PHA have a landlord portal?"
+
+---
+
+METHOD 4: ASK YOUR PROPERTY MANAGER
+
+IF USING PROPERTY MANAGER:
+They should already know local payment standards.
+
+ASK: "What are current payment standards for 2BR, 3BR, and 4BR properties in our market?"
+
+---
+
+PAYMENT STANDARD TRACKING:
+
+CREATE A SPREADSHEET:
+
+| Bedroom Count | FMR (2025) | Payment Standard | % of FMR |
+|---------------|------------|------------------|----------|
+| 1BR           | $775       | $853             | 110%     |
+| 2BR           | $995       | $1,095           | 110%     |
+| 3BR           | $1,225     | $1,348           | 110%     |
+| 4BR           | $1,425     | $1,568           | 110%     |
+
+UPDATE ANNUALLY when new FMRs are released (October).
+
+SECTION 4: RENT REASONABLENESS DETERMINATIONS (3 minutes)
+---------------------------------------------------------
+How PHAs verify your rent is fair.
+
+WHAT IS RENT REASONABLENESS?
+
+FEDERAL REQUIREMENT:
+PHAs must determine that rent is "reasonable" compared to similar unassisted units.
+
+PURPOSE:
+Prevent landlords from overcharging Section 8 tenants.
+
+PROCESS:
+When you submit RFTA (Request for Tenancy Approval), PHA conducts rent reasonableness review.
+
+---
+
+HOW PHAs ASSESS REASONABLENESS:
+
+THEY COMPARE YOUR PROPERTY TO:
+
+COMPARABLE PROPERTIES:
+- Same neighborhood (within 1 mile typically)
+- Similar size (square footage within 20%)
+- Same bedroom count
+- Similar amenities
+- Similar condition
+
+DATA SOURCES:
+- MLS listings
+- Comparable Section 8 properties
+- Market rent surveys
+- Zillow/Apartments.com data
+
+EVALUATION FACTORS:
+□ Location
+□ Bedroom/bathroom count
+□ Square footage
+□ Age of property
+□ Condition
+□ Amenities (garage, yard, appliances, etc.)
+□ Utilities included
+□ Recent renovations
+
+---
+
+EXAMPLE RENT REASONABLENESS REVIEW:
+
+YOUR PROPERTY:
+- 3BR/1BA
+- 1,200 sqft
+- Built 1985, renovated 2023
+- Requested rent: $1,345
+
+PHA COMPARABLES:
+- Comp 1: 3BR/1BA, 1,150 sqft, rent $1,295
+- Comp 2: 3BR/1BA, 1,250 sqft, rent $1,350
+- Comp 3: 3BR/2BA, 1,300 sqft, rent $1,400
+
+PHA DETERMINATION:
+"Rent of $1,345 is reasonable based on comparable properties in the area."
+
+APPROVED.
+
+---
+
+WHAT IF PHA SAYS RENT IS UNREASONABLE?
+
+SCENARIO:
+- You request: $1,450
+- Payment standard: $1,348
+- Comparables: $1,250-1,350
+
+PHA: "Rent is above payment standard and above market comparables. Not approved."
+
+YOUR OPTIONS:
+
+OPTION 1: REDUCE RENT
+Lower to $1,345 (within payment standard and reasonable range)
+
+OPTION 2: JUSTIFY HIGHER RENT
+Provide evidence:
+- Recent renovations ($15K rehab)
+- Premium location
+- Extra amenities (garage, fenced yard, etc.)
+- Request exception
+
+OPTION 3: APPEAL
+Most PHAs have appeals process for rent disputes.
+
+MOST COMMON: Reduce rent to payment standard, proceed.
+
+---
+
+PRO TIP - AVOID RENT REASONABLENESS ISSUES:
+
+RESEARCH BEFORE LISTING:
+1. Check payment standard
+2. Search Zillow/rentals in neighborhood
+3. Price at market rate or slightly below
+4. Don't get greedy
+
+IF YOUR PROPERTY JUSTIFIES HIGHER RENT:
+Document why (renovations, location, amenities) and include in RFTA submission.
+
+SECTION 5: REQUESTING RENT INCREASES (4 minutes)
+------------------------------------------------
+How to raise rent on existing Section 8 tenants.
+
+WHEN CAN YOU INCREASE RENT?
+
+FEDERAL RULES:
+- NOT during initial lease term (usually 12 months)
+- After initial term, annually
+- Must provide 60 days written notice (varies by PHA, some require 90 days)
+- Requires PHA approval (not automatic)
+
+---
+
+RENT INCREASE PROCESS:
+
+STEP 1: CHECK YOUR LEASE ANNIVERSARY DATE
+Example: Lease started September 1, 2024
+Earliest increase: September 1, 2025
+
+STEP 2: SUBMIT RENT INCREASE REQUEST TO PHA
+Timing: 90 days before lease anniversary (some PHAs require 120 days)
+
+WHAT TO SUBMIT:
+- Rent increase request form (PHA provides)
+- Current rent vs requested rent
+- Justification (market rents increased, renovations, etc.)
+- Lease anniversary date
+
+EXAMPLE REQUEST:
+"Current rent: $1,300
+Requested rent: $1,375
+Justification: Market rents for comparable 3BR units have increased to $1,350-1,400. Requesting increase to align with current market."
+
+STEP 3: PHA REVIEWS
+They conduct new rent reasonableness determination:
+- Compare to current market rents
+- Verify increase is justified
+- Check payment standard (if payment standard increased, easier approval)
+
+STEP 4: PHA APPROVES OR DENIES
+
+APPROVED:
+- PHA sends approval letter
+- New HAP contract executed
+- Rent increases at lease anniversary
+
+DENIED:
+- PHA explains why (above market, exceeds payment standard, etc.)
+- You can appeal or accept denial
+
+---
+
+RENT INCREASE BENCHMARKS:
+
+TYPICAL ANNUAL INCREASES:
+- 3-5%: Standard (usually approved)
+- 6-8%: Moderate (may require justification)
+- 9%+: Aggressive (harder to get approved)
+
+EXAMPLE:
+Current rent: $1,300
+3% increase: $1,339 (likely approved)
+5% increase: $1,365 (likely approved if market supports)
+10% increase: $1,430 (requires strong justification)
+
+---
+
+PAYMENT STANDARD INCREASES:
+
+IF PAYMENT STANDARD INCREASES:
+You have strong case for rent increase.
+
+EXAMPLE:
+Year 1:
+- Payment standard: $1,348
+- Your rent: $1,300
+
+Year 2:
+- Payment standard increases to: $1,420 (new FMR released)
+- You request: $1,375
+
+PHA LIKELY APPROVES (rent still below new payment standard).
+
+---
+
+WHAT IF TENANT CAN'T AFFORD INCREASE?
+
+REMEMBER:
+Tenant pays ~30% of their income.
+
+IF TENANT INCOME STAYS SAME:
+- Rent increase = PHA pays more (not tenant)
+- Tenant portion stays at 30% of income
+
+IF RENT EXCEEDS PAYMENT STANDARD:
+- Tenant burden increases above 30%
+- Tenant may not be able to afford
+- May need to move
+
+RESULT: Sometimes rent increases lead to tenant turnover.
+
+STRATEGIC CONSIDERATION:
+- Good, stable tenant paying $1,300
+- You want to increase to $1,400
+- Increase approved but tenant can't afford, moves out
+- Vacancy costs you $1,300 for 1-2 months
+- Was the $100/month increase worth turnover?
+
+CALCULATE:
+Rent increase: $100/month = $1,200/year
+Turnover cost: 1 month vacancy ($1,300) + turnover repairs ($500) = $1,800
+
+NET FIRST YEAR: -$600
+
+SOMETIMES: Keeping good tenant at current rent is smarter than pushing increase.
+
+SECTION 6: UTILITIES & UTILITY ALLOWANCES (2 minutes)
+-----------------------------------------------------
+How utilities affect rent calculations.
+
+WHO PAYS UTILITIES?
+
+STANDARD SECTION 8:
+Tenant pays all utilities (electric, gas, water, trash)
+
+SOME PROPERTIES:
+Landlord pays some utilities (water/sewer common in some cities)
+
+---
+
+UTILITY ALLOWANCE:
+
+IF TENANT PAYS UTILITIES:
+PHA provides utility allowance (reduces tenant's rent portion, increases HAP).
+
+CALCULATION:
+Total rent: $1,300
+Utility allowance: $150
+Adjusted rent for HAP calculation: $1,150
+
+Tenant pays 30% of $2,500 income = $750
+MINUS utility allowance: $750 - $150 = $600 to landlord
+PHA pays: $1,300 - $600 = $700
+
+YOU STILL GET $1,300 total.
+Tenant effectively pays $600 rent + ~$150 utilities.
+
+---
+
+IF LANDLORD PAYS UTILITIES:
+
+No utility allowance applied.
+Tenant pays standard 30% of income.
+
+BUT: Your expenses higher (you pay water, trash, etc.)
+
+FACTOR INTO DEAL ANALYSIS:
+If you pay utilities, reduce rent to account for cost or negotiate higher gross rent with PHA.
+
+CONCLUSION & KEY TAKEAWAYS (2 minutes)
+--------------------------------------
+UNDERSTANDING RENT LIMITS = MAXIMIZING INCOME
+
+THE HIERARCHY:
+1. HUD sets FMR (Fair Market Rent) annually
+2. PHA sets Payment Standard (90-110% of FMR)
+3. You set rent (ideally at or just below payment standard)
+4. PHA verifies rent is reasonable (compared to market comps)
+
+YOUR ACTION PLAN:
+✓ Find your PHA's payment standards (call or check website)
+✓ Set rent at 95-100% of payment standard
+✓ Document property condition/amenities (supports rent reasonableness)
+✓ Request annual rent increases (3-5%, after lease anniversary)
+✓ Track payment standard changes (annually in October)
+
+THE FORMULA:
+Payment Standard = Your target rent
+Market comps = Your justification
+Rent reasonableness approval = Your green light
+
+DO THIS RIGHT:
+- You maximize income
+- Tenants qualify easily
+- Properties fill fast
+- PHA approves quickly
+
+Next lesson: The HAP Contract Explained - understanding the legal agreement between you and the PHA, your rights, and your responsibilities.
+
+ACTION STEP:
+This week:
+1. Find your PHA's current payment standards (all bedroom sizes)
+2. Create a spreadsheet tracking payment standards
+3. Compare payment standards to market rents in your target neighborhoods (Zillow search)
+4. Identify optimal rent for your property (or future properties)
+5. Call PHA: "What is your process for requesting annual rent increases?"
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

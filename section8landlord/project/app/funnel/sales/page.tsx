@@ -24,8 +24,14 @@ import {
   Calendar,
   Video,
   CreditCard,
-  ShieldCheck
+  ShieldCheck,
+  MessageCircle,
+  Mail
 } from 'lucide-react'
+import { TelegramChatWidget } from '@/components/telegram-chat-widget'
+import { StickyMobileCTA } from '@/components/sticky-mobile-cta'
+import { CohortCountdown } from '@/components/cohort-countdown'
+import { SalesExitIntentPopup } from '@/components/sales-exit-intent-popup'
 
 // Simple UUID generator
 function generateUUID(): string {
@@ -72,11 +78,11 @@ const TrustBadges = () => (
   <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
     <div className="flex items-center gap-1 bg-slate-800/50 px-3 py-2 rounded-lg">
       <Lock className="w-4 h-4 text-green-500" />
-      <span className="text-xs text-slate-300">SSL Secured</span>
+      <span className="text-xs text-slate-300">256-bit SSL Encrypted</span>
     </div>
     <div className="flex items-center gap-1 bg-slate-800/50 px-3 py-2 rounded-lg">
       <ShieldCheck className="w-4 h-4 text-blue-500" />
-      <span className="text-xs text-slate-300">Verified</span>
+      <span className="text-xs text-slate-300">Verified Secure</span>
     </div>
     <div className="flex items-center gap-2 bg-slate-800/50 px-3 py-2 rounded-lg">
       <svg className="w-8 h-5" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -240,6 +246,8 @@ export default function SalesPage() {
               <div className="text-lg mb-3">
                 Cohort Starts: <span className="font-black text-yellow-300">March 1st, 2026</span>
               </div>
+              {/* Cohort Countdown Timer */}
+              <CohortCountdown targetDate="2026-03-01T00:00:00" />
             </div>
             
             {/* Progress Bar */}
@@ -299,20 +307,21 @@ export default function SalesPage() {
                     WATCH THE FULL PRESENTATION
                   </Button>
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-white">
-                    <div className="text-center">
-                      <p className="text-lg mb-4">Replace this with your HeyGen video embed code</p>
-                      <code className="bg-slate-700 px-4 py-2 rounded text-sm">
-                        {`<iframe src="your-heygen-video-url" ...></iframe>`}
-                      </code>
-                    </div>
-                  </div>
+                  <video 
+                    controls 
+                    autoPlay
+                    className="w-full h-full rounded-lg"
+                    preload="metadata"
+                  >
+                    <source src="https://f005.backblazeb2.com/file/sectioneight/Section+8+Cashflow+Academy+Sales+Video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
                 )}
               </div>
               <div className="text-center">
                 <p className="text-slate-300 text-sm">
                   <Clock className="inline w-4 h-4 mr-1" />
-                  20 Minutes • Watch the complete breakdown of the Section 8 system
+                  13 Minutes • Watch the complete breakdown of the Section 8 system
                 </p>
               </div>
             </CardContent>
@@ -331,6 +340,49 @@ export default function SalesPage() {
               🔒 Secure payment via dodo.pe • Instant access after payment
             </p>
           <TrustBadges /></div>
+
+          {/* QUICK DECISION SECTION - For scroll-averse visitors */}
+          <div className="max-w-4xl mx-auto mb-12 bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl p-8 border border-slate-600">
+            <h2 className="text-2xl font-black text-white text-center mb-6">
+              ⚡ Quick Decision? Here's Everything You Need to Know
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-5">
+                <h3 className="text-green-400 font-bold mb-3 flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5" /> This Course IS For You If:
+                </h3>
+                <ul className="text-slate-300 text-sm space-y-2">
+                  <li>✓ You want government-guaranteed rent (recession-proof)</li>
+                  <li>✓ You have $5K-$30K to invest in your first property</li>
+                  <li>✓ You can commit 5-10 hours/week for 90 days</li>
+                  <li>✓ You want passive income, not a second job</li>
+                  <li>✓ You're coachable and will follow a proven system</li>
+                </ul>
+              </div>
+              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-5">
+                <h3 className="text-red-400 font-bold mb-3 flex items-center gap-2">
+                  <AlertCircle className="w-5 h-5" /> This Course is NOT For You If:
+                </h3>
+                <ul className="text-slate-300 text-sm space-y-2">
+                  <li>✗ You're looking for "get rich quick" schemes</li>
+                  <li>✗ You won't take action on what you learn</li>
+                  <li>✗ You have zero capital to invest</li>
+                  <li>✗ You expect results without doing the work</li>
+                  <li>✗ You're not comfortable with real estate</li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-6 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 text-center">
+              <p className="text-yellow-400 font-bold text-lg mb-2">
+                📊 The Bottom Line
+              </p>
+              <p className="text-slate-300">
+                <span className="font-bold text-white">$997 investment</span> → Average student earns it back in 
+                <span className="font-bold text-green-400"> 2.3 months</span> → 
+                <span className="font-bold text-yellow-400"> 521% ROI</span> after 12 months
+              </p>
+            </div>
+          </div>
 
           {/* The Math Doesn't Lie - ROI Calculator */}
           <div className="max-w-4xl mx-auto mb-12 bg-gradient-to-br from-blue-900/30 to-purple-900/30 rounded-2xl p-10 border-2 border-blue-500/50">
@@ -425,6 +477,16 @@ export default function SalesPage() {
           {/* Price Announcement */}
           <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-lg p-8 text-center mb-8 shadow-2xl">
             <div className="text-white">
+              {/* Value Badge */}
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-4">
+                <div className="bg-yellow-500/20 border-2 border-yellow-500 rounded-full px-6 py-2">
+                  <span className="text-yellow-300 font-black text-lg">💎 $10,455 Total Value</span>
+                </div>
+                <div className="bg-green-500/20 border-2 border-green-400 rounded-full px-6 py-2">
+                  <span className="text-green-300 font-black text-lg">You Save 91%!</span>
+                </div>
+              </div>
+              
               <h2 className="text-3xl font-black mb-4">
                 🎯 MARCH COHORT SPECIAL PRICING
               </h2>
@@ -594,6 +656,7 @@ export default function SalesPage() {
                    src="/Section8 Landlord Cashflow Academy Dashboard.png" 
                    alt="Section 8 Landlord Cashflow Academy Dashboard"
                    className="w-full h-auto"
+                   loading="lazy"
                  />
                </div>
             </div>
@@ -731,7 +794,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 mb-4">Analyze any property in 30 seconds. Instant cash flow projections, ROI calculations, expense breakdowns.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Deal Calculator.png" alt="Deal Calculator Tool" className="w-full h-full object-cover" />
+                    <img src="/sales/Deal Calculator.png" alt="Deal Calculator Tool" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -741,7 +804,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 mb-4">50 pre-ranked Section 8 markets. Sort by cash flow, appreciation, voucher demand. Find your goldmine.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Market Selection Spreadsheet.png" alt="Market Selection Spreadsheet" className="w-full h-full object-cover" />
+                    <img src="/sales/Market Selection Spreadsheet.png" alt="Market Selection Spreadsheet" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -763,7 +826,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 text-sm mb-4">47-point inspection checklist. Pass HUD inspections first time, every time.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Property Compliance Checklist.png" alt="Property Compliance Checklist" className="w-full h-full object-cover" />
+                    <img src="/sales/Property Compliance Checklist.png" alt="Property Compliance Checklist" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -773,7 +836,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 text-sm mb-4">Scorecard system. Zero evictions. Only quality tenants.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Tenant Screening Framework.png" alt="Tenant Screening Framework" className="w-full h-full object-cover" />
+                    <img src="/sales/Tenant Screening Framework.png" alt="Tenant Screening Framework" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -783,7 +846,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 text-sm mb-4">50-state templates. HUD-approved. Attorney-reviewed.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Lease Agreement Templates.png" alt="Lease Agreement Templates" className="w-full h-full object-cover" />
+                    <img src="/sales/Lease Agreement Templates.png" alt="Lease Agreement Templates" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -805,7 +868,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 mb-4">LLC setup blueprint for asset protection. Shield your properties from lawsuits.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Entity Structure Diagram.png" alt="Entity Structure Diagram" className="w-full h-full object-cover" />
+                    <img src="/sales/Entity Structure Diagram.png" alt="Entity Structure Diagram" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
                 <div className="bg-slate-800 rounded-lg p-6 border-2 border-yellow-500/50">
@@ -815,7 +878,7 @@ export default function SalesPage() {
                   </div>
                   <p className="text-slate-300 mb-4">7-figure portfolio owners share strategies. Learn from those who've done it.</p>
                   <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden">
-                    <img src="/sales/Insider Interview.png" alt="Insider Investor Interviews" className="w-full h-full object-cover" />
+                    <img src="/sales/Insider Interview.png" alt="Insider Investor Interviews" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -868,6 +931,62 @@ export default function SalesPage() {
           </div>
         </div>
 
+        {/* Instructor Bio Section */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <Card className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 border-2 border-yellow-500/30">
+            <CardContent className="p-8">
+              <h2 className="text-3xl font-black text-white text-center mb-8">
+                Meet Your Instructor
+              </h2>
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                <div className="flex-shrink-0">
+                  <div className="w-48 h-48 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 p-1">
+                    <Image
+                      src="/Phils-Teguki.webp"
+                      alt="Phil - Section 8 Investing Expert"
+                      width={192}
+                      height={192}
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="flex-1 text-center md:text-left">
+                  <h3 className="text-2xl font-black text-yellow-400 mb-2">Phil - Section 8 Investing Expert</h3>
+                  <p className="text-slate-300 mb-4">
+                    <span className="font-bold text-white">50+ Section 8 Units</span> owned • 
+                    <span className="font-bold text-white"> $17M+ Portfolio</span> value • 
+                    <span className="font-bold text-white"> 800+ Students</span> trained
+                  </p>
+                  <p className="text-slate-400 mb-4">
+                    "I started with nothing—no connections, no trust fund, no real estate experience. 
+                    Just a determination to build passive income. After years of testing, failing, 
+                    and refining my system, I've helped over 800 students build their own Section 8 portfolios. 
+                    Now I'm sharing the exact blueprint that transformed my financial life."
+                  </p>
+                  <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <div className="bg-slate-700/50 rounded-lg px-4 py-2">
+                      <div className="text-yellow-400 font-bold">50+</div>
+                      <div className="text-xs text-slate-400">Section 8 Units Owned</div>
+                    </div>
+                    <div className="bg-slate-700/50 rounded-lg px-4 py-2">
+                      <div className="text-yellow-400 font-bold">$17M+</div>
+                      <div className="text-xs text-slate-400">Portfolio Value</div>
+                    </div>
+                    <div className="bg-slate-700/50 rounded-lg px-4 py-2">
+                      <div className="text-yellow-400 font-bold">800+</div>
+                      <div className="text-xs text-slate-400">Students Trained</div>
+                    </div>
+                    <div className="bg-slate-700/50 rounded-lg px-4 py-2">
+                      <div className="text-yellow-400 font-bold">92%</div>
+                      <div className="text-xs text-slate-400">Occupancy Rate</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Testimonials - Scrolling Carousel */}
         <div className="mb-12 overflow-hidden">
           <h2 className="text-4xl font-black text-white text-center mb-12 max-w-6xl mx-auto px-4">
@@ -896,22 +1015,6 @@ export default function SalesPage() {
               <div className="scroll-content flex gap-6" style={{ width: 'max-content' }}>
                 {[
                   {
-                    name: "Patricia Anderson",
-                    image: "/testimonials/Patricia Anderson.webp",
-                    result: "$18,500/mo Cash Flow",
-                    properties: "8 Properties in 2 Years",
-                    quote: "The course literally changed my family's financial future. We're building generational wealth now.",
-                    rating: 5
-                  },
-                  {
-                    name: "Carlos Martinez",
-                    image: "/testimonials/Carlos Martinez.webp",
-                    result: "100% Occupancy Rate",
-                    properties: "6 Units, Zero Vacancies",
-                    quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
-                    rating: 5
-                  },
-                  {
                     name: "Nicole Johnson",
                     image: "/testimonials/Nicole Johnson.webp",
                     result: "$412K Portfolio Value",
@@ -949,34 +1052,10 @@ export default function SalesPage() {
                     result: "$548K Total Portfolio",
                     properties: "6 Properties, Remote Investor",
                     quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
-                    rating: 5
-                  },
-                  {
-                    name: "Angela Davis",
-                    image: "/testimonials/Angela Davis.webp",
-                    result: "Replaced Husband's Income",
-                    properties: "5 Properties in 18 Months",
-                    quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
                     rating: 5
                   },
                   // Duplicate set for seamless loop
                   {
-                    name: "Patricia Anderson",
-                    image: "/testimonials/Patricia Anderson.webp",
-                    result: "$18,500/mo Cash Flow",
-                    properties: "8 Properties in 2 Years",
-                    quote: "The course literally changed my family's financial future. We're building generational wealth now.",
-                    rating: 5
-                  },
-                  {
-                    name: "Carlos Martinez",
-                    image: "/testimonials/Carlos Martinez.webp",
-                    result: "100% Occupancy Rate",
-                    properties: "6 Units, Zero Vacancies",
-                    quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
-                    rating: 5
-                  },
-                  {
                     name: "Nicole Johnson",
                     image: "/testimonials/Nicole Johnson.webp",
                     result: "$412K Portfolio Value",
@@ -1014,14 +1093,6 @@ export default function SalesPage() {
                     result: "$548K Total Portfolio",
                     properties: "6 Properties, Remote Investor",
                     quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
-                    rating: 5
-                  },
-                  {
-                    name: "Angela Davis",
-                    image: "/testimonials/Angela Davis.webp",
-                    result: "Replaced Husband's Income",
-                    properties: "5 Properties in 18 Months",
-                    quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
                     rating: 5
                   },
                 ].map((testimonial, index) => (
@@ -1063,81 +1134,131 @@ export default function SalesPage() {
           </div>
 
           {/* Video Testimonials */}
-          <div className="mt-12 mb-12">
+          <div className="mt-12 mb-12 overflow-hidden">
             <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-4">
               🎬 Hear From Program Participants
             </h3>
             <p className="text-center text-slate-400 text-xs mb-8">
               Videos used with permission. Results shown are not typical and may not be representative of all students.
             </p>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* Kerry Furrow Video */}
-              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="aspect-video">
-                    <video 
-                      controls 
-                      className="w-full h-full object-cover"
-                      poster="/Angela Davis.mp4#t=0.1"
-                      preload="metadata"
-                    >
-                      <source src="/Angela Davis.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div className="p-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
-                        KF
-                      </div>
-                      <div>
-                        <p className="font-bold text-white">Kerry Furrow</p>
-                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 mb-2">
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Nelson Sand Video */}
-              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="aspect-video">
-                    <video 
-                      controls 
-                      className="w-full h-full object-cover"
-                      poster="/Kevin Harris.mp4#t=0.1"
-                      preload="metadata"
-                    >
-                      <source src="/Kevin Harris.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div className="p-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
-                        NS
-                      </div>
-                      <div>
-                        <p className="font-bold text-white">Nelson Sand</p>
-                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 mb-2">
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
-                  </div>
-                </CardContent>
-              </Card>
+            
+            <div className="relative">
+              <style jsx>{`
+                @keyframes scrollVideos {
+                  0% {
+                    transform: translateX(0);
+                  }
+                  100% {
+                    transform: translateX(-50%);
+                  }
+                }
+                .video-scroll-container:hover .video-scroll-content {
+                  animation-play-state: paused;
+                }
+                .video-scroll-content {
+                  animation: scrollVideos 40s linear infinite;
+                }
+              `}</style>
+              
+              <div className="video-scroll-container">
+                <div className="video-scroll-content flex gap-6" style={{ width: 'max-content' }}>
+                  {[
+                    {
+                      name: "Angela Davis",
+                      initials: "AD",
+                      color: "from-purple-400 to-purple-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                    },
+                    {
+                      name: "Carlos Martinez",
+                      initials: "CM",
+                      color: "from-blue-400 to-blue-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                    },
+                    {
+                      name: "Kerry Furrow",
+                      initials: "KF",
+                      color: "from-green-400 to-green-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                    },
+                    {
+                      name: "Nelson Sand",
+                      initials: "NS",
+                      color: "from-orange-400 to-orange-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                    },
+                    {
+                      name: "Patricia Anderson",
+                      initials: "PA",
+                      color: "from-pink-400 to-pink-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                    },
+                    // Duplicate set for seamless loop
+                    {
+                      name: "Angela Davis",
+                      initials: "AD",
+                      color: "from-purple-400 to-purple-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                    },
+                    {
+                      name: "Carlos Martinez",
+                      initials: "CM",
+                      color: "from-blue-400 to-blue-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                    },
+                    {
+                      name: "Kerry Furrow",
+                      initials: "KF",
+                      color: "from-green-400 to-green-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                    },
+                    {
+                      name: "Nelson Sand",
+                      initials: "NS",
+                      color: "from-orange-400 to-orange-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                    },
+                    {
+                      name: "Patricia Anderson",
+                      initials: "PA",
+                      color: "from-pink-400 to-pink-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                    },
+                  ].map((video, index) => (
+                    <Card key={index} className="bg-slate-800 border-slate-700 overflow-hidden flex-shrink-0 w-[400px]">
+                      <CardContent className="p-0">
+                        <div className="aspect-video">
+                          <video 
+                            controls 
+                            className="w-full h-full object-cover"
+                            preload="metadata"
+                          >
+                            <source src={video.videoUrl} type="video/mp4" />
+                            Your browser does not support the video tag.
+                          </video>
+                        </div>
+                        <div className="p-4">
+                          <div className="flex items-center gap-3 mb-2">
+                            <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${video.color} flex items-center justify-center text-white font-bold`}>
+                              {video.initials}
+                            </div>
+                            <div>
+                              <p className="font-bold text-white">{video.name}</p>
+                              <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1 mb-2">
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <Star key={`${index}-star-${i}`} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                            ))}
+                          </div>
+                          <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1933,6 +2054,44 @@ export default function SalesPage() {
           </p>
         <TrustBadges /></div>
 
+        {/* Pre-Purchase Contact Section */}
+        <div className="max-w-4xl mx-auto mb-12">
+          <Card className="bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-blue-500/30">
+            <CardContent className="p-8 text-center">
+              <h3 className="text-2xl font-bold text-white mb-4">
+                <MessageCircle className="inline w-6 h-6 mr-2 text-blue-400" />
+                Have Questions Before Enrolling?
+              </h3>
+              <p className="text-slate-300 mb-6">
+                We're here to help you make the right decision. Get your questions answered before you commit.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <a 
+                  href="https://t.me/niceface0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#0088cc] hover:bg-[#0077b5] text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                >
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.78-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.334.015.099.034.32.019.496z"/>
+                  </svg>
+                  Chat on Telegram
+                </a>
+                <a 
+                  href="mailto:support@mail.section8landlordcourse.online"
+                  className="inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                >
+                  <Mail className="w-5 h-5" />
+                  Email Support
+                </a>
+              </div>
+              <p className="text-slate-500 text-xs mt-4">
+                Average response time: Under 2 hours during business hours
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Disclaimer Section */}
         <div className="max-w-4xl mx-auto mb-12">
           <Card className="bg-slate-900 border-slate-700">
@@ -1986,6 +2145,21 @@ export default function SalesPage() {
           </div>
         </div>
       </div>
+
+      {/* Telegram Chat Widget */}
+      <TelegramChatWidget />
+
+      {/* Sticky Mobile CTA */}
+      <StickyMobileCTA 
+        price={price} 
+        onEnrollClick={() => handleEnrollClick('btn-sticky-mobile', 'sticky-mobile', 'SECURE MY SPOT - $997')} 
+      />
+
+      {/* Exit Intent Popup */}
+      <SalesExitIntentPopup 
+        price={price}
+        onEnrollClick={() => handleEnrollClick('btn-exit-intent', 'exit-intent', 'SECURE MY SPOT - $997')}
+      />
     </div>
   )
 }

@@ -813,22 +813,6 @@ export default function LandingPage() {
                 <div className="scroll-content flex gap-6" style={{ width: 'max-content' }}>
                   {[
                     {
-                      name: "Patricia Anderson",
-                      image: "/testimonials/Patricia Anderson.webp",
-                      result: "$18,500/mo Cash Flow",
-                      properties: "8 Properties in 2 Years",
-                      quote: "The course literally changed my family's financial future. We're building generational wealth now.",
-                      rating: 5
-                    },
-                    {
-                      name: "Carlos Martinez",
-                      image: "/testimonials/Carlos Martinez.webp",
-                      result: "100% Occupancy Rate",
-                      properties: "6 Units, Zero Vacancies",
-                      quote: "Never worried about finding tenants again. The PHA sends qualified applicants directly to me.",
-                      rating: 5
-                    },
-                    {
                       name: "Nicole Johnson",
                       image: "/testimonials/Nicole Johnson.webp",
                       result: "$412K Portfolio Value",
@@ -866,14 +850,6 @@ export default function LandingPage() {
                       result: "$548K Total Portfolio",
                       properties: "6 Properties, Remote Investor",
                       quote: "I live in California but invest in the Midwest. The remote investing module was pure gold.",
-                      rating: 5
-                    },
-                    {
-                      name: "Angela Davis",
-                      image: "/testimonials/Angela Davis.webp",
-                      result: "Replaced Husband's Income",
-                      properties: "5 Properties in 18 Months",
-                      quote: "My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.",
                       rating: 5
                     },
                     // Duplicate set for seamless loop
@@ -982,81 +958,131 @@ export default function LandingPage() {
           </div>
 
           {/* Video Testimonials */}
-          <div className="mb-12">
+          <div className="mb-12 overflow-hidden">
             <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-4">
               🎬 Hear From Program Participants
             </h3>
             <p className="text-center text-slate-400 text-xs mb-8">
               Videos used with permission. Results shown are not typical and may not be representative of all students.
             </p>
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Kerry Furrow Video */}
-              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="aspect-video">
-                    <video 
-                      controls 
-                      className="w-full h-full object-cover"
-                      poster="/Angela Davis.mp4#t=0.1"
-                      preload="metadata"
-                    >
-                      <source src="/Angela Davis.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div className="p-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
-                        KF
-                      </div>
-                      <div>
-                        <p className="font-bold text-white">Kerry Furrow</p>
-                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 mb-2">
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Nelson Sand Video */}
-              <Card className="bg-slate-800 border-slate-700 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="aspect-video">
-                    <video 
-                      controls 
-                      className="w-full h-full object-cover"
-                      poster="/Kevin Harris.mp4#t=0.1"
-                      preload="metadata"
-                    >
-                      <source src="/Kevin Harris.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div className="p-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
-                        NS
-                      </div>
-                      <div>
-                        <p className="font-bold text-white">Nelson Sand</p>
-                        <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 mb-2">
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
-                  </div>
-                </CardContent>
-              </Card>
+            
+            <div className="relative">
+              <style jsx>{`
+                @keyframes scrollVideos {
+                  0% {
+                    transform: translateX(0);
+                  }
+                  100% {
+                    transform: translateX(-50%);
+                  }
+                }
+                .video-scroll-container:hover .video-scroll-content {
+                  animation-play-state: paused;
+                }
+                .video-scroll-content {
+                  animation: scrollVideos 40s linear infinite;
+                }
+              `}</style>
+              
+              <div className="video-scroll-container">
+                <div className="video-scroll-content flex gap-6" style={{ width: 'max-content' }}>
+                  {[
+                    {
+                      name: "Angela Davis",
+                      initials: "AD",
+                      color: "from-purple-400 to-purple-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                    },
+                    {
+                      name: "Carlos Martinez",
+                      initials: "CM",
+                      color: "from-blue-400 to-blue-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                    },
+                    {
+                      name: "Kerry Furrow",
+                      initials: "KF",
+                      color: "from-green-400 to-green-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                    },
+                    {
+                      name: "Nelson Sand",
+                      initials: "NS",
+                      color: "from-orange-400 to-orange-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                    },
+                    {
+                      name: "Patricia Anderson",
+                      initials: "PA",
+                      color: "from-pink-400 to-pink-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                    },
+                    // Duplicate set for seamless loop
+                    {
+                      name: "Angela Davis",
+                      initials: "AD",
+                      color: "from-purple-400 to-purple-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                    },
+                    {
+                      name: "Carlos Martinez",
+                      initials: "CM",
+                      color: "from-blue-400 to-blue-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                    },
+                    {
+                      name: "Kerry Furrow",
+                      initials: "KF",
+                      color: "from-green-400 to-green-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                    },
+                    {
+                      name: "Nelson Sand",
+                      initials: "NS",
+                      color: "from-orange-400 to-orange-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                    },
+                    {
+                      name: "Patricia Anderson",
+                      initials: "PA",
+                      color: "from-pink-400 to-pink-600",
+                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                    },
+                  ].map((video, index) => (
+                    <Card key={index} className="bg-slate-800 border-slate-700 overflow-hidden flex-shrink-0 w-[400px]">
+                      <CardContent className="p-0">
+                        <div className="aspect-video">
+                          <video 
+                            controls 
+                            className="w-full h-full object-cover"
+                            preload="metadata"
+                          >
+                            <source src={video.videoUrl} type="video/mp4" />
+                            Your browser does not support the video tag.
+                          </video>
+                        </div>
+                        <div className="p-4">
+                          <div className="flex items-center gap-3 mb-2">
+                            <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${video.color} flex items-center justify-center text-white font-bold`}>
+                              {video.initials}
+                            </div>
+                            <div>
+                              <p className="font-bold text-white">{video.name}</p>
+                              <p className="text-sm text-slate-400">Section 8 Landlord Academy Graduate</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1 mb-2">
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <Star key={`${index}-star-${i}`} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                            ))}
+                          </div>
+                          <p className="text-xs text-slate-500 text-center italic">Video used with explicit written consent. Results not typical.</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

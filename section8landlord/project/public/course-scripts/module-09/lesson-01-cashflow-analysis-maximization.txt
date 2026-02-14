@@ -1,0 +1,879 @@
+MODULE 9 - LESSON 1: CASH FLOW ANALYSIS & MAXIMIZATION
+Duration: 22 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You own 5 Section 8 properties. Rent totals $6,500/month.
+
+Question: How much profit are you really making?
+
+"$6,500/month!"
+
+Wrong.
+
+After:
+- Mortgage: $3,200
+- Taxes: $650
+- Insurance: $400
+- Maintenance: $650
+- Vacancies: $325
+- Property management: $650
+
+REAL PROFIT: $625/month ($7,500/year)
+
+That's 9.6% of gross rent. Most new investors expect 50%+.
+
+In this lesson:
+- True cash flow calculation (the formula)
+- Expense optimization (where to cut costs)
+- Revenue maximization (where to increase income)
+- Break-even analysis (knowing your numbers)
+- Portfolio performance metrics (tracking success)
+
+This is how you go from $625/month to $2,500/month (on the same 5 properties).
+
+SECTION 1: THE TRUE CASH FLOW FORMULA (4 minutes)
+-------------------------------------------------
+
+GROSS RENT:
+What tenant + PHA pay you.
+
+Example: $1,300/month
+
+---
+
+MINUS: VACANCY LOSS (5-10%)
+
+Even with Section 8 (low vacancy), budget for turnover.
+
+Average: 1 month vacant every 2 years = 4.2% vacancy rate
+
+Calculation: $1,300 × 0.042 = $55/month vacancy reserve
+
+---
+
+MINUS: OPERATING EXPENSES
+
+EXPENSE CATEGORY #1: PROPERTY TAXES
+
+Example: $2,400/year = $200/month
+
+VARIES BY:
+- State (Texas high, Alabama low)
+- County
+- Property value
+- Homestead exemptions (if applicable)
+
+FIND YOUR TAXES:
+County assessor website (search "[County name] property tax lookup").
+
+---
+
+EXPENSE CATEGORY #2: INSURANCE
+
+Landlord insurance (not homeowner's insurance).
+
+COST: $800-1,500/year = $67-125/month
+
+COVERS:
+- Property damage
+- Liability
+- Loss of rent (if property becomes uninhabitable)
+
+SHOP ANNUALLY:
+Get 3 quotes. Insurance rates change.
+
+---
+
+EXPENSE CATEGORY #3: MAINTENANCE & REPAIRS
+
+RULE OF THUMB: 10% of rent
+
+$1,300 rent = $130/month maintenance reserve
+
+REALITY:
+- Some months: $0 (nothing breaks)
+- Some months: $2,000 (HVAC dies)
+
+THE 10% RULE:
+Averages out over years.
+
+TRACK IT:
+Year 1: $600 spent
+Year 2: $1,800 spent
+Year 3: $3,200 spent (water heater + roof repair)
+3-year average: $1,867/year = $156/month (12% of rent)
+
+Adjust your budget: 12% for this property.
+
+---
+
+EXPENSE CATEGORY #4: CAPITAL EXPENDITURES (CapEx)
+
+Big-ticket replacements:
+- Roof: $8,000 (every 20 years) = $33/month
+- HVAC: $5,000 (every 15 years) = $28/month
+- Water heater: $1,200 (every 10 years) = $10/month
+- Appliances: $2,000 (every 10 years) = $17/month
+- Flooring: $3,000 (every 10 years) = $25/month
+
+TOTAL CapEx: $113/month
+
+SOME INVESTORS:
+Roll this into "maintenance" (10% rule includes CapEx).
+
+BETTER APPROACH:
+Separate CapEx reserve. When roof needs replacing, you have $8,000 saved.
+
+---
+
+EXPENSE CATEGORY #5: PROPERTY MANAGEMENT
+
+IF SELF-MANAGING: $0
+IF HIRING PM: 8-10% of rent
+
+$1,300 rent × 10% = $130/month
+
+EVEN IF SELF-MANAGING:
+Value your time. If you spend 3 hours/month managing this property, what's your time worth?
+
+$50/hour × 3 hours = $150/month opportunity cost.
+
+---
+
+EXPENSE CATEGORY #6: HOA FEES (if applicable)
+
+Condos, townhomes: Often have HOA fees.
+
+COST: $50-300/month
+
+CHECK BEFORE BUYING:
+HOA fees eat into cash flow significantly.
+
+---
+
+EXPENSE CATEGORY #7: UTILITIES (if you pay any)
+
+SECTION 8 STANDARD:
+Tenant pays all utilities.
+
+EXCEPTIONS:
+- Water/sewer (some landlords pay)
+- Trash (some landlords pay)
+
+IF YOU PAY WATER:
+$50-80/month
+
+ADD TO EXPENSES.
+
+---
+
+EXPENSE CATEGORY #8: TURNOVER COSTS
+
+When tenant moves out:
+- Cleaning: $150-300
+- Painting: $300-600
+- Flooring repairs: $200-500
+- Appliance repairs: $100-300
+
+TOTAL: $750-1,700 per turnover
+
+FREQUENCY: Every 3-5 years (Section 8 tenants stay longer)
+
+MONTHLY RESERVE:
+$1,200 turnover cost ÷ 48 months (4 years) = $25/month
+
+---
+
+TOTAL OPERATING EXPENSES (EXAMPLE):
+
+□ Taxes: $200/month
+□ Insurance: $100/month
+□ Maintenance: $130/month
+□ CapEx: $113/month
+□ Property management: $130/month (or $0 if self-managing)
+□ Vacancy: $55/month
+□ Turnover: $25/month
+
+TOTAL: $753/month (with PM) or $623/month (self-managing)
+
+---
+
+NET OPERATING INCOME (NOI):
+
+FORMULA:
+NOI = Gross Rent - Operating Expenses
+
+EXAMPLE:
+$1,300 - $753 = $547/month NOI
+
+---
+
+MINUS: DEBT SERVICE (MORTGAGE)
+
+MORTGAGE: Principal + Interest
+
+Example: $100,000 loan, 7% interest, 30 years = $665/month
+
+---
+
+CASH FLOW:
+
+FORMULA:
+Cash Flow = NOI - Debt Service
+
+EXAMPLE:
+$547 - $665 = -$118/month
+
+NEGATIVE CASH FLOW!
+
+This property loses money every month.
+
+---
+
+CASH-ON-CASH RETURN:
+
+FORMULA:
+Cash-on-Cash Return = (Annual Cash Flow ÷ Cash Invested) × 100
+
+EXAMPLE:
+Annual cash flow: -$118 × 12 = -$1,416/year
+Cash invested: $25,000 (down payment + closing costs + repairs)
+
+Cash-on-Cash Return: (-$1,416 ÷ $25,000) × 100 = -5.7%
+
+LOSING MONEY.
+
+---
+
+THE GOAL:
+
+MINIMUM ACCEPTABLE:
+- Cash flow: $200+/month per property
+- Cash-on-Cash Return: 10%+ annually
+
+EXCELLENT:
+- Cash flow: $500+/month
+- Cash-on-Cash Return: 20%+
+
+SECTION 2: EXPENSE OPTIMIZATION (6 minutes)
+-------------------------------------------
+
+HOW TO CUT EXPENSES (WITHOUT CUTTING QUALITY):
+
+STRATEGY #1: REDUCE PROPERTY TAXES
+
+OPTION A: APPEAL ASSESSMENT
+
+IF:
+Your property is assessed higher than comparable properties.
+
+PROCESS:
+1. Research comparable sales (Zillow, Realtor.com)
+2. File appeal with county assessor (deadline typically March-May)
+3. Provide evidence (comps, photos of property issues)
+4. Attend hearing (or submit written appeal)
+
+SUCCESS RATE: 30-50%
+
+SAVINGS: $200-1,000/year
+
+TIME: 3-5 hours
+
+WORTH IT: Yes (potentially $50-200/hour value for your time)
+
+---
+
+OPTION B: VERIFY EXEMPTIONS
+
+HOMESTEAD EXEMPTION:
+If you ever lived in property, you might still have homestead exemption (lowers taxes).
+
+REMOVE IT if you're now renting it out (in some states, keeping it as landlord is fraud).
+
+But in some states, homestead transfers to new owner.
+
+CHECK: County assessor (ensure you're classified correctly as "rental property").
+
+---
+
+STRATEGY #2: LOWER INSURANCE COSTS
+
+OPTION A: SHOP ANNUALLY
+
+Insurance rates change. Loyalty costs money.
+
+ACTION:
+Every year, get 3 quotes.
+
+COMPANIES TO TRY:
+- State Farm
+- Nationwide
+- Allstate
+- Farmers
+- Insureon (commercial landlord policies)
+
+AVERAGE SAVINGS: 10-20% by switching
+
+$1,200/year policy → $1,000/year = $200/year saved
+
+---
+
+OPTION B: INCREASE DEDUCTIBLE
+
+CURRENT: $500 deductible, $1,200/year premium
+CHANGE TO: $2,500 deductible, $900/year premium
+
+SAVINGS: $300/year
+
+RISK: If you file claim, you pay $2,500 instead of $500 (net loss $2,000)
+
+MATH:
+You save $300/year. Break-even: 6.7 years (if you never file claim, you save $2,010 over 6.7 years).
+
+Most landlords: File claim once every 10-15 years.
+
+CONCLUSION: Higher deductible often worth it.
+
+---
+
+OPTION C: BUNDLE POLICIES
+
+IF YOU OWN MULTIPLE PROPERTIES:
+Bundle insurance (one policy covering multiple properties).
+
+TYPICAL DISCOUNT: 5-15%
+
+5 properties, $1,200 each = $6,000/year
+Bundled: $5,100/year
+SAVINGS: $900/year
+
+---
+
+OPTION D: REMOVE UNNECESSARY COVERAGE
+
+EXAMPLE:
+"Loss of rent" coverage: Pays rent if property becomes uninhabitable (fire, flood).
+
+COST: $100-200/year
+
+IF:
+You have adequate reserves, you can self-insure.
+
+REMOVE: Save $150/year.
+
+RISK: If property burns down, you lose rent for 6 months while rebuilding ($7,800 loss).
+
+YOUR DECISION.
+
+---
+
+STRATEGY #3: MINIMIZE MAINTENANCE COSTS
+
+OPTION A: PREVENTIVE MAINTENANCE (ALREADY COVERED)
+
+$500/year preventive maintenance saves $2,000/year in reactive repairs.
+
+NET SAVINGS: $1,500/year
+
+---
+
+OPTION B: BUILD CONTRACTOR RELATIONSHIPS
+
+REPEAT BUSINESS = DISCOUNTS
+
+Handyman: $75/hour → $60/hour (20% discount for repeat customers)
+
+10 hours/year × $15/hour savings = $150/year per property
+10 properties = $1,500/year saved
+
+---
+
+OPTION C: DIY SIMPLE REPAIRS (IF LOCAL)
+
+TOILET REPAIR:
+DIY: $15 parts + 1 hour time
+Plumber: $150
+
+SAVINGS: $135 per repair
+
+5 repairs/year = $675/year saved
+
+YOUR TIME: 5 hours
+VALUE: $135/hour
+
+(Only worth it if your time is worth less than $135/hour)
+
+---
+
+OPTION D: BUY MATERIALS YOURSELF (BIG JOBS)
+
+WATER HEATER REPLACEMENT:
+Contractor quote: $1,800 (includes $700 water heater)
+DIY purchase: Buy water heater for $500, hire contractor for labor only ($700)
+
+TOTAL: $1,200
+SAVINGS: $600
+
+---
+
+OPTION E: NEGOTIATE VENDOR DISCOUNTS
+
+HVAC ANNUAL MAINTENANCE:
+Standard: $200/year per property
+Negotiate: "I have 10 properties. What's your rate for 10 annual contracts?"
+
+RESULT: $150/year per property
+SAVINGS: $50/year × 10 = $500/year
+
+---
+
+STRATEGY #4: REDUCE VACANCY LOSS
+
+SECTION 8 ADVANTAGE: Low vacancy already (3-5% vs 8-10% market rate)
+
+BUT:
+Bad tenant screening = eviction = 3-6 months loss = $3,900-7,800
+
+SOLUTION:
+Better screening (Module 7) = fewer evictions
+
+---
+
+STRATEGY #5: ELIMINATE PROPERTY MANAGEMENT (IF SELF-MANAGING)
+
+SAVE: 8-10% of rent
+
+$1,300 rent × 10% = $130/month = $1,560/year
+
+COST: Your time (5-10 hours/month)
+
+WORTH IT IF:
+- You have time
+- You enjoy it
+- You have <10 properties (manageable scale)
+- Your hourly rate is <$156 ($1,560 ÷ 10 hours)
+
+NOT WORTH IT IF:
+- You have full-time job
+- You hate tenant interactions
+- You have >10 properties (too much time)
+- Your hourly rate is >$156
+
+---
+
+STRATEGY #6: REFINANCE MORTGAGE (LOWER RATE)
+
+IF RATES DROP:
+Refinance to lower rate.
+
+EXAMPLE:
+Current: $100,000 loan, 7% rate, $665/month payment
+Refinance: $100,000 loan, 5.5% rate, $568/month payment
+
+SAVINGS: $97/month = $1,164/year
+
+COST: Refinance fees $2,000-4,000
+Break-even: 2-3.5 years
+
+IF YOU PLAN TO HOLD: Worth it.
+
+---
+
+TOTAL SAVINGS (COMBINING STRATEGIES):
+
+□ Property tax appeal: $200/year
+□ Insurance shopping: $200/year
+□ Contractor discounts: $150/year
+□ DIY repairs: $675/year
+□ HVAC contract negotiation: $50/year (per property)
+□ Preventive maintenance net savings: $1,500/year
+□ Refinance: $1,164/year
+
+TOTAL: $3,939/year = $328/month
+
+RESULT:
+Property that was -$118/month is now +$210/month.
+
+FROM NEGATIVE TO POSITIVE CASH FLOW.
+
+SECTION 3: REVENUE MAXIMIZATION (5 minutes)
+-------------------------------------------
+
+HOW TO INCREASE INCOME:
+
+STRATEGY #1: ANNUAL RENT INCREASES
+
+SECTION 8 ALLOWS: Annual rent increases (must be approved by PHA)
+
+TYPICAL INCREASE: 2-5% annually
+
+$1,300 rent × 3% = $39/month increase = $468/year
+
+OVER 10 YEARS:
+Year 1: $1,300
+Year 2: $1,339
+Year 3: $1,379
+Year 10: $1,694
+
+CUMULATIVE EXTRA INCOME (10 years): $20,394
+
+THIS IS THE POWER OF RENT INCREASES.
+
+---
+
+HOW TO GET APPROVED:
+
+PHA APPROVAL FACTORS:
+- New rent ≤ FMR + 10%
+- Comparable rents in area
+- Time since last increase (typically 1 year minimum)
+
+YOUR STRATEGY:
+- Request increase annually (even if just 2-3%)
+- Provide comps (show 3 similar properties renting for $1,350+)
+- Justify (property taxes increased, insurance increased, market rents increased)
+
+APPROVAL RATE: 80-90% if new rent is reasonable
+
+---
+
+STRATEGY #2: CHARGE FOR AMENITIES
+
+SOME LANDLORDS INCLUDE:
+- Lawn care
+- Pest control
+- Washer/dryer
+
+CONSIDER:
+Removing these from "included" and charging separately.
+
+EXAMPLE:
+Current rent: $1,300 (includes lawn care)
+New structure:
+- Base rent: $1,300
+- Lawn care fee: $50/month (optional)
+
+IF TENANT OPTS OUT:
+They maintain lawn themselves.
+
+IF TENANT OPTS IN:
+You provide lawn care ($50/month revenue - $40/month cost = $10/month profit)
+
+NET: $120/year extra if tenant opts in, $0 extra if opts out (but you save $480/year in lawn care cost)
+
+---
+
+STRATEGY #3: PET FEES
+
+CURRENT: "No pets" policy
+
+ALTERNATIVE:
+"Pets allowed with $300 non-refundable pet deposit + $25/month pet rent"
+
+INCOME:
+$300 upfront + $25/month × 12 months = $600/year 1
+
+Years 2+: $300/year
+
+RISK: Pet damage
+
+MITIGATION:
+- Limit to 1-2 pets
+- Breed restrictions (no aggressive breeds)
+- Weight limit (under 40 lbs)
+- Require renter's insurance with pet liability coverage
+
+NET BENEFIT: $200-400/year (after accounting for extra cleaning/damage)
+
+---
+
+STRATEGY #4: PARKING FEES (IF APPLICABLE)
+
+MULTI-UNIT OR DRIVEWAY PARKING:
+Charge for additional parking spaces.
+
+EXAMPLE:
+- 1 space included
+- Additional spaces: $25/month
+
+TENANT WITH 2 CARS: Pays $25/month extra = $300/year
+
+---
+
+STRATEGY #5: LATE FEES (ENFORCED CONSISTENTLY)
+
+MOST LEASES: Late fee if rent not paid by 5th of month
+
+TYPICAL: $50-75 late fee
+
+IF:
+Tenant pays late 3 times/year: $150-225/year
+
+IS THIS REVENUE MAXIMIZATION?
+Technically yes, but better to have on-time tenant.
+
+USE LATE FEES TO:
+Incentivize on-time payment (don't rely on them as revenue).
+
+---
+
+STRATEGY #6: UTILITY BILLING (IF YOU PAY)
+
+IF YOU CURRENTLY PAY WATER/SEWER:
+$70/month = $840/year
+
+OPTION A: Include in rent
+Raise rent by $70/month.
+
+New rent: $1,370 (submit to PHA for approval)
+
+OPTION B: Charge separately
+"Water/sewer billed separately based on usage."
+
+Install separate meter or use RUBS (Ratio Utility Billing System).
+
+BENEFIT: Tenant conserves water (they pay for it), you're reimbursed.
+
+---
+
+STRATEGY #7: LAUNDRY FACILITIES (MULTI-UNIT)
+
+INSTALL COIN-OP WASHER/DRYER:
+Cost: $1,500 per set
+Revenue: $50-100/month (multi-unit building)
+
+PAYBACK: 15-30 months
+
+ONGOING REVENUE: $600-1,200/year
+
+---
+
+STRATEGY #8: STORAGE FEES
+
+EXTRA STORAGE SHED OR GARAGE:
+Charge $25-50/month
+
+TENANT WANTS STORAGE: Extra $300-600/year
+
+---
+
+REVENUE MAXIMIZATION TOTAL (PER PROPERTY):
+
+□ Annual rent increase (3%): $468/year
+□ Pet fees: $300/year
+□ Parking: $300/year
+□ Late fees: $0/year (good tenant)
+□ Utility billing: $0 (already charged appropriately)
+
+TOTAL: $1,068/year = $89/month
+
+RESULT:
+Property was +$210/month (after expense optimization).
+Now: +$299/month.
+
+SECTION 4: BREAK-EVEN ANALYSIS (3 minutes)
+------------------------------------------
+
+KNOWING YOUR NUMBERS:
+
+BREAK-EVEN POINT:
+The rent at which you make $0 (no profit, no loss).
+
+FORMULA:
+Break-Even Rent = Operating Expenses + Debt Service
+
+EXAMPLE:
+Operating expenses: $753/month
+Debt service: $665/month
+
+Break-Even Rent: $1,418/month
+
+IF RENT IS $1,300:
+You're losing $118/month.
+
+IF RENT IS $1,500:
+You're profiting $82/month.
+
+---
+
+WHY THIS MATTERS:
+
+WHEN ANALYZING DEALS:
+You can quickly determine: "Can this property cash flow at current rents?"
+
+EXAMPLE:
+Looking at property in Memphis.
+FMR (3-bedroom): $1,425
+
+Estimated expenses:
+- Taxes: $180/month
+- Insurance: $100/month
+- Maintenance/CapEx: $250/month (combined)
+- Vacancy/turnover: $85/month
+- PM: $142/month (10% of rent)
+
+Total operating expenses: $757/month
+
+Expected mortgage:
+$120,000 purchase price
+$24,000 down payment (20%)
+$96,000 loan at 7%, 30 years = $638/month
+
+Break-even: $757 + $638 = $1,395/month
+
+FMR: $1,425
+
+PROFIT: $30/month
+
+CONCLUSION:
+Barely profitable. Pass on this deal (or negotiate lower price).
+
+---
+
+SENSITIVITY ANALYSIS:
+
+WHAT IF EXPENSES INCREASE?
+
+Maintenance unexpected: $350/month (instead of $250)
+New break-even: $1,495
+FMR: $1,425
+
+LOSS: -$70/month
+
+CONCLUSION:
+Deal doesn't have enough margin. Pass.
+
+---
+
+WHAT IF RENT INCREASES?
+
+Year 1 rent: $1,425
+Year 3 rent: $1,500 (after 2 increases)
+
+Profit Year 3: $1,500 - $1,395 = $105/month
+
+Better, but still tight.
+
+SECTION 5: PORTFOLIO PERFORMANCE METRICS (2 minutes)
+----------------------------------------------------
+
+TRACKING SUCCESS:
+
+METRIC #1: TOTAL MONTHLY CASH FLOW
+
+5 properties:
+Property A: +$250/month
+Property B: +$310/month
+Property C: +$180/month
+Property D: +$420/month
+Property E: +$290/month
+
+TOTAL: $1,450/month = $17,400/year
+
+GOAL: Track this monthly (is it increasing?).
+
+---
+
+METRIC #2: AVERAGE CASH-ON-CASH RETURN
+
+FORMULA (PER PROPERTY):
+Cash-on-Cash Return = (Annual Cash Flow ÷ Cash Invested) × 100
+
+Property A: $3,000/year ÷ $25,000 invested = 12%
+Property B: $3,720/year ÷ $28,000 invested = 13.3%
+Property C: $2,160/year ÷ $22,000 invested = 9.8%
+Property D: $5,040/year ÷ $30,000 invested = 16.8%
+Property E: $3,480/year ÷ $26,000 invested = 13.4%
+
+AVERAGE: 13.1%
+
+GOAL: 15%+ (excellent), 10%+ (acceptable), <8% (underperforming)
+
+---
+
+METRIC #3: OCCUPANCY RATE
+
+FORMULA:
+Occupancy Rate = (Occupied Units ÷ Total Units) × 100
+
+5 properties, 1 vacant = 80% occupancy
+
+GOAL: 95%+ (Section 8 should be 97-100% typically)
+
+---
+
+METRIC #4: EXPENSE RATIO
+
+FORMULA:
+Expense Ratio = (Operating Expenses ÷ Gross Rent) × 100
+
+EXAMPLE:
+Gross rent: $6,500/month
+Operating expenses: $3,770/month
+
+Expense Ratio: 58%
+
+BENCHMARK:
+- 50-60%: Typical
+- 40-50%: Excellent (efficient operations)
+- 60-70%: High (look for cost savings)
+
+---
+
+METRIC #5: NET WORTH
+
+EQUITY = Property Value - Mortgage Balance
+
+Property A: $150,000 value - $96,000 mortgage = $54,000 equity
+Property B: $140,000 value - $88,000 mortgage = $52,000 equity
+Property C: $130,000 value - $82,000 mortgage = $48,000 equity
+Property D: $180,000 value - $112,000 mortgage = $68,000 equity
+Property E: $145,000 value - $90,000 mortgage = $55,000 equity
+
+TOTAL EQUITY: $277,000
+
+PLUS: Cash reserves, other assets
+
+TRACK ANNUALLY: Is your net worth increasing?
+
+GOAL: $100,000 increase/year (through equity paydown, appreciation, new acquisitions)
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+CASH FLOW MASTERY:
+
+✓ Calculate true cash flow (gross rent - ALL expenses - debt service)
+✓ Optimize expenses (cut 10-30% through smart strategies)
+✓ Maximize revenue (rent increases, fees, amenities)
+✓ Know break-even point (before buying property)
+✓ Track metrics (cash flow, CoC return, occupancy, expenses)
+
+THE FORMULA:
+Lower Expenses + Higher Revenue + Smart Analysis = Maximum Profit
+
+REAL EXAMPLE:
+Property starts: -$118/month
+After optimization: +$210/month
+After revenue max: +$299/month
+
+DIFFERENCE: $417/month improvement = $5,004/year
+
+Over 10 properties: $50,040/year difference
+
+This is how you build wealth.
+
+Next lesson: Tax Strategies for Section 8 Investors - keeping more of your profits through smart tax planning.
+
+ACTION STEP:
+This week:
+1. Calculate your true cash flow (use the formula, include ALL expenses)
+2. Identify 3 expense reduction opportunities (appeal taxes, shop insurance, negotiate contractors)
+3. Implement 1 revenue increase (annual rent increase request to PHA)
+4. Create break-even analysis spreadsheet (know your numbers)
+5. Set up portfolio tracking system (cash flow, CoC return, net worth)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

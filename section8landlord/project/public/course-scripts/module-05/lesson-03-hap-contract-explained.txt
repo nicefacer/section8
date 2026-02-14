@@ -1,0 +1,507 @@
+MODULE 5 - LESSON 3: THE HAP CONTRACT EXPLAINED
+Duration: 16 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You've passed inspection. Tenant is ready to move in.
+
+Now you sign the HAP Contract (Housing Assistance Payment Contract).
+
+This is THE legal document that governs your relationship with the PHA. It defines:
+- How much they pay you
+- When they pay you
+- What you must do
+- What they must do
+- When the contract can be terminated
+
+Most landlords sign it without reading it. Big mistake.
+
+In this lesson, I'm breaking down every section of the HAP contract so you understand your rights, responsibilities, and how to protect yourself.
+
+SECTION 1: WHAT IS THE HAP CONTRACT? (2 minutes)
+------------------------------------------------
+The agreement between you and the housing authority.
+
+DEFINITION:
+HAP Contract = Legal agreement where PHA agrees to pay portion of rent on behalf of eligible tenant.
+
+PARTIES:
+- You (Landlord/Property Owner)
+- PHA (Public Housing Authority)
+- The tenant has separate lease with you (not party to HAP contract)
+
+KEY POINT:
+You have TWO agreements:
+1. HAP Contract with PHA (for subsidy payment)
+2. Lease Agreement with tenant (for tenancy terms)
+
+BOTH are required. Separate documents.
+
+---
+
+HAP CONTRACT DURATION:
+
+INITIAL TERM:
+Usually 12 months (aligns with lease term)
+
+RENEWAL:
+Automatically renews annually unless:
+- You terminate (with proper notice)
+- PHA terminates (tenant loses voucher)
+- Tenant moves out
+
+---
+
+WHAT HAP CONTRACT COVERS:
+
+□ Payment amount (PHA portion of rent)
+□ Payment schedule
+□ Property address
+□ Bedroom size
+□ Lease term
+□ Landlord responsibilities
+□ PHA responsibilities
+□ Termination conditions
+□ Inspection requirements
+
+SECTION 2: KEY SECTIONS OF THE HAP CONTRACT (6 minutes)
+-------------------------------------------------------
+Let's break down the actual contract.
+
+NOTE: Contract language varies by PHA but follows HUD standard form.
+
+---
+
+SECTION 1: MONTHLY RENT TO OWNER
+
+STATES:
+- Total Contract Rent (gross rent you charge)
+- Tenant Rent (what tenant pays directly to you)
+- Housing Assistance Payment (what PHA pays you)
+
+EXAMPLE:
+"Total Contract Rent: $1,300 per month
+Tenant Rent: $750 per month
+Housing Assistance Payment: $550 per month"
+
+YOUR RESPONSIBILITY:
+Verify these numbers are correct BEFORE signing.
+
+RED FLAG:
+If HAP amount is wrong, correct it NOW.
+
+---
+
+SECTION 2: PAYMENT TO OWNER
+
+SPECIFIES:
+"PHA shall pay Housing Assistance Payment monthly to Owner."
+
+PAYMENT TIMING:
+- Usually: First business day of month (for prior month's rent)
+- Example: October 1 payment covers September rent
+
+PAYMENT METHOD:
+- Direct deposit (preferred, faster)
+- Check (slower, 3-5 days mail time)
+
+SET UP DIRECT DEPOSIT IMMEDIATELY:
+- PHA provides ACH authorization form
+- You submit bank account info
+- Payments auto-deposit monthly
+
+---
+
+SECTION 3: TENANT RENT
+
+STATES:
+"Tenant shall pay Tenant Rent portion directly to Owner."
+
+THIS MEANS:
+- Tenant owes you $750/month (in example)
+- PHA owes you $550/month
+- You collect both, total $1,300
+
+TENANT NONPAYMENT:
+If tenant doesn't pay their $750:
+- You can evict tenant (standard eviction process)
+- PHA still pays their $550 during eviction process
+- HAP contract continues until eviction complete or you terminate
+
+YOU HAVE TWO INCOME SOURCES:
+Diversifies risk (if one pays late, you still get partial rent)
+
+---
+
+SECTION 4: CHANGES IN TENANT RENT
+
+STATES:
+"Tenant Rent may change based on changes in tenant income."
+
+WHAT THIS MEANS:
+
+TENANT INCOME INCREASES:
+- Tenant gets raise at work (now makes $3,000/month instead of $2,500)
+- Tenant portion increases: 30% of $3,000 = $900 (up from $750)
+- PHA portion decreases: $1,300 - $900 = $400 (down from $550)
+- Your total rent stays: $1,300
+
+TENANT INCOME DECREASES:
+- Tenant loses job or hours cut (now makes $2,000/month)
+- Tenant portion decreases: 30% of $2,000 = $600
+- PHA portion increases: $1,300 - $600 = $700
+- Your total rent stays: $1,300
+
+YOU'RE PROTECTED:
+Regardless of tenant income changes, you get full $1,300.
+
+PHA RECALCULATES:
+Tenant must report income changes annually (or when significant change occurs)
+PHA adjusts HAP payment accordingly
+
+---
+
+SECTION 5: OWNER RESPONSIBILITIES
+
+LISTS YOUR OBLIGATIONS:
+
+□ "Owner shall maintain property in compliance with HQS/NSPIRE"
+   = Keep property in good condition, pass inspections
+
+□ "Owner shall provide tenant copy of lease"
+   = Standard landlord requirement
+
+□ "Owner shall not terminate tenancy except for serious or repeated lease violations or other good cause"
+   = Can't evict tenant without valid reason (same as non-Section 8)
+
+□ "Owner shall allow PHA to inspect property annually"
+   = Must permit annual inspections
+
+□ "Owner shall not charge tenant more than rent amount specified in HAP contract"
+   = Can't increase rent mid-lease without PHA approval
+
+□ "Owner shall notify PHA of any lease violations by tenant"
+   = Keep PHA informed of major issues
+
+BOTTOM LINE:
+Be a responsible landlord. Maintain property. Follow lease terms. Allow inspections.
+
+---
+
+SECTION 6: PHA RESPONSIBILITIES
+
+LISTS PHA OBLIGATIONS:
+
+□ "PHA shall make Housing Assistance Payments monthly"
+   = They pay you on time
+
+□ "PHA shall conduct annual inspections"
+   = Verify property still meets standards
+
+□ "PHA shall calculate tenant rent based on income"
+   = Handle tenant income certifications
+
+□ "PHA shall notify owner of changes in HAP amount"
+   = Keep you informed of payment changes
+
+WHAT IF PHA DOESN'T PAY?
+This is rare but can happen (PHA budget issues, administrative errors)
+
+YOUR RECOURSE:
+- Contact PHA immediately
+- Document nonpayment
+- Request late payment
+- In extreme cases: Legal action (small claims court)
+
+REALITY: PHA payments are highly reliable (federal funding)
+
+---
+
+SECTION 7: TERMINATION BY OWNER
+
+HOW YOU CAN END HAP CONTRACT:
+
+OPTION A: NON-RENEWAL
+"Owner may choose not to renew HAP contract by providing 60-90 days written notice to PHA and tenant."
+
+PROCESS:
+- Lease ends June 30
+- You notify PHA and tenant by April 30 (60 days)
+- HAP contract ends June 30
+- Tenant must move out
+
+REASONS (You don't need one):
+- Want to sell property
+- Want to use for personal use
+- Want market-rate tenant
+- Any reason (or no reason)
+
+OPTION B: TERMINATION FOR CAUSE
+"Owner may terminate lease and HAP contract for tenant lease violations."
+
+VALID REASONS:
+- Nonpayment of tenant portion
+- Property damage
+- Lease violations (unauthorized occupants, noise, etc.)
+- Criminal activity
+
+PROCESS:
+- Document violations
+- Provide tenant notice (per state law)
+- Notify PHA of termination
+- Evict if necessary (through court)
+
+---
+
+SECTION 8: TERMINATION BY PHA
+
+WHEN PHA ENDS HAP CONTRACT:
+
+REASON 1: TENANT NO LONGER ELIGIBLE
+- Tenant income exceeds limits
+- Tenant failed to comply with program requirements
+- Tenant committed program fraud
+
+RESULT: HAP payments stop, tenant must pay full rent or move out
+
+REASON 2: PHA BUDGET CONSTRAINTS
+Rare, but possible if PHA loses funding
+
+RESULT: You receive notice, tenant must move or pay full rent
+
+REASON 3: PROPERTY FAILS INSPECTION
+- Property fails annual inspection
+- You don't make required repairs within 30 days
+- HAP contract terminates
+
+PROTECTION:
+Maintain property, pass inspections = this won't happen
+
+---
+
+SECTION 9: RENT INCREASES
+
+"Owner may request rent increase annually upon lease anniversary, subject to PHA approval."
+
+COVERED IN PREVIOUS LESSON:
+- Submit request 90 days before lease anniversary
+- PHA reviews rent reasonableness
+- If approved, new HAP contract reflects increased rent
+
+SECTION 10: OWNER CERTIFICATION
+
+YOU CERTIFY:
+□ Information provided is accurate
+□ You won't discriminate based on race, color, religion, sex, disability, familial status, national origin
+□ Property meets HQS/NSPIRE standards
+□ You'll comply with federal and state fair housing laws
+
+SIGN HERE: _______________
+
+THIS IS LEGALLY BINDING.
+Don't sign unless you've read it and agree.
+
+SECTION 3: COMMON HAP CONTRACT QUESTIONS (4 minutes)
+----------------------------------------------------
+What landlords ask most often.
+
+Q1: "Can I evict a Section 8 tenant?"
+
+YES.
+Section 8 tenants have the same rights (and same vulnerabilities) as any tenant.
+
+YOU CAN EVICT FOR:
+- Nonpayment of rent (their portion)
+- Lease violations
+- Property damage
+- Illegal activity
+- End of lease (non-renewal)
+
+PROCESS:
+Same as non-Section 8 eviction:
+1. Provide proper notice (per state law)
+2. File eviction if tenant doesn't comply
+3. Court hearing
+4. Eviction order
+5. Tenant removed
+
+MUST NOTIFY PHA:
+When you start eviction process, inform PHA.
+PHA may terminate voucher if eviction is tenant's fault.
+
+---
+
+Q2: "What if PHA payment is late?"
+
+FIRST: Contact PHA payment department
+"My HAP payment for [property address] hasn't arrived. It was due October 1."
+
+USUALLY: Administrative error, resolved within days
+
+IF PERSISTENT:
+- Document all late payments
+- Send formal written complaint to PHA director
+- Request explanation and resolution
+
+LEGAL RECOURSE:
+HAP contract is enforceable. You can sue PHA for nonpayment (rare, usually unnecessary).
+
+---
+
+Q3: "Can I refuse to renew HAP contract?"
+
+YES.
+You're not required to continue accepting Section 8.
+
+PROCESS:
+- Provide 60-90 days notice (check your PHA requirement)
+- Notify both PHA and tenant in writing
+- At lease end, tenant moves out or pays market rate (if they can afford it)
+
+STRATEGIC CONSIDERATION:
+Is it worth losing reliable income to go market-rate?
+Run the numbers before deciding.
+
+---
+
+Q4: "What if tenant's voucher is terminated?"
+
+IF PHA TERMINATES TENANT'S VOUCHER:
+- PHA notifies you and tenant
+- HAP payments stop
+- Tenant must pay full rent OR move out
+
+YOUR OPTIONS:
+A) Allow tenant to stay if they can pay full $1,300 rent (unlikely)
+B) Tenant moves out (most common)
+C) Negotiate reduced rent if tenant has partial income
+
+REALITY:
+Most tenants can't afford full market rent if voucher is terminated.
+They'll likely move out.
+
+---
+
+Q5: "Can PHA inspect my property anytime?"
+
+PHA INSPECTION RIGHTS:
+- Annual scheduled inspection (with notice)
+- Complaint-based inspection (if tenant reports issue)
+- Quality control inspections (random sampling)
+
+THEY MUST PROVIDE:
+Reasonable notice (usually 48 hours minimum)
+
+YOU CAN REQUEST:
+Specific date/time within their offered window
+
+EMERGENCY INSPECTIONS:
+Only for health/safety emergencies (extremely rare)
+
+---
+
+Q6: "What if I sell the property?"
+
+HAP CONTRACT IS TIED TO PROPERTY:
+New owner can choose to:
+A) Honor existing HAP contract (assume it)
+B) Provide non-renewal notice and end Section 8
+
+PROCESS IF SELLING:
+1. Notify PHA of sale
+2. Provide new owner's information
+3. New owner decides whether to continue Section 8
+4. PHA executes new HAP contract with new owner OR terminates
+
+TENANT RIGHTS:
+Tenant has lease rights regardless of sale.
+New owner must honor lease term.
+
+SECTION 4: PROTECTING YOURSELF (2 minutes)
+------------------------------------------
+How to avoid HAP contract problems.
+
+PROTECTION #1: READ BEFORE SIGNING
+Don't just sign. Read every section.
+Verify rent amounts are correct.
+
+PROTECTION #2: KEEP RECORDS
+Maintain file with:
+- Signed HAP contract
+- All amendments
+- Payment records
+- Inspection reports
+- All correspondence with PHA
+
+PROTECTION #3: DOCUMENT EVERYTHING
+When issues arise:
+- Email PHA (creates paper trail)
+- Save all responses
+- Note phone calls (date, time, who you spoke with)
+
+PROTECTION #4: KNOW YOUR RIGHTS
+You can:
+- Terminate HAP contract with proper notice
+- Evict tenant for valid reasons
+- Request rent increases annually
+- Sell property anytime
+
+PHA cannot:
+- Force you to continue Section 8 indefinitely
+- Prevent you from evicting for valid cause
+- Withhold payments without cause
+
+PROTECTION #5: BUILD PHA RELATIONSHIP
+Good relationship = Issues resolved faster
+- Be professional
+- Be responsive
+- Pass inspections
+- Make their job easy
+
+RESULT: When you have issue, they help you quickly.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+THE HAP CONTRACT IS YOUR PROTECTION:
+
+✓ Guarantees PHA payment monthly
+✓ Defines rent amount and terms
+✓ Specifies both parties' responsibilities
+✓ Provides termination procedures
+
+READ IT. UNDERSTAND IT. KEEP IT.
+
+KEY PROVISIONS:
+- Payment amount and timing
+- Owner responsibilities (maintain property, allow inspections)
+- Termination rights (you can end it with 60-90 days notice)
+- Eviction rights (same as any tenant)
+
+YOU'RE IN CONTROL:
+- You can evict problematic tenants
+- You can terminate Section 8 if desired
+- You can request rent increases
+- You can sell property
+
+But you're also protected:
+- Guaranteed federal payment
+- Income increases don't reduce your rent
+- Annual inspections ensure property protection
+
+Next up: Module 6 - The Inspection Process. How to prepare for and pass HQS/NSPIRE inspections on the first try.
+
+ACTION STEP:
+When you receive your first HAP contract:
+1. Read it completely (don't just sign)
+2. Verify rent amounts are correct
+3. Highlight key sections (payment timing, termination clauses, inspection requirements)
+4. Keep signed copy in property file
+5. Set up direct deposit immediately
+
+If you haven't received a HAP contract yet:
+- Request sample contract from your PHA (most will provide)
+- Review it now so you know what to expect
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

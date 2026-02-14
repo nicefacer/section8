@@ -1,0 +1,677 @@
+MODULE 7 - LESSON 3: LEASE AGREEMENTS & MOVE-IN PROCESS
+Duration: 19 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You've selected your tenant. Voucher approved. Property inspected.
+
+Now it's time to execute the lease and move them in.
+
+But Section 8 leases aren't exactly the same as traditional leases. There are specific clauses, PHA requirements, and protections you need to include.
+
+In this lesson:
+- Section 8 lease requirements
+- Essential lease clauses
+- Security deposits and move-in costs
+- The move-in inspection process
+- First month rent collection
+
+This is your step-by-step move-in protocol.
+
+SECTION 1: SECTION 8 LEASE REQUIREMENTS (3 minutes)
+---------------------------------------------------
+
+THE TWO-DOCUMENT SYSTEM:
+
+DOCUMENT #1: LEASE AGREEMENT
+- Between you (landlord) and tenant
+- Governs tenancy terms
+- Standard lease + Section 8 addendum
+
+DOCUMENT #2: HAP CONTRACT
+- Between you (landlord) and PHA
+- Governs subsidy payment
+- PHA provides this document
+
+BOTH REQUIRED for Section 8 tenancy.
+
+---
+
+HUD LEASE REQUIREMENTS:
+
+HUD MANDATES certain provisions in Section 8 leases:
+
+REQUIRED PROVISION #1: INITIAL LEASE TERM
+Minimum 12 months for initial lease.
+
+AFTER INITIAL TERM:
+Can convert to month-to-month OR renew for another year (your choice).
+
+---
+
+REQUIRED PROVISION #2: TENANCY ADDENDUM (HUD-52641)
+PHA provides standard "Section 8 Tenancy Addendum."
+
+INCLUDES:
+- Statement that property is subsidized
+- Tenant obligations under voucher program
+- Conditions for lease termination
+- Voucher holder rights
+
+YOU MUST:
+Attach this addendum to your lease.
+Both landlord and tenant sign.
+
+WHERE TO GET IT:
+PHA provides (usually with HAP contract packet).
+
+---
+
+REQUIRED PROVISION #3: PROHIBITED LEASE TERMS
+You CANNOT include:
+
+❌ Agreement by tenant to be sued in different jurisdiction
+❌ Agreement by tenant to pay attorney fees (except if tenant loses in court)
+❌ Agreement by tenant to excuse owner from legal duties/responsibilities
+❌ Waiver of tenant's right to trial by jury
+❌ Waiver of tenant's right to appeal court decision
+❌ Tenant agreement to pay penalties for late rent (beyond what state law allows)
+
+CHECK YOUR LEASE:
+Remove any prohibited terms.
+
+---
+
+REQUIRED PROVISION #4: TERMINATION CONDITIONS
+Lease must specify valid reasons for termination:
+- Serious or repeated lease violations
+- Nonpayment of rent
+- Other good cause
+
+CANNOT:
+Terminate lease without cause (after initial term, if converting to year-to-year renewal).
+
+---
+
+OPTIONAL BUT RECOMMENDED: AUTOMATIC RENEWAL
+After initial 12-month term:
+- Lease automatically renews for another 12 months
+- Unless either party gives 60-day notice of non-renewal
+
+BENEFIT:
+Provides stability (tenant can't go month-to-month and leave suddenly).
+
+SECTION 2: ESSENTIAL LEASE CLAUSES (4 minutes)
+----------------------------------------------
+
+YOUR LEASE SHOULD INCLUDE:
+
+CLAUSE #1: PARTIES & PROPERTY
+
+"This Lease Agreement is entered into on [date] between [Landlord name] (Owner) and [Tenant name] (Tenant) for the property located at [full address]."
+
+LIST ALL OCCUPANTS:
+"Occupants authorized to reside in property:
+- [Tenant name]
+- [Spouse/Partner name]
+- [Child name, age]
+- [Child name, age]"
+
+NO OTHER OCCUPANTS PERMITTED without written approval.
+
+---
+
+CLAUSE #2: LEASE TERM
+
+"Initial lease term: 12 months, commencing [start date] and ending [end date].
+
+After initial term, lease shall automatically renew for successive 12-month periods unless either party provides written notice of non-renewal at least 60 days prior to lease end date."
+
+---
+
+CLAUSE #3: RENT AMOUNT & PAYMENT
+
+"Total monthly rent: $1,300
+
+Tenant portion: $750 (subject to change based on PHA recertification)
+Housing Authority portion: $550 (paid directly to Owner by PHA)
+
+Tenant portion due: 1st of each month
+Payment method: [Check/Money Order/Online Portal] to [payment address/portal]
+
+Late fee: $50 if rent not received by 5th of month (per state law).
+
+Returned check fee: $35 per returned payment."
+
+---
+
+CLAUSE #4: SECURITY DEPOSIT
+
+"Security deposit: $1,300 (one month rent)
+
+Held by: Owner, in separate account
+Purpose: Cover damages beyond normal wear and tear
+
+Refund: Within 30 days of move-out, less itemized deductions for damages.
+
+Interest: [If state requires interest on deposits, specify terms]"
+
+NOTE: Check state law for security deposit limits and requirements.
+
+---
+
+CLAUSE #5: UTILITIES
+
+"Tenant responsible for all utilities including:
+- Electric
+- Gas
+- Water/Sewer
+- Trash collection
+- Internet/Cable
+
+Owner responsible for: [None, or specify if you pay any]
+
+Tenant must maintain utilities active throughout tenancy. Disconnection of utilities is lease violation."
+
+---
+
+CLAUSE #6: MAINTENANCE & REPAIRS
+
+"Owner responsibilities:
+- Maintain property in habitable condition
+- Maintain all systems (HVAC, plumbing, electrical)
+- Address repairs necessary to pass annual Section 8 inspections
+- Respond to maintenance requests within reasonable timeframe
+
+Tenant responsibilities:
+- Maintain cleanliness of property
+- Report maintenance issues promptly
+- Replace light bulbs, batteries in smoke detectors
+- Prevent damage caused by neglect or misuse
+- Keep yard maintained (if applicable)
+
+Tenant shall not make alterations or repairs without written Owner approval."
+
+---
+
+CLAUSE #7: INSPECTIONS
+
+"Owner may inspect property with 24-hour written notice for:
+- Routine inspections (quarterly or semi-annually)
+- Maintenance assessment
+- Pre-move-out inspection
+
+PHA may inspect property annually for Housing Quality Standards compliance. Tenant shall provide access.
+
+Emergency inspections (water leaks, gas leaks, etc.) may be conducted without notice."
+
+---
+
+CLAUSE #8: PETS (If Applicable)
+
+OPTION A: NO PETS
+"No pets allowed without written Owner approval. Unauthorized pets are lease violation subject to immediate removal or lease termination."
+
+OPTION B: PETS ALLOWED WITH RESTRICTIONS
+"Pets allowed with written approval and pet deposit.
+
+Permitted: [Dogs under 30 lbs, cats, caged animals, etc.]
+Not permitted: [Aggressive breeds, exotic animals, etc.]
+
+Pet deposit: $300 per pet (non-refundable)
+Monthly pet rent: $25 per pet
+
+Tenant responsible for all pet damage and yard cleanup."
+
+FAIR HOUSING NOTE:
+Service animals and emotional support animals (with documentation) are NOT pets and cannot be prohibited or charged fees (reasonable accommodation).
+
+---
+
+CLAUSE #9: SMOKING
+
+"Property is [smoke-free / smoking permitted in designated outdoor areas only].
+
+Smoking inside property is prohibited and constitutes lease violation."
+
+TREND: More landlords going smoke-free (reduces damage, odor, future tenant complaints).
+
+---
+
+CLAUSE #10: LEASE VIOLATIONS & TERMINATION
+
+"Lease may be terminated by Owner for:
+- Nonpayment of rent (tenant portion)
+- Serious or repeated lease violations
+- Property damage beyond normal wear and tear
+- Unauthorized occupants
+- Illegal activity on property
+- Disturbance of neighbors' peaceful enjoyment
+
+Owner shall provide written notice per state law before termination.
+
+Tenant may terminate lease with 60 days written notice after initial lease term."
+
+---
+
+CLAUSE #11: SECTION 8 SPECIFIC
+
+"This property is subsidized through the Housing Choice Voucher Program. Tenant agrees to:
+- Comply with all program requirements
+- Attend annual recertification appointments
+- Report income/household changes to PHA
+- Maintain voucher in good standing
+
+If voucher is terminated by PHA, Tenant must pay full rent amount or vacate within 30 days."
+
+---
+
+CLAUSE #12: LEAD-BASED PAINT (Pre-1978 Properties)
+
+"Property was built in [year]. [If before 1978:]
+
+Federal law requires disclosure of known lead-based paint hazards:
+- Owner [is / is not] aware of lead-based paint on property
+- [If aware:] Lead hazard locations: [specify]
+- Tenant has received EPA pamphlet 'Protect Your Family from Lead in Your Home'
+- Tenant has 10 days to conduct lead inspection (at Tenant expense)
+
+Tenant acknowledges receipt of disclosures and waives inspection period."
+
+BOTH PARTIES SIGN lead disclosure form.
+
+SECTION 3: SECURITY DEPOSITS & MOVE-IN COSTS (3 minutes)
+--------------------------------------------------------
+
+SECURITY DEPOSIT LIMITS:
+
+CHECK STATE LAW:
+Some states limit deposits:
+- Example: California - 2 months rent for unfurnished
+- Example: Some states - 1 month rent maximum
+
+YOUR AREA: [Check local limits]
+
+TYPICAL SECTION 8:
+1 month rent ($1,300 for $1,300/month property)
+
+---
+
+CAN PHA PAY SECURITY DEPOSIT?
+
+SOME PHAs OFFER:
+Security deposit assistance (loan or grant to tenant).
+
+NOT ALL PHAs:
+Check if your PHA has this program.
+
+IF TENANT REQUESTS:
+"I want to use PHA security deposit assistance."
+
+PROCESS:
+- PHA pays you deposit directly
+- Tenant repays PHA over 12-24 months (deducted from tenant portion)
+
+BENEFIT TO TENANT:
+Reduces upfront cost (makes housing accessible).
+
+BENEFIT TO YOU:
+Get full deposit upfront (from PHA, reliable payment).
+
+---
+
+OTHER MOVE-IN COSTS:
+
+FIRST MONTH'S RENT (Tenant Portion):
+$750 (in our example)
+Due before move-in (with security deposit)
+
+LAST MONTH'S RENT:
+Some landlords require (check state law - not allowed everywhere)
+
+PET DEPOSIT (If Applicable):
+$300 per pet
+
+APPLICATION FEE:
+Already paid during screening.
+
+---
+
+TOTAL MOVE-IN COSTS EXAMPLE:
+
+Security deposit: $1,300
+First month rent (tenant portion): $750
+Pet deposit: $300 (if pet)
+
+TOTAL: $2,050 (no pet) or $2,350 (with pet)
+
+THIS IS SIGNIFICANT FOR LOW-INCOME TENANTS.
+
+PAYMENT PLAN OPTION:
+"Security deposit: $1,300
+Pay $650 now, $650 within 30 days."
+
+Makes housing more accessible while still protecting you.
+
+---
+
+SECURITY DEPOSIT REQUIREMENTS:
+
+SEPARATE ACCOUNT:
+Many states require deposits held in separate bank account (not commingled with operating funds).
+
+INTEREST:
+Some states require interest paid on deposits.
+
+DOCUMENTATION:
+Provide tenant written receipt for deposit.
+
+SECTION 4: MOVE-IN INSPECTION (3 minutes)
+-----------------------------------------
+
+Critical step: Document property condition BEFORE tenant moves in.
+
+WHY IT MATTERS:
+
+PURPOSE:
+- Establish baseline condition
+- Protect you from false damage claims
+- Protect tenant from being charged for pre-existing damage
+
+WITHOUT MOVE-IN INSPECTION:
+Tenant move-out: "That crack was there when I moved in!"
+You: No documentation, can't prove otherwise.
+
+WITH MOVE-IN INSPECTION:
+Documented: Every defect, every mark, every issue.
+Move-out: Compare to move-in condition.
+PROOF of new damage (or lack thereof).
+
+---
+
+THE MOVE-IN INSPECTION PROCESS:
+
+TIMING:
+Day of move-in OR 1-2 days before.
+
+ATTENDEES:
+- You (or property manager)
+- Tenant
+- Both walk through together
+
+DURATION:
+30-60 minutes
+
+---
+
+THE WALKTHROUGH:
+
+USE CHECKLIST:
+Move-In Inspection Form (room-by-room).
+
+FOR EACH ROOM:
+
+□ FLOORS:
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any stains, scratches, damage]
+
+□ WALLS:
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any holes, marks, scuffs]
+
+□ CEILING:
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any stains, cracks]
+
+□ WINDOWS:
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any cracks, screen damage]
+
+□ DOORS:
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any damage, lock issues]
+
+□ FIXTURES (lights, outlets, etc.):
+Condition: [Excellent / Good / Fair / Poor]
+Notes: [Any non-working items]
+
+SPECIFIC ROOMS:
+
+KITCHEN:
+□ Stove/Oven: [Condition, any damage]
+□ Refrigerator: [Condition]
+□ Sink/Faucet: [Condition]
+□ Cabinets: [Condition]
+□ Countertops: [Condition]
+
+BATHROOM:
+□ Toilet: [Condition]
+□ Sink: [Condition]
+□ Tub/Shower: [Condition]
+□ Tile/Grout: [Condition]
+
+EXTERIOR:
+□ Yard: [Condition]
+□ Driveway: [Condition]
+□ Exterior walls: [Condition]
+
+---
+
+TAKE PHOTOS:
+
+DOCUMENT EVERYTHING:
+- Photo of each room (wide angle)
+- Photos of any damage or defects
+- Photos of appliances (include serial numbers)
+- Photos of carpet, walls, fixtures
+
+ORGANIZE:
+- Label by room
+- Date stamp
+- Store in property file
+
+MINIMUM: 40-50 photos
+IDEAL: 100+ photos
+
+---
+
+TENANT SIGNATURE:
+
+AFTER WALKTHROUGH:
+Both parties sign move-in inspection form.
+
+STATEMENT ON FORM:
+"Tenant acknowledges property condition as documented above. Tenant has had opportunity to note any additional defects."
+
+TENANT RECEIVES COPY:
+Provide tenant copy of signed form and photos (if they request).
+
+YOU KEEP:
+Original in property file.
+
+---
+
+RESULT:
+
+MOVE-IN CONDITION ESTABLISHED:
+- Any damage noted is pre-existing (tenant not responsible)
+- Any damage NOT noted is assumed good condition (tenant responsible if damaged at move-out)
+
+THIS PROTECTS BOTH PARTIES.
+
+SECTION 5: FIRST MONTH RENT COLLECTION (2 minutes)
+--------------------------------------------------
+
+HOW FIRST MONTH WORKS:
+
+TENANT PORTION:
+Collected before/at move-in (usually with security deposit).
+
+EXAMPLE:
+Move-in date: September 15
+Tenant pays: Full September rent ($750) even though moving in mid-month
+
+OR PRORATED:
+Some landlords prorate first month.
+September 15-30 = 15 days
+Daily rent: $750 / 30 = $25/day
+Prorated rent: $25 × 15 = $375
+
+YOUR CHOICE:
+Most Section 8 landlords charge full month (simplifies accounting).
+
+---
+
+PHA PORTION (HAP):
+
+TIMING:
+PHA pays AFTER tenant moves in, usually on 1st of following month.
+
+EXAMPLE:
+Tenant moves in: September 15
+First HAP payment: October 1 (covers September)
+
+SOMETIMES: Prorated for partial month
+PHA pays: $550 / 30 days × 15 days = $275 (for September 15-30)
+Full payment starts: October 1
+
+---
+
+CASH FLOW CONSIDERATION:
+
+FIRST MONTH:
+You receive tenant portion ($750) immediately.
+PHA portion ($550) received 15-45 days later.
+
+PLAN FOR THIS:
+You won't receive full rent immediately.
+
+MONTHS 2+:
+Both portions flowing normally (tenant pays their portion, PHA pays theirs).
+
+SECTION 6: MOVE-IN DAY CHECKLIST (2 minutes)
+--------------------------------------------
+
+What to accomplish on move-in day.
+
+□ CONDUCT MOVE-IN INSPECTION
+Walk through with tenant, document condition, take photos.
+
+□ SIGN LEASE AGREEMENT
+Both parties sign lease + Section 8 addendum.
+Provide tenant copy.
+
+□ COLLECT MOVE-IN FUNDS
+Security deposit + first month tenant portion.
+Provide receipt.
+
+□ PROVIDE KEYS
+Give tenant keys (all exterior doors, mailbox, etc.).
+
+□ PROVIDE IMPORTANT INFORMATION
+- Emergency contact numbers (yours, property manager)
+- Utility company contact info
+- Trash pickup schedule
+- PHA contact information
+- Maintenance request process
+
+□ DEMONSTRATE SYSTEMS
+- Show tenant how HVAC works
+- Show water shutoff valve (in case of emergency)
+- Show circuit breaker location
+- Test smoke/CO detectors together
+
+□ REVIEW LEASE TERMS
+Briefly review key points:
+- Rent due date
+- Maintenance request process
+- Inspection schedule
+- Pet policy (if applicable)
+- Smoking policy
+- Lease violation consequences
+
+□ ANSWER QUESTIONS
+Allow tenant to ask anything.
+
+□ SUBMIT MOVE-IN NOTIFICATION TO PHA
+"[Tenant name] moved into [property address] on [date]. Lease executed. Please begin HAP payments."
+
+---
+
+MOVE-IN PACKET (Provide to Tenant):
+
+□ Signed lease agreement (tenant copy)
+□ Move-in inspection form (tenant copy)
+□ Receipt for security deposit and rent
+□ Emergency contact sheet
+□ Maintenance request form
+□ PHA contact information
+□ Utility company contact info
+□ Community information (trash pickup, neighborhood resources)
+
+TOTAL TIME: 1-2 hours on move-in day
+
+SECTION 7: POST-MOVE-IN FOLLOW-UP (1 minute)
+--------------------------------------------
+
+WEEK 1: CHECK IN
+Call or text tenant:
+"Hi [Tenant], just checking in. Is everything working okay? Any questions or issues?"
+
+SHOWS: You care, you're attentive landlord.
+
+BUILDS: Positive relationship from start.
+
+---
+
+WEEK 2-4: VERIFY HAP PAYMENT SETUP
+Confirm PHA has processed HAP contract.
+Check for first payment (should arrive by 30-45 days after move-in).
+
+IF DELAYED:
+Contact PHA: "HAP contract for [property address] was executed on [date]. When can I expect first payment?"
+
+---
+
+MONTH 2-3: ROUTINE CHECK-IN
+Drive by property (if local) or request photos (if remote).
+Verify tenant maintaining property.
+
+MONTH 6: MID-LEASE CHECK-IN
+Optional inspection or simple check-in call.
+Address any small issues before they become big issues.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+LEASE & MOVE-IN PROCESS:
+
+✓ Use HUD-compliant lease with Section 8 addendum
+✓ Include all essential clauses (rent, deposits, maintenance, violations)
+✓ Collect security deposit + first month (or payment plan)
+✓ Conduct thorough move-in inspection (document everything, photos)
+✓ Sign lease, provide keys, review terms
+✓ Submit move-in notification to PHA
+✓ Follow up week 1 (build positive relationship)
+
+THE RESULT:
+- Legal protection (proper lease)
+- Financial protection (documented condition)
+- Positive landlord-tenant relationship (clear communication)
+- Smooth HAP payment initiation
+
+DO THIS RIGHT:
+Sets tone for entire tenancy. Good start = good tenancy.
+
+Next up: Module 8 - Property Management Systems. Now that tenant is moved in, let's systematize the ongoing operations.
+
+ACTION STEP:
+1. Download Section 8 lease template (course resources or legal website for your state)
+2. Add Section 8 Tenancy Addendum (get from PHA)
+3. Create move-in inspection checklist
+4. Create move-in packet template
+5. Practice move-in walkthrough (before first tenant)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

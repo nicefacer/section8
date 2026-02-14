@@ -1,0 +1,825 @@
+MODULE 9 - LESSON 2: TAX STRATEGIES FOR SECTION 8 INVESTORS
+Duration: 24 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+Two investors. Same income. Same expenses.
+
+Investor A: Pays $18,000 in taxes.
+Investor B: Pays $4,200 in taxes.
+
+Difference: $13,800/year kept by Investor B.
+
+What's the difference? Tax strategies.
+
+Real estate offers the BEST tax benefits of any investment:
+- Depreciation (phantom expense that reduces taxable income)
+- Mortgage interest deduction
+- Expense deductions
+- Capital gains deferral (1031 exchange)
+- Opportunity zones
+- Pass-through deduction (20% QBI deduction)
+
+In this lesson:
+- Depreciation explained (the big one)
+- Every deductible expense (don't miss any)
+- Entity structure tax benefits (LLC vs S-Corp)
+- Advanced strategies (cost segregation, 1031 exchange)
+- Tax planning calendar
+
+This lesson legally saves you $10,000-50,000/year in taxes.
+
+DISCLAIMER: I'm not a CPA or tax attorney. This is educational. Consult a tax professional before implementing.
+
+SECTION 1: DEPRECIATION - THE PHANTOM WRITE-OFF (5 minutes)
+-----------------------------------------------------------
+
+WHAT IS DEPRECIATION?
+
+IRS RULE:
+Buildings wear out over time. You can deduct this "wear" as an expense.
+
+RESIDENTIAL RENTAL PROPERTY:
+Depreciated over 27.5 years.
+
+EXAMPLE:
+Purchase price: $150,000
+Land value: $30,000 (not depreciable)
+Building value: $120,000
+
+Annual depreciation: $120,000 ÷ 27.5 = $4,364/year
+
+MONTHLY: $364
+
+---
+
+WHY THIS IS POWERFUL:
+
+"PHANTOM EXPENSE":
+You didn't actually spend $4,364. It's a paper loss.
+
+YOUR REAL INCOME:
+Rent: $1,300/month = $15,600/year
+Expenses: $9,000/year
+Mortgage interest: $6,500/year
+REAL PROFIT: $100/year
+
+YOUR TAXABLE INCOME:
+Rent: $15,600
+Expenses: $9,000
+Mortgage interest: $6,500
+DEPRECIATION: $4,364
+
+TOTAL DEDUCTIONS: $19,864
+
+TAXABLE INCOME: $15,600 - $19,864 = -$4,264 (LOSS)
+
+YOU SHOW A TAX LOSS even though you made $100 real profit.
+
+---
+
+THIS TAX LOSS:
+
+CAN OFFSET:
+Other rental income (from your other properties).
+
+CANNOT OFFSET (FOR MOST PEOPLE):
+W-2 income (unless you qualify as "real estate professional" - more on this later).
+
+---
+
+EXAMPLE WITH MULTIPLE PROPERTIES:
+
+5 properties:
+- Property A: $15,600 income - $15,500 expenses = $100 profit, -$4,364 depreciation = -$4,264 tax loss
+- Property B: $14,400 income - $12,000 expenses = $2,400 profit, -$4,000 depreciation = -$1,600 tax loss
+- Property C: $16,800 income - $11,500 expenses = $5,300 profit, -$5,091 depreciation = $209 tax profit
+- Property D: $18,000 income - $13,200 expenses = $4,800 profit, -$4,727 depreciation = $73 tax profit
+- Property E: $15,000 income - $10,800 expenses = $4,200 profit, -$4,182 depreciation = $18 tax profit
+
+REAL PROFIT (total): $16,800/year
+TAXABLE PROFIT (total): -$5,564 (TAX LOSS)
+
+YOU PAY $0 TAX on $16,800 income.
+
+THIS IS LEGAL.
+
+---
+
+DEPRECIATION RECAPTURE (THE CATCH):
+
+WHEN YOU SELL:
+IRS "recaptures" the depreciation you claimed.
+
+RECAPTURE TAX RATE: 25% (on depreciation amount)
+
+EXAMPLE:
+You owned property 10 years.
+Depreciation claimed: $4,364 × 10 = $43,640
+
+When you sell:
+Depreciation recapture tax: $43,640 × 25% = $10,910
+
+PLUS:
+Capital gains tax on profit (0%, 15%, or 20% depending on income).
+
+---
+
+IS IT STILL WORTH IT?
+
+YES.
+
+TIME VALUE OF MONEY:
+You saved taxes for 10 years (had more cash to reinvest).
+You pay tax later (when you sell).
+
+NET BENEFIT: Positive (you kept more money working for you).
+
+---
+
+AVOIDING RECAPTURE: 1031 EXCHANGE (COVERED LATER)
+
+---
+
+BONUS DEPRECIATION (2024-2025):
+
+FIRST-YEAR BONUS:
+For certain property improvements (carpet, appliances, etc.).
+
+CURRENT RULES:
+- 60% bonus depreciation in 2024 (phasing down to 0% by 2027)
+- Can accelerate depreciation of these items
+
+RESULT:
+Bigger write-off in year 1.
+
+CONSULT: CPA (this gets complex)
+
+---
+
+COST SEGREGATION STUDY (ADVANCED):
+
+WHAT IT IS:
+Engineering study that separates building components into shorter depreciation periods.
+
+EXAMPLE:
+Normal: $120,000 building depreciated over 27.5 years
+Cost seg: 
+- Structure (roof, walls, foundation): $80,000 over 27.5 years
+- Land improvements (driveway, landscaping): $15,000 over 15 years
+- Personal property (appliances, carpet): $25,000 over 5-7 years
+
+RESULT:
+More depreciation upfront (faster write-off).
+
+COST: $2,000-6,000 per study
+
+WORTH IT IF:
+- Property value $300,000+
+- You're in high tax bracket (32%+)
+- You have other rental income to offset
+
+BENEFIT: $5,000-30,000 extra depreciation in year 1 = $1,600-9,600 tax savings
+
+PAYBACK: Immediate (tax savings > study cost)
+
+SECTION 2: EVERY DEDUCTIBLE EXPENSE (6 minutes)
+-----------------------------------------------
+
+WRITE OFF EVERYTHING LEGAL:
+
+CATEGORY #1: PROPERTY OPERATING EXPENSES
+
+□ Property taxes
+□ Insurance (landlord policy)
+□ HOA fees
+□ Utilities (if you pay)
+□ Property management fees
+□ Advertising (listing costs, signs)
+□ Cleaning (turnover)
+□ Pest control
+□ Lawn care
+□ Snow removal
+□ Alarm/security monitoring
+
+---
+
+CATEGORY #2: MAINTENANCE & REPAIRS
+
+□ Plumbing repairs
+□ Electrical repairs
+□ HVAC repairs
+□ Appliance repairs
+□ Painting
+□ Flooring repairs
+□ Roof repairs
+□ Gutter cleaning
+□ Handyman services
+□ Supplies (light bulbs, filters, etc.)
+
+RULE:
+REPAIRS are deductible (keeps property in good condition).
+IMPROVEMENTS are capitalized and depreciated (adds value, extends life).
+
+EXAMPLES:
+- Replace broken window: REPAIR (deduct immediately)
+- Replace all windows with energy-efficient: IMPROVEMENT (depreciate over 27.5 years)
+
+- Fix leaky roof: REPAIR (deduct)
+- Replace entire roof: IMPROVEMENT (depreciate)
+
+GRAY AREA:
+Consult CPA. Some improvements can be expensed under "safe harbor" rules.
+
+---
+
+CATEGORY #3: MORTGAGE INTEREST
+
+□ Mortgage interest (on rental properties, no limit)
+□ Points paid (when purchasing, amortize over loan term or deduct year 1)
+□ Loan origination fees (amortize)
+
+NOTE:
+Principal payments are NOT deductible (they build equity, not an expense).
+
+---
+
+CATEGORY #4: PROFESSIONAL FEES
+
+□ CPA/tax preparation fees (for rental portion of tax return)
+□ Attorney fees (evictions, lease reviews, entity setup)
+□ Property management software subscriptions (Stessa, Buildium, etc.)
+□ Background check fees (tenant screening)
+□ Credit report fees
+□ Inspection fees (HQS inspections if you pay)
+□ Real estate coaching/courses (this course is deductible!)
+
+---
+
+CATEGORY #5: TRAVEL & VEHICLE
+
+□ MILEAGE:
+  - To/from properties (inspections, showings, maintenance)
+  - To/from Home Depot/Lowe's (purchasing supplies)
+  - To/from attorney/CPA office (if related to rentals)
+  
+  RATE: $0.67/mile (2024, changes annually)
+  
+  EXAMPLE:
+  1,200 miles/year for rental business
+  1,200 × $0.67 = $804 deduction
+
+  REQUIREMENT: Mileage log (date, destination, miles, purpose)
+
+□ ACTUAL VEHICLE EXPENSES (alternative to mileage):
+  - Gas, oil, repairs (percentage related to business)
+  - Insurance (percentage)
+  - Lease/depreciation (percentage)
+  
+  CALCULATE: Business miles ÷ total miles = business %
+  
+  EXAMPLE:
+  Total miles driven: 15,000/year
+  Business miles: 3,000/year
+  Business %: 20%
+  
+  Total vehicle expenses: $6,000
+  Deductible: $6,000 × 20% = $1,200
+  
+  COMPARE: Mileage method ($804) vs actual ($1,200)
+  
+  CHOOSE: Actual (higher deduction)
+
+□ AIRFARE (if flying to out-of-state properties)
+□ Hotel (when traveling to properties)
+□ Meals (50% deductible when traveling for business)
+
+REQUIREMENT: Keep receipts, document business purpose.
+
+---
+
+CATEGORY #6: HOME OFFICE (IF YOU HAVE DEDICATED SPACE)
+
+REQUIREMENTS:
+- Exclusive use (office only, not dual-purpose room)
+- Regular use (primary place of business for rental activity)
+
+CALCULATION:
+Option 1 - Simplified: $5/sq ft up to 300 sq ft = max $1,500/year
+
+Option 2 - Actual:
+Office: 150 sq ft
+Home: 2,000 sq ft
+Business %: 7.5%
+
+Home expenses:
+- Mortgage interest: $12,000 × 7.5% = $900
+- Property taxes: $4,000 × 7.5% = $300
+- Insurance: $1,500 × 7.5% = $113
+- Utilities: $2,400 × 7.5% = $180
+- Repairs: $1,000 × 7.5% = $75
+
+Total deduction: $1,568
+
+COMPARE: Simplified ($1,500) vs Actual ($1,568)
+
+CHOOSE: Actual (slightly higher)
+
+---
+
+CATEGORY #7: EDUCATION & TRAINING
+
+□ Real estate investing courses (this one!)
+□ Books on landlording
+□ Seminars/conferences
+□ REIA membership dues
+□ Webinars, masterminds
+□ Coaching programs
+
+REQUIREMENT: Must be related to maintaining/improving skills in current business.
+
+---
+
+CATEGORY #8: TECHNOLOGY & SUPPLIES
+
+□ Computer/laptop (used for rental business, prorate if personal use too)
+□ Phone (percentage used for business)
+□ Software (QuickBooks, Excel, Stessa)
+□ Office supplies (printer paper, ink, folders)
+□ Business cards
+□ Lockbox (for showings)
+□ Signs (for rent, sold)
+
+---
+
+CATEGORY #9: BANKING & FINANCING
+
+□ Bank fees (rental account fees, wire transfer fees)
+□ Credit card fees (if used for rental expenses)
+□ Loan fees (points, origination, amortized over loan life)
+□ Late payment fees (on mortgages, if applicable)
+
+---
+
+CATEGORY #10: BUSINESS ENTITY COSTS
+
+□ LLC formation fees (state filing)
+□ Annual LLC fees (state renewal)
+□ Registered agent fees
+□ Business licenses (if required locally)
+
+---
+
+CATEGORY #11: EVICTION COSTS
+
+□ Court filing fees
+□ Attorney fees (eviction)
+□ Sheriff fees (physical eviction)
+
+---
+
+CATEGORY #12: TENANT ACQUISITION
+
+□ Advertising (Zillow, Facebook ads, yard signs)
+□ Photography (listing photos)
+□ Showing costs (lockboxes)
+□ Lease preparation
+
+---
+
+TRACKING ALL THIS:
+
+SYSTEM:
+- Separate bank account for rental business (critical - don't mix personal)
+- Separate credit card for rental expenses
+- Property management software (Stessa - free, tracks income/expenses)
+- Spreadsheet backup
+- Shoebox + receipts (or digital - scan receipts)
+
+MONTHLY ROUTINE:
+1. Download bank/credit card transactions
+2. Categorize each expense (use categories above)
+3. File receipts
+4. Update spreadsheet
+
+ANNUAL: Hand to CPA (organized records = lower CPA fee + maximize deductions)
+
+SECTION 3: ENTITY STRUCTURE TAX BENEFITS (4 minutes)
+----------------------------------------------------
+
+YOUR OPTIONS:
+
+SOLE PROPRIETOR (NO ENTITY):
+- Report rental income on Schedule E (personal tax return)
+- No asset protection (tenants can sue you personally)
+- Self-employment tax: NO (rental income not subject to SE tax)
+
+---
+
+SINGLE-MEMBER LLC:
+- "Disregarded entity" (IRS treats like sole proprietor)
+- Report on Schedule E
+- Asset protection: YES (LLC shields personal assets)
+- Self-employment tax: NO
+
+TAX BENEFIT: None (compared to sole proprietor)
+
+LEGAL BENEFIT: Asset protection (worth it)
+
+---
+
+MULTI-MEMBER LLC (PARTNERSHIP):
+- File Form 1065 (partnership return)
+- Each member gets K-1 (reports share of income/loss)
+- Asset protection: YES
+- Self-employment tax: NO (for rental income)
+
+TAX BENEFIT: Pass-through (income flows to members, no entity-level tax)
+
+---
+
+S-CORPORATION:
+- File Form 1120-S
+- Pay yourself "reasonable salary" (subject to payroll tax)
+- Remaining profit: Distributions (not subject to SE tax)
+
+TAX BENEFIT: SE tax savings (only on some of the income)
+
+EXAMPLE:
+Rental profit: $60,000
+Reasonable salary: $40,000 (payroll tax 15.3% = $6,120)
+Distribution: $20,000 (no payroll tax)
+
+Total tax: $6,120 on $60,000 income
+
+VS SOLE PROP:
+$60,000 × 0% SE tax (rental income exempt) = $0
+
+WAIT... NO BENEFIT?
+
+CORRECT: For passive rental income, S-Corp offers no SE tax savings (because rentals already exempt from SE tax).
+
+---
+
+WHEN S-CORP MAKES SENSE:
+
+IF YOU'RE A REAL ESTATE PROFESSIONAL:
+(>750 hours/year in real estate, >50% of working time)
+
+OR:
+
+If you provide "substantial services" (e.g., property management company, flipping houses).
+
+THEN:
+Income might be subject to SE tax if not in S-Corp.
+
+S-Corp saves SE tax in this scenario.
+
+---
+
+MY RECOMMENDATION FOR MOST SECTION 8 INVESTORS:
+
+ENTITY: Single-Member LLC (or Series LLC for multiple properties in one state)
+
+WHY:
+- Asset protection
+- Simple (no separate tax return, just Schedule E)
+- Low cost ($100-500/year state fees)
+
+WHEN TO CONSIDER S-CORP:
+- You're a real estate professional (full-time investor)
+- You have very high income ($200,000+/year from real estate)
+- CPA confirms SE tax savings
+
+COST OF S-CORP:
+- Payroll processing: $500-1,500/year
+- CPA fees: $1,000-3,000/year (more complex return)
+- Extra admin time
+
+ONLY WORTH IF: Tax savings > costs
+
+---
+
+20% QBI DEDUCTION (PASS-THROUGH DEDUCTION):
+
+WHAT IT IS:
+Deduct 20% of "qualified business income" (QBI).
+
+APPLIES TO:
+- Sole proprietors
+- LLCs
+- S-Corps
+- Partnerships
+
+RENTAL INCOME:
+Generally qualifies IF you run it like a business (active management, regular activity).
+
+EXAMPLE:
+Taxable rental income: $50,000
+QBI deduction: $50,000 × 20% = $10,000
+
+TAXABLE INCOME: $40,000 (instead of $50,000)
+
+TAX SAVINGS: $2,200-3,700 (depending on tax bracket)
+
+LIMITATIONS:
+- Phase-out at high incomes ($383,900+ married, $191,950+ single in 2024)
+- Complex rules (consult CPA)
+
+MOST SECTION 8 INVESTORS: Qualify for this deduction
+
+SECTION 4: ADVANCED STRATEGIES (5 minutes)
+------------------------------------------
+
+STRATEGY #1: 1031 EXCHANGE (TAX-DEFERRED SALE)
+
+WHAT IT IS:
+Sell rental property, buy another "like-kind" property, defer all capital gains tax.
+
+RULES:
+- Must be investment property (can't 1031 into personal residence)
+- Must identify replacement property within 45 days of sale
+- Must close on replacement within 180 days
+- Must use qualified intermediary (can't touch the money)
+- New property must be equal or greater value
+
+EXAMPLE:
+Sell property: $200,000
+Original purchase: $120,000
+Gain: $80,000
+Capital gains tax (15%): $12,000
+PLUS Depreciation recapture: $10,000 (from earlier example)
+TOTAL TAX: $22,000
+
+WITH 1031 EXCHANGE:
+Tax: $0 (deferred)
+
+You use full $200,000 to buy next property (more purchasing power).
+
+---
+
+WHEN YOU EVENTUALLY SELL (NOT 1031):
+Pay tax on all accumulated gains.
+
+OR:
+Keep doing 1031s until you die.
+
+THEN:
+Heirs get "step-up in basis" (they inherit at current value, all gains erased).
+
+THIS IS HOW: Wealthy real estate investors never pay tax.
+
+---
+
+STRATEGY #2: OPPORTUNITY ZONES
+
+WHAT THEY ARE:
+Designated low-income areas where investments get tax benefits.
+
+TAX BENEFITS:
+- Defer capital gains if invested in Opportunity Zone within 180 days
+- Reduce capital gains by 10% if held 5 years
+- Eliminate capital gains on Opportunity Zone investment if held 10+ years
+
+EXAMPLE:
+You sell stock: $100,000 gain
+Invest in Opportunity Zone property: $100,000
+Hold 10 years.
+
+Original gain: $0 tax (deferred)
+Opportunity Zone property appreciates to $200,000.
+Sell after 10 years: $100,000 gain tax-free.
+
+REQUIREMENTS:
+- Must be in designated Opportunity Zone (check IRS map)
+- Must invest through Qualified Opportunity Fund (QOF)
+- Complex rules (consult CPA)
+
+---
+
+STRATEGY #3: REAL ESTATE PROFESSIONAL STATUS (REPS)
+
+WHAT IT IS:
+IRS designation allowing you to deduct rental losses against W-2 income.
+
+REQUIREMENTS:
+- 750+ hours/year in real estate activities
+- >50% of your working time in real estate
+- Materially participate in rental activities
+
+BENEFIT:
+Remember earlier: Depreciation created $4,264 tax loss, but couldn't offset W-2 income?
+
+WITH REPS:
+You CAN offset W-2 income.
+
+EXAMPLE:
+W-2 income: $100,000
+Rental income: $75,000
+Rental expenses + depreciation: $95,000
+Rental loss: -$20,000
+
+WITHOUT REPS:
+Taxable income: $100,000 (rental loss suspended)
+
+WITH REPS:
+Taxable income: $80,000 ($100,000 - $20,000)
+
+Tax savings: $4,400-7,400 (depending on bracket)
+
+---
+
+HOW TO QUALIFY:
+
+DOCUMENT HOURS:
+- Time spent: Property management, maintenance, acquisition, education, bookkeeping
+- Keep log (date, activity, hours)
+- Examples: 2 hours/week per property × 10 properties = 20 hours/week × 52 weeks = 1,040 hours
+
+Must exceed 750 hours AND >50% of total work.
+
+WHO QUALIFIES:
+- Full-time investors (no other job)
+- Part-time investors with rental portfolio (>10 properties typically needed to hit 750 hours)
+- Spouse (if one spouse works W-2, other spouse can be REP and offset household income)
+
+AUDIT RISK: HIGH (IRS scrutinizes this closely)
+
+REQUIREMENT: Meticulous records (time log, contemporaneous entries)
+
+---
+
+STRATEGY #4: SHORT-TERM RENTAL LOOPHOLE
+
+AIRBNB/VRBO:
+If you rent property for <7 days average stay OR provide substantial services, income might be treated as active business (not passive rental).
+
+BENEFIT:
+Can offset W-2 income (without needing REPS).
+
+DOWNSIDE:
+Much more work than Section 8 (turnover, cleaning, management).
+
+NOT APPLICABLE to Section 8 (long-term rentals).
+
+MENTIONED FOR: Awareness (some investors use 1-2 STRs to generate tax losses, offset by Section 8 income).
+
+---
+
+STRATEGY #5: MAXIMIZE FIRST-YEAR DEDUCTIONS
+
+WHEN YOU BUY PROPERTY:
+
+CLOSE LATE IN YEAR (NOVEMBER-DECEMBER):
+
+WHY:
+- Annual depreciation starts when property is "placed in service"
+- If you close in December, you get full year's depreciation (even though you only owned 1 month)
+  
+EXAMPLE:
+Close December 15th.
+Depreciation: $4,364 (full year)
+
+You owned property 15 days, deducted $4,364.
+
+VS:
+
+Close January 15th (next year).
+Depreciation: $4,364 (but in following tax year)
+
+---
+
+PREPAY EXPENSES:
+
+PAY IN DECEMBER:
+- Property taxes (if due)
+- Insurance (annual)
+- Repairs/maintenance
+
+DEDUCT: Full year's expenses in current year
+
+BENEFIT: Bigger deduction this year (lower tax bill)
+
+---
+
+STRATEGY #6: HIRE FAMILY MEMBERS
+
+IF YOUR CHILD HELPS:
+- Property management tasks
+- Bookkeeping
+- Lawn care
+- Cleaning
+
+PAY THEM:
+W-2 wages (reasonable amount for work done)
+
+TAX BENEFIT:
+- You deduct wages (reduces rental income)
+- Child pays tax at their lower rate (0-10% vs your 22-32%)
+- If child under 18: No payroll tax (FICA exempt if working for parent)
+
+EXAMPLE:
+You pay child $5,000/year.
+
+Your tax savings: $5,000 × 22% = $1,100
+Child's tax: $5,000 × 0% (standard deduction covers it) = $0
+
+NET SAVINGS: $1,100
+
+PLUS:
+Child can contribute to Roth IRA ($5,000), grow tax-free.
+
+REQUIREMENT: Work must be legitimate, hours documented, pay reasonable.
+
+SECTION 5: TAX PLANNING CALENDAR (2 minutes)
+--------------------------------------------
+
+JANUARY:
+□ Gather prior year records (prepare for tax filing)
+□ Organize receipts, statements, mileage log
+□ Meet with CPA (or schedule appointment)
+
+FEBRUARY-MARCH:
+□ File tax return (or extension if needed)
+□ Pay estimated taxes (Q4 from prior year, if applicable)
+
+APRIL:
+□ Pay estimated taxes (Q1)
+□ Review last year's return (any surprises? Adjust strategy)
+
+JUNE:
+□ Pay estimated taxes (Q2)
+□ Mid-year check-in with CPA (are you on track?)
+
+SEPTEMBER:
+□ Pay estimated taxes (Q3)
+□ Begin year-end tax planning (any moves to make before December?)
+
+OCTOBER-DECEMBER:
+□ Year-end tax planning:
+  - Buy property (maximize depreciation)?
+  - Prepay expenses (property tax, insurance)?
+  - Defer income (delay rent increase until January)?
+  - Harvest losses (sell underperforming stock to offset gains)?
+  
+□ December: Execute strategies (close on properties, pay expenses)
+
+---
+
+ESTIMATED TAXES:
+
+IF YOU OWE $1,000+ in tax (after withholding):
+Must pay quarterly estimated taxes.
+
+PAYMENT DATES:
+- Q1: April 15
+- Q2: June 15
+- Q3: September 15
+- Q4: January 15 (next year)
+
+PENALTY: If you underpay, IRS charges interest + penalty.
+
+SAFE HARBOR:
+Pay 100% of prior year's tax (110% if income >$150,000), avoid penalty.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+TAX STRATEGY SYSTEM:
+
+✓ Depreciation (the big write-off, $4,000-6,000/year per property)
+✓ Deduct every legitimate expense (saves 22-37% on each dollar)
+✓ Right entity structure (LLC for most, S-Corp for high earners)
+✓ Advanced strategies (1031 exchange, cost segregation, REPS)
+✓ Year-round planning (not just April)
+
+THE MATH:
+10 properties generating $150,000 taxable income.
+
+WITHOUT TAX STRATEGIES:
+Tax: $33,000 (22% bracket)
+
+WITH TAX STRATEGIES:
+Taxable income after depreciation, deductions: $40,000
+Tax: $4,400
+
+SAVINGS: $28,600/year
+
+OVER 10 YEARS: $286,000 kept (vs paid to IRS)
+
+This is how you build wealth faster.
+
+Next lesson: ROI Maximization - forced appreciation, refinancing, and value-add strategies to accelerate returns.
+
+ACTION STEP:
+This week:
+1. Find a rental-property-specialized CPA (interview 2-3, ask about Section 8 experience)
+2. Set up separate bank account + credit card for rental business
+3. Start tracking ALL expenses (use Stessa or spreadsheet)
+4. Calculate your current depreciation (purchase price - land value ÷ 27.5)
+5. Review entity structure (do you need LLC? Is S-Corp worth it?)
+6. Create mileage log (track all rental-related driving going forward)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

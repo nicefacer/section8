@@ -1,0 +1,475 @@
+MODULE 4 - LESSON 1: FINDING PROPERTIES - SOURCING CHANNELS
+Duration: 20 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You know WHICH markets to target. Now: Where do you actually FIND the properties?
+
+Most investors fail because they're fishing in the wrong pond. They browse Zillow for hours, see nothing good, and give up.
+
+In this lesson, I'm revealing the 7 sourcing channels that produce 90% of profitable Section 8 deals - including the underground channels most investors never access.
+
+By the end, you'll have a systematic approach to finding 10-20 viable properties per month in your target market.
+
+SECTION 1: THE DEAL FLOW PYRAMID (2 minutes)
+--------------------------------------------
+Understanding where deals come from.
+
+THE SOURCING HIERARCHY (Best to Worst):
+
+TIER 1: OFF-MARKET DEALS (10% of market)
+- Direct to seller
+- Wholesalers
+- Probate/estate sales
+- Best prices (70-80% of ARV often possible)
+- Most competition (requires relationships)
+
+TIER 2: MLS LISTINGS (80% of market)
+- Listed with agents
+- Public market
+- Fair pricing (85-95% of value)
+- High competition but high volume
+
+TIER 3: AUCTION/FORECLOSURE (10% of market)
+- Bank-owned properties (REO)
+- Sheriff sales
+- Tax lien foreclosures
+- Variable pricing (can be great or terrible)
+- Highest risk (less inspection opportunity)
+
+FOR SECTION 8 INVESTORS:
+Focus 70% effort on Tier 2 (MLS) and 30% on Tier 1 (off-market).
+
+Why? Section 8 properties don't need to be "steals" - they just need to hit your numbers. An MLS property at 90% of value that cash flows $400/month is BETTER than an off-market deal at 75% of value that needs $40K in rehab.
+
+SECTION 2: SOURCING CHANNEL #1 - MLS (MULTIPLE LISTING SERVICE) (4 minutes)
+---------------------------------------------------------------------------
+The bread and butter for most investors.
+
+WHAT IS THE MLS?
+- Database of properties listed by real estate agents
+- Updated in real-time
+- Standardized property information
+- 80% of all property transactions
+
+HOW TO ACCESS:
+You can't access directly (unless you're an agent). You access through:
+
+OPTION A: WORK WITH BUYER'S AGENT (RECOMMENDED)
+- Agent sends you daily listing alerts
+- They have full MLS access
+- Free to you (seller pays commission)
+- Best option
+
+OPTION B: MLS-LINKED SITES
+- Zillow.com
+- Realtor.com
+- Redfin.com
+- These pull from MLS but may lag 24-48 hours
+
+SET UP AUTOMATED SEARCHES:
+
+WITH YOUR AGENT:
+"Please set up MLS alerts with these criteria:
+- City: [Your target city]
+- Price: $60,000 - $120,000
+- Bedrooms: 3+
+- Property type: Single-family, duplex, small multi-family
+- Neighborhoods: [List your target areas]
+- Frequency: Email me immediately when new listings appear"
+
+ON ZILLOW (If self-searching):
+1. Go to Zillow.com
+2. Enter target city
+3. Click "For Sale"
+4. Set filters:
+   - Price: $60K - $120K
+   - Beds: 3+
+   - Property Type: House, Multi-family
+5. Click "Save Search" (requires account)
+6. Get daily email alerts
+
+ANALYZING MLS LISTINGS:
+
+STEP 1: QUICK FILTER (10 seconds per listing)
+Look at photos and eliminate:
+❌ Obvious teardowns (collapsed roof, severe foundation issues)
+❌ Massive rehabs (stripped to studs)
+❌ Bad neighborhoods (you've researched this)
+❌ Overpriced (more than $120/sqft in most markets)
+
+STEP 2: DETAILED REVIEW (2 minutes per listing)
+For properties that pass Step 1:
+□ Check price per square foot ($80-100/sqft is typical target)
+□ Review all photos (20-30 photos minimum, or ask agent for more)
+□ Check listing description for red flags ("investor special" often means money pit)
+□ View property on Google Maps (street view - check neighborhood)
+□ Check crime map (CrimeReports.com or local city data)
+□ Estimate FMR for the bedroom count (use HUD FMR data)
+
+STEP 3: RUN THE NUMBERS (5 minutes - we cover this in detail next lesson)
+□ Estimate rent (FMR)
+□ Calculate expenses
+□ Calculate cash flow
+□ If numbers work: Schedule showing
+
+MLS STRATEGY FOR VOLUME:
+- Daily review of new listings (15-20 minutes/day)
+- Quick filter: 20-30 listings → 5-7 potential
+- Detailed review: 5-7 potential → 2-3 strong
+- Run numbers: 2-3 strong → 1-2 showings/offers
+- Result: 5-10 offers per month → 1-2 accepted
+
+THE LAW OF NUMBERS:
+- 100 MLS listings reviewed
+- 20 pass quick filter
+- 10 run numbers on
+- 5 make offers on
+- 1-2 accepted
+
+This is normal. Don't get discouraged. Volume creates results.
+
+MLS TIPS:
+
+TIP #1: NEW LISTINGS GET PRIORITY
+- Best deals go under contract in 48-72 hours
+- Check new listings DAILY (ideally morning)
+- Be ready to act fast
+
+TIP #2: LOOK FOR "DAYS ON MARKET"
+- Fresh listings (0-7 days): Priced at or above market
+- 30-60 days: Seller may be motivated
+- 90+ days: Seller is likely very motivated (make lower offers)
+
+TIP #3: SEARCH "PRICE REDUCTIONS"
+- Filter for price cuts in last 7 days
+- These sellers are motivated
+- Good opportunity for below asking offers
+
+TIP #4: TARGET TIRED LANDLORDS
+Listing descriptions like:
+- "Long-time rental property"
+- "Currently rented"
+- "Great rental income"
+= Landlord cashing out, may accept reasonable offer
+
+SECTION 3: SOURCING CHANNEL #2 - WHOLESALERS (3 minutes)
+--------------------------------------------------------
+Off-market deals from investors who find properties and assign contracts.
+
+WHAT IS WHOLESALING?
+
+PROCESS:
+1. Wholesaler finds motivated seller
+2. Gets property under contract at $80K
+3. Assigns contract to you for $85K
+4. You close on property (wholesaler makes $5K assignment fee)
+5. You get off-market deal
+
+PROS:
+✓ Off-market properties (less competition)
+✓ Often below market value
+✓ Pre-negotiated (wholesaler did the work)
+✓ Fast closings (wholesalers want quick deals)
+
+CONS:
+- Assignment fees ($5K-15K added to price)
+- Hit or miss quality (some wholesalers inflate ARV)
+- Less inspection time often
+- Need to verify numbers independently
+
+HOW TO FIND WHOLESALERS:
+
+METHOD 1: FACEBOOK GROUPS
+Join local real estate investor groups:
+- "[City] Real Estate Investors"
+- "[City] Wholesaling"
+- "[City] House Flippers"
+
+Introduce yourself:
+"Hi everyone! I'm an investor looking for 3BR properties in [neighborhood] under $120K, preferably move-in ready or light rehab. Cash buyer, can close in 14 days. Please DM me if you have anything."
+
+METHOD 2: CRAIGSLIST
+Search: "[City] wholesale real estate"
+Wholesalers post properties here
+Contact directly
+
+METHOD 3: BIGGER POCKETS
+- BiggerPockets.com marketplace
+- Connect with local wholesalers
+- Build relationships
+
+METHOD 4: DIRECT OUTREACH
+Google: "[City] real estate wholesaler"
+Call/email: "I'm looking for Section 8 properties. Can you add me to your buyers list?"
+
+EVALUATING WHOLESALE DEALS:
+
+RED FLAGS:
+❌ "ARV $150K" but comps show $110K (inflated ARV)
+❌ "Needs light rehab" but actually needs $40K (minimized rehab costs)
+❌ "Great area" but high crime (location misrepresentation)
+❌ Pushed to close immediately with no inspection
+
+GREEN FLAGS:
+✓ Wholesaler provides detailed comps
+✓ Allows inspection period (7-10 days)
+✓ Realistic repair estimates
+✓ Established wholesaler (verifiable track record)
+
+YOUR PROCESS:
+1. Wholesaler sends deal
+2. Review numbers (verify ARV with YOUR comps)
+3. Estimate repairs conservatively (add 20% buffer)
+4. If numbers work: Get under contract with inspection period
+5. Inspect property
+6. Renegotiate or proceed
+
+BUILDING WHOLESALER RELATIONSHIPS:
+- Close on 1-2 deals with them (prove you're a real buyer)
+- Pay on time / close fast
+- Give feedback even if you pass (builds relationship)
+- They'll bring you BETTER deals once you're a trusted buyer
+
+SECTION 4: SOURCING CHANNEL #3 - DIRECT MAIL TO OWNERS (3 minutes)
+------------------------------------------------------------------
+Proactive approach: Finding owners and sending offers.
+
+THE STRATEGY:
+Target likely sellers:
+- Out-of-state landlords (tired of managing from afar)
+- Inherited properties (heirs don't want to deal with it)
+- Long-time owners (ready to cash out)
+
+HOW IT WORKS:
+
+STEP 1: BUILD A LIST
+Use list services:
+- ListSource.com
+- PropStream.com
+- FetchData.com
+
+FILTER CRITERIA:
+- Property type: Single-family, 2-4 unit
+- Owner type: Absentee owner (lives out of state)
+- Bedrooms: 3+
+- Price range: $60K-$120K
+- Ownership length: 10+ years
+
+RESULT: List of 500-1,000 property owners
+
+STEP 2: MAIL CAMPAIGN
+Send postcards or letters:
+
+SAMPLE POSTCARD MESSAGE:
+---
+"Hi [Owner Name],
+
+I'm interested in buying your property at [Address].
+
+I'm a local investor who can pay cash and close in 14 days.
+
+If you've considered selling, call or text me at [Your Number].
+
+Thanks,
+[Your Name]"
+---
+
+COST:
+- Postcard design: $50 (one-time, use Canva or Fiverr)
+- Printing + mailing: $0.50-0.75 per piece
+- 1,000 postcards = $500-750
+
+RESPONSE RATE:
+- 1-3% response rate typical
+- 1,000 postcards = 10-30 responses
+- 10-30 responses = 2-5 serious conversations
+- 2-5 conversations = 0-1 deal
+
+ROI CALCULATION:
+- Spent: $750
+- Result: 1 property acquisition
+- That property cash flows $400/month = $4,800/year
+
+$750 investment → $4,800/year return = 640% ROI
+
+WORTH IT?
+For many investors: Yes
+For beginners: Focus on MLS first, add this later
+
+STEP 3: FOLLOW-UP SYSTEMS
+When owners call:
+- Qualify: "Are you interested in selling in the next 3-6 months?"
+- Ask: "What price were you thinking?"
+- Offer: "I'd like to make you an offer. Can I see the property?"
+
+SEND FOLLOW-UP POSTCARDS:
+- 1st mailing: Month 1
+- 2nd mailing (same list): Month 3
+- 3rd mailing: Month 6
+= Increases response rate (people's situations change)
+
+SECTION 5: SOURCING CHANNEL #4 - PROBATE & ESTATE SALES (2 minutes)
+-------------------------------------------------------------------
+Properties from deceased owners.
+
+WHY PROBATE?
+
+SITUATION:
+- Owner passes away
+- Heirs inherit property
+- Heirs live out of state / don't want property
+- Need to sell to settle estate
+- Often motivated sellers
+
+OPPORTUNITY:
+- 10-20% below market pricing (heirs want quick sale)
+- Less competition (most investors don't know how to access)
+- Win-win (you help heirs solve problem)
+
+HOW TO FIND:
+
+METHOD 1: COUNTY PROBATE COURT RECORDS
+- Visit county courthouse (or website)
+- Request probate filings (public record)
+- Identify properties in estate proceedings
+- Contact executor/attorney
+
+METHOD 2: PROBATE LISTS (Services)
+- ListSource.com (filter for "probate")
+- All The Leads (probate list service)
+- Cost: $100-300/month for list access
+
+METHOD 3: PROBATE ATTORNEYS
+- Network with estate planning attorneys
+- They represent heirs selling properties
+- Ask to be on their buyer list
+
+THE APPROACH:
+Send letter to executor:
+
+---
+"Dear [Executor Name],
+
+I'm sorry for your loss.
+
+I understand you may be settling an estate that includes property at [Address].
+
+If you're considering selling, I'd like to make this easy for you. I can pay cash, close quickly, and handle any necessary repairs or tenant issues.
+
+If you'd like a no-obligation offer, call me at [Number].
+
+Sincerely,
+[Your Name]"
+---
+
+BE RESPECTFUL: These are grieving families. Approach with empathy.
+
+SECTION 6: SOURCING CHANNELS #5-7 (QUICK OVERVIEW) (3 minutes)
+--------------------------------------------------------------
+
+CHANNEL #5: FSBO (FOR SALE BY OWNER)
+- Owners selling without agent
+- Find on: Zillow, Craigslist, Facebook Marketplace, yard signs
+- Opportunity: No agent commission (can negotiate better price)
+- Challenge: Owners often overpriced (emotional attachment)
+- Strategy: Make cash offer 10-15% below asking
+
+CHANNEL #6: AUCTIONS / FORECLOSURES
+- Bank-owned (REO) properties
+- Sheriff sales
+- Online auction sites (Auction.com, Hubzu.com)
+- Opportunity: Below-market pricing sometimes
+- Challenges:
+  * Bought "as-is" (no inspection usually)
+  * May have liens/title issues
+  * Competition from other investors
+- Recommendation: Use cautiously, get title insurance
+
+CHANNEL #7: NETWORKING (OTHER INVESTORS)
+- Join local real estate investor meetups (REIA groups)
+- Other investors sometimes sell properties
+- Example: Flipper finished rehab, doesn't want to be landlord
+- You can buy turnkey property from them
+- Often priced fairly (they know market)
+- Find: Meetup.com, Facebook, BiggerPockets local chapters
+
+SECTION 7: THE MULTI-CHANNEL STRATEGY (2 minutes)
+-------------------------------------------------
+How to use all channels systematically.
+
+YOUR WEEKLY SOURCING ROUTINE:
+
+MONDAY (30 min):
+□ Review weekend MLS listings
+□ Respond to any weekend inquiries
+□ Schedule showings
+
+TUESDAY (30 min):
+□ Review new MLS listings
+□ Check wholesaler emails/texts
+□ Evaluate any wholesale deals
+
+WEDNESDAY (30 min):
+□ Review MLS
+□ Check FSBO listings (Zillow, Craigslist, Facebook)
+
+THURSDAY (30 min):
+□ Review MLS
+□ Network in Facebook groups (comment on posts, engage)
+
+FRIDAY (30 min):
+□ Review week's deal flow
+□ Schedule weekend showings
+□ Follow up with any pending offers
+
+SATURDAY/SUNDAY:
+□ Property showings (if local)
+□ OR: Agent virtual tours (if remote)
+
+TOTAL TIME: 2.5-3 hours/week
+
+CHANNEL ALLOCATION (Where to focus effort):
+
+70% MLS (Daily listings review)
+20% Wholesalers (Build relationships, evaluate deals)
+10% Other channels (FSBO, probate, networking)
+
+AS YOU SCALE:
+Add direct mail campaigns (probate, absentee owners)
+Hire VA (virtual assistant) to filter listings
+Focus on relationship-based deal flow (wholesalers bring you deals)
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+FINDING PROPERTIES IS A NUMBERS GAME:
+
+The Formula:
+- 100 properties reviewed
+- 20 meet initial criteria
+- 10 you run numbers on
+- 5 you make offers on
+- 1-2 accepted
+
+SYSTEMATIC SOURCING = CONSISTENT RESULTS
+
+FOCUS YOUR EFFORT:
+✓ MLS: 70% (highest volume, most reliable)
+✓ Wholesalers: 20% (build relationships, off-market deals)
+✓ Other: 10% (FSBO, probate, networking)
+
+DAILY DISCIPLINE:
+20-30 minutes/day reviewing listings = 5-10 offers/month = 1-2 closings/month
+
+Next lesson: The Deal Analysis Calculator - exactly how to run numbers to know if a property will make money BEFORE you buy it.
+
+ACTION STEP:
+This week:
+1. Set up MLS alerts (work with agent OR set up Zillow saved searches)
+2. Join 2 local real estate Facebook groups
+3. Post introduction: "Hi! Investor looking for 3BR properties under $120K in [neighborhoods]. Cash buyer. Please send me deals!"
+4. Review 20 listings and practice quick filtering
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

@@ -1,0 +1,849 @@
+MODULE 8 - LESSON 3: COMPLIANCE & DOCUMENTATION
+Duration: 20 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You just got a notice: "Annual HQS inspection scheduled for next week."
+
+Are you ready?
+
+Do you have:
+✓ Lease on file?
+✓ Last inspection report?
+✓ Proof of repairs completed?
+✓ Updated contact information?
+
+If you answered "no" to any of these: You're at risk.
+
+Section 8 requires meticulous record-keeping. Missing paperwork can:
+- Delay HAP payments
+- Fail inspections
+- Violate fair housing laws
+- Cost you thousands in lawsuits
+
+In this lesson:
+- Essential documents (what to keep, how long)
+- Annual inspection preparation
+- Lease renewal process
+- Eviction procedures (Section 8 specific)
+- Legal compliance
+
+This system keeps you organized, compliant, and protected.
+
+SECTION 1: ESSENTIAL DOCUMENTS & RETENTION (4 minutes)
+------------------------------------------------------
+
+DOCUMENT CATEGORY #1: TENANT FILES
+
+WHAT TO KEEP:
+
+□ Rental application (original)
+□ Background check results
+□ Income verification documents
+□ Reference check notes
+□ Lease agreement (signed original)
+□ Move-in inspection report (with photos)
+□ Security deposit receipt
+□ Lead-based paint disclosure (pre-1978 properties)
+□ Pet agreement (if applicable)
+□ Key log (who has which keys)
+
+HOW LONG: Duration of tenancy + 7 years after move-out
+
+WHY 7 YEARS:
+- IRS audit period (3-7 years)
+- Statute of limitations for most legal claims (varies by state, typically 3-6 years)
+
+STORAGE:
+- Physical: Locked filing cabinet or fireproof safe
+- Digital: Encrypted cloud storage (Google Drive, Dropbox) + local backup
+
+---
+
+DOCUMENT CATEGORY #2: LEASE & ADDENDUMS
+
+WHAT TO KEEP:
+
+□ Original lease agreement
+□ Housing Assistance Payment (HAP) contract
+□ All addendums:
+  - Pet addendum
+  - Parking addendum
+  - Additional occupant addendum
+  - Smoking policy
+  - Lead-based paint disclosure
+  - Bedbug addendum (some states require)
+
+□ Lease renewal agreements
+□ Rent increase notices
+
+HOW LONG: Duration of tenancy + 7 years
+
+CRITICAL:
+Signed originals. Digital scans acceptable but keep originals.
+
+---
+
+DOCUMENT CATEGORY #3: FINANCIAL RECORDS
+
+WHAT TO KEEP:
+
+RENT PAYMENTS:
+□ Rent payment log (date, amount, method)
+□ Bank statements showing deposits
+□ Receipts (if cash - never recommend cash)
+□ Late rent notices sent
+□ Late fees charged
+
+HAP PAYMENTS:
+□ Monthly HAP payment receipts
+□ HAP contract
+□ Payment vouchers
+□ Correspondence with PHA about payments
+
+SECURITY DEPOSIT:
+□ Deposit receipt (move-in)
+□ Deposit account statements (some states require separate account)
+□ Itemized deductions (move-out)
+□ Deposit return receipt (tenant signature or certified mail proof)
+
+HOW LONG: 7 years (tax purposes)
+
+TAX IMPORTANCE:
+Rental income and expenses must be documented for IRS.
+
+---
+
+DOCUMENT CATEGORY #4: MAINTENANCE RECORDS
+
+WHAT TO KEEP:
+
+□ Maintenance request log (date, issue, resolution)
+□ Work orders
+□ Contractor invoices/receipts
+□ Photos of repairs (before/after)
+□ Preventive maintenance schedule
+□ Warranty information (appliances, systems)
+□ Annual HVAC service reports
+□ Pest control service records
+
+HOW LONG:
+- Active tenancy: All records
+- After move-out: 7 years (major repairs), 3 years (routine)
+
+WHY:
+- Tax deductions (prove expenses)
+- Tenant disputes ("I reported that 6 months ago!")
+- Security deposit deductions (prove damage vs normal wear)
+- Property history (future troubleshooting)
+
+---
+
+DOCUMENT CATEGORY #5: INSPECTION RECORDS
+
+WHAT TO KEEP:
+
+□ Initial HQS inspection report (before tenant moved in)
+□ Annual HQS inspection reports
+□ Failed inspection notices
+□ Repair completion documentation
+□ Re-inspection reports (showing pass)
+□ Move-in inspection (joint walkthrough with tenant)
+□ Move-out inspection (joint walkthrough)
+
+HOW LONG: Duration of tenancy + 7 years
+
+CRITICAL FOR:
+- Proving compliance with PHA
+- Security deposit disputes
+- Showing property condition changes
+
+---
+
+DOCUMENT CATEGORY #6: COMMUNICATION RECORDS
+
+WHAT TO KEEP:
+
+□ Emails with tenant
+□ Text messages (screenshot important ones)
+□ Written notices:
+  - Rent increase notices
+  - Lease violation notices
+  - Entry notices (24-48 hour notice required by most states)
+  - Lease renewal offers
+  - Non-renewal notices
+  - Eviction notices
+
+□ Certified mail receipts
+□ PHA correspondence
+
+HOW LONG: Duration of tenancy + 3 years
+
+WHY:
+Legal protection. If tenant claims "I never received that notice," you have proof.
+
+---
+
+DOCUMENT CATEGORY #7: LEGAL & COMPLIANCE
+
+WHAT TO KEEP:
+
+□ Business entity documents (LLC operating agreement)
+□ Insurance policies (landlord policy, umbrella)
+□ Property deed
+□ Mortgage documents
+□ Tax returns (property-related)
+□ Fair housing training certificates
+□ Local rental licenses (if required)
+□ Lead-based paint certifications (if applicable)
+
+HOW LONG:
+- Active ownership: All documents
+- After property sale: 7-10 years (tax, legal)
+
+---
+
+YOUR FILING SYSTEM:
+
+PHYSICAL FILES:
+
+Structure:
+[Property Address]
+  ├── Tenant File (current)
+  │     ├── Application & Screening
+  │     ├── Lease & HAP Contract
+  │     ├── Inspection Reports
+  │     └── Communication Log
+  ├── Financial Records
+  │     ├── Rent Payments
+  │     ├── HAP Payments
+  │     └── Security Deposit
+  ├── Maintenance Records
+  │     ├── Invoices 2025
+  │     ├── Invoices 2026
+  │     └── Warranties
+  └── Former Tenants (archived after move-out)
+
+---
+
+DIGITAL FILES:
+
+Cloud folder structure (Google Drive, Dropbox):
+
+Section 8 Portfolio/
+  ├── 123 Main St, Memphis TN/
+  │     ├── Tenant - John Smith (2024-present)/
+  │     │     ├── Application.pdf
+  │     │     ├── Lease.pdf
+  │     │     ├── Inspections/
+  │     │     └── Communications/
+  │     ├── Financial/
+  │     └── Maintenance/
+  ├── 456 Oak Ave, Cleveland OH/
+  └── Portfolio Documents/
+        ├── Insurance Policies/
+        ├── Tax Returns/
+        └── Entity Documents/
+
+BACKUP:
+- Cloud (primary)
+- External hard drive (secondary backup, update monthly)
+
+SECTION 2: ANNUAL INSPECTION PREPARATION (4 minutes)
+----------------------------------------------------
+
+THE ANNUAL HQS INSPECTION:
+
+FREQUENCY: Every year (PHA schedules)
+
+NOTICE: Typically 7-14 days advance notice
+
+PURPOSE:
+- Verify property still meets HQS standards
+- Check for new violations
+- Update PHA records
+
+PASS RATE: 
+- Well-prepared landlords: 90%+ first-time pass
+- Unprepared landlords: 50-60%
+
+STAKES:
+- Fail = 30-day correction period
+- HAP payments continue during correction period (usually)
+- Multiple failures = HAP contract termination risk
+
+---
+
+YOUR 7-DAY INSPECTION PREP CHECKLIST:
+
+DAY 7 (NOTICE RECEIVED):
+
+□ Mark calendar (inspection date/time)
+□ Notify tenant (even though PHA notifies them too)
+□ Pull last inspection report (review previous issues)
+□ Create inspection prep task list
+
+---
+
+DAY 6-5: EXTERIOR INSPECTION
+
+□ ROOF & GUTTERS:
+  - Check for visible damage (missing shingles)
+  - Clean gutters (remove leaves/debris)
+  - Check downspouts (draining properly)
+
+□ SIDING & PAINT:
+  - Touch up peeling paint
+  - Check for damaged siding
+
+□ WINDOWS:
+  - All windows open/close properly
+  - No broken glass
+  - Screens intact (no large holes)
+
+□ DOORS:
+  - Front door locks securely
+  - Back door locks securely
+  - Screen door intact
+  - Doorbell works
+
+□ YARD:
+  - Lawn mowed
+  - Bushes trimmed (not blocking windows)
+  - No trash/debris
+  - Fence repaired (if applicable)
+
+□ WALKWAYS & DRIVEWAY:
+  - Check for trip hazards (cracks, uneven pavement)
+  - Steps secure with handrail (if 3+ steps)
+
+---
+
+DAY 4-3: INTERIOR INSPECTION
+
+□ EVERY ROOM:
+  - Smoke detectors present and working (test button)
+  - Carbon monoxide detectors (if gas heat/appliances)
+  - Outlets work (test with phone charger)
+  - Light fixtures work (replace burnt bulbs)
+  - Windows open/close, screens intact
+  - No water damage (ceiling stains, wall damage)
+  - No pest evidence (droppings, infestation)
+
+□ KITCHEN:
+  - All appliances work (stove burners, oven, refrigerator)
+  - Sink drains properly (no clogs)
+  - Hot and cold water work
+  - No gas leaks (if gas stove)
+  - GFCI outlet present near sink (test button)
+
+□ BATHROOMS:
+  - Toilet flushes properly
+  - Sink drains properly
+  - Shower/tub drains properly
+  - Hot and cold water work (adequate pressure)
+  - Ventilation fan works
+  - GFCI outlet present (test button)
+  - No mold/mildew (major issue = fail)
+  - Caulking intact around tub/shower
+
+□ HVAC:
+  - Heat works (test in winter)
+  - AC works (test in summer)
+  - New filter installed (write date on filter)
+  - Vents unblocked (no furniture blocking)
+
+□ WATER HEATER:
+  - No leaks
+  - Temperature set to 120°F (test at faucet)
+  - Pressure relief valve present
+
+---
+
+DAY 2: DOCUMENTATION & FINAL CHECKS
+
+□ GATHER DOCUMENTS:
+  - Last inspection report
+  - Proof of repairs completed (if any failures last year)
+  - Current lease
+  - HAP contract
+  - Maintenance log
+
+□ FINAL WALKTHROUGH:
+  - Check every item on HQS checklist (use Module 6 lesson 1 checklist)
+  - Test everything personally (don't assume it works)
+
+□ TENANT COMMUNICATION:
+  - "Inspection is tomorrow at 10am. Please ensure property is clean and inspector has access. Thank you!"
+
+---
+
+DAY 1 (INSPECTION DAY):
+
+□ BE AVAILABLE:
+  If inspection fails, inspector may call you for immediate minor repairs.
+
+□ TENANT COOPERATION:
+  Remind tenant to be home (or provide access if they can't be).
+
+□ AFTER INSPECTION:
+  - Request copy of inspection report (if not provided immediately)
+  - If pass: File report, done until next year
+  - If fail: See failure response section below
+
+---
+
+IF YOU FAIL INSPECTION:
+
+TYPICAL FAILURES:
+- Smoke detector not working (easy fix)
+- Missing outlet cover (easy fix)
+- Peeling paint (moderate fix)
+- Water heater over 120°F (easy fix - adjust thermostat)
+- Broken window (moderate fix)
+
+YOUR RESPONSE:
+
+STEP 1: Review inspection report (what failed?)
+
+STEP 2: Prioritize repairs (most critical first)
+
+STEP 3: Schedule contractors immediately (don't wait)
+
+STEP 4: Complete repairs within 30 days
+
+STEP 5: Contact PHA to schedule re-inspection
+
+STEP 6: Document repairs (photos, receipts)
+
+STEP 7: RE-INSPECTION:
+- Inspector verifies repairs
+- Pass = HAP continues
+- Fail = Potential HAP termination (rare for minor issues)
+
+SECTION 3: LEASE RENEWAL PROCESS (3 minutes)
+--------------------------------------------
+
+SECTION 8 LEASE TERMS:
+
+INITIAL LEASE: Typically 12 months
+
+RENEWAL: Can be:
+- Automatic renewal (lease converts to month-to-month)
+- New 12-month lease
+- PHA policy varies
+
+HAP CONTRACT: Typically runs parallel to lease
+
+---
+
+RENEWAL TIMELINE:
+
+90 DAYS BEFORE LEASE END:
+
+□ Review tenant performance:
+  - Pay rent on time?
+  - Property maintained well?
+  - No lease violations?
+  - Good communication?
+
+□ Decide:
+  - Renew? (yes for good tenants)
+  - Increase rent? (if market supports it)
+  - Non-renew? (only if valid reason)
+
+---
+
+60 DAYS BEFORE LEASE END:
+
+□ SEND RENEWAL OFFER (if renewing):
+
+Template:
+"Dear [Tenant],
+
+Your lease ends on [date]. We'd like to offer a lease renewal.
+
+New lease term: 12 months ([start date] to [end date])
+New rent amount: $[amount] (current: $[current amount])
+
+The rent increase is due to [market conditions / property taxes increased / insurance increased].
+
+Please respond by [date - 30 days] to confirm renewal.
+
+Thank you,
+[Your Name]"
+
+□ SUBMIT RENT INCREASE TO PHA (if increasing rent):
+  PHA must approve new rent amount.
+  Submit "Request for Rent Increase" form.
+
+---
+
+PHA RENT INCREASE APPROVAL:
+
+PROCESS:
+1. You request increase
+2. PHA reviews (compares to FMR and payment standards)
+3. PHA approves or denies
+4. If approved: HAP contract amended
+
+TIMING: Allow 30-45 days for approval
+
+APPROVAL FACTORS:
+- New rent ≤ FMR + 10% (typically)
+- Comparable rents in area
+- Time since last increase (most PHAs allow annual)
+
+---
+
+30 DAYS BEFORE LEASE END:
+
+□ Tenant confirms renewal: Prepare new lease
+
+□ Tenant doesn't respond: Send reminder
+
+□ Tenant declines renewal: Begin move-out process
+
+---
+
+IF NON-RENEWING TENANT:
+
+REASONS (MUST BE LEGITIMATE):
+- Non-payment of rent
+- Lease violations (repeated)
+- Property damage
+- Illegal activity
+- Landlord needs property for personal use
+- Landlord selling property
+
+CANNOT NON-RENEW FOR:
+- Discriminatory reasons (race, religion, family status, etc.)
+- Retaliation (tenant complained to PHA)
+- No reason (some states require "just cause")
+
+PROCESS:
+1. Send non-renewal notice (60-90 days before lease end, check state law)
+2. State reason (in writing)
+3. Notify PHA
+4. Tenant moves out by lease end
+5. Conduct move-out inspection
+6. Return security deposit (minus deductions)
+
+SECTION 4: EVICTION PROCEDURES (SECTION 8 SPECIFIC) (5 minutes)
+---------------------------------------------------------------
+
+EVICTION BASICS:
+
+WHEN TO EVICT:
+- Non-payment of rent (most common)
+- Lease violations (property damage, unauthorized occupants, pets, illegal activity)
+- Holdover tenant (stays after lease ends without permission)
+
+CANNOT EVICT FOR:
+- Discriminatory reasons
+- Retaliation (tenant complained to PHA or reported code violations)
+
+---
+
+SECTION 8 EVICTION COMPLEXITY:
+
+CHALLENGE:
+PHAs protect tenants. Eviction can be harder than market-rate rentals.
+
+REQUIREMENTS:
+- Follow state landlord-tenant law exactly
+- Provide proper notices
+- Go through court process (can't self-evict)
+- May need to notify PHA before evicting
+
+---
+
+EVICTION PROCESS (VARIES BY STATE):
+
+STEP 1: NOTICE TO TENANT
+
+NON-PAYMENT OF RENT:
+- "Pay or Quit" notice (3-7 days typically)
+- States rent owed and deadline to pay
+- Must be served properly (hand delivery, certified mail, or posted on door - check state law)
+
+LEASE VIOLATION:
+- "Cure or Quit" notice (7-30 days)
+- States violation and deadline to fix
+- Example: "Unauthorized pet. Remove pet by [date] or lease will terminate."
+
+UNCONDITIONAL QUIT:
+- "Unconditional Quit" notice (some states for severe violations)
+- No chance to cure
+- Example: Illegal drug activity
+
+---
+
+STEP 2: WAIT FOR DEADLINE
+
+If tenant:
+- Pays rent / cures violation: Eviction stopped
+- Doesn't pay / doesn't cure: Proceed to court
+
+---
+
+STEP 3: FILE EVICTION LAWSUIT
+
+PROCESS:
+1. Go to county courthouse (where property is located)
+2. File "Unlawful Detainer" or "Eviction" complaint
+3. Pay filing fee ($100-300 typically)
+4. Receive court date (10-30 days out)
+
+DOCUMENTS NEEDED:
+- Lease agreement
+- HAP contract
+- Rent payment ledger (showing non-payment)
+- Notice you served (proof of service)
+
+---
+
+STEP 4: SERVE TENANT WITH COURT SUMMONS
+
+SHERIFF OR PROCESS SERVER:
+Delivers court summons to tenant.
+
+Tenant has right to respond (usually 5 days before court date).
+
+---
+
+STEP 5: COURT HEARING
+
+YOU MUST ATTEND (or send attorney).
+
+JUDGE ASKS:
+- Why are you evicting?
+- Did you follow proper notice procedures?
+- Does tenant owe rent?
+
+TENANT DEFENSES:
+- "I paid rent" (must show proof)
+- "Landlord didn't maintain property" (habitability defense)
+- "Landlord discriminated" or "retaliated"
+- "Landlord didn't follow proper procedure"
+
+YOUR EVIDENCE:
+- Lease
+- Payment ledger
+- Notices served
+- Photos (if property damage)
+
+OUTCOME:
+- You win: Judge issues eviction order (tenant must vacate in 3-14 days)
+- Tenant wins: Eviction dismissed (tenant stays)
+- Settlement: Sometimes you and tenant agree (e.g., tenant pays owed rent + moves out by certain date)
+
+---
+
+STEP 6: SHERIFF EVICTION (IF NECESSARY)
+
+If tenant doesn't move out by deadline:
+- Request sheriff eviction
+- Pay fee ($100-200)
+- Sheriff physically removes tenant and belongings
+- You change locks
+
+---
+
+SECTION 8 SPECIFIC CONSIDERATIONS:
+
+PHA NOTIFICATION:
+
+SOME PHAs REQUIRE:
+You notify them before filing eviction.
+
+SEND:
+"Notice of Intent to Evict" to PHA.
+
+WHY:
+PHA wants chance to work with tenant, possibly prevent eviction.
+
+---
+
+HAP PAYMENTS DURING EVICTION:
+
+RULE:
+HAP payments typically continue until:
+- Tenant moves out
+- Judge orders eviction
+- HAP contract terminated
+
+IMPLICATION:
+You still receive HAP portion even during eviction process.
+
+But tenant portion may be unpaid (that's what you're evicting for).
+
+---
+
+VOUCHER TERMINATION:
+
+IF YOU EVICT FOR:
+- Non-payment of tenant portion of rent
+- Lease violations
+
+RESULT:
+PHA may terminate tenant's voucher (tenant loses Section 8 assistance).
+
+SERIOUS CONSEQUENCE FOR TENANT:
+This makes some tenants very motivated to avoid eviction.
+
+---
+
+EVICTION COSTS:
+
+TYPICAL TOTAL:
+$1,000-3,000
+
+BREAKDOWN:
+- Filing fees: $200-400
+- Attorney (if using): $500-2,000
+- Lost rent (2-4 months): $2,000-5,000
+- Turnover costs (cleaning, repairs): $500-2,000
+
+TOTAL: $3,200-9,400
+
+THIS IS WHY: Thorough tenant screening is critical. One bad tenant can cost $10,000+.
+
+---
+
+ALTERNATIVES TO EVICTION:
+
+CASH FOR KEYS:
+Offer tenant $500-1,000 to move out voluntarily by certain date.
+
+PROS:
+- Faster than eviction
+- Cheaper than eviction
+- Tenant leaves peacefully
+
+CONS:
+- You pay money
+- Sets precedent
+
+WHEN TO USE:
+Tenant is behind on rent, you know eviction is coming, you want them out fast.
+
+---
+
+PAYMENT PLAN:
+
+Tenant owes $2,400 (3 months).
+
+Offer: "Pay $800/month for 3 months (on top of current rent), or I'll evict."
+
+PROS:
+- You recoup owed rent
+- Avoid eviction costs
+
+CONS:
+- Takes longer to get paid
+- Tenant might default on plan (then you evict anyway)
+
+WHEN TO USE:
+Good tenant hit with temporary hardship (job loss, medical issue).
+
+SECTION 5: LEGAL COMPLIANCE CHECKLIST (2 minutes)
+-------------------------------------------------
+
+FEDERAL LAWS:
+
+□ FAIR HOUSING ACT:
+  - No discrimination (race, color, national origin, religion, sex, familial status, disability)
+  - Apply screening criteria uniformly
+  - Make reasonable accommodations for disabilities
+
+□ AMERICANS WITH DISABILITIES ACT (ADA):
+  - Allow service animals (even if "no pets" policy)
+  - Make reasonable modifications (wheelchair ramps, grab bars)
+
+□ LEAD-BASED PAINT DISCLOSURE (pre-1978 properties):
+  - Provide EPA pamphlet
+  - Disclose known lead paint
+  - Include disclosure in lease
+
+□ FAIR CREDIT REPORTING ACT:
+  - If denying applicant based on background check, provide adverse action notice
+  - Include credit bureau contact info
+
+---
+
+STATE LAWS (VARIES):
+
+□ SECURITY DEPOSIT LIMITS:
+  - Most states: 1-2 months rent maximum
+  - Some require separate account
+  - Most require itemized deductions within 14-30 days
+
+□ NOTICE TO ENTER:
+  - Most states: 24-48 hours advance notice required
+  - Exceptions: Emergency
+
+□ HABITABILITY REQUIREMENTS:
+  - Heat, water, electricity
+  - Weatherproofing
+  - Sanitary conditions
+
+□ EVICTION PROCEDURES:
+  - Follow state-specific notice periods
+  - Use state-required forms
+
+---
+
+LOCAL LAWS:
+
+□ RENTAL LICENSES:
+  Some cities require landlord licenses.
+
+□ OCCUPANCY LIMITS:
+  "2 per bedroom + 1" rule common.
+
+□ RENT CONTROL:
+  Some cities limit rent increases.
+
+---
+
+HOW TO STAY COMPLIANT:
+
+1. Join local landlord association (legal updates, resources)
+2. Consult landlord-tenant attorney (annual review)
+3. Take fair housing training (online courses available)
+4. Subscribe to landlord legal blog/newsletter
+5. Review lease annually (ensure it complies with current laws)
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+COMPLIANCE & DOCUMENTATION SYSTEM:
+
+✓ Maintain organized files (tenant, financial, maintenance, legal)
+✓ Keep records 7 years (tax, legal protection)
+✓ Prepare for annual inspections (7-day checklist)
+✓ Handle lease renewals 90 days in advance
+✓ Follow eviction procedures exactly (if necessary)
+✓ Stay compliant with federal, state, local laws
+
+THE REALITY:
+Good recordkeeping saves you thousands (avoided lawsuits, tax deductions, smooth operations).
+
+INVESTMENT:
+2-3 hours/month on documentation = $5,000-10,000/year saved (conservative estimate).
+
+Next lesson: Module 9 - Financial Optimization - We'll cover cash flow analysis, tax strategies, and ROI maximization to keep more of your profits.
+
+ACTION STEP:
+This week:
+1. Create your filing system (physical or digital)
+2. Gather all current tenant documents (organize into proper structure)
+3. Create annual inspection checklist (HQS items from Module 6)
+4. Download your state's eviction process guide (search "[your state] landlord-tenant law")
+5. Schedule fair housing training (search "fair housing training online")
+6. Review your lease (ensure it has all required disclosures)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

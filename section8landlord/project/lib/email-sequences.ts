@@ -1,24 +1,15 @@
 /**
  * Email Sequence Service
  * 
- * Handles automated email sequences using AWS SES.
+ * Handles automated email sequences using Mailtrap.
  * Includes confirmation emails, download delivery, and nurture sequences.
  */
 
-import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
-
-// Initialize SES client
-const sesClient = new SESClient({
-  region: process.env.AWS_REGION || 'us-east-1',
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-  },
-})
+import { sendMailtrapEmail } from './mailtrap-client'
 
 // Email configuration
-const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@section8landlordmastery.com'
+const FROM_EMAIL = process.env.FROM_EMAIL || 'hello@section8landlordmastery.com'
 const FROM_NAME = process.env.FROM_NAME || 'Section 8 Landlord Mastery'
 const SITE_URL = process.env.NEXTAUTH_URL || 'https://section8landlordmastery.com'
 const ENABLE_EMAIL_SENDING = process.env.ENABLE_EMAIL_SENDING === 'true'
@@ -30,10 +21,10 @@ interface EmailResult {
 }
 
 // =============================================
-// Core Email Sending Function
+// Core Email Sending Function (via Mailtrap)
 // =============================================
 
-async function sendEmailViaSES(
+async function sendEmailViaMailtrap(
   to: string,
   subject: string,
   html: string,
@@ -45,29 +36,51 @@ async function sendEmailViaSES(
     return { success: true, messageId: `dev-${Date.now()}` }
   }
 
-  try {
-    const command = new SendEmailCommand({
-      Destination: { ToAddresses: [to] },
-      Message: {
-        Body: {
-          Html: { Data: html, Charset: 'UTF-8' },
-          Text: { Data: text || html.replace(/<[^>]*>/g, ''), Charset: 'UTF-8' },
-        },
-        Subject: { Data: subject, Charset: 'UTF-8' },
-      },
-      Source: `${FROM_NAME} <${FROM_EMAIL}>`,
-      ReplyToAddresses: [process.env.REPLY_TO_EMAIL || FROM_EMAIL],
-      ConfigurationSetName: process.env.SES_CONFIGURATION_SET || 'section8-tracking',
-    })
+  const result = await sendMailtrapEmail({
+    to,
+    subject,
+    html,
+    text: text || html.replace(/<[^>]*>/g, ''),
+    category: 'sequence',
+  })
 
-    const response = await sesClient.send(command)
-    console.log('✅ Email sent to:', to, 'MessageId:', response.MessageId)
-    return { success: true, messageId: response.MessageId }
-
-  } catch (error: any) {
-    console.error('❌ Email sending failed:', error)
-    return { success: false, error: error.message }
+  if (result.success) {
+    return { success: true, messageId: result.messageId }
   }
+
+  return { success: false, error: result.error }
+}
+
+/**
+ * Backward-compatible no-op for former Loops contact sync.
+ */
+export async function addLeadToLoops(
+  email: string,
+  name: string | null,
+  source: string = 'lead_magnet'
+): Promise<{ success: boolean; error?: string }> {
+  console.log('ℹ️ addLeadToLoops called after Mailtrap migration. No provider-side contact sync performed for:', {
+    email,
+    name,
+    source,
+  })
+  return { success: true }
+}
+
+/**
+ * Backward-compatible no-op for former Loops event triggers.
+ */
+export async function triggerLoopsEvent(
+  email: string,
+  eventName: string,
+  eventProperties?: Record<string, string | number | boolean>
+): Promise<{ success: boolean; error?: string }> {
+  console.log('ℹ️ triggerLoopsEvent called after Mailtrap migration. Event not forwarded:', {
+    email,
+    eventName,
+    eventProperties,
+  })
+  return { success: true }
 }
 
 // =============================================
@@ -156,11 +169,14 @@ export async function sendConfirmationEmail(
     </p>
   `
 
-  const result = await sendEmailViaSES(
+  const result = await sendEmailViaMailtrap(
     email,
     '🔐 Please Confirm Your Email (Your Free Checklist is Waiting!)',
     getEmailWrapper(content)
   )
+
+  // Legacy compatibility hook (no-op after Mailtrap migration)
+  await addLeadToLoops(email, name, 'checklist_signup')
 
   // Log the sent email
   if (result.success) {
@@ -234,7 +250,10 @@ export async function sendDownloadEmail(
     </p>
   `
 
-  return await sendEmailViaSES(
+  // Legacy compatibility hook (no-op after Mailtrap migration)
+  await triggerLoopsEvent(email, 'checklist_downloaded', { leadMagnet })
+
+  return await sendEmailViaMailtrap(
     email,
     '🎁 Your FREE HQS Inspection Checklist is Ready!',
     getEmailWrapper(content, `${SITE_URL}/api/leads/unsubscribe?email=${encodeURIComponent(email)}`)
@@ -602,7 +621,7 @@ export async function processSequenceEmails(): Promise<{ processed: number; erro
         const emailContent = emailTemplate(progress.lead.name)
 
         // Send the email
-        const result = await sendEmailViaSES(
+        const result = await sendEmailViaMailtrap(
           progress.lead.email,
           emailContent.subject,
           getEmailWrapper(

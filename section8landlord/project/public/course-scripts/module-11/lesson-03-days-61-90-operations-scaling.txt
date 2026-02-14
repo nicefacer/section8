@@ -1,0 +1,649 @@
+MODULE 11 - LESSON 3: DAYS 61-90 - OPERATIONS & SCALING
+Duration: 22 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+Property #1: ✓ Acquired
+Tenant #1: ✓ Placed
+HAP Contract: ✓ Active
+Income: ✓ Flowing
+
+Month 3 (Days 61-90): You're transitioning from "first-time investor" to "real estate operator."
+
+THE GOALS:
+- Optimize operations on property #1 (make it run smoothly)
+- Acquire properties #2 and #3 (scale portfolio)
+- Build systems (so you can manage 10, then 20, then 100 properties)
+- Create sustainable momentum (this isn't one-and-done, it's a business)
+
+By Day 90:
+- 2-3 properties owned
+- $600-1,500/month gross rental income
+- Proven systems in place
+- Foundation for $200K/month portfolio
+
+Let's scale.
+
+SECTION 1: DAYS 61-68 - OPTIMIZING PROPERTY #1 (4 minutes)
+----------------------------------------------------------
+
+DAY 61-62: FIRST MONTH REVIEW
+
+FINANCIAL ANALYSIS:
+
+INCOME:
+- Tenant portion collected: $_____ (on time? late?)
+- HAP payment received: $_____ (amount correct? on time?)
+- TOTAL INCOME: $_____
+
+EXPENSES:
+- Mortgage payment: $_____
+- Property taxes: $_____ (if paid separately)
+- Insurance: $_____ (monthly portion)
+- Utilities (if you pay any): $_____
+- Maintenance/repairs (first month): $_____
+- Property management (if outsourced): $_____
+- TOTAL EXPENSES: $_____
+
+NET CASH FLOW: Income - Expenses = $_____ (positive? negative?)
+
+---
+
+COMPARE TO PROJECTIONS (FROM MODULE 4 CALCULATOR):
+
+PROJECTED CASH FLOW: $_____/month
+ACTUAL CASH FLOW: $_____/month
+VARIANCE: $_____ (explain any major differences)
+
+COMMON VARIANCES:
+
+1. HIGHER EXPENSES:
+   - Unexpected repair ($200-500 typical first month)
+   - Higher insurance than estimated
+   - HOA fee you didn't know about
+
+   FIX: Adjust budget for next property
+
+2. LOWER INCOME:
+   - HAP payment delayed (first month often prorated or late)
+   
+   FIX: Build 2-month reserve (don't rely on immediate HAP)
+
+3. ON TARGET:
+   - Congratulations! Your analysis was accurate.
+
+---
+
+DAY 63-64: OPERATIONS REVIEW
+
+TENANT RELATIONSHIP:
+
+QUESTIONS TO ASK YOURSELF:
+- Did tenant pay on time? (✓ or ✗)
+- Any maintenance requests? (how many? how quickly did you respond?)
+- Communication smooth? (tenant responsive? polite?)
+- Any issues or concerns?
+
+IF GREEN FLAGS:
+- Great tenant selection (Module 7 screening worked)
+- Build relationship (respond quickly, be professional)
+- Keep them long-term (good tenant = years of stable income)
+
+IF RED FLAGS:
+- Late rent → Follow up immediately, enforce lease
+- Excessive maintenance requests → Investigate (legitimate or picky?)
+- Poor communication → Set boundaries, document everything
+
+DOCUMENT: Keep notes in tenant file (date, issue, resolution)
+
+---
+
+MAINTENANCE ANALYSIS:
+
+MONTH 1 MAINTENANCE COSTS: $_____
+
+TYPICAL FIRST MONTH:
+- $0-200: Excellent (nothing broke)
+- $200-500: Normal (minor issues - faucet leak, outlet not working)
+- $500-1,000: Higher (HVAC service, appliance issue)
+- $1,000+: Investigate (major issue? contractor overcharged?)
+
+LESSONS LEARNED:
+- What broke? (document for future properties)
+- Contractor responsive? Good pricing? (keep or replace)
+- Preventive maintenance needed? (HVAC filter, gutter cleaning)
+
+CREATE: Preventive maintenance calendar (from Module 8)
+
+MONTHLY:
+□ Replace HVAC filter
+□ Check smoke detector batteries
+□ Inspect exterior (gutters, siding)
+
+QUARTERLY:
+□ HVAC service (spring before AC season, fall before heat season)
+□ Pest control (optional, recommended in South)
+
+ANNUALLY:
+□ Water heater flush
+□ Roof inspection
+□ Check seals around windows/doors
+
+---
+
+DAY 65-68: SYSTEMS DOCUMENTATION
+
+CREATE STANDARD OPERATING PROCEDURES (SOPs):
+
+WHY: So you can replicate this 100 times without thinking
+
+SOP #1: MONTHLY RENT COLLECTION
+
+PROCESS:
+1. Day 1: Rent due
+2. Day 2: Check bank/rent portal for payment
+3. Day 3: If not received, text tenant: "Rent reminder - due yesterday"
+4. Day 6: If still not received, call tenant
+5. Day 10: Send 3-day notice to pay or quit (if state requires)
+6. Day 15: File eviction (if still not paid)
+
+TRACK: In spreadsheet (Property | Tenant | Rent Due | Date Paid | Status)
+
+---
+
+SOP #2: MAINTENANCE REQUEST PROCESS
+
+PROCESS:
+1. Tenant submits request (text, call, email, or portal)
+2. YOU respond within 24 hours: "Got it. I'll have someone out by [date]"
+3. Assess urgency:
+   - EMERGENCY (0-4 hours): No heat in winter, major leak, no AC in summer 90°+, electrical fire hazard
+   - URGENT (24-48 hours): Toilet not working, minor leak, AC not working
+   - ROUTINE (3-7 days): Light fixture out, minor repair
+4. Dispatch contractor OR DIY
+5. Contractor completes work
+6. Follow up with tenant: "Is the issue resolved?"
+7. Document: Date, issue, cost, contractor
+
+TRACK: In spreadsheet (Date | Property | Issue | Contractor | Cost | Status)
+
+---
+
+SOP #3: MONTHLY BOOKKEEPING
+
+PROCESS (15-30 minutes per month):
+1. Log into bank account
+2. Download transactions (or use Stessa auto-import)
+3. Categorize:
+   - INCOME: Tenant rent, HAP payment
+   - EXPENSES: Mortgage, insurance, taxes, maintenance, utilities, PM fees
+4. Attach receipts (photo on phone, upload to Stessa)
+5. Review P&L (profit & loss statement)
+6. Check: Cash flow positive? On track?
+
+TIMING: By 10th of each month (close previous month's books)
+
+---
+
+WHY DOCUMENT NOW:
+
+When you have 10 properties, you can't remember every process.
+When you hire a VA or property manager, they need these SOPs.
+When you scale to 50-100 properties, systems = survival.
+
+Start now. Build good habits.
+
+SECTION 2: DAYS 69-80 - ACQUIRING PROPERTIES #2 AND #3 (7 minutes)
+------------------------------------------------------------------
+
+DAY 69: REFINE YOUR CRITERIA
+
+YOU'VE LEARNED FROM PROPERTY #1:
+
+WHAT WENT WELL:
+- Neighborhood (safe, Section 8 friendly)
+- Property size (3-bed 2-bath perfect tenant demand)
+- Price point ($110K easy to finance, good cash flow)
+
+WHAT TO IMPROVE:
+- Maybe avoid properties with old HVAC (if yours needed $1,000 repair)
+- Maybe target properties with updated kitchens (less rehab)
+- Maybe focus on specific zip codes (where you know comps)
+
+UPDATED CRITERIA:
+
+PROPERTY PROFILE:
+- Location: [Specific neighborhoods where you now have experience]
+- Type: 3-bed 2-bath SFR (proven)
+- Price: $90K-120K (sweet spot)
+- Condition: Cosmetic only (no major systems)
+- Age: Prefer 1980+ (newer HVAC, electrical, plumbing)
+
+FINANCIAL CRITERIA (SAME):
+- Rent ≥ 1% of purchase price
+- Cash-on-cash return ≥ 12%
+- Cash flow ≥ $200/month
+- Purchase + rehab ≤ 75% ARV (for BRRRR later)
+
+TELL YOUR AGENT:
+"I just closed on my first property in [neighborhood]. Went great. I want 2-3 more. Focus on [specific neighborhoods], 3-bed 2-bath, $90-120K, needs paint and flooring only. Send me everything that matches."
+
+---
+
+DAY 70-77: RAPID DEAL ANALYSIS (WEEK 2 OF MONTH 3)
+
+GOAL: Analyze 30-40 properties this week
+
+WHY LESS THAN MONTH 1 (50 properties)?
+Because you're managing property #1 now. Less time.
+
+BUT: You're FASTER now. First property taught you what to look for.
+
+ANALYSIS TIME:
+- Month 1: 15 minutes per property (learning)
+- Month 3: 5-10 minutes per property (experienced)
+
+PROCESS:
+
+DAILY ROUTINE:
+- Morning: Check email for agent MLS listings (5-10 new daily)
+- Lunch break: Analyze 5-7 properties (30-45 minutes)
+- Evening: Research neighborhoods, verify comps
+
+QUICK SCREEN (2 MINUTES PER PROPERTY):
+
+LOOK AT:
+1. Price: In your range? ($90-120K)
+2. Bedrooms: 3-bed? (or 2-bed if cash flow works)
+3. Neighborhood: Familiar? B/C class?
+4. Photos: Cosmetic or major work?
+
+IF YES TO ALL: Deep dive
+
+IF NO TO ANY: Skip
+
+---
+
+DEEP ANALYSIS (5-10 MINUTES):
+
+USE: Module 4 Calculator (you should have this memorized by now)
+
+INPUTS:
+- Purchase price: $105,000
+- Rehab estimate: $8,000 (paint, flooring, appliances - you know costs now)
+- ARV (after repair value): $130,000 (Zillow comps)
+- Rent: $1,250/month (you know market rents from property #1)
+- Taxes: $1,600/year (county website)
+- Insurance: $1,100/year (you have agent quote)
+- Vacancy: 5%
+- Maintenance: 10% of rent
+- CapEx: 10% of rent
+- Property management: 10% of rent (even if self-managing)
+
+OUTPUTS:
+- Monthly cash flow: $285
+- Cash-on-cash return: 13.2%
+- All-in cost: $113,000 (purchase + rehab)
+- % of ARV: 86.9% (too high for BRRRR, but OK for cash flow hold)
+
+DECISION: OFFER $95K (10% below ask)
+
+---
+
+END OF WEEK: 30-40 properties analyzed
+
+OFFER LIST: 8-12 properties (best deals)
+
+---
+
+DAY 78-80: SUBMIT OFFERS (END OF WEEK 2)
+
+SUBMIT: 8-12 offers at once
+
+STRATEGY (SAME AS MONTH 1):
+- Offer 10-15% below asking
+- All-cash or pre-qualified financing
+- Close in 30 days
+- As-is (no repairs from seller)
+
+EXAMPLE OFFER:
+
+PROPERTY: 123 Main St, listed $115,000
+YOUR OFFER: $100,000
+JUSTIFICATION: "Property needs $10K in repairs (paint, flooring, kitchen update). Cash offer, close in 21 days, as-is."
+
+AGENT SUBMITS: All 8-12 offers in 2-3 days
+
+RESPONSES (WITHIN 7 DAYS):
+- 1-3 acceptances (12-25% acceptance rate typical)
+- 2-4 counters (negotiate or pass)
+- 4-7 rejections (move on)
+
+IF YOU GET 2 ACCEPTANCES:
+GREAT! Proceed with both (if capital allows)
+
+IF YOU GET 1 ACCEPTANCE:
+PERFECT! Property #2 secured
+
+IF YOU GET 0 ACCEPTANCES:
+Submit 8-12 MORE offers next week (it's a numbers game)
+
+---
+
+DAY 81-90: CLOSE ON PROPERTIES #2 (AND POSSIBLY #3)
+
+SAME PROCESS AS PROPERTY #1 (DAYS 31-37):
+
+FINANCING:
+- IF USING CONVENTIONAL: You can finance up to 10 properties (20-25% down each)
+- IF USING PORTFOLIO LENDER: Unlimited properties (relationship-based)
+- IF CASH/HARD MONEY: Fast close (7-14 days)
+
+CLOSING COSTS: 3-5% of purchase price (same as property #1)
+
+TIMELINE:
+- Offer accepted: Day 78
+- Due diligence: Days 79-85 (inspection, financing, insurance)
+- Closing: Day 88-90 (end of Month 3)
+
+RESULT: 2 properties owned (property #1 operational, property #2 just closed)
+
+IF CAPITAL ALLOWS: Close on property #3 as well (early Month 4)
+
+SECTION 3: DAYS 81-85 - BUILDING SCALABLE SYSTEMS (5 minutes)
+-------------------------------------------------------------
+
+WHY SYSTEMS MATTER:
+
+1 PROPERTY = MANAGEABLE (10-15 hours/month)
+3 PROPERTIES = BUSY (25-35 hours/month)
+10 PROPERTIES = OVERWHELMING without systems (80-100 hours/month)
+
+BUILD SYSTEMS NOW (before you're drowning).
+
+---
+
+SYSTEM #1: CENTRALIZED PROPERTY MANAGEMENT SOFTWARE
+
+CHOOSE ONE:
+
+OPTION 1: STESSA (FREE)
+- Track income/expenses per property
+- Auto-import bank transactions
+- Generate P&L, tax reports
+- Tenant ledger (track rent payments)
+
+OPTION 2: BUILDIUM ($50-160/month)
+- Everything Stessa does PLUS
+- Tenant portal (tenants pay rent online)
+- Maintenance request system (tenants submit tickets)
+- Lease management (store leases, auto-remind renewals)
+- Accounting (full double-entry)
+
+OPTION 3: AVAIL, TURBOTENANT, COZY (FREE/LOW COST)
+- Basic rent collection
+- Tenant screening
+- Lease templates
+
+RECOMMENDATION FOR 1-10 PROPERTIES: Stessa (free, sufficient)
+RECOMMENDATION FOR 10-50 PROPERTIES: Buildium (worth the cost)
+
+SETUP (DAY 81-82, 2-3 HOURS):
+- Create account
+- Add all properties (address, purchase price, rehab costs)
+- Link bank account (auto-import transactions)
+- Categorize last 2 months of transactions
+- Set up tenant profiles (name, lease start, rent amount)
+
+GOING FORWARD: 15 minutes/month to review (software does the rest)
+
+---
+
+SYSTEM #2: CONTRACTOR DATABASE
+
+YOU'RE BUILDING A TEAM:
+
+AFTER 2-3 PROPERTIES, YOU'LL HAVE USED:
+- 2-3 handymen
+- 1-2 plumbers
+- 1 electrician
+- 1 HVAC company
+- 1 painter (maybe)
+- 1 flooring contractor (maybe)
+
+CREATE SPREADSHEET: "Contractor Database"
+
+COLUMNS:
+| Trade | Name | Phone | Email | Hourly Rate | Quality (1-10) | Response Time | Notes |
+
+EXAMPLE:
+| Handyman | John Smith | 555-1234 | john@email.com | $60/hr | 9 | Same-day | Great work, fair price, my go-to |
+| Plumber | ABC Plumbing | 555-5678 | abc@plumbing.com | $125 service call | 7 | 2-3 days | Reliable but expensive |
+| HVAC | Cool Air | 555-9012 | info@coolair.com | $150 service | 10 | 24 hours | Best HVAC in [city], worth the cost |
+
+WHY THIS MATTERS:
+- When something breaks, you don't waste time searching
+- You know who to call for what
+- You can negotiate volume discounts (when you have 10-20 properties)
+
+UPDATE: After every contractor interaction (add notes)
+
+---
+
+SYSTEM #3: TEMPLATE LIBRARY
+
+CREATE FOLDER: "Section 8 Business - Templates"
+
+INCLUDE:
+
+1. LEASE AGREEMENT (Section 8 compliant for your state)
+2. HAP CONTRACT (PHA provides this, but keep template)
+3. MOVE-IN INSPECTION FORM (room-by-room checklist)
+4. MAINTENANCE REQUEST FORM (tenant submits, you track)
+5. NOTICE TO ENTER (giving tenant 24-48 hour notice before entry)
+6. LEASE RENEWAL LETTER (sent 90 days before lease end)
+7. RENT INCREASE LETTER (for annual increases)
+8. 3-DAY NOTICE TO PAY OR QUIT (if tenant doesn't pay rent)
+9. TENANT WELCOME PACKET (how to pay rent, emergency contacts, rules)
+10. CONTRACTOR BID REQUEST (standardized so you can compare apples to apples)
+
+WHERE TO GET:
+- PHA website (HAP contract, some forms)
+- State landlord association (leases, notices)
+- BiggerPockets (free templates in forums)
+- Attorney (if you want custom for $500-1,000)
+
+BENEFIT: When you need a form, it's ready. Just fill in blanks. Saves hours.
+
+---
+
+SYSTEM #4: CALENDAR & REMINDERS
+
+USE: Google Calendar (free) or Outlook
+
+CREATE RECURRING EVENTS:
+
+MONTHLY:
+- 1st: Rent due (all properties)
+- 5th: Late rent follow-up (check who hasn't paid)
+- 10th: Close books (review last month financials)
+- 15th: HAP payment verification (check all PHA payments received)
+- Last week: HVAC filter replacement reminder (all properties)
+
+QUARTERLY:
+- Jan/April/July/Oct: HVAC service (seasonal)
+- March/June/Sept/Dec: Property exterior inspection (drive-by or visit)
+
+ANNUALLY:
+- January: Prepare tax documents (1099s, Schedule E)
+- Lease anniversary dates (each property)
+- Insurance renewal (each property)
+
+BENEFIT: Nothing slips through cracks. You're proactive, not reactive.
+
+SECTION 4: DAYS 86-90 - MOMENTUM & MINDSET (4 minutes)
+------------------------------------------------------
+
+DAY 86-88: PORTFOLIO REVIEW
+
+YOU NOW HAVE (OR WILL HAVE):
+- 2-3 properties
+- 2-3 Section 8 tenants
+- $600-1,500/month gross rental income
+- $300-800/month NET cash flow (after all expenses)
+
+CALCULATE YOUR METRICS:
+
+TOTAL CAPITAL INVESTED:
+Property #1: Down payment $22K + closing $4K + rehab $9K = $35,000
+Property #2: Down payment $21K + closing $4K + rehab $8K = $33,000
+TOTAL: $68,000 invested
+
+TOTAL EQUITY:
+Property #1: ARV $135K - Loan $88K = $47,000 equity
+Property #2: ARV $130K - Loan $84K = $46,000 equity
+TOTAL: $93,000 equity
+
+NET WORTH INCREASE: $93,000 equity - $68,000 cash invested = $25,000 gain (in 90 days!)
+
+ANNUAL CASH FLOW:
+$500/month average × 2 properties × 12 months = $12,000/year
+
+CASH-ON-CASH RETURN:
+$12,000 annual cash flow ÷ $68,000 invested = 17.6% (excellent!)
+
+THIS IS WORKING.
+
+---
+
+DAY 89: CELEBRATE & REFLECT
+
+YOU'VE ACCOMPLISHED IN 90 DAYS:
+✓ Started a business (LLC, bank account, systems)
+✓ Became a real estate expert in your market
+✓ Analyzed 80-100 properties
+✓ Submitted 20-30 offers
+✓ Closed on 2-3 properties
+✓ Placed 2-3 Section 8 tenants
+✓ Generated $12,000/year passive income
+✓ Built $25,000 net worth
+
+MOST PEOPLE: Never take action
+YOU: Built a real estate portfolio in 90 days
+
+CELEBRATE: Take your family to dinner. You've earned it.
+
+---
+
+BUT DON'T STOP.
+
+THE DANGER: Getting comfortable with 2-3 properties
+
+THE REALITY:
+- 2-3 properties = $500-800/month cash flow (nice side income)
+- 10 properties = $2,500/month cash flow (quit your job?)
+- 30 properties = $7,500/month cash flow (serious income)
+- 100 properties = $25,000+/month cash flow (financial freedom)
+
+YOU'VE PROVEN THE MODEL WORKS.
+
+NOW: Replicate it 10X, 20X, 50X.
+
+---
+
+DAY 90: SET YOUR 12-MONTH GOAL
+
+VISION:
+
+12 MONTHS FROM TODAY (Day 365):
+
+GOAL: 10-12 properties owned
+
+MATH:
+- Currently: 2-3 properties
+- Needed: 7-9 more properties
+- Timeline: 9 months remaining
+- Pace: 1 property per month (slightly slower than Month 3, but sustainable)
+
+INCOME GOAL:
+10 properties × $1,300 rent = $13,000/month gross
+10 properties × $250 avg cash flow = $2,500/month net
+Annual cash flow: $30,000/year
+
+EQUITY GOAL:
+10 properties × $40K avg equity = $400,000 net worth
+
+TIME COMMITMENT:
+- Months 4-12: 15-20 hours/week (part-time)
+- After hiring VA (around property 7-8): 10-15 hours/week
+
+CAPITAL NEEDED:
+- 7 more properties × $35K average = $245,000
+- SOURCES:
+  * Cash savings: $50K
+  * Refinance properties 1-3 (BRRRR): $80K
+  * Partner or private money: $60K
+  * HELOC on personal residence: $30K
+  * Portfolio lender (less down): $25K
+
+THIS IS DOABLE.
+
+---
+
+CREATE: 12-Month Action Plan
+
+MONTHS 4-6 (NEXT QUARTER):
+- Acquire properties #4-6 (3 more)
+- Refinance properties #1-2 (if using BRRRR, pull equity out)
+- Hire VA for admin tasks (rent tracking, contractor dispatch)
+- Revenue: $7,800/month gross, $1,500/month net
+
+MONTHS 7-9:
+- Acquire properties #7-9 (3 more)
+- Optimize systems (streamline processes, maybe use PM software)
+- Revenue: $11,700/month gross, $2,250/month net
+
+MONTHS 10-12:
+- Acquire properties #10-12 (3 more)
+- Consider quitting job (if cash flow covers expenses)
+- Revenue: $15,600/month gross, $3,000/month net
+
+12-MONTH VISION:
+- 12 properties
+- $3,000/month passive income
+- $480,000-600,000 net worth
+- Systems in place to scale to 50-100 properties
+
+WRITE THIS DOWN. Put it where you'll see it daily.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+DAYS 61-90 - OPERATIONS & SCALING:
+
+✓ Optimized property #1 (reviewed financials, built SOPs, preventive maintenance)
+✓ Acquired properties #2-3 (refined criteria, faster deal analysis, submitted 8-12 offers)
+✓ Built scalable systems (property management software, contractor database, template library, calendar)
+✓ Reviewed portfolio (calculated cash flow, equity, ROI)
+✓ Set 12-month vision (10-12 properties, $3,000/month income)
+
+THE RESULT:
+You're no longer a "beginner." You're a real estate operator building a $200K/month portfolio.
+
+NEXT LESSON:
+Beyond 90 Days - Maintaining Momentum (how to acquire 1-2 properties/month consistently, when to hire, how to scale to 20-50-100 properties)
+
+ACTION STEP:
+Complete your 90-day review. Calculate your numbers (cash flow, equity, ROI). 
+Set your 12-month goal (write it down, make it specific). 
+Then get back to work: submit 10 offers next week.
+
+The first 90 days prove the model. 
+The next 12 months build the business.
+The next 5 years create generational wealth.
+
+You're on your way.
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

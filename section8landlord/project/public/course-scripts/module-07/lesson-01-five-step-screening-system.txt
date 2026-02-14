@@ -1,0 +1,652 @@
+MODULE 7 - LESSON 1: THE FIVE-STEP TENANT SCREENING SYSTEM
+Duration: 20 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+Your property passed inspection. Now you need a tenant.
+
+But not just any tenant - the RIGHT tenant.
+
+Section 8 tenants are pre-screened by the PHA for income eligibility, but that doesn't mean they're all good tenants. Some pay on time, maintain properties beautifully, and stay for years. Others cause damage, violate leases, and create headaches.
+
+In this lesson, I'm teaching you the exact five-step screening system that separates great tenants from problematic ones:
+
+1. Initial Phone Screening
+2. Application & Documentation
+3. Background Check
+4. Reference Verification
+5. In-Person Interview
+
+Use this system: 95% tenant success rate.
+Skip steps: 40% problem tenant rate.
+
+Let's find you the perfect tenant.
+
+SECTION 1: UNDERSTANDING SECTION 8 TENANT DYNAMICS (2 minutes)
+--------------------------------------------------------------
+
+WHO ARE SECTION 8 TENANTS?
+
+DEMOGRAPHICS (2024-2025):
+- 2.3 million households nationwide
+- 75% are families with children
+- 40% are elderly or disabled
+- 25% are working families (supplementing income)
+- Average household income: $15,000-25,000/year
+
+COMMON MISCONCEPTIONS:
+
+MYTH #1: "All Section 8 tenants are unemployed"
+REALITY: 40-50% work (just low-wage jobs)
+
+MYTH #2: "Section 8 tenants don't care about properties"
+REALITY: Most are grateful for safe, quality housing and maintain it well
+
+MYTH #3: "You can't evict Section 8 tenants"
+REALITY: Same eviction rights as any landlord
+
+---
+
+THE TENANT SPECTRUM:
+
+TIER 1: EXCELLENT TENANTS (30-40%)
+- Pay on time (their portion)
+- Maintain property
+- Respectful communication
+- Stay 3-5+ years
+- These are your goal
+
+TIER 2: GOOD TENANTS (40-50%)
+- Generally reliable
+- Occasional late payment (their portion)
+- Maintain property adequately
+- Stay 2-3 years
+- Acceptable
+
+TIER 3: PROBLEMATIC TENANTS (10-20%)
+- Frequent late payments
+- Property damage
+- Lease violations
+- Turnover within 1 year
+- Screen these out
+
+YOUR GOAL:
+Identify Tier 1 and Tier 2 tenants.
+Screen out Tier 3.
+
+SECTION 2: STEP 1 - INITIAL PHONE SCREENING (3 minutes)
+-------------------------------------------------------
+
+When tenant calls about your property, this is your first filter.
+
+THE PHONE CALL:
+
+YOUR OPENING:
+"Thanks for calling about the property on [Street]. I have a few quick questions to make sure it's a good fit. Is now a good time?"
+
+---
+
+QUESTION SET #1: BASIC QUALIFICATIONS
+
+Q1: "How many people will be living in the property?"
+WHY: Verify household size matches bedroom count
+RED FLAG: 6 people for 2BR property (overcrowding)
+GREEN FLAG: Appropriate household size (3-4 people for 3BR)
+
+Q2: "Do you have a Section 8 voucher?"
+WHY: Confirm they're voucher holder
+NOTE: They should say "Yes, I have my voucher from [PHA name]"
+
+Q3: "When do you need to move in?"
+WHY: Understand timeline urgency
+RED FLAG: "I need to move in this week" (evicted? Emergency?)
+GREEN FLAG: "My lease ends in 30-60 days" (planned, organized)
+
+Q4: "Why are you moving?"
+WHY: Understand motivation
+RED FLAG: "My landlord is kicking me out" or vague answers
+GREEN FLAG: "My current place is too small" or "Landlord is selling"
+
+---
+
+QUESTION SET #2: VOUCHER DETAILS
+
+Q5: "What's your voucher bedroom size?"
+WHY: Verify voucher matches property
+EXAMPLE: Your property is 3BR, their voucher is 2BR = no match
+
+Q6: "When did you receive your voucher?"
+WHY: New voucher holders (just got voucher) vs established (have been using voucher)
+NOTE: New voucher = less rental history, need stronger screening
+
+Q7: "What PHA issued your voucher?"
+WHY: Verify it's your local PHA (or PHA has portability agreement)
+
+---
+
+QUESTION SET #3: RENTAL HISTORY
+
+Q8: "Where do you currently live?"
+NOTE: Listen for details
+
+Q9: "How long have you been there?"
+RED FLAG: Multiple moves in last 2 years
+GREEN FLAG: 2+ years at current residence
+
+Q10: "Have you ever been evicted?"
+WHY: Direct question about eviction history
+NOTE: If they hesitate or say "kind of", that's a red flag
+
+---
+
+RED FLAGS DURING PHONE SCREEN:
+
+❌ Rude or aggressive tone
+❌ Can't answer basic questions about voucher
+❌ Evasive about rental history
+❌ Demanding ("You have to rent to me because I have Section 8")
+❌ Multiple people on call arguing/talking over each other
+❌ Background noise suggests chaotic environment
+❌ Mentions eviction or "landlord problems"
+
+GREEN FLAGS:
+
+✓ Polite and professional
+✓ Clearly knows voucher details
+✓ Stable rental history
+✓ Reasonable timeline
+✓ Asks intelligent questions about property
+✓ References current landlord positively
+
+---
+
+ENDING THE CALL:
+
+IF RED FLAGS:
+"Thank you for your interest. I have several other applicants I'm reviewing. I'll let you know if it's a good fit."
+
+(Then don't follow up - move to next applicant)
+
+IF GREEN FLAGS:
+"This sounds like a good fit. I'd like to schedule a showing. Are you available [date/time]?"
+
+PASS RATE: Only 50-60% of callers should make it past phone screen.
+
+SECTION 3: STEP 2 - APPLICATION & DOCUMENTATION (3 minutes)
+-----------------------------------------------------------
+
+If they pass phone screening, they fill out application.
+
+YOUR RENTAL APPLICATION (REQUIRED SECTIONS):
+
+SECTION 1: PERSONAL INFORMATION
+□ Full legal name
+□ Date of birth
+□ SSN (for background check)
+□ Current address
+□ Phone number
+□ Email address
+
+SECTION 2: HOUSEHOLD MEMBERS
+□ Names and ages of all occupants
+□ Relationship to applicant
+
+SECTION 3: RENTAL HISTORY (Last 3 years)
+□ Previous addresses
+□ Landlord names and contact info
+□ Reason for leaving
+□ Dates of tenancy
+
+SECTION 4: EMPLOYMENT/INCOME
+□ Current employer (if employed)
+□ Income amount
+□ Other income sources
+
+SECTION 5: VOUCHER INFORMATION
+□ PHA name
+□ Voucher number
+□ Caseworker name and contact
+□ Voucher bedroom size
+□ Payment standard
+
+SECTION 6: REFERENCES
+□ Personal references (2-3)
+□ Emergency contact
+
+SECTION 7: ADDITIONAL QUESTIONS
+□ Have you ever been evicted? (Y/N)
+□ Have you ever filed bankruptcy? (Y/N)
+□ Do you have pets? (Y/N, if yes describe)
+□ Do you smoke? (Y/N)
+□ Have you ever been convicted of a crime? (Y/N)
+
+SECTION 8: AUTHORIZATION
+□ Authorization to run background/credit check
+□ Certification that information is accurate
+□ Signature and date
+
+---
+
+REQUIRED DOCUMENTATION (Request with application):
+
+□ Copy of voucher (from PHA)
+□ Photo ID (driver's license or state ID)
+□ Proof of income (if employed: pay stubs, if SSI/disability: award letter)
+□ Previous landlord contact information
+□ Personal references
+
+---
+
+APPLICATION FEE:
+
+TYPICAL: $30-50 (covers background check cost)
+LEGAL: Check state law (some states limit fees)
+
+PROCESS:
+"Application fee is $40, which covers the background check. If you're approved, it's applied to security deposit. If not approved, it's non-refundable."
+
+---
+
+REVIEWING THE APPLICATION:
+
+RED FLAGS:
+❌ Incomplete application (missing sections)
+❌ Inconsistent information (dates don't match, story changes)
+❌ No rental history (first-time renter requires extra scrutiny)
+❌ Recent eviction (within last 3 years)
+❌ Multiple short-term rentals (moved frequently)
+❌ Can't provide landlord references
+
+GREEN FLAGS:
+✓ Complete application (all sections filled out)
+✓ Consistent information
+✓ Stable rental history (2+ years at last residence)
+✓ No evictions
+✓ Landlord references provided
+✓ Professional presentation
+
+PASS RATE: 70-80% of applicants who apply should pass application review.
+
+SECTION 4: STEP 3 - BACKGROUND CHECK (4 minutes)
+------------------------------------------------
+
+Critical step: Verify what they told you is true.
+
+WHAT TO RUN:
+
+CHECK #1: CRIMINAL BACKGROUND CHECK
+
+LOOK FOR:
+- Felony convictions
+- Violent crimes
+- Drug-related offenses
+- Sex offender registry
+
+YOUR CRITERIA:
+Define acceptable vs unacceptable.
+
+EXAMPLE CRITERIA:
+✓ ACCEPTABLE:
+- Minor misdemeanors (traffic violations, old DUI)
+- Non-violent offenses over 7 years ago
+- No recent criminal activity
+
+❌ UNACCEPTABLE:
+- Violent crimes (assault, domestic violence)
+- Sex offenses (especially with children in household)
+- Recent drug manufacturing/distribution
+- Arson, property destruction
+- Recent felonies (within 3-5 years)
+
+FAIR HOUSING NOTE:
+You CAN consider criminal history.
+You CANNOT discriminate based on arrest records (only convictions).
+Apply criteria consistently to all applicants.
+
+---
+
+CHECK #2: EVICTION HISTORY
+
+SEARCH:
+County court records for eviction filings.
+
+LOOK FOR:
+- Eviction judgments (tenant was evicted)
+- Eviction filings (landlord filed but may have been dismissed)
+
+YOUR CRITERIA:
+
+❌ AUTOMATIC REJECTION:
+- Eviction within last 12 months
+- Multiple evictions in last 3 years
+- Eviction for property damage
+
+⚠️ EVALUATE CASE-BY-CASE:
+- Eviction 2-3 years ago (isolated incident?)
+- Eviction filing dismissed (tenant won case)
+
+✓ ACCEPTABLE:
+- No evictions
+- Eviction over 5 years ago (with good recent history)
+
+---
+
+CHECK #3: CREDIT REPORT (OPTIONAL FOR SECTION 8)
+
+FOR SECTION 8:
+Credit score is less important (they're voucher holders because of low income).
+
+WHAT TO LOOK FOR:
+- Rental-related debts (owed to previous landlords)
+- Utility collections (didn't pay utilities)
+- Pattern of financial irresponsibility
+
+NOT CRITICAL:
+- Low credit score (expected)
+- Medical debt
+- Student loans
+
+YOUR APPROACH:
+Don't reject solely on credit score.
+DO reject if they owe previous landlords or have utility collections.
+
+---
+
+CHECK #4: SEX OFFENDER REGISTRY
+
+SEARCH:
+National Sex Offender Public Website (NSOPW)
+
+YOUR CRITERIA:
+Many landlords have blanket "no sex offenders" policy.
+
+LEGAL:
+You CAN reject based on sex offender status (not a protected class).
+
+CONSIDER:
+- Severity of offense
+- Time since offense
+- Presence of children in household or community
+
+---
+
+HOW TO RUN BACKGROUND CHECKS:
+
+OPTION A: THIRD-PARTY SERVICE
+Services like:
+- TransUnion SmartMove
+- MyRental
+- RentPrep
+- Cozy (now part of Apartments.com)
+
+COST: $25-40 per applicant
+TURNAROUND: 24-48 hours
+INCLUDES: Credit, criminal, eviction
+
+OPTION B: DIRECT SEARCHES
+- County clerk website (eviction records)
+- State criminal database
+- NSOPW.gov (sex offender registry)
+
+COST: Free to $15
+TURNAROUND: 1-3 hours (manual)
+THOROUGHNESS: Less comprehensive
+
+RECOMMENDATION: Use third-party service (comprehensive, legally compliant, defensible).
+
+---
+
+BACKGROUND CHECK RESULTS:
+
+PASS (70-80% of applicants):
+- Clean criminal record OR acceptable criminal history per your criteria
+- No recent evictions
+- No landlord/utility debts
+
+FAIL (20-30%):
+- Serious criminal convictions
+- Recent evictions
+- Significant rental debts
+
+IF FAIL:
+Send adverse action letter (required by Fair Credit Reporting Act):
+"Thank you for your application. After reviewing your background check, we cannot approve your application at this time. [Reason]. You have the right to dispute inaccurate information with [background check company]."
+
+SECTION 5: STEP 4 - REFERENCE VERIFICATION (3 minutes)
+------------------------------------------------------
+
+Call previous landlords and references.
+
+CALLING PREVIOUS LANDLORD:
+
+FIND CONTACT INFO:
+From application (tenant provided)
+
+SCRIPT:
+"Hi, this is [your name]. I'm considering renting to [applicant name] who listed you as their previous landlord. Do you have a few minutes to answer some questions?"
+
+QUESTIONS:
+
+Q1: "Can you confirm [applicant] rented from you from [dates]?"
+WHY: Verify information is accurate
+
+Q2: "What was the monthly rent, and did they pay on time?"
+LISTEN FOR: "Yes, always on time" vs "Sometimes late"
+
+Q3: "Did they maintain the property well?"
+LISTEN FOR: "Property was clean when they moved out" vs "Had to do major repairs"
+
+Q4: "Were there any lease violations or issues?"
+LISTEN FOR: "No issues" vs "Yes, we had problems with..."
+
+Q5: "Did they give proper notice when moving out?"
+WHY: Shows responsibility
+
+Q6: "Would you rent to them again?"
+THIS IS THE KEY QUESTION.
+If landlord hesitates or says "no", that's a massive red flag.
+
+---
+
+RED FLAGS FROM LANDLORD:
+❌ "I'd rather not comment" (something went wrong)
+❌ "Rent was often late"
+❌ "Property was damaged"
+❌ "We had issues with noise complaints"
+❌ "No, I wouldn't rent to them again"
+
+GREEN FLAGS:
+✓ "Great tenant, no issues"
+✓ "Rent always on time"
+✓ "Property was well-maintained"
+✓ "I was sorry to see them go"
+✓ "Yes, I'd rent to them again"
+
+---
+
+IF LANDLORD SAYS ONLY POSITIVE THINGS:
+Possibly true.
+OR tenant gave you a friend's number pretending to be landlord.
+
+VERIFY:
+- Look up landlord/property online
+- Call number you find (not the one they provided)
+- Cross-reference
+
+---
+
+CALLING PERSONAL REFERENCES:
+
+LESS CRITICAL (friends/family will say positive things)
+
+QUESTIONS:
+Q1: "How long have you known [applicant]?"
+Q2: "Would you describe them as responsible?"
+Q3: "Do you know of any reason they wouldn't be a good tenant?"
+
+MAINLY: Verify applicant has support system, people vouch for them.
+
+---
+
+VERIFICATION OUTCOME:
+
+PASS: Previous landlord gives positive review
+BORDERLINE: Landlord neutral or mixed review (evaluate totality)
+FAIL: Previous landlord negative or won't confirm tenancy
+
+SECTION 6: STEP 5 - IN-PERSON INTERVIEW (3 minutes)
+---------------------------------------------------
+
+Final step before approval: Meet them face-to-face.
+
+SCHEDULE PROPERTY SHOWING:
+Combine with interview (they see property, you meet them).
+
+WHAT TO OBSERVE:
+
+OBSERVATION #1: PUNCTUALITY
+✓ Arrive on time (or call if running late)
+❌ 20+ minutes late without notice
+
+OBSERVATION #2: DEMEANOR
+✓ Polite, respectful
+✓ Asks appropriate questions
+❌ Rude, demanding, aggressive
+
+OBSERVATION #3: CONDITION
+Look at their vehicle (if they drove):
+✓ Clean, well-maintained (indicates they care for property)
+❌ Extremely messy, damaged (may indicate lack of care)
+
+NOTE: This is observation, not official criteria. But tells you something.
+
+OBSERVATION #4: FAMILY DYNAMICS (if family present)
+✓ Respectful communication between family members
+✓ Children well-behaved
+❌ Excessive arguing, chaos
+
+OBSERVATION #5: QUESTIONS THEY ASK
+✓ "When is trash pickup?"
+✓ "Are there good schools nearby?"
+✓ "How does the heat work?"
+❌ "Can I paint everything black?"
+❌ "Do you inspect the property a lot?" (hiding something?)
+
+---
+
+YOUR QUESTIONS DURING INTERVIEW:
+
+Q1: "What did you think of the property?"
+GAUGE: Their level of interest
+
+Q2: "When would you want to move in?"
+VERIFY: Timeline matches
+
+Q3: "Do you have any questions about the lease terms?"
+OPPORTUNITY: Address any concerns
+
+Q4: "How long are you planning to stay?"
+LISTEN FOR: "Several years" vs "Maybe 6 months"
+
+---
+
+ENDING THE INTERVIEW:
+
+IF APPROVED:
+"Everything looks great. I'd like to move forward. I'll prepare the lease and be in touch within 24 hours."
+
+IF NOT APPROVED:
+"Thank you for your interest. I'm reviewing several applicants and will let you know by [date]."
+
+THEN: Send rejection notice if not selected.
+
+SECTION 7: MAKING THE DECISION (2 minutes)
+------------------------------------------
+
+Evaluate all five steps together.
+
+THE SCORECARD:
+
+□ Phone Screen: Pass/Fail
+□ Application: Complete and accurate (Pass/Fail)
+□ Background Check: Clean record per criteria (Pass/Fail)
+□ References: Positive landlord reference (Pass/Fail)
+□ Interview: Professional, good fit (Pass/Fail)
+
+TO APPROVE:
+ALL FIVE must be Pass
+
+IF EVEN ONE FAIL:
+Reject applicant
+
+---
+
+MULTIPLE QUALIFIED APPLICANTS:
+
+IF 2-3 APPLICANTS ALL PASS:
+Rank by:
+1. Longest rental stability (person who stayed at last place longest)
+2. Best landlord reference
+3. First to apply (fair housing consideration)
+
+SELECT: Top applicant
+
+NOTIFY OTHERS:
+"Thank you for applying. We've selected another applicant. We'll keep your application on file in case another property becomes available."
+
+---
+
+FAIR HOUSING COMPLIANCE:
+
+YOU MUST:
+✓ Apply same criteria to all applicants
+✓ Document your decision-making process
+✓ Reject based on objective criteria (background, references, qualifications)
+
+YOU CANNOT:
+❌ Discriminate based on race, color, religion, sex, disability, familial status, national origin
+❌ Treat Section 8 applicants differently than non-Section 8
+❌ Impose stricter requirements on protected classes
+
+DOCUMENT EVERYTHING:
+Keep notes on why applicant was accepted or rejected (based on screening criteria, not personal characteristics).
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+THE FIVE-STEP SCREENING SYSTEM:
+
+Step 1: Phone screen (filter out obvious problems)
+Step 2: Application (verify qualifications)
+Step 3: Background check (confirm criminal/eviction history)
+Step 4: References (verify landlord experience)
+Step 5: Interview (meet in person, confirm fit)
+
+PASS RATE BY STEP:
+- 100 inquiries → 50 pass phone screen
+- 50 apply → 40 pass application review
+- 40 background checks → 30 pass background
+- 30 references → 25 positive references
+- 25 interviews → 20 good interviews
+- SELECT: Top 1-3 applicants
+
+THIS IS NORMAL. Quality over quantity.
+
+THE RESULT:
+95% tenant success rate (good tenants who pay, maintain property, stay long-term)
+
+Next lesson: Working with Voucher Holders - understanding voucher portability, recertification, and PHA communication about tenants.
+
+ACTION STEP:
+Create your screening system:
+1. Download rental application template (course resources or create your own)
+2. Write screening criteria (criminal history, eviction policy, etc.)
+3. Sign up for background check service (TransUnion SmartMove or similar)
+4. Create phone screening question list
+5. Create landlord reference question list
+
+Have system ready BEFORE you list property.
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

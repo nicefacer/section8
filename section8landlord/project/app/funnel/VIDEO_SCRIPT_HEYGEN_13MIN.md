@@ -48,7 +48,7 @@ I own 50+ Section 8 units across multiple states. If I put my face online, I'd h
 
 **[Show portfolio stats on screen:]**
 - 50+ Section 8 Units Owned
-- $7M+ Portfolio Value
+- $17M+ Portfolio Value
 - 800+ Students Trained
 - 92% Occupancy Rate
 
@@ -141,6 +141,33 @@ While other landlords are scrambling with vacancies, you're collecting governmen
 
 The data doesn't lie. When everyone else is panicking, Section 8 landlords sleep soundly.
 
+**[Visual: Animated 3-Step Blueprint graphic appears]**
+**[Chapter Marker: "The 3-Step Blueprint"]**
+
+Now, let me show you the exact system we teach inside the Academy. I call it the **3-Step Blueprint**:
+
+**[Step 1 animates on screen with house icon]**
+
+🏠 **Step 1: ACQUIRE**
+
+Use our 'Invisible Deal Finder' to locate properties that qualify for high Section 8 vouchers—often for pennies on the dollar. We teach you the exact criteria: the neighborhoods, the property types, the price points that maximize cash flow. No guessing. No overpaying.
+
+**[Step 2 animates on screen with clipboard icon]**
+
+📋 **Step 2: APPROVE**
+
+Pass HUD inspection on the FIRST try using our 'Compliance Checklist.' Most landlords fail their first inspection because they don't know what HUD looks for. We show you exactly what inspectors check—down to the outlet covers and smoke detectors. One checklist. First-time approval. Every time.
+
+**[Step 3 animates on screen with money/calendar icon]**
+
+💰 **Step 3: AUTOMATE**
+
+Plug in the government direct deposit and watch rent show up in your account on the 1st of every month like clockwork. We give you the tenant screening templates, lease agreements, and property management systems to run everything on autopilot.
+
+**Acquire. Approve. Automate.**
+
+That's the entire system. Three steps. Predictable cash flow. Let me show you what this looks like with real numbers...
+
 **[Show real deal example on screen:]**
 
 **Cleveland Duplex Deal:**
@@ -196,15 +223,15 @@ So if you've been held back by these myths, I hope you're seeing the truth now."
 **PRESENTER:**
 "Let me introduce you to a few people who were exactly where you are right now.
 
-**Marcus - Former Corporate Employee:**
+**Angela Davis - Former Corporate Employee:**
 - Before: Stuck in 9-5, dreaming of financial freedom
-- After: 8 Section 8 units, $11,400/month cash flow, quit his job in 22 months
+- After: 8 Section 8 units, $11,400/month cash flow, quit her job in 22 months
 
-**Jennifer - Single Mom:**
+**Carlos Martinez - Single Father:**
 - Before: Living paycheck to paycheck, scared of the future
 - After: 5 Section 8 properties, $7,200/month passive income, built generational wealth
 
-**Robert - Retiree:**
+**Kerry Furrow - Retiree:**
 - Before: Worried about outliving his savings
 - After: 12 Section 8 units, $18,600/month, recession-proof retirement
 
@@ -218,7 +245,7 @@ And that's exactly what I want to offer you today."
 
 ## SCENE 6: THE OFFER (10:00-13:00)
 **[Visual: Presenter becomes direct, confident]**
-**[Chapter Marker: "Join The February Cohort"]**
+**[Chapter Marker: "Join The March 2026 Cohort"]**
 
 **PRESENTER:**
 "Here's the deal.
@@ -231,7 +258,7 @@ This is a live, intimate cohort-based certification program where you get:
 
 ✅ **12 Comprehensive Modules** - Market selection, deal analysis, financing, tenant screening, property management, compliance—everything you need.
 
-✅ **Live Cohort Kickoff** - February 1st @ 12pm EST. 2-hour orientation where we set goals, answer questions, and map your first 90 days.
+✅ **Live Cohort Kickoff** - March 1st, 2026 @ 12pm EST. 2-hour orientation where we set goals, answer questions, and map your first 90 days.
 
 ✅ **Monthly Live Q&A Sessions** - Every first Thursday @ 7pm EST. Direct access to me for market deep dives, deal walkthroughs, and troubleshooting.
 
@@ -245,12 +272,12 @@ This is a live, intimate cohort-based certification program where you get:
 
 **[Show cohort schedule grid on screen]**
 
-Your February Cohort Schedule:
-- Feb 1: Live Kickoff
-- Feb 6: Q&A - Market Selection
-- Mar 6: Q&A - Deal Analysis  
-- Apr 3: Q&A - Tenant Screening
-- May 1: Q&A - Property Management
+Your March 2026 Cohort Schedule:
+- Mar 1: Live Kickoff
+- Mar 6: Q&A - Market Selection
+- Apr 6: Q&A - Deal Analysis  
+- May 3: Q&A - Tenant Screening
+- Jun 1: Q&A - Property Management
 
 **Now, here's what makes this special:**
 
@@ -260,15 +287,15 @@ If we had 500 students, that would be impossible. Quality over quantity—period
 
 **[Show enrollment counter: 15/50 spots filled]**
 
-Right now, **15 students have already enrolled** in the February cohort. That means only **35 spots remain**.
+Right now, **15 students have already enrolled** in the March 2026 cohort. That means only **35 spots remain**.
 
-Once we hit 50, enrollment closes until the March cohort.
+Once we hit 50, enrollment closes until the April cohort.
 
 **And here's the pricing:**
 
-The February cohort is **$997**.
+The March 2026 cohort is **$997**.
 
-Starting with the March cohort, the price increases to **$1,779**.
+Starting with the April cohort, the price increases to **$1,779**.
 
 Why the discount? Two reasons:
 
@@ -302,7 +329,7 @@ So here's the moment of truth.
 
 You can close this video and go back to what you were doing. Maybe you'll watch another YouTube video about real estate. Maybe you'll keep dreaming about passive income.
 
-Or you can click the button below, secure one of the 35 remaining spots in the February cohort, and 90 days from now, you could be analyzing your first Section 8 deal.
+Or you can click the button below, secure one of the 35 remaining spots in the March 2026 cohort, and 90 days from now, you could be analyzing your first Section 8 deal.
 
 **Which path are you choosing?**
 
@@ -316,7 +343,7 @@ I'll see you inside the Academy.
 
 Let's build your Section 8 empire together."
 
-**[End screen with button: "ENROLL IN FEBRUARY COHORT - $997"]**
+**[End screen with button: "ENROLL IN MARCH 2026 COHORT - $997"]**
 
 ---
 
@@ -340,7 +367,7 @@ Let's build your Section 8 empire together."
 
 2. **Stats Overlays (Scene 2):**
    - 50+ Section 8 Units Owned
-   - $7M+ Portfolio Value
+   - $17M+ Portfolio Value
    - 800+ Students Trained
    - 92% Occupancy Rate
 
@@ -362,20 +389,26 @@ Let's build your Section 8 empire together."
    - Graph showing 2008 & 2020 vacancy rates
    - Traditional vs Section 8 comparison
 
-7. **Deal Examples (Scene 3):**
+7. **3-Step Blueprint Animation (Scene 3):**
+   - Animated infographic showing: ACQUIRE → APPROVE → AUTOMATE
+   - Step 1 (House icon): "Invisible Deal Finder" - locate high-voucher properties
+   - Step 2 (Clipboard icon): "Compliance Checklist" - pass inspection first try
+   - Step 3 (Money/Calendar icon): "Government Direct Deposit" - rent on the 1st
+
+8. **Deal Examples (Scene 3):**
    - 4 property cards with numbers (Cleveland, Atlanta, Midwest, Ohio)
 
-8. **Student Success Stories (Scene 5):**
-   - Before/After graphics for Marcus, Jennifer, Robert
+9. **Student Success Stories (Scene 5):**
+   - Before/After graphics for Angela Davis, Carlos Martinez, Kerry Furrow
 
-9. **Cohort Schedule Grid (Scene 6):**
-   - Table showing Feb-May 2025 live events
+10. **Cohort Schedule Grid (Scene 6):**
+   - Table showing Mar-Jun 2026 live events
 
-10. **Enrollment Counter (Scene 6):**
+11. **Enrollment Counter (Scene 6):**
     - Animated counter: "27/50 Spots Filled"
     - Updates to create urgency
 
-11. **Guarantee Badge (Scene 6):**
+12. **Guarantee Badge (Scene 6):**
     - "First Deal or Full Refund" graphic
     - 90-day timeline visual
 
@@ -383,14 +416,15 @@ Let's build your Section 8 empire together."
 1. 0:00 - The Hidden Government Income Stream
 2. 1:30 - Why I Use An Avatar
 3. 3:00 - The Traditional Rental Trap
-4. 5:00 - How Section 8 Actually Works
-5. 7:30 - 3 Myths Destroying Your Profits
-6. 9:00 - Student Success Stories
-7. 10:00 - Join The February Cohort
+4. 4:30 - How Section 8 Actually Works
+5. 5:30 - The 3-Step Blueprint
+6. 7:00 - 3 Myths Destroying Your Profits
+7. 9:00 - Student Success Stories
+8. 10:00 - Join The March 2026 Cohort
 
 ### CTA Buttons (clickable in video):
 - Appears at 13:00 (final frame)
-- "ENROLL IN FEBRUARY COHORT - $997"
+- "ENROLL IN MARCH 2026 COHORT - $997"
 - Links to: /funnel/sales page
 
 ### File Naming Convention:
@@ -414,6 +448,7 @@ Let's build your Section 8 empire together."
 - [ ] Add HUD payment screenshot (Scene 2)
 - [ ] Add comparison chart animation (Scene 3)
 - [ ] Add recession chart (Scene 3)
+- [ ] Add 3-Step Blueprint animation (Scene 3) - ACQUIRE → APPROVE → AUTOMATE
 - [ ] Add deal example cards (Scene 3)
 - [ ] Add student success graphics (Scene 5)
 - [ ] Add cohort schedule grid (Scene 6)

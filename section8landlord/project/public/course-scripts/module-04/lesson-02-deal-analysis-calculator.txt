@@ -1,0 +1,599 @@
+MODULE 4 - LESSON 2: THE DEAL ANALYSIS CALCULATOR
+Duration: 25 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+You found a property. Price: $95,000. Rent: $1,450/month.
+
+Good deal or money pit?
+
+Most investors GUESS. They think "rent is higher than mortgage, so it must work!"
+
+Then reality hits: Taxes, insurance, repairs, vacancies, property management... suddenly the "cash flowing" property loses $200/month.
+
+In this lesson, I'm giving you the exact calculator I use to analyze every deal. The same one that's helped me avoid disasters and identify properties that produce $300-600/month in real cash flow.
+
+This is the most important 25 minutes in this course. Master this, and you'll never lose money on a property again.
+
+SECTION 1: THE INCOME SIDE (3 minutes)
+--------------------------------------
+Let's start with how much money comes IN.
+
+INCOME SOURCE #1: SECTION 8 PAYMENT (FROM PHA)
+This is the Housing Assistance Payment (HAP).
+
+HOW TO CALCULATE:
+1. Find the FMR for your market/bedroom count
+   - Go to: HUD.gov → FMR Documentation
+   - Or: Your PHA website
+   
+EXAMPLE: Memphis, TN - 3BR FMR (2025)
+$1,225/month
+
+2. Find Payment Standard (percentage of FMR your PHA uses)
+   - Most PHAs: 90-110% of FMR
+   - Memphis Housing Authority: 110% of FMR
+   
+$1,225 × 110% = $1,348 Payment Standard
+
+3. Calculate HAP (PHA portion)
+   Formula: Payment Standard - Tenant Income Share = HAP
+   
+For average tenant (30% income toward rent):
+- Tenant makes $2,500/month (example)
+- Tenant pays 30% × $2,500 = $750
+- HAP = $1,348 - $750 = $598
+
+BUT for Section 8, we use MAXIMUM rent (Payment Standard):
+Most tenants pay 30-40% of income
+PHA pays the remainder up to Payment Standard
+
+CONSERVATIVE APPROACH:
+Use Payment Standard as your total rent estimate
+= $1,348/month total rent
+
+WHY? Even if tenant portion is less, you have room for error.
+
+---
+
+INCOME SOURCE #2: TENANT PORTION
+Usually 30-40% of tenant income
+
+For our example:
+- Total rent: $1,348
+- Tenant portion: ~$250-500 (varies by tenant)
+- PHA portion: ~$850-1,100
+
+TOTAL MONTHLY RENT = $1,348 (use Payment Standard for conservative analysis)
+
+---
+
+KEY POINT:
+Section 8 rent is PREDICTABLE. It's set by HUD/PHA, not by you.
+
+YOUR JOB: Verify the Payment Standard for your PHA and bedroom count BEFORE buying.
+
+SECTION 2: THE EXPENSE SIDE (8 minutes)
+---------------------------------------
+Now let's calculate what GOES OUT every month.
+
+EXPENSE #1: MORTGAGE PAYMENT (PITI)
+If financing, this is Principal, Interest, Taxes, Insurance.
+
+EXAMPLE SCENARIO:
+- Purchase price: $95,000
+- Down payment: 25% ($23,750)
+- Loan amount: $71,250
+- Interest rate: 7.5% (investment property rate, 2025)
+- Loan term: 30 years
+
+MONTHLY PAYMENT CALCULATION:
+Use mortgage calculator or formula:
+
+Principal & Interest:
+$71,250 at 7.5% for 30 years = $498/month
+
+Property Taxes:
+$95,000 × 1.2% (Memphis example) ÷ 12 = $95/month
+
+Property Insurance:
+~$800/year ÷ 12 = $67/month
+
+TOTAL PITI = $498 + $95 + $67 = $660/month
+
+IF PAYING CASH:
+No mortgage payment
+Only pay: Taxes ($95) + Insurance ($67) = $162/month
+
+---
+
+EXPENSE #2: PROPERTY MANAGEMENT
+If using a property manager (recommended for remote investors).
+
+TYPICAL FEE: 8-10% of gross rent
+
+CALCULATION:
+$1,348 rent × 8% = $108/month
+
+ALSO:
+- Leasing fee: Usually 50-100% of first month rent (one-time per tenant placement)
+- For analysis purposes: Amortize over 2-year tenant stay
+- $1,348 × 100% = $1,348 ÷ 24 months = $56/month
+
+TOTAL PM COST: $108 + $56 = $164/month
+
+IF SELF-MANAGING:
+$0 for management
+But consider your time value + stress
+
+MY RECOMMENDATION:
+Always include 8% management fee in analysis
+Even if self-managing initially, you'll want PM as you scale
+If you self-manage, that's EXTRA profit
+
+---
+
+EXPENSE #3: MAINTENANCE & REPAIRS
+Things break. Budget for it.
+
+INDUSTRY STANDARD: 10% of gross rent
+$1,348 × 10% = $135/month
+
+WHAT THIS COVERS:
+- HVAC repairs ($200-2,000)
+- Plumbing issues ($150-800)
+- Electrical ($100-600)
+- Appliance replacement ($300-1,200)
+- Roof repairs (amortized)
+- General wear and tear
+
+"But my property is new/renovated!"
+Still budget 10%. If you don't spend it this year, you'll spend it next year.
+
+Some years: $500 total
+Other years: $3,000 (HVAC replacement)
+Average: ~10% annually
+
+---
+
+EXPENSE #4: VACANCY
+Properties don't stay rented 100% of time.
+
+INDUSTRY STANDARD: 5-8% of gross rent
+Section 8 REALITY: 3-5% (lower vacancy due to voucher demand)
+
+CONSERVATIVE ESTIMATE: 5%
+$1,348 × 5% = $67/month
+
+WHAT THIS COVERS:
+- Turnover time (tenant moves out, need to find new tenant)
+- Average Section 8 tenant stay: 2-3 years
+- Turnover time: 14-30 days
+
+Even if property is occupied 100% this year, budget for vacancy.
+When turnover happens, you're covered.
+
+---
+
+EXPENSE #5: CAPEX (CAPITAL EXPENDITURES)
+Big-ticket items that need replacement eventually.
+
+THE BIG 5:
+- Roof: $6,000-12,000 (lasts 20-25 years)
+- HVAC: $4,000-8,000 (lasts 12-15 years)
+- Water heater: $800-1,500 (lasts 10-12 years)
+- Appliances: $2,000-3,000 (lasts 8-10 years)
+- Flooring: $3,000-6,000 (lasts 10-15 years)
+
+MONTHLY RESERVE CALCULATION:
+Roof: $8,000 ÷ 20 years ÷ 12 months = $33/month
+HVAC: $6,000 ÷ 15 years ÷ 12 = $33/month
+Water heater: $1,200 ÷ 10 years ÷ 12 = $10/month
+Appliances: $2,500 ÷ 10 years ÷ 12 = $21/month
+Flooring: $4,000 ÷ 12 years ÷ 12 = $28/month
+
+TOTAL CAPEX RESERVE: $125/month
+
+ALTERNATIVE RULE OF THUMB:
+8-10% of gross rent
+$1,348 × 8% = $108/month
+
+I use: $100-125/month for most properties
+
+---
+
+EXPENSE #6: UTILITIES (if owner-paid)
+For Section 8, tenant usually pays all utilities.
+
+BUT check for:
+- Water/sewer (some cities require landlord to pay)
+- Lawn care (if HOA or city requires)
+- Trash (some areas landlord pays)
+
+EXAMPLE (if you pay water/trash):
+Water/sewer: $40/month
+Trash: $25/month
+TOTAL: $65/month
+
+FOR OUR ANALYSIS:
+Assuming tenant pays all utilities: $0
+
+---
+
+EXPENSE #7: HOA (if applicable)
+Homeowners Association fees.
+
+TYPICAL: $0-200/month
+
+FOR SINGLE-FAMILY HOMES:
+Usually $0 or minimal ($20-50/month)
+
+FOR CONDOS/TOWNHOMES:
+Can be $150-300/month (often too high for Section 8 to work)
+
+OUR EXAMPLE: $0
+
+---
+
+EXPENSE SUMMARY:
+Let's add it all up for our $95,000 property renting for $1,348/month.
+
+FINANCED (25% down):
+- Mortgage (PITI): $660/month
+- Property Management: $164/month
+- Maintenance (10%): $135/month
+- Vacancy (5%): $67/month
+- CapEx: $125/month
+- Utilities: $0
+- HOA: $0
+TOTAL EXPENSES: $1,151/month
+
+CASH PURCHASE:
+- Mortgage: $0
+- Property taxes & insurance: $162/month
+- Property Management: $164/month
+- Maintenance (10%): $135/month
+- Vacancy (5%): $67/month
+- CapEx: $125/month
+- Utilities: $0
+- HOA: $0
+TOTAL EXPENSES: $653/month
+
+SECTION 3: CALCULATING CASH FLOW (3 minutes)
+--------------------------------------------
+The moment of truth: Does this property make money?
+
+FORMULA:
+Monthly Cash Flow = Monthly Income - Monthly Expenses
+
+SCENARIO A: FINANCED (25% DOWN)
+Income: $1,348/month
+Expenses: $1,151/month
+CASH FLOW: $1,348 - $1,151 = +$197/month
+
+SCENARIO B: CASH PURCHASE
+Income: $1,348/month
+Expenses: $653/month
+CASH FLOW: $1,348 - $653 = +$695/month
+
+CASH FLOW BENCHMARKS:
+
+EXCELLENT: $400+/month
+GOOD: $250-399/month
+ACCEPTABLE: $150-249/month
+MARGINAL: $50-149/month
+AVOID: Under $50/month or negative
+
+OUR PROPERTY:
+- Financed: $197/month (ACCEPTABLE, borderline GOOD)
+- Cash: $695/month (EXCELLENT)
+
+VERDICT: This property works, especially if paying cash. If financing, it's acceptable but not amazing.
+
+WHAT IF CASH FLOW IS NEGATIVE?
+WALK AWAY. Don't rationalize.
+
+Common mistakes:
+❌ "But I'll get tax benefits!" (Tax benefits don't pay the mortgage)
+❌ "But it'll appreciate!" (Appreciation is uncertain, cash flow is certain)
+❌ "But my expenses might be lower!" (They might be HIGHER too)
+
+RULE: Every property must cash flow at least $150/month AFTER ALL expenses.
+
+SECTION 4: KEY METRICS (ROI, CAP RATE, CASH-ON-CASH) (5 minutes)
+----------------------------------------------------------------
+Beyond cash flow, these metrics help you compare deals.
+
+METRIC #1: CAP RATE (CAPITALIZATION RATE)
+Measures return on purchase price (ignores financing).
+
+FORMULA:
+Cap Rate = (Annual NOI ÷ Purchase Price) × 100
+
+NOI (Net Operating Income) = Annual Income - Annual Expenses (excluding mortgage)
+
+OUR EXAMPLE:
+Annual rent: $1,348 × 12 = $16,176
+Annual expenses (excluding mortgage):
+- PM: $164 × 12 = $1,968
+- Maintenance: $135 × 12 = $1,620
+- Vacancy: $67 × 12 = $804
+- CapEx: $125 × 12 = $1,500
+- Taxes: $95 × 12 = $1,140
+- Insurance: $67 × 12 = $804
+TOTAL: $7,836
+
+NOI = $16,176 - $7,836 = $8,340
+
+Cap Rate = ($8,340 ÷ $95,000) × 100 = 8.8%
+
+CAP RATE BENCHMARKS:
+- Excellent: 10%+
+- Good: 8-9.9%
+- Acceptable: 6-7.9%
+- Marginal: 4-5.9%
+- Avoid: Under 4%
+
+OUR PROPERTY: 8.8% (GOOD)
+
+WHY CAP RATE MATTERS:
+Allows you to compare properties independent of financing.
+Higher cap rate = better return on invested capital.
+
+---
+
+METRIC #2: CASH-ON-CASH RETURN
+Measures return on your actual cash invested.
+
+FORMULA:
+Cash-on-Cash = (Annual Cash Flow ÷ Total Cash Invested) × 100
+
+SCENARIO A: FINANCED (25% down)
+Annual cash flow: $197 × 12 = $2,364
+Total cash invested:
+- Down payment: $23,750
+- Closing costs: ~$3,000
+- Immediate repairs: ~$2,000 (estimate)
+TOTAL: $28,750
+
+Cash-on-Cash = ($2,364 ÷ $28,750) × 100 = 8.2%
+
+SCENARIO B: CASH PURCHASE
+Annual cash flow: $695 × 12 = $8,340
+Total cash invested:
+- Purchase: $95,000
+- Closing costs: $2,000
+- Repairs: $2,000
+TOTAL: $99,000
+
+Cash-on-Cash = ($8,340 ÷ $99,000) × 100 = 8.4%
+
+CASH-ON-CASH BENCHMARKS:
+- Excellent: 15%+
+- Good: 10-14%
+- Acceptable: 8-9%
+- Marginal: 5-7%
+- Avoid: Under 5%
+
+OUR PROPERTY: ~8% (ACCEPTABLE)
+
+INSIGHT:
+Notice financed vs cash purchase yields similar cash-on-cash return (8.2% vs 8.4%).
+Financing gives you leverage but adds risk.
+Cash purchase is more conservative.
+
+---
+
+METRIC #3: TOTAL ROI (Including Appreciation & Equity)
+Most comprehensive metric.
+
+COMPONENTS:
+1. Cash flow: $197/month × 12 = $2,364/year
+2. Principal paydown: ~$1,200/year (first year)
+3. Appreciation: 3% annual (conservative) = $2,850/year
+
+TOTAL RETURN: $2,364 + $1,200 + $2,850 = $6,414/year
+
+Total ROI = ($6,414 ÷ $28,750) × 100 = 22.3%
+
+THIS is why real estate is powerful:
+- Cash flow: 8%
+- Principal paydown: 4%
+- Appreciation: 10%
+TOTAL: 22% annual return
+
+BUT: Don't bank on appreciation. It's the cherry on top, not the strategy.
+
+SECTION 5: THE DEAL CALCULATOR SPREADSHEET (3 minutes)
+------------------------------------------------------
+You don't need to calculate this manually every time.
+
+USE A SPREADSHEET:
+
+I've created a Google Sheets calculator (included in course resources).
+
+INPUTS (Yellow cells):
+- Purchase price
+- Down payment %
+- Interest rate
+- Loan term
+- FMR/Payment Standard
+- Property taxes (annual)
+- Insurance (annual)
+- HOA (if any)
+- Management fee %
+- Utilities (if owner-paid)
+
+AUTOMATED CALCULATIONS (Green cells):
+- Monthly mortgage payment
+- Total monthly expenses
+- Monthly cash flow
+- Cap rate
+- Cash-on-cash return
+- Total ROI
+
+HOW TO USE:
+1. Find a property
+2. Pull up calculator
+3. Input data (takes 2 minutes)
+4. Review results
+5. Decision: Pursue or pass
+
+RUN NUMBERS ON EVERY PROPERTY before making offer.
+
+MULTIPLE SCENARIOS:
+Run 3 scenarios:
+1. BEST CASE: Maximum rent, lowest expenses
+2. LIKELY CASE: Conservative rent, typical expenses
+3. WORST CASE: Reduced rent, high expenses
+
+If all 3 scenarios cash flow positively: STRONG deal
+If only best case cash flows: WEAK deal (pass)
+
+SECTION 6: COMMON MISTAKES TO AVOID (3 minutes)
+-----------------------------------------------
+Where investors go wrong.
+
+MISTAKE #1: UNDERESTIMATING EXPENSES
+"I'll do repairs myself!" (But you won't, or you'll spend more in time)
+"I'll self-manage!" (Budget for PM anyway)
+"Nothing will break!" (Everything breaks)
+
+SOLUTION:
+Use FULL expense estimates (10% maintenance, 8% management, 5% vacancy, etc.)
+If expenses are lower, that's BONUS cash flow.
+
+---
+
+MISTAKE #2: OVERESTIMATING RENT
+"Zillow says rent is $1,500!" (Zillow is often wrong)
+"The seller said it rents for $1,400!" (Seller is optimistic)
+
+SOLUTION:
+Use FMR/Payment Standard (conservative)
+Verify with local property manager
+Check competing rentals
+
+---
+
+MISTAKE #3: IGNORING CAPEX
+"The roof and HVAC are fine!" (For now...)
+
+REALITY:
+You buy a property with a 10-year-old HVAC.
+It works fine for 3 years.
+Year 4: Dies. Replacement: $6,000.
+You have no reserves.
+
+SOLUTION:
+Always budget $100-150/month CapEx reserve.
+
+---
+
+MISTAKE #4: BUYING FOR APPRECIATION
+"It only cash flows $50/month, but it'll appreciate!"
+
+TRUTH:
+Appreciation is uncertain.
+Cash flow is certain.
+Buy for cash flow; appreciation is bonus.
+
+SOLUTION:
+Minimum $150/month cash flow requirement (after ALL expenses).
+
+---
+
+MISTAKE #5: NOT RUNNING NUMBERS
+Investor sees property, loves the photos, makes emotional offer.
+Closes on property.
+Realizes it loses money.
+
+SOLUTION:
+Run numbers on EVERY property before making offer.
+No exceptions.
+
+SECTION 7: PRACTICE EXAMPLE (2 minutes)
+---------------------------------------
+Let's analyze a deal together.
+
+PROPERTY DETAILS:
+- Address: 123 Maple St, Cleveland, OH
+- Price: $75,000
+- 3BR/1BA, 1,200 sqft
+- Condition: Needs $5,000 in repairs
+- FMR (3BR Cleveland): $1,150
+- Property taxes: $1,800/year
+- Insurance: $700/year
+
+FINANCING:
+- 25% down ($18,750)
+- Loan: $56,250 at 7.5% for 30 years
+
+YOUR TURN:
+Calculate:
+1. Monthly mortgage payment (PI)
+2. Total monthly expenses
+3. Monthly cash flow
+4. Cap rate
+5. Cash-on-cash return
+
+ANSWERS (Use calculator):
+
+1. Monthly P&I: $393/month
+   Taxes: $150/month
+   Insurance: $58/month
+   TOTAL PITI: $601/month
+
+2. Total monthly expenses:
+   - PITI: $601
+   - Management: $92 (8%)
+   - Maintenance: $115 (10%)
+   - Vacancy: $58 (5%)
+   - CapEx: $115 (10%)
+   TOTAL: $981/month
+
+3. Cash flow:
+   Income: $1,150
+   Expenses: $981
+   CASH FLOW: $169/month (ACCEPTABLE)
+
+4. Cap rate:
+   NOI: ($1,150 - $380 expenses excluding mortgage) × 12 = $9,240
+   Cap Rate: $9,240 ÷ $75,000 = 12.3% (EXCELLENT)
+
+5. Cash-on-cash:
+   Annual cash flow: $169 × 12 = $2,028
+   Total invested: $18,750 + $2,000 closing + $5,000 repairs = $25,750
+   Cash-on-Cash: $2,028 ÷ $25,750 = 7.9% (ACCEPTABLE)
+
+VERDICT: Solid deal. Good cap rate, acceptable cash flow and cash-on-cash return.
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+THE FORMULA FOR PROFITABLE PROPERTIES:
+
+✓ Income: Use FMR/Payment Standard (conservative estimate)
+✓ Expenses: Budget for EVERYTHING (10% maintenance, 8% PM, 5% vacancy, 10% CapEx)
+✓ Cash Flow: Minimum $150/month required
+✓ Metrics: Cap rate 8%+, Cash-on-Cash 8%+
+✓ Run numbers on EVERY property before making offer
+
+CALCULATOR = YOUR SUPERPOWER:
+2 minutes to run numbers = Avoid $10,000+ mistakes
+
+THE DISCIPLINE:
+Most investors skip this step. They buy emotionally.
+You won't. You'll buy mathematically.
+This is how you build wealth systematically.
+
+Next lesson: Making Winning Offers - how to negotiate and structure deals that get accepted while protecting your downside.
+
+ACTION STEP:
+1. Download the Deal Analysis Calculator (course resources)
+2. Find 3 properties on Zillow in your target market
+3. Run numbers on all 3
+4. Practice until you can analyze a property in under 5 minutes
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

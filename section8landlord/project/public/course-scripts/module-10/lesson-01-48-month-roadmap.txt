@@ -1,0 +1,729 @@
+MODULE 10 - LESSON 1: THE 48-MONTH ROADMAP TO $200K/MONTH
+Duration: 25 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+$200,000 per month in rent. $2.4 million per year.
+
+Sounds impossible, right?
+
+Let me break it down:
+
+SCENARIO #1 (SINGLE-FAMILY):
+150 single-family homes @ $1,300/month average = $195,000/month
+
+SCENARIO #2 (MIXED):
+75 single-family @ $1,300 = $97,500
+50 small apartments (2-4 units) @ $1,000 avg/unit × 150 units = $150,000
+TOTAL: $247,500/month
+
+SCENARIO #3 (APARTMENTS):
+Two 100-unit apartment complexes @ $1,000/unit average = $200,000/month
+
+It's not impossible. It's methodical.
+
+In this lesson:
+- The 48-month roadmap (year-by-year milestones)
+- Capital requirements (how much money you need)
+- Acquisition pace (how many properties per month)
+- Team building timeline (when to hire)
+- Income projections (cash flow at each stage)
+
+This is your complete path from $0 to $200K/month.
+
+Let's build it.
+
+SECTION 1: THE MATH - HOW TO GET TO $200K/MONTH (4 minutes)
+-----------------------------------------------------------
+
+THREE PATHWAYS:
+
+PATHWAY #1: SINGLE-FAMILY ONLY (150 PROPERTIES)
+
+AVERAGE RENT: $1,300/month
+TARGET: 150 properties
+MONTHLY RENT: $195,000
+
+ACQUISITION PACE:
+- Year 1: 10 properties
+- Year 2: 20 properties
+- Year 3: 50 properties
+- Year 4: 70 properties
+TOTAL: 150 properties
+
+CHALLENGE: 
+- Property management (150 properties = significant)
+- Capital (need $3.75M for down payments at $25K average each)
+
+---
+
+PATHWAY #2: MIXED PORTFOLIO (SINGLES + SMALL MULTI)
+
+75 single-family @ $1,300/month = $97,500
+50 small multi-family (2-4 units):
+- Average 3 units each
+- 50 buildings × 3 units = 150 units
+- $1,000/unit average rent
+- 150 units × $1,000 = $150,000/month
+
+TOTAL: $247,500/month
+
+ACQUISITION PACE:
+- Years 1-2: 75 single-family (SFR)
+- Years 3-4: 50 small multi-family
+TOTAL: 125 buildings, 225 units
+
+CAPITAL: $2.5M (average $20K/door for multi-family)
+
+MANAGEMENT: Easier (fewer buildings than 150 SFR)
+
+---
+
+PATHWAY #3: APARTMENTS (TWO 100-UNIT COMPLEXES)
+
+$1,000/unit average × 200 units = $200,000/month
+
+ACQUISITION:
+- Years 1-3: Build capital + experience with SFR and small multi
+- Year 4: Purchase first 100-unit complex ($8-12M)
+- Year 5-6: Purchase second 100-unit complex
+
+CAPITAL: $2-3M for down payments (20-25% of purchase price)
+
+MANAGEMENT: Professional property management company (required)
+
+---
+
+WHICH PATHWAY?
+
+EASIEST TO START: Pathway #1 (SFR only)
+MOST SCALABLE: Pathway #2 (mixed)
+LEAST MANAGEMENT TIME: Pathway #3 (apartments)
+
+MY RECOMMENDATION: Start Pathway #2
+- Learn with SFR (Years 1-2)
+- Scale with small multi (Years 3-4)
+- (Optional) Transition to apartments (Years 5-6)
+
+THIS LESSON: Will use Pathway #2 as the model.
+
+SECTION 2: YEAR 1 - FOUNDATION (0-12 MONTHS) (5 minutes)
+--------------------------------------------------------
+
+GOAL: 10 properties, $13,000/month gross rent
+
+---
+
+MONTH 1-2: SETUP & EDUCATION
+
+TASKS:
+
+□ Complete this course (you're doing it!)
+□ Choose target market (use Module 3 criteria)
+□ Set up entity (LLC or Series LLC)
+□ Open business bank account + credit card
+□ Build contractor network (handyman, plumber, electrician, HVAC)
+□ Find real estate agent (investor-friendly)
+□ Get pre-approved for financing (conventional, portfolio lender, or hard money)
+□ Join local REIA (real estate investor association)
+
+CAPITAL REQUIRED: $5,000-10,000
+- LLC setup: $500-1,000
+- Course/education: $1,000-2,000
+- Travel to market (if remote): $500-1,500
+- Initial contractor test jobs: $500-1,000
+- Misc (software, supplies): $500-1,000
+
+---
+
+MONTH 3-4: FIRST PROPERTY
+
+ACTIVITIES:
+- Analyze 50-100 properties (use deal calculator from Module 4)
+- Submit 10-15 offers
+- Get 1 accepted
+- Close on first property
+
+PROPERTY PROFILE:
+- Purchase price: $100,000-130,000
+- 3-bed, 2-bath single-family
+- Needs minor-moderate rehab ($5,000-15,000)
+- ARV: $130,000-150,000
+- Rent: $1,200-1,400/month
+
+CAPITAL REQUIRED: $25,000-35,000
+- Down payment (20%): $20,000-26,000
+- Closing costs (3%): $3,000-4,000
+- Rehab: $5,000-15,000
+- Reserves: $2,000-5,000
+
+FINANCING:
+- Conventional loan (20% down) OR
+- Hard money (refinance later via BRRRR)
+
+---
+
+MONTH 4-5: REHAB & RENT
+
+ACTIVITIES:
+- Complete renovations (30-45 days)
+- Pass HQS inspection
+- Find Section 8 tenant (use Module 7 screening)
+- Sign lease, execute HAP contract
+
+RESULT:
+Property #1 rented: $1,300/month
+
+---
+
+MONTH 6-12: PROPERTIES #2-10
+
+ACQUISITION PACE: 1-2 properties every 6-8 weeks
+
+HOW:
+- Repeat Month 3-5 process
+- Improve efficiency (faster analysis, better contractor coordination)
+- Potentially use BRRRR (refinance property #1 after 6 months, pull capital for property #4-5)
+
+END OF YEAR 1:
+- 10 properties acquired
+- 10 tenants (Section 8)
+- Gross rent: $13,000/month
+- Net cash flow: $2,000-3,000/month (after all expenses, mortgages)
+
+---
+
+CAPITAL REQUIRED (YEAR 1 TOTAL):
+
+OPTION A: NO BRRRR (HOLD ALL CAPITAL IN DEALS)
+10 properties × $30,000 average = $300,000
+
+OPTION B: WITH BRRRR (RECYCLE CAPITAL)
+- Initial: $60,000 (2 properties)
+- Refinance after 6 months: Pull out $45,000
+- Reinvest: Buy 1-2 more
+- Repeat: Cycle continues
+
+EFFECTIVE CAPITAL: $100,000-150,000 (recycled 2-3 times)
+
+---
+
+INCOME (END OF YEAR 1):
+
+GROSS RENT: $13,000/month
+OPERATING EXPENSES (50%): $6,500/month
+DEBT SERVICE: $4,000/month
+NET CASH FLOW: $2,500/month = $30,000/year
+
+CASH-ON-CASH RETURN:
+$30,000 ÷ $150,000 invested = 20%
+
+PLUS:
+- Equity: $100,000-150,000 (forced appreciation + paydown)
+- Depreciation: $40,000-50,000/year (tax write-off)
+
+---
+
+YEAR 1 CHALLENGES:
+
+CHALLENGE #1: FINDING DEALS
+You're new. You're slow. You overpay on first few deals.
+
+SOLUTION:
+- Analyze 100+ properties before offering (build expertise)
+- Use Module 4 deal calculator (stick to numbers)
+- Walk away from bad deals (be patient)
+
+---
+
+CHALLENGE #2: MANAGING REHABS
+Contractors slow, over budget, poor quality.
+
+SOLUTION:
+- Vet thoroughly (test jobs first)
+- Get detailed bids (itemized, fixed-price)
+- Check in frequently (weekly site visits)
+- Hold 10% retainage until job complete
+
+---
+
+CHALLENGE #3: CAPITAL CONSTRAINTS
+Run out of money after 3-5 properties.
+
+SOLUTION:
+- BRRRR method (recycle capital)
+- Partner (50/50 split, they provide capital, you provide work)
+- Hard money (short-term, refinance to conventional)
+
+---
+
+CHALLENGE #4: TIME MANAGEMENT
+Full-time job + 10 properties = burnout.
+
+SOLUTION:
+- Automate (property management software, online rent collection)
+- Systems (contractor list, processes documented)
+- Delegate (hire VA for $5-10/hour to handle calls, coordination)
+- Sacrifice (evenings, weekends for 12 months to build foundation)
+
+SECTION 3: YEAR 2 - ACCELERATION (MONTHS 13-24) (5 minutes)
+-----------------------------------------------------------
+
+GOAL: +20 properties (30 total), $39,000/month gross rent
+
+---
+
+WHY FASTER?
+
+YEAR 1: Learning curve, slow.
+YEAR 2: Experienced, systems in place, faster.
+
+ACQUISITION PACE: 1.5-2 properties/month (vs 0.8/month in Year 1)
+
+---
+
+MONTH 13-24: ACQUIRE 20 MORE PROPERTIES
+
+IMPROVED EFFICIENCY:
+
+□ Know your market (fast property analysis)
+□ Established contractor team (faster rehabs)
+□ Refined financing (lender relationships, faster closings)
+□ Possibly BRRRR 50% of deals (recycle capital)
+
+RESULT:
+Close 1-2 properties/month consistently.
+
+---
+
+CAPITAL REQUIRED (YEAR 2):
+
+20 properties × $30,000 = $600,000
+
+WITH BRRRR (50% of deals):
+- 10 properties traditional financing: $300,000
+- 10 properties BRRRR: $150,000 (recycled capital)
+
+TOTAL CAPITAL NEEDED (YEAR 2): $450,000
+
+WHERE TO GET THIS CAPITAL:
+
+SOURCE #1: REFINANCE YEAR 1 PROPERTIES
+10 properties from Year 1, each with $15,000-25,000 equity.
+Refinance 5 properties: Pull out $75,000-125,000.
+
+SOURCE #2: PRIVATE MONEY
+Find 5-10 investors, each lend $25,000-50,000 at 8-10% interest.
+Raise $250,000-500,000.
+
+SOURCE #3: HELOC (HOME EQUITY LINE OF CREDIT)
+On primary residence.
+$100,000-200,000 credit line.
+
+SOURCE #4: PARTNER
+50/50 partner provides capital, you provide expertise.
+
+TOTAL AVAILABLE: $450,000+ (achievable)
+
+---
+
+END OF YEAR 2:
+
+PORTFOLIO:
+- 30 properties
+- Gross rent: $39,000/month
+- Operating expenses: $19,500/month
+- Debt service: $12,000/month
+- NET CASH FLOW: $7,500/month = $90,000/year
+
+EQUITY: $400,000-600,000 (appreciation, paydown, forced appreciation)
+
+DEPRECIATION: $120,000/year tax write-off
+
+---
+
+YEAR 2 DECISION POINT: QUIT YOUR JOB?
+
+IF NET CASH FLOW = $7,500/month ($90,000/year):
+
+CAN YOU LIVE ON THIS?
+
+CONSIDER:
+- Living expenses
+- Health insurance (if losing employer coverage)
+- Buffer (6-12 months reserves)
+
+IF YES: Consider quitting, go full-time (allows you to scale faster)
+
+IF NO: Keep job, grind nights/weekends (you're close)
+
+---
+
+YEAR 2 TEAM BUILDING:
+
+HIRE #1: VIRTUAL ASSISTANT (VA)
+
+COST: $800-1,500/month (full-time, overseas)
+
+TASKS:
+- Answer tenant calls/texts
+- Coordinate maintenance (dispatch contractors)
+- Track rent payments
+- Update spreadsheets
+- General admin
+
+YOUR TIME SAVED: 10-15 hours/week
+
+VALUE: $2,000-3,000/month (your time freed up to acquire more properties)
+
+ROI: 200%+ (worth it)
+
+---
+
+HIRE #2: BOOKKEEPER
+
+COST: $200-500/month (part-time)
+
+TASKS:
+- Categorize expenses (monthly)
+- Reconcile bank accounts
+- Prepare financial statements
+- Quarterly reports to CPA
+
+YOUR TIME SAVED: 5-8 hours/month
+
+VALUE: Accuracy (avoid tax issues), time savings
+
+---
+
+OPTIONAL HIRE #3: PROPERTY MANAGER (FOR SOME PROPERTIES)
+
+IF REMOTE:
+Hard to manage 30 properties from another state.
+
+COST: 8-10% of rent = $3,120-3,900/month (for 30 properties)
+
+IMPACT ON CASH FLOW:
+$7,500/month - $3,500/month PM fees = $4,000/month net
+
+DECISION:
+If it allows you to scale faster (more time to acquire), worth it.
+
+SECTION 4: YEAR 3 - SCALING (MONTHS 25-36) (5 minutes)
+------------------------------------------------------
+
+GOAL: +50 properties (80 total), $104,000/month gross rent
+
+---
+
+YEAR 3 SHIFT: SMALL MULTI-FAMILY
+
+WHY TRANSITION?
+
+REALITY CHECK:
+Managing 30 single-family homes = 30 properties, 30 addresses, 30 tenants.
+Managing 10 small multi-family (3 units each) = 10 properties, 10 addresses, 30 tenants.
+
+SAME TENANT COUNT, FEWER BUILDINGS = EASIER MANAGEMENT.
+
+PLUS:
+- Higher cash flow per property
+- Easier to finance (multi-family valued on income, not comps)
+- Forced appreciation easier (raise rent, value increases immediately via cap rate)
+
+---
+
+YEAR 3 ACQUISITION MIX:
+
+25 single-family (continue what works)
+25 small multi-family (2-4 units)
+
+SMALL MULTI DETAILS:
+- Purchase price: $150,000-250,000 (average $200,000 for duplex/triplex)
+- Units: 2-4
+- Rent: $900-1,100/unit
+- Total rent per building: $2,000-4,000/month
+
+---
+
+CAPITAL REQUIRED (YEAR 3):
+
+25 SFR × $30,000 = $750,000
+25 multi-family × $50,000 (down payment + rehab) = $1,250,000
+
+TOTAL: $2,000,000
+
+WHERE TO GET THIS:
+
+SOURCE #1: REFINANCE EXISTING PORTFOLIO
+30 properties from Years 1-2, each $20,000-30,000 equity.
+Cash-out refinance 15 properties: $300,000-450,000.
+
+SOURCE #2: PRIVATE MONEY (EXPANDED)
+You now have track record (30 properties, proven results).
+Raise $1,000,000 from 10-20 investors ($50,000-100,000 each).
+
+SOURCE #3: COMMERCIAL LOANS (FOR MULTI-FAMILY)
+Banks offer better terms for multi-family (5+ units).
+20-25% down, 5-7% interest, 20-25 year amortization.
+
+SOURCE #4: SYNDICATION (ADVANCED)
+Pool money from multiple investors for large deals.
+
+TOTAL AVAILABLE: $2,000,000+ (very achievable at this stage)
+
+---
+
+END OF YEAR 3:
+
+PORTFOLIO:
+- 80 buildings (55 SFR + 25 multi-family)
+- 130 total units
+- Gross rent: $104,000/month ($1,248,000/year)
+
+EXPENSES:
+- Operating (40-45% on multi, 50% on SFR): $50,000/month
+- Debt service: $32,000/month
+- NET CASH FLOW: $22,000/month = $264,000/year
+
+EQUITY: $1.5M-2.5M
+
+---
+
+YEAR 3 TEAM EXPANSION:
+
+HIRE #3: FULL-TIME ACQUISITION MANAGER
+
+COST: $50,000-70,000/year salary + bonus (% of deals closed)
+
+ROLE:
+- Analyze deals (full-time)
+- Coordinate with agents
+- Negotiate offers
+- Manage due diligence
+
+YOUR ROLE:
+- Final approval on acquisitions
+- Raise capital
+- Strategic oversight
+
+VALUE: Allows you to acquire 4-6 properties/month (vs 2-3 doing it yourself)
+
+---
+
+HIRE #4: MAINTENANCE COORDINATOR
+
+COST: $40,000-55,000/year
+
+ROLE:
+- Field maintenance calls
+- Dispatch contractors
+- Track work orders
+- Ensure timely completion
+
+YOUR TIME SAVED: 15-20 hours/week
+
+---
+
+OPTIONAL: FULL PROPERTY MANAGEMENT COMPANY (IF REMOTE)
+
+COST: 8-10% rent = $8,320-10,400/month
+
+IMPACT:
+$22,000/month cash flow - $9,000 PM = $13,000/month net
+
+DECISION: If it frees you up to focus on acquisition + capital raising (your highest value activities), worth it.
+
+SECTION 5: YEAR 4 - DOMINATION (MONTHS 37-48) (4 minutes)
+---------------------------------------------------------
+
+GOAL: +70 properties/buildings (150 total), $200,000/month gross rent
+
+---
+
+YEAR 4 ACQUISITION:
+
+45 single-family
+25 small multi-family (average 3 units = 75 units)
+
+TOTAL NEW UNITS: 120
+
+CUMULATIVE:
+- 150 buildings
+- 250 total units
+- Gross rent: $200,000/month ($2.4M/year)
+
+---
+
+CAPITAL REQUIRED (YEAR 4):
+
+45 SFR × $30,000 = $1,350,000
+25 multi × $50,000 = $1,250,000
+
+TOTAL: $2,600,000
+
+WHERE TO GET THIS:
+
+BY YEAR 4: You're established (3 years track record, 80+ properties, $264K/year cash flow).
+
+CAPITAL SOURCES:
+
+SOURCE #1: CASH FLOW
+$264,000/year from Year 3 cash flow.
+Save 50%: $132,000 available.
+
+SOURCE #2: REFINANCES
+80 properties, $25,000 average equity each = $2,000,000 total equity.
+Cash-out refi 40% of portfolio: $800,000.
+
+SOURCE #3: PRIVATE MONEY
+Raise $1,500,000 (established track record makes this easy).
+
+SOURCE #4: COMMERCIAL LINES OF CREDIT
+$500,000-1,000,000 available (based on portfolio value).
+
+TOTAL AVAILABLE: $2,500,000-3,000,000 (more than enough)
+
+---
+
+END OF YEAR 4 (MONTH 48):
+
+PORTFOLIO:
+- 150 buildings
+- 250 units
+- Gross rent: $200,000/month
+- Operating expenses (45%): $90,000/month
+- Debt service: $62,000/month
+- NET CASH FLOW: $48,000/month = $576,000/year
+
+EQUITY: $4M-6M
+
+NET WORTH: $5M-8M (equity + cash + other assets)
+
+---
+
+YEAR 4 TEAM (FULL OPERATION):
+
+TEAM ROSTER:
+
+□ You (CEO - capital raising, strategy, final decisions)
+□ Acquisitions Manager (sourcing, analyzing, closing deals)
+□ Operations Manager (oversees maintenance, inspections, tenant issues)
+□ Maintenance Coordinator (dispatch contractors, track work orders)
+□ Bookkeeper (financials, expense tracking)
+□ 2-3 Virtual Assistants (tenant communication, admin tasks)
+□ CPA (tax planning, returns)
+□ Attorney (evictions, legal issues)
+□ Property Management Company (optional, if remote or prefer outsourcing)
+
+TOTAL PAYROLL (IF IN-HOUSE): $200,000-300,000/year
+
+IF OUTSOURCING PM:
+Payroll: $100,000-150,000/year (acquisitions manager, operations manager, VAs, bookkeeper)
+PM fees: $16,000-20,000/month ($192,000-240,000/year)
+
+TOTAL: $292,000-390,000/year
+
+NET CASH FLOW AFTER TEAM:
+$576,000/year - $300,000/year = $276,000/year net to you
+
+STILL: $23,000/month passive income.
+
+SECTION 6: CAPITAL REQUIREMENTS SUMMARY (2 minutes)
+---------------------------------------------------
+
+TOTAL CAPITAL NEEDED (4 YEARS):
+
+YEAR 1: $100,000-150,000 (with BRRRR recycling)
+YEAR 2: $450,000
+YEAR 3: $2,000,000
+YEAR 4: $2,600,000
+
+CUMULATIVE: $5,150,000
+
+WHERE IT COMES FROM:
+
+INITIAL CAPITAL (YOUR MONEY): $100,000-200,000
+REFINANCES: $1,500,000-2,000,000 (recycled equity)
+PRIVATE MONEY: $2,500,000-3,000,000 (raised from investors)
+CASH FLOW REINVESTED: $400,000-600,000
+COMMERCIAL CREDIT LINES: $500,000-1,000,000
+
+TOTAL AVAILABLE: $5,000,000-6,800,000
+
+IT'S ACHIEVABLE.
+
+---
+
+WHAT IF YOU DON'T HAVE $100,000 TO START?
+
+OPTIONS:
+
+OPTION A: PARTNER (50/50)
+Partner provides capital ($100,000).
+You provide work (acquisitions, management).
+Split equity and cash flow 50/50.
+
+RESULT:
+Slower wealth building (50% vs 100%), but you can start immediately.
+
+---
+
+OPTION B: START SMALLER
+Year 1: 5 properties (need $75,000)
+Use BRRRR aggressively (recycle capital).
+
+RESULT:
+Slower start, but achievable with less capital.
+
+---
+
+OPTION C: WHOLESALING (BUILD CAPITAL)
+Spend 6-12 months wholesaling properties (finding deals, selling to other investors).
+Average $5,000-10,000 per deal.
+10 deals = $50,000-100,000 capital.
+
+THEN:
+Start investing (use capital from wholesaling).
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+
+THE 48-MONTH ROADMAP:
+
+YEAR 1: 10 properties, $13,000/month rent, $2,500/month cash flow
+YEAR 2: 30 properties, $39,000/month rent, $7,500/month cash flow
+YEAR 3: 80 buildings (130 units), $104,000/month rent, $22,000/month cash flow
+YEAR 4: 150 buildings (250 units), $200,000/month rent, $48,000/month cash flow
+
+CAPITAL: $5M+ raised/recycled over 4 years
+EQUITY: $4M-6M
+NET CASH FLOW: $23,000/month (after team costs)
+
+IS IT REALISTIC?
+
+YES.
+
+REQUIREMENTS:
+- Focus (4 years of intense work)
+- Systems (documented processes)
+- Team (delegate, don't do everything yourself)
+- Capital (raise it, you don't need it all upfront)
+- Execution (consistent action, 2-4 deals/month)
+
+THOUSANDS HAVE DONE IT. YOU CAN TOO.
+
+Next lesson: Raising Private Capital - how to find investors, structure deals, pitch effectively, and raise the millions you need.
+
+ACTION STEP:
+This week:
+1. Choose your pathway (SFR-only, mixed, or apartments)
+2. Calculate your Year 1 goal (how many properties?)
+3. Determine capital needed (Year 1 only, don't worry about Years 2-4 yet)
+4. Identify capital sources (your savings, partners, loans, etc.)
+5. Create acquisition timeline (Month 3: property #1, Month 5: property #2, etc.)
+6. Set systems (CRM, deal tracker, contractor list)
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.

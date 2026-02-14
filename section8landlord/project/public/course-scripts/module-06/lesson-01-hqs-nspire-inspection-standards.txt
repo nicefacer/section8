@@ -1,0 +1,604 @@
+MODULE 6 - LESSON 1: HQS & NSPIRE INSPECTION STANDARDS
+Duration: 22 minutes
+=============================================================================
+
+INTRODUCTION (1 minute)
+------------------------
+Your property must pass inspection to qualify for Section 8.
+
+Fail the inspection? No tenant. No income. Delays.
+
+But here's the truth: 70% of properties FAIL the first inspection for preventable reasons - missing smoke detectors, minor plumbing leaks, chipped paint.
+
+In this lesson, I'm giving you the complete HQS and NSPIRE inspection checklist so you pass the FIRST time. No delays. No re-inspection fees. No lost income.
+
+We'll cover:
+- The difference between HQS (old standard) and NSPIRE (new 2024-2025 standard)
+- Room-by-room requirements
+- Common failure points
+- How to self-inspect before the official inspection
+
+Let's make sure your property is inspection-ready.
+
+SECTION 1: HQS VS NSPIRE - WHAT CHANGED (3 minutes)
+---------------------------------------------------
+Understanding the two inspection standards.
+
+HQS (HOUSING QUALITY STANDARDS):
+- Used since 1998
+- Older inspection protocol
+- Binary pass/fail
+- Focuses on health and safety hazards
+
+NSPIRE (NATIONAL STANDARDS TO INSPECT AND ENFORCE RENTAL HOUSING):
+- Introduced 2023-2024, mandatory October 2024
+- Modernized inspection protocol
+- Scoring system (0-100 points)
+- More comprehensive, includes property condition beyond just safety
+
+---
+
+WHICH STANDARD APPLIES TO YOU?
+
+AS OF 2025:
+Most PHAs have transitioned to NSPIRE.
+
+CHECK WITH YOUR PHA:
+"Do you use HQS or NSPIRE inspections?"
+
+FOR THIS LESSON:
+We'll cover BOTH standards (if you pass NSPIRE requirements, you'll pass HQS).
+
+---
+
+KEY DIFFERENCES:
+
+HQS:
+- Pass/Fail only
+- Focuses on severe deficiencies
+- 13 key areas inspected
+
+NSPIRE:
+- Scored (must score 60+ to pass, 90+ is excellent)
+- Three deficiency levels:
+  * Level 1 (Minor): -1 point each
+  * Level 2 (Moderate): -5 points each  
+  * Level 3 (Severe): -10 points each, can cause automatic fail
+- More areas inspected (includes common areas, exterior, systems)
+
+BOTTOM LINE:
+NSPIRE is stricter. Prepare for NSPIRE = you're covered for both.
+
+SECTION 2: THE NSPIRE INSPECTION AREAS (4 minutes)
+--------------------------------------------------
+What inspectors actually check.
+
+NSPIRE DIVIDES PROPERTY INTO 5 AREAS:
+
+AREA 1: INSIDE THE UNIT
+- Bathroom
+- Kitchen  
+- Living room
+- Bedrooms
+- Hallways/stairs
+
+AREA 2: INSIDE SYSTEMS
+- Electrical
+- Plumbing
+- HVAC
+- Hot water
+
+AREA 3: OUTSIDE THE UNIT
+- Exterior doors
+- Windows
+- Walls/foundation
+- Roof
+- Gutters
+
+AREA 4: OUTSIDE SYSTEMS
+- Electrical service
+- Water service
+- Sewer/septic
+- Drainage
+
+AREA 5: HEALTH AND SAFETY
+- Smoke detectors
+- CO detectors
+- Hazards (lead paint, mold, pests)
+- Structural integrity
+
+---
+
+INSPECTION DURATION:
+30-60 minutes for single-family home
+Longer for multi-unit
+
+INSPECTOR TOOLS:
+- Checklist/tablet
+- Flashlight
+- Outlet tester
+- Moisture meter (for leaks)
+- Camera (document deficiencies)
+
+WHAT INSPECTOR DOES:
+- Walk through entire property
+- Test systems (lights, outlets, faucets, appliances)
+- Document deficiencies
+- Calculate score
+- Provide report
+
+SECTION 3: ROOM-BY-ROOM REQUIREMENTS (8 minutes)
+------------------------------------------------
+Let's go through every room and system.
+
+--- KITCHEN ---
+
+REQUIRED:
+
+□ STOVE/OVEN:
+  - Working burners (all 4)
+  - Working oven
+  - No gas leaks (if gas)
+  - Clean and functional
+
+□ REFRIGERATOR:
+  - Cooling properly
+  - Clean
+  - Door seals intact
+  - Ice maker functional (if present)
+
+□ SINK:
+  - Hot and cold water
+  - Drains properly (no clogs)
+  - No leaks under sink
+  - Faucet functions properly
+
+□ COUNTERTOPS:
+  - No major damage
+  - Sanitary surface
+  - Secure (not loose/detached)
+
+□ CABINETS:
+  - Doors open/close properly
+  - Shelves intact
+  - No major damage
+
+□ FLOORING:
+  - No trip hazards
+  - Intact (no large holes/gaps)
+  - Clean
+
+□ LIGHTING:
+  - Adequate lighting
+  - Light fixtures work
+  - No exposed wiring
+
+□ OUTLETS:
+  - At least 2 working outlets
+  - GFCI outlet near sink (required by code in most areas)
+  - Properly grounded
+
+□ VENTILATION:
+  - Exhaust fan OR window (for ventilation)
+  - Fan functions if present
+
+COMMON KITCHEN FAILURES:
+❌ Stove burner not working
+❌ Leak under sink
+❌ No GFCI outlet
+❌ Broken cabinet doors
+
+--- BATHROOM ---
+
+REQUIRED:
+
+□ TOILET:
+  - Flushes properly
+  - No leaks (base or tank)
+  - Secure to floor
+  - Seat intact
+
+□ SINK:
+  - Hot and cold water
+  - Drains properly
+  - No leaks
+  - Faucet works
+
+□ TUB/SHOWER:
+  - Hot and cold water
+  - Drains properly
+  - No leaks
+  - Grout/caulk intact (no mold/gaps)
+  - Shower door/curtain rod functional
+  - Non-slip surface or bath mat
+
+□ VENTILATION:
+  - Exhaust fan OR window
+  - Fan works if present
+
+□ FLOORING:
+  - Water-resistant (tile, vinyl, etc.)
+  - No damage
+  - No trip hazards
+
+□ LIGHTING:
+  - Adequate lighting
+  - Fixture works
+
+□ OUTLETS:
+  - At least 1 GFCI outlet
+  - Properly grounded
+
+COMMON BATHROOM FAILURES:
+❌ Toilet leaks
+❌ Shower grout/caulk deteriorated (mold risk)
+❌ No GFCI outlet
+❌ Exhaust fan not working
+
+--- BEDROOMS ---
+
+REQUIRED:
+
+□ MINIMUM SIZE:
+  - At least 70 sq ft (for one person)
+  - 50 sq ft per additional person
+  - At least 7 feet in any horizontal direction
+
+□ WINDOW:
+  - Operable window (opens/closes)
+  - Window locks
+  - Screen intact (if opens)
+  - No broken glass
+  - Emergency egress (bedroom windows must allow escape in emergency)
+
+□ CLOSET:
+  - Not required but expected
+  - If present: door works, rod intact
+
+□ ELECTRICAL:
+  - At least 2 working outlets
+  - OR 1 outlet + overhead light with working switch
+
+□ FLOORING:
+  - Intact, no major damage
+  - Clean
+
+□ WALLS/CEILING:
+  - No major cracks/holes
+  - Paint intact (no peeling if pre-1978 building)
+
+□ HEATING:
+  - Heat source (central or baseboard)
+  - Functional
+
+□ SMOKE DETECTOR:
+  - Required in EVERY bedroom
+  - Working (test button)
+  - Less than 10 years old
+
+COMMON BEDROOM FAILURES:
+❌ Missing smoke detector
+❌ Window won't open/close
+❌ Broken window glass
+❌ Peeling paint (in pre-1978 homes)
+
+--- LIVING ROOM / COMMON AREAS ---
+
+REQUIRED:
+
+□ ADEQUATE SPACE:
+  - Livable space (not just hallway)
+
+□ ELECTRICAL:
+  - Adequate outlets (2 minimum per room)
+  - All outlets work and properly grounded
+
+□ LIGHTING:
+  - Natural light (windows) and/or artificial light
+  - Light fixtures functional
+
+□ FLOORING:
+  - Intact
+  - No trip hazards
+  - Clean
+
+□ WALLS/CEILING:
+  - No major damage
+  - Paint intact
+
+□ WINDOWS:
+  - Open/close properly
+  - Locks functional
+  - Screens intact
+
+□ HEATING:
+  - Heat source
+  - Functional
+
+□ SMOKE DETECTOR:
+  - At least one per floor
+  - Working
+
+COMMON LIVING ROOM FAILURES:
+❌ Non-working outlets
+❌ Missing smoke detector
+❌ Window locks broken
+
+--- HALLWAYS / STAIRS ---
+
+REQUIRED:
+
+□ LIGHTING:
+  - Adequate lighting
+  - All lights work
+
+□ RAILINGS (if stairs):
+  - Handrail on at least one side
+  - Secure (not loose)
+  - Minimum height 34-38 inches
+
+□ STAIRS:
+  - Treads secure (not loose)
+  - Even tread depth
+  - No trip hazards
+
+□ SMOKE DETECTOR:
+  - Present (especially near bedrooms)
+  - Working
+
+--- BASEMENT / ATTIC (if accessible) ---
+
+□ ACCESS:
+  - Safe access (stairs/ladder in good condition)
+
+□ SAFETY:
+  - No exposed wiring
+  - Adequate lighting
+  - Structurally sound (no major cracks in foundation)
+
+□ MOISTURE:
+  - No standing water
+  - No active leaks
+  - No mold
+
+□ VENTILATION:
+  - Adequate ventilation
+
+SECTION 4: SYSTEMS INSPECTION (3 minutes)
+-----------------------------------------
+
+--- ELECTRICAL SYSTEM ---
+
+□ PANEL/BREAKER BOX:
+  - Accessible
+  - Labeled
+  - No exposed wiring
+  - Proper capacity
+
+□ OUTLETS THROUGHOUT:
+  - All outlets grounded (3-prong or properly grounded 2-prong)
+  - No loose outlets
+  - Outlet covers present
+  - GFCI where required (kitchen, bathroom, exterior, garage)
+
+□ LIGHT FIXTURES:
+  - All fixtures work
+  - No exposed bulb sockets
+
+□ NO HAZARDS:
+  - No extension cords as permanent wiring
+  - No overloaded circuits
+
+--- PLUMBING SYSTEM ---
+
+□ WATER PRESSURE:
+  - Adequate pressure throughout
+
+□ HOT WATER:
+  - Water heater functional
+  - Adequate capacity
+  - No leaks
+  - Temperature 120°F (not scalding)
+
+□ DRAINS:
+  - All drains functional (no clogs)
+  - No sewage backup
+
+□ NO LEAKS:
+  - Check under all sinks
+  - Check around toilets
+  - Check basement/crawlspace for pipe leaks
+
+--- HVAC SYSTEM ---
+
+□ HEATING:
+  - Functional heat source
+  - Adequate for property size
+  - Safe operation
+  - Filters clean/replaceable
+
+□ AIR CONDITIONING (if present):
+  - Functional (if inspected during warm months)
+  - Adequate cooling
+  
+□ VENTILATION:
+  - Bathroom exhaust fans work
+  - Kitchen exhaust or window
+
+--- EXTERIOR ---
+
+□ ROOF:
+  - Structurally sound
+  - No major damage/missing shingles
+  - No active leaks
+
+□ GUTTERS:
+  - Present and functional
+  - Drain away from foundation
+
+□ FOUNDATION:
+  - No major cracks
+  - Structurally sound
+
+□ EXTERIOR WALLS/SIDING:
+  - Intact
+  - No major damage
+  - Paint intact (if painted)
+
+□ EXTERIOR DOORS:
+  - Lock properly
+  - Weatherstripping intact
+  - Threshold intact
+
+SECTION 5: HEALTH & SAFETY CRITICAL ITEMS (3 minutes)
+-----------------------------------------------------
+These cause automatic failure if missing/non-functional.
+
+CRITICAL ITEM #1: SMOKE DETECTORS
+
+REQUIREMENTS:
+□ One in every bedroom
+□ One on every level (including basement)
+□ One in hallway outside bedrooms
+□ Hardwired OR battery-powered (battery must be functional)
+□ Less than 10 years old (check manufacture date)
+□ Working (test before inspection)
+
+INSTALLATION:
+- Ceiling mount (preferred) or high on wall (within 12 inches of ceiling)
+- Not near windows/vents (air flow interferes)
+
+COST: $15-30 each
+TIME TO INSTALL: 15 minutes
+
+---
+
+CRITICAL ITEM #2: CARBON MONOXIDE (CO) DETECTORS
+
+REQUIRED IF:
+- Property has gas appliances (stove, furnace, water heater)
+- Property has attached garage
+- Property has fireplace
+
+REQUIREMENTS:
+□ One per floor minimum
+□ One near sleeping areas
+□ Less than 7 years old
+□ Working (test before inspection)
+
+COST: $20-40 each
+TIME TO INSTALL: 15 minutes
+
+---
+
+CRITICAL ITEM #3: LEAD-BASED PAINT (Pre-1978 Properties)
+
+IF BUILT BEFORE 1978:
+Inspector checks for:
+□ Chipping/peeling paint
+□ Deteriorated painted surfaces
+□ Paint on friction surfaces (windows, doors)
+
+SOLUTION:
+- Repair all peeling/chipping paint
+- Use lead-safe work practices (EPA certified if extensive)
+- Provide tenant with lead disclosure
+
+COST TO ADDRESS: $500-2,000 (depends on extent)
+
+---
+
+CRITICAL ITEM #4: PEST INFESTATION
+
+□ No evidence of rodents (droppings, nesting)
+□ No evidence of insects (roaches, bedbugs)
+□ No structural damage from termites
+
+SOLUTION IF PRESENT:
+- Hire exterminator ($100-300)
+- Address entry points
+- Clean thoroughly
+
+---
+
+CRITICAL ITEM #5: MOLD/MOISTURE
+
+□ No visible mold growth
+□ No active water intrusion
+□ No standing water
+
+SOLUTION:
+- Fix leaks immediately
+- Remediate mold (professional if extensive)
+- Improve ventilation
+
+COST: $200-2,000 depending on severity
+
+SECTION 6: PRE-INSPECTION CHECKLIST (2 minutes)
+-----------------------------------------------
+Use this checklist 2-3 days before official inspection.
+
+□ Replace all burned-out light bulbs
+□ Test all smoke and CO detectors
+□ Replace detector batteries if needed
+□ Test all outlets (outlet tester $5 at hardware store)
+□ Turn on all faucets (check for leaks and pressure)
+□ Flush all toilets (check for leaks)
+□ Check under all sinks (look for leaks)
+□ Test all appliances (stove burners, oven, refrigerator)
+□ Check HVAC system (turn on heat/AC)
+□ Replace any missing outlet covers
+□ Repair any chipping/peeling paint
+□ Check all windows (open/close, locks work)
+□ Check all doors (locks work)
+□ Replace any cracked/broken window glass
+□ Check exterior (no major damage)
+□ Ensure property is clean (improves inspector impression)
+□ Check for any pest evidence (call exterminator if needed)
+□ Verify all bedrooms have working smoke detectors
+□ Ensure GFCI outlets in kitchen and bathrooms
+□ Check exhaust fans in kitchen and bathroom
+
+TOTAL TIME: 2-3 hours
+TOTAL COST: $100-300 (minor repairs/replacements)
+
+RESULT: 95% chance of passing first inspection
+
+CONCLUSION & KEY TAKEAWAYS (1 minute)
+--------------------------------------
+PASSING INSPECTION = STARTING INCOME:
+
+The checklist:
+✓ Smoke detectors in every bedroom + all levels (CRITICAL)
+✓ CO detectors if gas/attached garage (CRITICAL)
+✓ All outlets working and properly grounded
+✓ All plumbing functional (no leaks)
+✓ All appliances working (stove, refrigerator)
+✓ GFCI outlets in kitchen/bathroom
+✓ No peeling paint (especially pre-1978 homes)
+✓ All windows/doors functional and secure
+✓ Heat source working
+✓ No pest infestation
+✓ No mold/moisture issues
+
+MOST FAILURES ARE PREVENTABLE:
+$15 smoke detector vs weeks of delay and lost income.
+
+SELF-INSPECT FIRST:
+Use our checklist 2-3 days before.
+Fix issues proactively.
+Pass first time.
+
+Next lesson: Pre-Inspection Preparation - the day-before checklist and what to expect during the actual inspection.
+
+ACTION STEP:
+Right now (even if you don't have property yet):
+1. Download NSPIRE inspection checklist (HUD website or course resources)
+2. Print our pre-inspection checklist
+3. Buy outlet tester ($5 at hardware store)
+4. When you acquire property: Walk through with checklist BEFORE scheduling inspection
+
+Don't wing it. Prepare systematically.
+
+=============================================================================
+© 2026 Section 8 Landlord Cashflow Academy. All Rights Reserved.
