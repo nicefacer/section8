@@ -2,7 +2,7 @@ MODULE 2 - LESSON 1: CORRECT ENTITY STRUCTURE
 Duration: 22 minutes
 =============================================================================
 
-INTRODUCTION (2 minutes)
+INTRODUCTION 
 ------------------------
 Before you buy your first Section 8 property, you need to get your business structure right. Get this wrong and you could lose everything in a lawsuit. Get it right and you'll have asset protection, tax benefits, and professional credibility.
 
@@ -10,7 +10,8 @@ In this lesson, I'm showing you the exact entity structures successful Section 8
 
 This isn't legal advice (consult your attorney), but I'll give you the framework to have an intelligent conversation with your legal and tax professionals.
 
-SECTION 1: WHY ENTITY STRUCTURE MATTERS (3 minutes)
+
+SECTION 1: WHY ENTITY STRUCTURE MATTERS 
 ---------------------------------------------------
 The risks of owning properties in your personal name.
 
@@ -42,7 +43,7 @@ REAL STATISTICS (2024):
 YOU WILL LIKELY FACE A LAWSUIT.
 The question isn't "if" but "when" - and whether you're protected.
 
-SECTION 2: THE BASIC STRUCTURE - SINGLE LLC (4 minutes)
+SECTION 2: THE BASIC STRUCTURE - SINGLE LLC 
 -------------------------------------------------------
 The starting point for most investors.
 
@@ -169,7 +170,7 @@ ONGOING COSTS:
 - Registered agent: $100-300/year
 - Accounting/bookkeeping: $500-2,000/year
 
-SECTION 3: SCALING STRUCTURE - MULTIPLE LLCS (4 minutes)
+SECTION 3: SCALING STRUCTURE - MULTIPLE LLCS 
 --------------------------------------------------------
 As you grow, single LLC may not be enough.
 
@@ -247,7 +248,7 @@ PROPERTY 4-10: Consider 2-3 LLCs (3-4 properties each)
 PROPERTY 11-25: 4-6 LLCs
 PROPERTY 25+: 8-10+ LLCs OR transition to holding company structure
 
-SECTION 4: ADVANCED STRUCTURES (4 minutes)
+SECTION 4: ADVANCED STRUCTURES 
 ------------------------------------------
 For serious portfolios and tax optimization.
 
@@ -349,7 +350,7 @@ DRAWBACKS:
 
 IF IN SERIES LLC STATE: Consider for 5+ properties (significant cost savings)
 
-SECTION 5: COMMON MISTAKES TO AVOID (3 minutes)
+SECTION 5: COMMON MISTAKES TO AVOID 
 -----------------------------------------------
 What breaks your liability protection.
 
@@ -415,7 +416,7 @@ MISTAKE #6: DOING IT TOO LATE
 Form LLC BEFORE you buy property.
 Don't buy in personal name and transfer later (can trigger due-on-sale clause, tax issues, title problems).
 
-SECTION 6: STEP-BY-STEP SETUP CHECKLIST (2 minutes)
+SECTION 6: STEP-BY-STEP SETUP CHECKLIST 
 ---------------------------------------------------
 Your action plan for next 30 days.
 
@@ -452,7 +453,7 @@ ONGOING:
 □ Hold annual meetings
 □ Update operating agreement as needed
 
-CONCLUSION & KEY TAKEAWAYS (1 minute)
+CONCLUSION & KEY TAKEAWAYS 
 --------------------------------------
 ENTITY STRUCTURE ESSENTIALS:
 

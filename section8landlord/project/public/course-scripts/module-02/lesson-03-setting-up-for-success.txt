@@ -2,7 +2,7 @@ MODULE 2 - LESSON 3: SETTING UP FOR SUCCESS
 Duration: 12 minutes
 =============================================================================
 
-INTRODUCTION (1 minute)
+INTRODUCTION 
 ------------------------
 You've got your legal structure and financial systems. Now we need to build the operational foundation that will support you from 1 property to 100+.
 
@@ -15,7 +15,7 @@ This lesson covers:
 
 These aren't sexy topics, but they're the difference between chaos and smooth operations as you scale.
 
-SECTION 1: ESSENTIAL SYSTEMS & PROCESSES (3 minutes)
+SECTION 1: ESSENTIAL SYSTEMS & PROCESSES 
 ----------------------------------------------------
 Systems = Freedom. Without them, you're stuck in daily operations forever.
 
@@ -86,7 +86,7 @@ AUTOMATE WHERE POSSIBLE:
 - Late notice email templates
 - Payment tracking in accounting software
 
-SECTION 2: TECHNOLOGY STACK (3 minutes)
+SECTION 2: TECHNOLOGY STACK 
 ---------------------------------------
 The tools that run your business.
 
@@ -124,7 +124,7 @@ MY RECOMMENDED STARTER STACK (Cost: $30-55/month):
 
 Total: $16-46/month for professional infrastructure
 
-SECTION 3: DOCUMENTATION SYSTEMS (2 minutes)
+SECTION 3: DOCUMENTATION SYSTEMS 
 --------------------------------------------
 Where and how to store everything.
 
@@ -177,7 +177,7 @@ RETENTION POLICY:
 - Maintenance records: Duration of ownership + 3 years
 - Photos: Forever (great for insurance claims)
 
-SECTION 4: BUILDING YOUR INITIAL TEAM (2 minutes)
+SECTION 4: BUILDING YOUR INITIAL TEAM 
 -------------------------------------------------
 You can't do everything yourself.
 
@@ -259,7 +259,7 @@ DO THE MATH:
 10 properties × $1,200/month × 8% = $960/month
 Is your time worth $960/month? Maybe yes, maybe no.
 
-SECTION 5: WORKSPACE SETUP (1 minute)
+SECTION 5: WORKSPACE SETUP 
 -------------------------------------
 Even if you're part-time, create a dedicated workspace.
 
@@ -284,7 +284,7 @@ Don't want business address as home?
 - Mail handling
 - Meeting space access (sometimes)
 
-CONCLUSION & KEY TAKEAWAYS (1 minute)
+CONCLUSION & KEY TAKEAWAYS 
 --------------------------------------
 SETTING UP FOR SUCCESS:
 

@@ -2,7 +2,7 @@ MODULE 2 - LESSON 2: BANKING AND FINANCIAL SYSTEMS
 Duration: 15 minutes
 =============================================================================
 
-INTRODUCTION (1 minute)
+INTRODUCTION 
 ------------------------
 You've got your LLC formed. Now you need the financial infrastructure to run a professional real estate business. The right banking and financial systems will save you thousands in taxes, hours in bookkeeping, and headaches during tax season.
 
@@ -15,7 +15,7 @@ In this lesson, we're setting up:
 
 By the end, you'll have a professional financial setup that scales from 1 property to 100+.
 
-SECTION 1: BUSINESS BANKING SETUP (3 minutes)
+SECTION 1: BUSINESS BANKING SETUP 
 ---------------------------------------------
 The foundation of your financial system.
 
@@ -114,7 +114,7 @@ HOW MUCH:
 PREVENTS:
 The "I owe $15,000 in taxes and don't have it" crisis
 
-SECTION 2: PAYMENT PROCESSING SETUP (3 minutes)
+SECTION 2: PAYMENT PROCESSING SETUP 
 -----------------------------------------------
 How to collect rent efficiently.
 
@@ -181,7 +181,7 @@ MY RECOMMENDATION FOR SECTION 8:
 
 This creates automatic tracking and reduces collection hassles.
 
-SECTION 3: ACCOUNTING SOFTWARE (4 minutes)
+SECTION 3: ACCOUNTING SOFTWARE 
 ------------------------------------------
 Essential for tracking income, expenses, and taxes.
 
@@ -287,7 +287,7 @@ SETUP CHECKLIST:
 □ Enable receipt capture (mobile app photo upload)
 □ Schedule weekly reconciliation time
 
-SECTION 4: EXPENSE TRACKING BEST PRACTICES (2 minutes)
+SECTION 4: EXPENSE TRACKING BEST PRACTICES 
 ------------------------------------------------------
 How to never miss a deduction.
 
@@ -353,7 +353,7 @@ Set recurring calendar reminder:
 
 Time required: 30-60 minutes/month for 10 properties
 
-SECTION 5: FINANCIAL REPORTING (2 minutes)
+SECTION 5: FINANCIAL REPORTING 
 ------------------------------------------
 Know your numbers monthly.
 
@@ -405,7 +405,7 @@ ANNUALLY (4 hours):
 - Set next year goals
 - Evaluate portfolio allocation
 
-SECTION 6: TAX PREPARATION (1 minute)
+SECTION 6: TAX PREPARATION 
 -------------------------------------
 Be ready year-round, not just April.
 
@@ -437,7 +437,7 @@ DOCUMENTS YOUR CPA NEEDS:
 
 Make CPA's job easy = Lower fees + better relationship
 
-CONCLUSION & KEY TAKEAWAYS (1 minute)
+CONCLUSION & KEY TAKEAWAYS 
 --------------------------------------
 FINANCIAL SYSTEMS CHECKLIST:
 

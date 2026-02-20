@@ -1,15 +1,15 @@
 module.exports = {
   apps: [
     {
-      name: 'course-app',
+      name: 'section8-course',
       script: 'npm',
       args: 'start',
-      cwd: '/home/deployer/apps/section8/section8landlord/nextjs_space',
+      cwd: '/var/www/section8/section8landlord/project',
       instances: 1,
       exec_mode: 'fork',
       env: {
         NODE_ENV: 'production',
-        PORT: 3000,
+        PORT: 3005,
       },
       env_file: '.env.production',
       error_file: './logs/err.log',
@@ -24,7 +24,7 @@ module.exports = {
     //   name: 'marketing-site',
     //   script: 'npm',
     //   args: 'start',
-    //   cwd: '/home/deployer/apps/section8/section8landlord/nextjs_space',
+    //   cwd: '/var/www/section8/section8landlord/project',
     //   instances: 1,
     //   exec_mode: 'fork',
     //   env: {

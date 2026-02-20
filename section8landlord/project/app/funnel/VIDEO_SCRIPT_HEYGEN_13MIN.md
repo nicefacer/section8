@@ -258,7 +258,7 @@ This is a live, intimate cohort-based certification program where you get:
 
 ✅ **12 Comprehensive Modules** - Market selection, deal analysis, financing, tenant screening, property management, compliance—everything you need.
 
-✅ **Live Cohort Kickoff** - March 1st, 2026 @ 12pm EST. 2-hour orientation where we set goals, answer questions, and map your first 90 days.
+✅ **Live Cohort Kickoff** - March 25th, 2026 @ 12pm EST. 2-hour orientation where we set goals, answer questions, and map your first 90 days.
 
 ✅ **Monthly Live Q&A Sessions** - Every first Thursday @ 7pm EST. Direct access to me for market deep dives, deal walkthroughs, and troubleshooting.
 
@@ -273,11 +273,11 @@ This is a live, intimate cohort-based certification program where you get:
 **[Show cohort schedule grid on screen]**
 
 Your March 2026 Cohort Schedule:
-- Mar 1: Live Kickoff
-- Mar 6: Q&A - Market Selection
-- Apr 6: Q&A - Deal Analysis  
-- May 3: Q&A - Tenant Screening
-- Jun 1: Q&A - Property Management
+- Mar 25: Live Kickoff
+- Mar 30: Q&A - Market Selection
+- Apr 30: Q&A - Deal Analysis  
+- May 27: Q&A - Tenant Screening
+- Jun 25: Q&A - Property Management
 
 **Now, here's what makes this special:**
 
@@ -289,13 +289,13 @@ If we had 500 students, that would be impossible. Quality over quantity—period
 
 Right now, **15 students have already enrolled** in the March 2026 cohort. That means only **35 spots remain**.
 
-Once we hit 50, enrollment closes until the April cohort.
+Once we hit 50, enrollment closes until the May cohort.
 
 **And here's the pricing:**
 
 The March 2026 cohort is **$997**.
 
-Starting with the April cohort, the price increases to **$1,779**.
+Starting with the May cohort, the price increases to **$1,779**.
 
 Why the discount? Two reasons:
 

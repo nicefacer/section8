@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Gift, CheckCircle, Loader2, X, Clock, DollarSign } from 'lucide-react'
+import { Gift, CheckCircle, Loader2, X, Clock, FileText, Download } from 'lucide-react'
 
 interface SalesExitIntentPopupProps {
-  price: number
-  onEnrollClick: () => void
+  price?: number
+  onEnrollClick?: () => void
   mobileDelaySeconds?: number
 }
 
@@ -18,6 +18,10 @@ export function SalesExitIntentPopup({
   const [hasTriggered, setHasTriggered] = useState(false)
   const [isEnabled, setIsEnabled] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [email, setEmail] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState('')
   const triggerRef = useRef(false)
 
   useEffect(() => {
@@ -108,9 +112,49 @@ export function SalesExitIntentPopup({
     setIsVisible(false)
   }
 
-  const handleEnroll = () => {
-    setIsVisible(false)
-    onEnrollClick()
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email || isSubmitting) return
+
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          source: 'exit_intent_popup',
+          leadMagnet: 'section8_checklist',
+          page: window.location.pathname,
+        }),
+      })
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.error || 'Failed to submit')
+      }
+
+      setIsSuccess(true)
+      
+      // Track conversion
+      fetch('/api/analytics/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'exit_intent_lead_captured',
+          email,
+          page: window.location.pathname,
+          timestamp: new Date().toISOString(),
+        }),
+      }).catch(() => {})
+
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (!isVisible) return null
@@ -137,72 +181,118 @@ export function SalesExitIntentPopup({
         <div className="bg-gradient-to-r from-red-600 to-red-700 px-6 py-4 rounded-t-2xl">
           <div className="flex items-center gap-2 text-white">
             <Clock className="w-6 h-6 animate-pulse" />
-            <span className="font-black text-lg">WAIT! Don't Leave Empty-Handed</span>
+            <span className="font-black text-lg">WAIT! Get This FREE Before You Go</span>
           </div>
         </div>
 
         <div className="p-6">
-          {/* Gift offer */}
-          <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-500/20 rounded-full mb-4">
-              <Gift className="w-8 h-8 text-yellow-400" />
+          {isSuccess ? (
+            /* Success State */
+            <div className="text-center py-6">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-500/20 rounded-full mb-4">
+                <CheckCircle className="w-10 h-10 text-green-400" />
+              </div>
+              <h3 className="text-2xl font-black text-white mb-2">
+                Check Your Email!
+              </h3>
+              <p className="text-slate-300 mb-6">
+                Your free Section 8 Property Checklist is on its way. Check your inbox (and spam folder) in the next few minutes.
+              </p>
+              <button
+                onClick={handleClose}
+                className="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-lg transition-colors"
+              >
+                Got It!
+              </button>
             </div>
-            <h3 className="text-2xl font-black text-white mb-2">
-              Free Bonus Just For You
-            </h3>
-            <p className="text-slate-300">
-              Since you're still here, we want to make this a no-brainer...
-            </p>
-          </div>
-
-          {/* Bonus */}
-          <div className="bg-slate-800/50 rounded-xl p-4 mb-6 border border-green-500/30">
-            <div className="flex items-start gap-3">
-              <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-white font-bold text-lg">
-                  FREE: 1-on-1 Strategy Call ($297 Value)
-                </h4>
-                <p className="text-slate-400 text-sm mt-1">
-                  Enroll now and get a private 30-minute strategy session to map out YOUR first Section 8 deal
+          ) : (
+            <>
+              {/* Gift offer */}
+              <div className="text-center mb-6">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-500/20 rounded-full mb-4">
+                  <Gift className="w-8 h-8 text-yellow-400" />
+                </div>
+                <h3 className="text-2xl font-black text-white mb-2">
+                  Free Section 8 Property Checklist
+                </h3>
+                <p className="text-slate-300">
+                  Get our complete HUD inspection checklist used by investors with 50+ properties
                 </p>
               </div>
-            </div>
-          </div>
 
-          {/* Value reminder */}
-          <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 mb-6 text-center">
-            <div className="text-yellow-400 font-black text-2xl mb-1">
-              $10,455 Value
-            </div>
-            <div className="text-slate-300">
-              You Save <span className="text-green-400 font-bold">91%</span> Today
-            </div>
-          </div>
+              {/* What's included */}
+              <div className="bg-slate-800/50 rounded-xl p-4 mb-6 border border-green-500/30">
+                <h4 className="text-white font-bold mb-3 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-yellow-400" />
+                  What You'll Get:
+                </h4>
+                <ul className="space-y-2">
+                  <li className="flex items-start gap-2 text-slate-300 text-sm">
+                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span>Complete HUD Inspection Checklist (Pass First Time)</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-slate-300 text-sm">
+                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span>Section 8 Deal Calculator Spreadsheet</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-slate-300 text-sm">
+                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span>Top 10 Section 8 Markets Guide (2026)</span>
+                  </li>
+                </ul>
+              </div>
 
-          {/* CTA */}
-          <button
-            onClick={handleEnroll}
-            className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-slate-900 font-black text-xl py-4 rounded-xl shadow-lg transform hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
-          >
-            <DollarSign className="w-6 h-6" />
-            SECURE MY SPOT - ${price}
-          </button>
+              {/* Email Form */}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    required
+                    className="w-full px-4 py-3 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                  />
+                  {error && (
+                    <p className="text-red-400 text-sm mt-2">{error}</p>
+                  )}
+                </div>
 
-          {/* Trust elements */}
-          <div className="mt-4 text-center">
-            <p className="text-slate-500 text-xs">
-              🔒 256-bit SSL Secure • 90-Day Guarantee
-            </p>
-          </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting || !email}
+                  className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 font-black text-xl py-4 rounded-xl shadow-lg transform hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-6 h-6 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-6 h-6" />
+                      GET MY FREE CHECKLIST
+                    </>
+                  )}
+                </button>
+              </form>
 
-          {/* No thanks */}
-          <button
-            onClick={handleClose}
-            className="w-full mt-4 text-slate-500 hover:text-slate-400 text-sm underline"
-          >
-            No thanks, I'll pass on the free bonus
-          </button>
+              {/* Trust elements */}
+              <div className="mt-4 text-center">
+                <p className="text-slate-500 text-xs">
+                  🔒 We respect your privacy. Unsubscribe anytime.
+                </p>
+              </div>
+
+              {/* No thanks */}
+              <button
+                onClick={handleClose}
+                className="w-full mt-4 text-slate-500 hover:text-slate-400 text-sm underline"
+              >
+                No thanks, I don't want the free checklist
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

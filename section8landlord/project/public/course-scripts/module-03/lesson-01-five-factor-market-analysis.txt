@@ -2,7 +2,7 @@ MODULE 3 - LESSON 1: THE 5-FACTOR MARKET ANALYSIS
 Duration: 25 minutes
 =============================================================================
 
-INTRODUCTION (2 minutes)
+INTRODUCTION 
 ------------------------
 Location, location, location - you've heard it a million times. But for Section 8 investing, market selection is even MORE critical than traditional real estate.
 
@@ -20,7 +20,7 @@ Pick the wrong market and you'll struggle with:
 
 In this lesson, I'm giving you my exact 5-factor framework that's been used to analyze 200+ markets. By the end, you'll be able to evaluate any city or metro area in under 2 hours and know if it's right for Section 8 investing.
 
-SECTION 1: FACTOR #1 - FAIR MARKET RENT (FMR) TO MEDIAN HOME PRICE RATIO (5 minutes)
+SECTION 1: FACTOR #1 - FAIR MARKET RENT (FMR) TO MEDIAN HOME PRICE RATIO 
 ------------------------------------------------------------------------------------
 This is THE most important factor. Get this wrong and nothing else matters.
 
@@ -110,7 +110,7 @@ PRO TIP: Don't use median home price alone - filter for "investor-grade" propert
 - 1,000-1,400 sq ft
 - These are your target Section 8 properties
 
-SECTION 2: FACTOR #2 - VOUCHER DENSITY & UTILIZATION (4 minutes)
+SECTION 2: FACTOR #2 - VOUCHER DENSITY & UTILIZATION 
 ----------------------------------------------------------------
 How many vouchers are in the market and how well is the program run?
 
@@ -173,7 +173,7 @@ BEST MARKETS HAVE:
 ✓ Waiting list closed or 3+ year wait
 = Maximum landlord leverage
 
-SECTION 3: FACTOR #3 - PHA QUALITY & LANDLORD-FRIENDLINESS (4 minutes)
+SECTION 3: FACTOR #3 - PHA QUALITY & LANDLORD-FRIENDLINESS 
 ----------------------------------------------------------------------
 Not all PHAs are created equal. Some are amazing partners, others are nightmares.
 
@@ -235,7 +235,7 @@ TOP-RATED PHAS (2024-2025 investor feedback):
 - Columbus, OH: Well-run program
 - Louisville: Good landlord relations
 
-SECTION 4: FACTOR #4 - ECONOMIC & EMPLOYMENT FUNDAMENTALS (4 minutes)
+SECTION 4: FACTOR #4 - ECONOMIC & EMPLOYMENT FUNDAMENTALS 
 ---------------------------------------------------------------------
 You want stable markets, not boom-bust cycles.
 
@@ -312,7 +312,7 @@ RED FLAGS:
 - Major employer announced closure
 - Industry collapse (coal, manufacturing)
 
-SECTION 5: FACTOR #5 - PROPERTY TAXES & LANDLORD REGULATIONS (3 minutes)
+SECTION 5: FACTOR #5 - PROPERTY TAXES & LANDLORD REGULATIONS 
 ------------------------------------------------------------------------
 Hidden costs that kill cash flow.
 
@@ -385,7 +385,7 @@ BEST MARKETS:
 - No rent control
 - Low property taxes
 
-SECTION 6: PUTTING IT ALL TOGETHER - MARKET SCORECARD (3 minutes)
+SECTION 6: PUTTING IT ALL TOGETHER - MARKET SCORECARD 
 -----------------------------------------------------------------
 Rate each market on the 5 factors.
 
@@ -436,7 +436,7 @@ EXAMPLE SCORECARD: MEMPHIS, TN
 - Factor 5 (Taxes/Regs): 5 points (0.56% tax, landlord-friendly)
 - TOTAL: 23 points = EXCELLENT
 
-CONCLUSION & KEY TAKEAWAYS (1 minute)
+CONCLUSION & KEY TAKEAWAYS 
 --------------------------------------
 THE 5-FACTOR FRAMEWORK:
 
