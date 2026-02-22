@@ -307,15 +307,13 @@ export default function SalesPage() {
                     WATCH THE FULL PRESENTATION
                   </Button>
                 ) : (
-                  <video 
-                    controls 
-                    autoPlay
+                  <iframe
+                    src="https://www.youtube.com/embed/pC_gRt_nubs?autoplay=1"
                     className="w-full h-full rounded-lg"
-                    preload="metadata"
-                  >
-                    <source src="https://f005.backblazeb2.com/file/sectioneight/Section+8+Cashflow+Academy+Sales+Video.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    title="Section 8 Cashflow Academy Sales Video"
+                  />
                 )}
               </div>
               <div className="text-center">
@@ -1167,75 +1165,74 @@ export default function SalesPage() {
                       name: "Angela Davis",
                       initials: "AD",
                       color: "from-purple-400 to-purple-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                      youtubeId: "2MUicrZy_48"
                     },
                     {
                       name: "Carlos Martinez",
                       initials: "CM",
                       color: "from-blue-400 to-blue-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                      youtubeId: "TZzAiwK1AfA"
                     },
                     {
                       name: "Kerry Furrow",
                       initials: "KF",
                       color: "from-green-400 to-green-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                      youtubeId: "LEmiWsP6Y84"
                     },
                     {
                       name: "Nelson Sand",
                       initials: "NS",
                       color: "from-orange-400 to-orange-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                      youtubeId: "P_sY1NuvfYU"
                     },
                     {
                       name: "Patricia Anderson",
                       initials: "PA",
                       color: "from-pink-400 to-pink-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                      youtubeId: "SUXWPz5uWfQ"
                     },
                     // Duplicate set for seamless loop
                     {
                       name: "Angela Davis",
                       initials: "AD",
                       color: "from-purple-400 to-purple-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Angela+Davis1.mp4"
+                      youtubeId: "2MUicrZy_48"
                     },
                     {
                       name: "Carlos Martinez",
                       initials: "CM",
                       color: "from-blue-400 to-blue-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Carlos+Martinez.mp4"
+                      youtubeId: "TZzAiwK1AfA"
                     },
                     {
                       name: "Kerry Furrow",
                       initials: "KF",
                       color: "from-green-400 to-green-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Kerry+Furrow.mp4"
+                      youtubeId: "LEmiWsP6Y84"
                     },
                     {
                       name: "Nelson Sand",
                       initials: "NS",
                       color: "from-orange-400 to-orange-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Nelson+Sand.mp4"
+                      youtubeId: "P_sY1NuvfYU"
                     },
                     {
                       name: "Patricia Anderson",
                       initials: "PA",
                       color: "from-pink-400 to-pink-600",
-                      videoUrl: "https://f005.backblazeb2.com/file/sectioneight/testimonials/Patricia+Anderson+Testimony.mp4"
+                      youtubeId: "SUXWPz5uWfQ"
                     },
                   ].map((video, index) => (
                     <Card key={index} className="bg-slate-800 border-slate-700 overflow-hidden flex-shrink-0 w-[400px]">
                       <CardContent className="p-0">
                         <div className="aspect-video">
-                          <video 
-                            controls 
-                            className="w-full h-full object-cover"
-                            preload="metadata"
-                          >
-                            <source src={video.videoUrl} type="video/mp4" />
-                            Your browser does not support the video tag.
-                          </video>
+                          <iframe
+                            src={`https://www.youtube.com/embed/${video.youtubeId}`}
+                            title={`${video.name} Testimonial`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="w-full h-full"
+                          />
                         </div>
                         <div className="p-4">
                           <div className="flex items-center gap-3 mb-2">
