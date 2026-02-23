@@ -120,13 +120,13 @@ export function SalesExitIntentPopup({
     setError('')
 
     try {
-      const response = await fetch('/api/leads', {
+      const response = await fetch('/api/leads/capture', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
           source: 'exit_intent_popup',
-          leadMagnet: 'section8_checklist',
+          leadMagnet: 'inspection_checklist',
           page: window.location.pathname,
         }),
       })
