@@ -53,6 +53,7 @@ import {
   CreditCard,
   ShoppingCart,
   TrendingUp,
+  Home,
   MousePointer,
   Phone,
   MapPin,
@@ -187,6 +188,45 @@ function CommunityDropdown() {
             <Trophy className="h-4 w-4 mr-2" />
             Leaderboard
           </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+// Metrics dropdown component for grouping Email, Leads, and Funnel Tracking
+function MetricsDropdown({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3 data-[state=open]:bg-accent">
+          <TrendingUp className="h-4 w-4 sm:mr-2" />
+          <span className="hidden sm:inline">Metrics</span>
+          <ChevronDown className="h-3 w-3 ml-1" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-52">
+        <DropdownMenuItem asChild>
+          <a href="/admin/email-analytics" className="w-full flex items-center cursor-pointer" onClick={() => setIsOpen(false)}>
+            <Mail className="h-4 w-4 mr-2" />
+            Email Analytics
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="flex items-center cursor-pointer"
+          onClick={() => { setActiveTab('leads'); setIsOpen(false) }}
+        >
+          <UserPlus className="h-4 w-4 mr-2" />
+          Leads
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="flex items-center cursor-pointer"
+          onClick={() => { setActiveTab('funnel-tracking'); setIsOpen(false) }}
+        >
+          <Target className="h-4 w-4 mr-2" />
+          Funnel Tracking
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -330,6 +370,7 @@ export function AdminClient({ userRole }: Props) {
   const [expandedModule, setExpandedModule] = useState<string | null>(null)
   const [expandedQuiz, setExpandedQuiz] = useState<string | null>(null)
   const [contentTab, setContentTab] = useState<'lessons' | 'quizzes'>('lessons')
+  const [activeTab, setActiveTab] = useState('analytics')
   
   // Form states
   const [lessonForm, setLessonForm] = useState({
@@ -916,7 +957,7 @@ export function AdminClient({ userRole }: Props) {
           )}
         </div>
 
-        <Tabs defaultValue="analytics" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 p-1 overflow-x-auto">
             <TabsTrigger value="analytics" className="text-xs sm:text-sm">
               <BarChart3 className="h-4 w-4 sm:mr-2" />
@@ -948,20 +989,13 @@ export function AdminClient({ userRole }: Props) {
                   <Briefcase className="h-4 w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Portfolios</span>
                 </TabsTrigger>
-                <TabsTrigger value="leads" className="text-xs sm:text-sm">
-                  <UserPlus className="h-4 w-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Leads</span>
-                </TabsTrigger>
-                <TabsTrigger value="funnel-tracking" className="text-xs sm:text-sm">
-                  <Target className="h-4 w-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Funnel Tracking</span>
-                </TabsTrigger>
-                <Link href="/admin/email-analytics">
+                <Link href="/admin/deal-engine">
                   <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3">
-                    <Mail className="h-4 w-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Email</span>
+                    <Home className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Deal Engine</span>
                   </Button>
                 </Link>
+                <MetricsDropdown setActiveTab={setActiveTab} />
               </>
             )}
             {/* Community Dropdown */}

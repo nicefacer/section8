@@ -19,7 +19,7 @@ In this lesson, I'm teaching you:
 
 This is about maximizing your income while staying compliant.
 
-SECTION 1: UNDERSTANDING FAIR MARKET RENT (FMR) (4 minutes)
+SECTION 1: UNDERSTANDING FAIR MARKET RENT (FMR) 
 -----------------------------------------------------------
 The foundation of Section 8 rent calculations.
 
@@ -126,7 +126,7 @@ KEY POINT:
 FMR is the STARTING POINT.
 PHAs use FMR to calculate Payment Standards (which is what really matters).
 
-SECTION 2: PAYMENT STANDARDS EXPLAINED (4 minutes)
+SECTION 2: PAYMENT STANDARDS EXPLAINED 
 --------------------------------------------------
 This is the number that determines your rent.
 
@@ -234,7 +234,7 @@ DON'T price above payment standard and sit vacant.
 
 SWEET SPOT: 95-100% of payment standard.
 
-SECTION 3: FINDING YOUR PHA'S PAYMENT STANDARDS (3 minutes)
+SECTION 3: FINDING YOUR PHA'S PAYMENT STANDARDS 
 -----------------------------------------------------------
 How to get the actual numbers for your market.
 
@@ -310,7 +310,7 @@ CREATE A SPREADSHEET:
 
 UPDATE ANNUALLY when new FMRs are released (October).
 
-SECTION 4: RENT REASONABLENESS DETERMINATIONS (3 minutes)
+SECTION 4: RENT REASONABLENESS DETERMINATIONS 
 ---------------------------------------------------------
 How PHAs verify your rent is fair.
 
@@ -415,7 +415,7 @@ RESEARCH BEFORE LISTING:
 IF YOUR PROPERTY JUSTIFIES HIGHER RENT:
 Document why (renovations, location, amenities) and include in RFTA submission.
 
-SECTION 5: REQUESTING RENT INCREASES (4 minutes)
+SECTION 5: REQUESTING RENT INCREASES 
 ------------------------------------------------
 How to raise rent on existing Section 8 tenants.
 
@@ -532,7 +532,7 @@ NET FIRST YEAR: -$600
 
 SOMETIMES: Keeping good tenant at current rent is smarter than pushing increase.
 
-SECTION 6: UTILITIES & UTILITY ALLOWANCES (2 minutes)
+SECTION 6: UTILITIES & UTILITY ALLOWANCES 
 -----------------------------------------------------
 How utilities affect rent calculations.
 
@@ -575,7 +575,7 @@ BUT: Your expenses higher (you pay water, trash, etc.)
 FACTOR INTO DEAL ANALYSIS:
 If you pay utilities, reduce rent to account for cost or negotiate higher gross rent with PHA.
 
-CONCLUSION & KEY TAKEAWAYS (2 minutes)
+CONCLUSION & KEY TAKEAWAYS 
 --------------------------------------
 UNDERSTANDING RENT LIMITS = MAXIMIZING INCOME
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { signIn, getSession } from 'next-auth/react'
+import { signIn, signOut, getSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
         } else {
           setError('Access denied. This login is for administrators only.')
           // Sign out if not admin
-          await signIn('credentials', { redirect: false })
+          await signOut({ redirect: false })
         }
       }
     } catch (err) {

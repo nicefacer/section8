@@ -8,7 +8,7 @@ export default async function LeaderboardPage() {
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   return (

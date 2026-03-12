@@ -18,7 +18,8 @@ export async function proxy(req: NextRequest) {
   if (!token) {
     // Redirect to login for protected page routes
     if (!path.startsWith('/api/')) {
-      return NextResponse.redirect(new URL('/auth/student-login', req.url));
+      const loginPath = path.startsWith('/admin') ? '/auth/admin-login' : '/auth/student-login';
+      return NextResponse.redirect(new URL(loginPath, req.url));
     }
     // Return 401 for protected API routes
     return new NextResponse(

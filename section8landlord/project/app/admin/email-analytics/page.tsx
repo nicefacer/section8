@@ -143,7 +143,7 @@ export default function EmailAnalyticsPage() {
 
   useEffect(() => {
     if (status === 'unauthenticated') {
-      router.push('/auth/login')
+      router.push('/auth/admin-login')
     }
   }, [status, router])
 

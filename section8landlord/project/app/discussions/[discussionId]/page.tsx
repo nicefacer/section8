@@ -14,7 +14,7 @@ export default async function DiscussionDetailPage({
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   const userRole = (session.user as any).role

@@ -51,40 +51,6 @@ const toolkits: Toolkit[] = [
     icon: FileSpreadsheet
   },
   {
-    id: '2',
-    name: 'Deal Analysis Calculator',
-    fileName: 'Deal_Analysis_Calculator.xlsx',
-    fileType: 'excel',
-    category: 'THE SYSTEM TOOLKIT',
-    description: 'Know your cashflow in 5 minutes. Complete financial analysis spreadsheet with built-in formulas for property evaluation.',
-    whatInside: [
-      'Complete financial analysis spreadsheet with built-in formulas',
-      'Property information inputs',
-      'Acquisition cost tracking',
-      'Financing calculator (mortgage payments, PITI)',
-      'Operating expense projections',
-      'Cash flow analysis (monthly and annual)',
-      'Key investment metrics (Cash-on-Cash ROI, Cap Rate, DSCR, Rent-to-Price)',
-      'Sensitivity analysis (what-if scenarios)'
-    ],
-    howToUse: [
-      'Enter property details (address, units, bedroom mix)',
-      'Input acquisition costs (purchase price, renovation, closing)',
-      'Configure financing terms',
-      'Enter Section 8 payment standards from local PHA',
-      'Estimate operating expenses',
-      'Review automatic calculations for cash flow and ROI',
-      'Check sensitivity analysis to stress-test the deal'
-    ],
-    keyFeatures: [
-      'Excellent Deal: $500+ per unit/month cash flow, 20%+ ROI',
-      'Good Deal: $300-500 per unit/month, 15-20% ROI',
-      'Marginal Deal: $150-300 per unit/month, 10-15% ROI',
-      'Avoid: <$150 per unit/month, <10% ROI'
-    ],
-    icon: FileSpreadsheet
-  },
-  {
     id: '3',
     name: 'PHA Vetting Checklist',
     fileName: 'PHA_Vetting_Checklist.pdf',

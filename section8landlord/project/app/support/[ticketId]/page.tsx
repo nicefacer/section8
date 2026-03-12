@@ -9,7 +9,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   return (

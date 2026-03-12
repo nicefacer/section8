@@ -8,7 +8,7 @@ export default async function SecurityMonitorPage() {
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/admin-login')
   }
 
   const userRole = (session.user as any).role

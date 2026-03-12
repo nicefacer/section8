@@ -8,7 +8,7 @@ export default async function CertificatesPage() {
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   const userId = (session.user as any).id

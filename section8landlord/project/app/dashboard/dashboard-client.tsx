@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { BookOpen, Award, TrendingUp, CheckCircle, Play, Package } from 'lucide-react'
+import { BookOpen, Award, TrendingUp, CheckCircle, Play, Package, Zap } from 'lucide-react'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
 import { ProductMarquee } from '@/components/product-marquee'
@@ -161,7 +161,7 @@ export function DashboardClient({
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600">2</div>
+                <div className="text-2xl font-bold text-blue-600">1</div>
                 <div className="text-xs text-muted-foreground">Calculators</div>
               </div>
               <div className="text-center">
@@ -179,6 +179,48 @@ export function DashboardClient({
               <div className="text-center">
                 <div className="text-2xl font-bold text-green-600">Free</div>
                 <div className="text-xs text-muted-foreground">Downloads</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Deal Engine Quick Access */}
+        <Card className="bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 border-emerald-200 dark:border-emerald-800">
+          <CardHeader>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-full bg-emerald-600 flex items-center justify-center flex-shrink-0">
+                  <Zap className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg sm:text-xl">Find A Deal</CardTitle>
+                  <CardDescription className="text-sm">Find, analyze, and save Section 8 properties for sale</CardDescription>
+                </div>
+              </div>
+              <Link href="/deal-engine" className="w-full sm:w-auto">
+                <Button className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700">
+                  Find a Deal
+                </Button>
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">Search</div>
+                <div className="text-xs text-muted-foreground">Properties</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">Filter</div>
+                <div className="text-xs text-muted-foreground">By Criteria</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">Analyze</div>
+                <div className="text-xs text-muted-foreground">Profitability</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">Grade</div>
+                <div className="text-xs text-muted-foreground">A+ to D Deals</div>
               </div>
             </div>
           </CardContent>

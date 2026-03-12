@@ -7,7 +7,7 @@ export default async function ToolkitsPage() {
   const session = await getServerSession(authOptions)
 
   if (!session || !session.user) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   return <ToolkitsClient />

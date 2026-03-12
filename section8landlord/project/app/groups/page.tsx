@@ -8,7 +8,7 @@ export default async function GroupsPage() {
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   return (

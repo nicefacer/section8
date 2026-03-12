@@ -146,7 +146,7 @@ export default function SignupPage() {
             <p className="text-slate-600 dark:text-slate-400">
               Already have an account?{' '}
               <Link
-                href="/auth/login"
+                href="/auth/student-login"
                 className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-semibold"
               >
                 Sign in

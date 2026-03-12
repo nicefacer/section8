@@ -15,7 +15,7 @@ Sounds too good to be true, right? I get it. I thought the same thing.
 
 But here's what most investors don't realize: While everyone's fighting over the same overpriced properties and dealing with unreliable tenants, there's a hidden corner of the real estate market where the government literally guarantees your rent payment—on time, every month.
 
-I'm talking about Section 8 Housing Choice Vouchers. And over the next 18 minutes, I'm going to show you exactly how investors like you are building $10,000 to $25,000 per month in predictable cash flow... even in economic downturns.
+I'm talking about Section 8 Housing Choice Vouchers. And over the next 14 minutes, I'm going to show you exactly how investors like you are building $10,000 to $25,000 per month in predictable cash flow... even in economic downturns.
 
 Stick with me, because by the end of this presentation, you'll know:
 - Why Section 8 is the most recession-proof real estate strategy
@@ -31,15 +31,17 @@ Sound good? Let's dive in."
 **[Visual: Shift to testimonials montage, then back to presenter]**
 
 **PRESENTER:**
-"Now, before we go further, you might be wondering—who am I and why should you listen?
+"Now, before we go further, you might be wondering—who am I, why am I using an avatar? and why should you listen?
 
 Fair question.
 
-My name is [Your Name/Brand], and over the past [X years], I've helped over 800 investors get certified in Section 8 real estate investing. These aren't tire-kickers. These are action-takers who've gone on to acquire over $7 million in real estate using the exact system I'm about to share with you.
+I own 50+ Section 8 units across multiple states. If I put my face online, I'd have tenants Googling me, competitors tracking my moves, and privacy concerns with my portfolio.
+
+My name is [Your Name/Brand], and over the past [X years], I've helped over 800 investors get certified in Section 8 real estate investing. These aren't tire-kickers. These are action-takers who've gone on to acquire over $107 million in real estate using the exact system I'm about to share with you.
 
 **[Show stats on screen:]**
 - 800+ Students Trained
-- $7M+ Portfolio Value
+- $17M+ Portfolio Value
 - 92% Average Occupancy Rate
 - $18,570 Average Monthly Cash Flow
 
@@ -198,51 +200,47 @@ It's the SECRET WEAPON that smart investors use to build wealth while everyone e
 **PRESENTER:**
 "Let me introduce you to a few people who were exactly where you are right now.
 
-**Meet Marcus Thompson.**
+**Meet Nicole Johnson.**
 
-Marcus was a corporate manager making $85K/year. Great job. But he was trading time for money and knew he needed a way out.
+Nicole started with a single duplex just 16 months ago. She followed the system, analyzed deals using our tools, and kept going.
 
-He discovered Section 8, took our certification course, and within 90 days, bought his first property—a 3-bedroom home for $120,000 that cash flows $850/month with a Section 8 tenant.
+Fast forward to today: Nicole now owns 5 cash-flowing Section 8 properties with a portfolio valued at $412,000.
 
-Fast forward 18 months: Marcus now owns 6 Section 8 properties generating $14,200 per month in PASSIVE income. He quit his job last year.
+Here's what Nicole said: *'Started with my first duplex 16 months ago. Now I own five cash-flowing properties. Mind-blowing!'*
 
-Here's what Marcus said: *'I quit my corporate job after building this portfolio. Section 8 changed my life completely.'*
+**Meet Samantha White.**
 
-**Meet Jennifer Kim.**
+Samantha was tired of guessing which properties would actually make money. She kept almost pulling the trigger on deals that looked good on paper but didn't add up.
 
-Jennifer was terrified of tenants. She'd heard horror stories about evictions, property damage, and late payments.
+Then she got access to our Deal Calculator and everything changed. She avoided bad deals, found hidden gems, and built $235,000 in equity across 3 properties in just 14 months.
 
-But the government-subsidized rent gave her confidence. She bought her first property and then another. High occupancy rates for over 3 years now. Zero drama. Just checks hitting her account like clockwork.
+Samantha told us: *'The deal calculator helped me avoid bad deals and find hidden gems. Best $997 I ever spent.'*
 
-She's now at 5 properties and has never had a single vacancy. Jennifer told us: *'Government checks on auto-pay. I sleep soundly knowing rent is guaranteed every month.'*
+**Meet Kevin Harris.**
 
-**Meet David Rodriguez.**
+Kevin was overwhelmed by property management. Maintenance calls, tenant issues, contractor headaches—it was eating up all his time.
 
-David tried house flipping. Lost money. Tried wholesaling. Made a little but hated the hustle.
+Then he implemented our property management system templates. Now he owns 4 properties that practically run themselves.
 
-Then he found Section 8 and realized: This is REAL passive income.
+Here's what Kevin told me: *'The property management system templates saved me thousands. Everything runs on autopilot.'*
 
-He's built $287,000 in equity across 4 properties in just 2 years—all while collecting monthly cash flow.
+**And there's Rachel Stevens.**
 
-Here's what David told me: *'Best investment I've ever made. Wish I found this system 5 years ago. Game changer.'*
+Rachel was a teacher making $4,500 a month. She loved teaching but wanted financial freedom.
 
-**And there's Sarah Mitchell.**
+She now generates $16,200 per month in rental income from 9 fully leased Section 8 units. Rachel said: *'Teacher salary: $4,500/mo. Section 8 income: $16,200/mo. I teach because I love it, not because I have to.'*
 
-Sarah was skeptical at first. She thought it sounded too good to be true. But she gave it a shot.
+**Then there's Derek Thompson.**
 
-She now generates $9,500 per month in passive income from just 3 properties while working part-time. Sarah said: *'I was skeptical at first, but the Deal Calculator alone paid for the course. Now I'm financially free.'*
+Derek lives in California where properties are way too expensive. He thought he was priced out of real estate investing entirely.
 
-**Then there's James Washington.**
+But using our remote investing module, he built a $548,000 portfolio of 6 Section 8 properties in the Midwest—all managed from the West Coast. Derek told us: *'I live in California but invest in the Midwest. The remote investing module was pure gold.'*
 
-James started with ZERO real estate experience. Complete beginner. But he followed the system step-by-step.
+**And Angela Davis.**
 
-In his first year alone, he generated $182,000 in revenue from 2 multi-unit properties. James told us: *'Started with zero real estate experience. Now I teach my friends. The step-by-step system works.'*
+Angela's husband was laid off last year. The family was in a tough spot financially.
 
-**And Lisa Chen.**
-
-Lisa used to work 60-hour weeks in tech. Burned out and exhausted.
-
-She acquired 4 Section 8 properties in 14 months and completely replaced her full-time income. Now she manages her portfolio in just 5 hours a month. Lisa said: *'I used to work 60-hour weeks. Now I manage my portfolio in 5 hours a month. Life-changing.'*
+But their Section 8 portfolio—5 properties built over 18 months—now generates more income than her husband's old job ever did. Angela said: *'My husband was laid off last year. Our Section 8 portfolio now makes MORE than his old job did.'*
 
 Here's the truth: **Their success isn't luck. It's a system.**
 
@@ -322,6 +320,8 @@ But that's not all..."
 
 **BONUS #1: Deal Calculator Software**
 Value: $497
+
+**[Interactive Deal Calculator image appears on screen]**
 
 This is the exact calculator I use to analyze every single property. In 5 minutes, you'll know if a deal will cash flow or lose money. This tool alone has saved my students from making $50,000+ mistakes.
 
@@ -423,6 +423,13 @@ Value: $1,597
 
 Join 2,000+ certified Section 8 investors. Network, find partners, share deals, and get support. Monthly Q&A calls included.
 
+**[BONUS #16 appears]**
+
+**BONUS #16: Find A Deal tool**
+
+**[Find A Deal image appears on screen]**
+The Find A Deal tool that lets students search and analyze properties instantly inside the dashboard without stress. You find your first house to buy in less than 5mins
+
 **[All bonuses stack up on screen - total appears]**
 
 Let me add this up for you:
@@ -443,10 +450,11 @@ Let me add this up for you:
 - Follow-Up Templates: $197
 - Investor Interviews: $997
 - Lifetime Community: $1,597
+- Find A Deal Tool : $297
 
-**[TOTAL VALUE appears: $10,455]**
+**[TOTAL VALUE appears: $10,752]**
 
-**TOTAL VALUE: $10,455**
+**TOTAL VALUE: $10,752**
 
 That's over ten thousand dollars in value. And you get ALL of it when you join today."
 

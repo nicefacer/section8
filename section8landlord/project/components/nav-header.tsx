@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen, Menu } from 'lucide-react'
+import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen, Menu, Zap, Calculator, ChevronDown, Wrench, ExternalLink } from 'lucide-react'
 import { ModeToggle } from './mode-toggle'
 
 export function NavHeader() {
@@ -29,7 +29,7 @@ export function NavHeader() {
     return null
   }
 
-  const NavLinks = ({ onClick }: { onClick?: () => void }) => {
+  const NavLinks = ({ onClick, mobile }: { onClick?: () => void; mobile?: boolean }) => {
     if (userRole === 'INSTRUCTOR' || userRole === 'ADMIN') {
       return (
         <>
@@ -42,6 +42,12 @@ export function NavHeader() {
           <Link href="/admin/portfolios" onClick={onClick}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Portfolios
+            </Button>
+          </Link>
+          <Link href="/admin/deal-engine" onClick={onClick}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              <Zap className="h-4 w-4 mr-2" />
+              Deal Engine
             </Button>
           </Link>
           <Link href="/course" onClick={onClick}>
@@ -93,11 +99,62 @@ export function NavHeader() {
               Portfolio
             </Button>
           </Link>
-          <Link href="/toolkits" onClick={onClick}>
-            <Button variant="ghost" size="sm" className="w-full justify-start">
-              Toolkits
-            </Button>
-          </Link>
+          {mobile ? (
+            /* Mobile: indented list under Toolkits label */
+            <>
+              <div className="py-1 px-2">
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
+                  <Wrench className="h-3 w-3" /> Toolkits
+                </p>
+              </div>
+              <Link href="/toolkits" onClick={onClick}>
+                <Button variant="ghost" size="sm" className="w-full justify-start pl-6 text-sm">
+                  All Toolkits
+                </Button>
+              </Link>
+              <Link href="/deal-engine" onClick={onClick}>
+                <Button variant="ghost" size="sm" className="w-full justify-start pl-6 text-sm">
+                  <Zap className="h-4 w-4 mr-2 text-blue-600" />
+                  Find A Deal
+                </Button>
+              </Link>
+              <Link href="/toolkits/deal-calculator" onClick={onClick}>
+                <Button variant="ghost" size="sm" className="w-full justify-start pl-6 text-sm">
+                  <Calculator className="h-4 w-4 mr-2 text-blue-600" />
+                  Deal Calculator
+                </Button>
+              </Link>
+            </>
+          ) : (
+            /* Desktop: Toolkits dropdown */
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <Wrench className="h-4 w-4 mr-1" />
+                  Toolkits
+                  <ChevronDown className="h-3 w-3 ml-1" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-52">
+                <DropdownMenuItem asChild>
+                  <Link href="/toolkits" className="flex items-center gap-2 cursor-pointer">
+                    <Wrench className="h-4 w-4" /> All Toolkits
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/deal-engine" className="flex items-center gap-2 cursor-pointer">
+                    <Zap className="h-4 w-4 text-blue-600" /> Find A Deal
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/toolkits/deal-calculator" className="flex items-center gap-2 cursor-pointer">
+                    <Calculator className="h-4 w-4 text-blue-600" /> Interactive Deal Calculator
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           <Link href="/discussions" onClick={onClick}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Discussions
@@ -139,7 +196,7 @@ export function NavHeader() {
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 mt-4">
-                <NavLinks onClick={() => setMobileMenuOpen(false)} />
+                <NavLinks onClick={() => setMobileMenuOpen(false)} mobile={true} />
               </nav>
             </SheetContent>
           </Sheet>

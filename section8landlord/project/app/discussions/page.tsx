@@ -13,7 +13,7 @@ export default async function DiscussionsPage({
   const session = await getServerSession(authOptions)
 
   if (!session) {
-    redirect('/auth/login')
+    redirect('/auth/student-login')
   }
 
   const lessonId = lessonParam
