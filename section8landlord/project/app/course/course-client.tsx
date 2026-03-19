@@ -316,7 +316,7 @@ export function CourseClient({
                   Video content will be available soon
                 </p>
                 <p className="text-sm text-slate-500 dark:text-slate-500 mt-2">
-                  This is Phase 1 of the platform. Videos will be added in Phase 2.
+                  The video for this lesson is being prepared and will be added shortly.
                 </p>
               </Card>
             )}

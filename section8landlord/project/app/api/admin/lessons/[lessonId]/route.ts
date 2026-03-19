@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth-options'
 import { supabaseAdmin } from '@/lib/supabase-db'
+import { revalidatePath } from 'next/cache'
 
 // GET - Get a specific lesson
 export async function GET(
@@ -76,6 +77,10 @@ export async function PATCH(
       .single()
 
     if (error) throw error
+
+    // Ensure students see updated lesson/video metadata on next page load.
+    revalidatePath('/course')
+    revalidatePath('/dashboard')
 
     return NextResponse.json({ lesson })
   } catch (error) {

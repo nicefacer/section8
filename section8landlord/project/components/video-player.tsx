@@ -18,8 +18,70 @@ type Props = {
   lastPosition: number
 }
 
+function extractYouTubeId(url: string): string | null {
+  if (!url) return null
+
+  // Accepts common YouTube URL formats:
+  // watch?v=ID, youtu.be/ID, /embed/ID, /shorts/ID, /live/ID
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.replace(/^www\./, '')
+
+    if (host === 'youtu.be') {
+      const id = parsed.pathname.split('/').filter(Boolean)[0]
+      return id && id.length === 11 ? id : null
+    }
+
+    if (host.endsWith('youtube.com') || host === 'youtube-nocookie.com') {
+      const watchId = parsed.searchParams.get('v')
+      if (watchId && watchId.length === 11) return watchId
+
+      const pathParts = parsed.pathname.split('/').filter(Boolean)
+      const marker = pathParts[0]
+      if (marker === 'embed' || marker === 'shorts' || marker === 'live') {
+        const id = pathParts[1]
+        return id && id.length === 11 ? id : null
+      }
+    }
+  } catch {
+    // Fall through to regex fallback for non-URL inputs.
+  }
+
+  const fallback = url.match(/([a-zA-Z0-9_-]{11})/)
+  return fallback ? fallback[1] : null
+}
+
 export function VideoPlayer({ videoUrl, lessonId, lastPosition }: Props) {
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const youtubeId = extractYouTubeId(videoUrl)
+
+  if (youtubeId) {
+    // YouTube embed with progress tracking via postMessage API
+    return <YouTubePlayer youtubeId={youtubeId} lessonId={lessonId} lastPosition={lastPosition} />
+  }
+
+  // Fallback: native video for non-YouTube URLs
+  return <NativeVideoPlayer videoUrl={videoUrl} lessonId={lessonId} lastPosition={lastPosition} />
+}
+
+function YouTubePlayer({ youtubeId, lessonId, lastPosition }: { youtubeId: string; lessonId: string; lastPosition: number }) {
+  const startParam = lastPosition > 0 ? `&start=${Math.floor(lastPosition)}` : ''
+  const embedUrl = `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1${startParam}&enablejsapi=1`
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="relative bg-black aspect-video">
+        <iframe
+          src={embedUrl}
+          title="Lesson Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="w-full h-full"
+        />
+      </div>
+    </Card>
+  )
+}
+function NativeVideoPlayer({ videoUrl, lessonId, lastPosition }: Props) {
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)

@@ -37,6 +37,16 @@ export default function HomePage() {
                   Student Login
                 </Button>
               </Link>
+              <Link href="/funnel/sales">
+                <Button size="lg" className="bg-yellow-400 hover:bg-yellow-300 text-slate-900 px-8 py-6 text-lg font-bold">
+                  Want To Register
+                </Button>
+              </Link>
+              <Link href="/blog">
+                <Button size="lg" variant="outline" className="border-slate-400 text-slate-200 hover:text-white hover:border-white px-8 py-6 text-lg">
+                  Read Our Blog
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -207,13 +217,20 @@ export default function HomePage() {
             Ready to Access Your Course?
           </h2>
           <p className="text-xl mb-8 text-blue-100">
-            Already enrolled? Sign in to continue your learning journey
+            Already enrolled? Sign in to continue your learning journey. New here? Register today.
           </p>
-          <Link href="/auth/student-login">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-slate-100 px-8 py-6 text-lg">
-              Student Login
-            </Button>
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/auth/student-login">
+              <Button size="lg" className="bg-white text-blue-600 hover:bg-slate-100 px-8 py-6 text-lg">
+                Student Login
+              </Button>
+            </Link>
+            <Link href="/funnel/sales">
+              <Button size="lg" className="bg-yellow-400 hover:bg-yellow-300 text-slate-900 px-8 py-6 text-lg font-bold">
+                Want To Register
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -231,6 +248,8 @@ export default function HomePage() {
           </div>
           <p>© 2025 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <div className="mt-4 flex justify-center gap-6 text-sm">
+            <Link href="/blog" className="hover:text-white">Blog</Link>
+            <Link href="/funnel/sales" className="hover:text-white">Enroll</Link>
             <Link href="/terms" className="hover:text-white">Terms of Service</Link>
             <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/refund-policy" className="hover:text-white">Refund Policy</Link>

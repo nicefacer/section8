@@ -308,7 +308,7 @@ export default function SalesPage() {
                   </Button>
                 ) : (
                   <iframe
-                    src="https://www.youtube.com/embed/pC_gRt_nubs?autoplay=1"
+                    src="https://www.youtube.com/embed/eCVlKxSJWcQ?autoplay=1"
                     className="w-full h-full rounded-lg"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -319,7 +319,7 @@ export default function SalesPage() {
               <div className="text-center">
                 <p className="text-slate-300 text-sm">
                   <Clock className="inline w-4 h-4 mr-1" />
-                  13 Minutes • Watch the complete breakdown of the Section 8 system
+                  15 Minutes • Watch the complete breakdown of the Section 8 system
                 </p>
               </div>
             </CardContent>
@@ -2134,6 +2134,8 @@ export default function SalesPage() {
           <p>© 2026 The Section 8 Landlord Cashflow Academy™. All rights reserved.</p>
           <p className="mt-2">Results vary. Past performance doesn't guarantee future results.</p>
           <div className="mt-4 flex justify-center gap-6 text-xs">
+            <a href="/blog" className="hover:text-yellow-400 transition-colors">Blog</a>
+            <span>•</span>
             <a href="/privacy" className="hover:text-yellow-400 transition-colors">Privacy Policy</a>
             <span>•</span>
             <a href="/terms" className="hover:text-yellow-400 transition-colors">Terms & Conditions</a>

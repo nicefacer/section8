@@ -12,17 +12,29 @@ import { createS3Client, getBucketConfig } from './aws-config'
 const s3Client = createS3Client()
 const { bucketName, folderPrefix } = getBucketConfig()
 
+type PresignedUploadOptions = {
+  bucketName?: string
+  keyPrefix?: string
+}
+
 export async function generatePresignedUploadUrl(
   fileName: string,
   contentType: string,
-  isPublic = false
+  isPublic = false,
+  options?: PresignedUploadOptions
 ) {
-  const cloudStoragePath = isPublic
-    ? `${folderPrefix}public/uploads/${Date.now()}-${fileName}`
-    : `${folderPrefix}uploads/${Date.now()}-${fileName}`
+  const effectiveBucketName = options?.bucketName || bucketName
+  const normalizedPrefix = options?.keyPrefix
+    ? `${options.keyPrefix.replace(/^\/+|\/+$/g, '')}/`
+    : null
+  const cloudStoragePath = normalizedPrefix
+    ? `${normalizedPrefix}${Date.now()}-${fileName}`
+    : isPublic
+      ? `${folderPrefix}public/uploads/${Date.now()}-${fileName}`
+      : `${folderPrefix}uploads/${Date.now()}-${fileName}`
 
   const command = new PutObjectCommand({
-    Bucket: bucketName,
+    Bucket: effectiveBucketName,
     Key: cloudStoragePath,
     ContentType: contentType,
   })
@@ -32,6 +44,7 @@ export async function generatePresignedUploadUrl(
   return {
     uploadUrl,
     cloudStoragePath,
+    bucketName: effectiveBucketName,
   }
 }
 

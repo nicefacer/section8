@@ -63,6 +63,7 @@ import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
 import { LeadsManagement } from './components/leads-management'
+import { AdminBlogManager } from './components/blog-manager'
 
 type Props = {
   userRole: string
@@ -367,6 +368,7 @@ export function AdminClient({ userRole }: Props) {
   const [showQuestionModal, setShowQuestionModal] = useState(false)
   const [selectedQuiz, setSelectedQuiz] = useState<Quiz | null>(null)
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
+  const [savingLesson, setSavingLesson] = useState(false)
   const [expandedModule, setExpandedModule] = useState<string | null>(null)
   const [expandedQuiz, setExpandedQuiz] = useState<string | null>(null)
   const [contentTab, setContentTab] = useState<'lessons' | 'quizzes'>('lessons')
@@ -394,7 +396,6 @@ export function AdminClient({ userRole }: Props) {
     explanation: ''
   })
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null)
-  const [uploadingVideo, setUploadingVideo] = useState(false)
 
   const isFullAdmin = userRole === 'INSTRUCTOR' || userRole === 'ADMIN'
 
@@ -582,11 +583,17 @@ export function AdminClient({ userRole }: Props) {
       toast.error('Title and module are required')
       return
     }
+    setSavingLesson(true)
     try {
       const res = await fetch('/api/admin/lessons', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lessonForm),
+        body: JSON.stringify({
+          ...lessonForm,
+          title: lessonForm.title.trim(),
+          description: lessonForm.description?.trim() || '',
+          videoUrl: lessonForm.videoUrl?.trim() || null,
+        }),
       })
       if (res.ok) {
         toast.success('Lesson created successfully')
@@ -594,29 +601,50 @@ export function AdminClient({ userRole }: Props) {
         setShowLessonModal(false)
         fetchData()
       } else {
-        toast.error('Failed to create lesson')
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Failed to create lesson')
       }
     } catch {
       toast.error('Failed to create lesson')
+    } finally {
+      setSavingLesson(false)
     }
   }
 
   const handleUpdateLesson = async () => {
-    if (!selectedLesson) return
+    if (!selectedLesson) {
+      toast.error('No lesson selected')
+      return
+    }
+    if (!lessonForm.title || !lessonForm.moduleId) {
+      toast.error('Title and module are required')
+      return
+    }
+    setSavingLesson(true)
     try {
       const res = await fetch(`/api/admin/lessons/${selectedLesson.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lessonForm),
+        body: JSON.stringify({
+          ...lessonForm,
+          title: lessonForm.title.trim(),
+          description: lessonForm.description?.trim() || '',
+          videoUrl: lessonForm.videoUrl?.trim() || null,
+        }),
       })
       if (res.ok) {
         toast.success('Lesson updated successfully')
         setSelectedLesson(null)
         setShowLessonModal(false)
         fetchData()
+      } else {
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Failed to update lesson')
       }
     } catch {
       toast.error('Failed to update lesson')
+    } finally {
+      setSavingLesson(false)
     }
   }
 
@@ -630,43 +658,6 @@ export function AdminClient({ userRole }: Props) {
       }
     } catch {
       toast.error('Failed to delete lesson')
-    }
-  }
-
-  const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    setUploadingVideo(true)
-    try {
-      // Get presigned URL
-      const presignedRes = await fetch('/api/upload/presigned', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fileName: file.name,
-          contentType: file.type,
-          isPublic: false,
-        }),
-      })
-
-      if (!presignedRes.ok) throw new Error('Failed to get upload URL')
-      const { uploadUrl, cloudStoragePath } = await presignedRes.json()
-
-      // Upload to S3
-      await fetch(uploadUrl, {
-        method: 'PUT',
-        body: file,
-        headers: { 'Content-Type': file.type },
-      })
-
-      setLessonForm(prev => ({ ...prev, videoUrl: cloudStoragePath }))
-      toast.success('Video uploaded successfully')
-    } catch (error) {
-      console.error('Upload error:', error)
-      toast.error('Failed to upload video')
-    } finally {
-      setUploadingVideo(false)
     }
   }
 
@@ -988,6 +979,10 @@ export function AdminClient({ userRole }: Props) {
                 <TabsTrigger value="portfolios" className="text-xs sm:text-sm">
                   <Briefcase className="h-4 w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Portfolios</span>
+                </TabsTrigger>
+                <TabsTrigger value="blog" className="text-xs sm:text-sm">
+                  <FileText className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Blog</span>
                 </TabsTrigger>
                 <Link href="/admin/deal-engine">
                   <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3">
@@ -2097,6 +2092,11 @@ export function AdminClient({ userRole }: Props) {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* Blog Management Tab */}
+          <TabsContent value="blog" className="space-y-6">
+            <AdminBlogManager />
+          </TabsContent>
         </Tabs>
 
         {/* Lesson Modal */}
@@ -2140,33 +2140,17 @@ export function AdminClient({ userRole }: Props) {
                 </Select>
               </div>
               <div>
-                <Label>Video Upload</Label>
-                <div className="border-2 border-dashed rounded-lg p-4 text-center">
-                  {lessonForm.videoUrl ? (
-                    <div className="space-y-2">
-                      <Badge variant="outline" className="text-green-600">
-                        <Video className="h-3 w-3 mr-1" />Video uploaded
-                      </Badge>
-                      <p className="text-xs text-muted-foreground truncate">{lessonForm.videoUrl}</p>
-                      <Button variant="outline" size="sm" onClick={() => setLessonForm({ ...lessonForm, videoUrl: '' })}>
-                        Remove Video
-                      </Button>
-                    </div>
-                  ) : (
-                    <div>
-                      <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                      <p className="text-sm text-muted-foreground mb-2">Upload video file</p>
-                      <Input
-                        type="file"
-                        accept="video/*"
-                        onChange={handleVideoUpload}
-                        disabled={uploadingVideo}
-                        className="max-w-[200px] mx-auto"
-                      />
-                      {uploadingVideo && <p className="text-xs text-blue-600 mt-2">Uploading...</p>}
-                    </div>
-                  )}
-                </div>
+                <Label>YouTube Video URL</Label>
+                <Input
+                  value={lessonForm.videoUrl}
+                  onChange={(e) => setLessonForm({ ...lessonForm, videoUrl: e.target.value })}
+                  placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
+                />
+                {lessonForm.videoUrl && (
+                  <p className="text-xs text-green-600 mt-1 flex items-center gap-1">
+                    <Video className="h-3 w-3" /> YouTube link set
+                  </p>
+                )}
               </div>
               <div>
                 <Label>Duration (minutes)</Label>
@@ -2178,8 +2162,8 @@ export function AdminClient({ userRole }: Props) {
                 />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => setShowLessonModal(false)}>Cancel</Button>
-                <Button onClick={selectedLesson ? handleUpdateLesson : handleCreateLesson}>
+                <Button variant="outline" onClick={() => setShowLessonModal(false)} disabled={savingLesson}>Cancel</Button>
+                <Button onClick={selectedLesson ? handleUpdateLesson : handleCreateLesson} disabled={savingLesson}>
                   {selectedLesson ? 'Update Lesson' : 'Create Lesson'}
                 </Button>
               </div>
