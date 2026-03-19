@@ -82,6 +82,7 @@ function YouTubePlayer({ youtubeId, lessonId, lastPosition }: { youtubeId: strin
   )
 }
 function NativeVideoPlayer({ videoUrl, lessonId, lastPosition }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
