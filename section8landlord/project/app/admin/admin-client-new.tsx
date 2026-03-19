@@ -397,6 +397,17 @@ export function AdminClient({ userRole }: Props) {
   })
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null)
 
+  // Create Student state
+  const [showCreateStudentModal, setShowCreateStudentModal] = useState(false)
+  const [creatingStudent, setCreatingStudent] = useState(false)
+  const [newStudent, setNewStudent] = useState({ name: '', email: '', hasPaid: true, sendEmail: true })
+  const [createdStudentCredentials, setCreatedStudentCredentials] = useState<{
+    email: string
+    password: string
+    loginUrl: string
+  } | null>(null)
+  const [studentCopied, setStudentCopied] = useState(false)
+
   const isFullAdmin = userRole === 'INSTRUCTOR' || userRole === 'ADMIN'
 
   useEffect(() => {
@@ -464,6 +475,45 @@ export function AdminClient({ userRole }: Props) {
     } catch {
       toast.error('Failed to delete user')
     }
+  }
+
+  const handleCreateStudent = async () => {
+    if (!newStudent.name || !newStudent.email) {
+      toast.error('Please fill in name and email')
+      return
+    }
+    try {
+      setCreatingStudent(true)
+      const response = await fetch('/api/admin/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newStudent),
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to create student')
+      }
+      setCreatedStudentCredentials({
+        email: newStudent.email,
+        password: data.tempPassword,
+        loginUrl: data.loginUrl,
+      })
+      toast.success(data.emailSent ? 'Student created! Welcome email sent.' : 'Student created! (Email not sent)')
+      fetchData()
+      setNewStudent({ name: '', email: '', hasPaid: true, sendEmail: true })
+    } catch (error: any) {
+      toast.error(error.message)
+    } finally {
+      setCreatingStudent(false)
+    }
+  }
+
+  const copyStudentCredentials = () => {
+    if (!createdStudentCredentials) return
+    const text = `Email: ${createdStudentCredentials.email}\nPassword: ${createdStudentCredentials.password}\nLogin: ${createdStudentCredentials.loginUrl}`
+    navigator.clipboard.writeText(text)
+    setStudentCopied(true)
+    setTimeout(() => setStudentCopied(false), 2000)
   }
 
   const handleDeleteDiscussion = async (discussionId: string) => {
@@ -1302,6 +1352,140 @@ export function AdminClient({ userRole }: Props) {
                         Manage Staff
                       </Button>
                     </Link>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Create Student Account Card */}
+              <Card className="border-green-200 bg-green-50/50 dark:border-green-900 dark:bg-green-950/20">
+                <CardContent className="pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-green-600 rounded-full">
+                        <Users className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-lg">Student Accounts</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Manually create student accounts and send login credentials via email
+                        </p>
+                      </div>
+                    </div>
+                    <Dialog
+                      open={showCreateStudentModal}
+                      onOpenChange={(open) => {
+                        setShowCreateStudentModal(open)
+                        if (!open) {
+                          setCreatedStudentCredentials(null)
+                          setNewStudent({ name: '', email: '', hasPaid: true, sendEmail: true })
+                        }
+                      }}
+                    >
+                      <DialogTrigger asChild>
+                        <Button className="bg-green-600 hover:bg-green-700">
+                          <UserPlus className="h-4 w-4 mr-2" />
+                          Create Student
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-md">
+                        {createdStudentCredentials ? (
+                          <>
+                            <DialogHeader>
+                              <DialogTitle className="flex items-center gap-2 text-green-600">
+                                <Check className="h-5 w-5" />
+                                Student Account Created!
+                              </DialogTitle>
+                              <DialogDescription>
+                                Share these credentials with the student. They should change their password after first login.
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-500">Email:</span>
+                                <span className="font-mono">{createdStudentCredentials.email}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-500">Password:</span>
+                                <span className="font-mono font-bold text-green-600">{createdStudentCredentials.password}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-500">Login URL:</span>
+                                <a href={createdStudentCredentials.loginUrl} className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">
+                                  Student Login
+                                </a>
+                              </div>
+                            </div>
+                            <div className="text-amber-600 text-sm flex items-start gap-2 mt-2">
+                              <span>⚠️</span>
+                              <span>This password will only be shown once. The student should change it after first login.</span>
+                            </div>
+                            <div className="flex justify-end gap-2 mt-4">
+                              <Button variant="outline" onClick={copyStudentCredentials}>
+                                {studentCopied ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
+                                {studentCopied ? 'Copied!' : 'Copy Credentials'}
+                              </Button>
+                              <Button onClick={() => setShowCreateStudentModal(false)}>Done</Button>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <DialogHeader>
+                              <DialogTitle>Create Student Account</DialogTitle>
+                              <DialogDescription>
+                                Create a new student account. A welcome email with login credentials will be sent automatically.
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="space-y-4">
+                              <div>
+                                <Label htmlFor="student-name">Full Name</Label>
+                                <Input
+                                  id="student-name"
+                                  placeholder="John Doe"
+                                  value={newStudent.name}
+                                  onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })}
+                                />
+                              </div>
+                              <div>
+                                <Label htmlFor="student-email">Email</Label>
+                                <Input
+                                  id="student-email"
+                                  type="email"
+                                  placeholder="student@email.com"
+                                  value={newStudent.email}
+                                  onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })}
+                                />
+                              </div>
+                              <div className="flex items-center gap-4">
+                                <label className="flex items-center gap-2 text-sm">
+                                  <input
+                                    type="checkbox"
+                                    checked={newStudent.hasPaid}
+                                    onChange={(e) => setNewStudent({ ...newStudent, hasPaid: e.target.checked })}
+                                    className="rounded"
+                                  />
+                                  Mark as paid
+                                </label>
+                                <label className="flex items-center gap-2 text-sm">
+                                  <input
+                                    type="checkbox"
+                                    checked={newStudent.sendEmail}
+                                    onChange={(e) => setNewStudent({ ...newStudent, sendEmail: e.target.checked })}
+                                    className="rounded"
+                                  />
+                                  Send welcome email
+                                </label>
+                              </div>
+                            </div>
+                            <div className="flex justify-end gap-2 mt-4">
+                              <Button variant="outline" onClick={() => setShowCreateStudentModal(false)}>Cancel</Button>
+                              <Button onClick={handleCreateStudent} disabled={creatingStudent} className="bg-green-600 hover:bg-green-700">
+                                {creatingStudent ? 'Creating...' : 'Create Student'}
+                              </Button>
+                            </div>
+                          </>
+                        )}
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </CardContent>
               </Card>
