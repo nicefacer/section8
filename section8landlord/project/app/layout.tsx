@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import { Providers } from '@/components/providers'
 
@@ -31,23 +32,25 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHBYXFCXFY"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-WHBYXFCXFY');
-            `,
-          }}
-        />
-        <script src="https://apps.abacus.ai/chatllm/appllm-lib.js" />
-      </head>
+      <head />
       <body className={inter.className} suppressHydrationWarning>
         <Providers>{children}</Providers>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-WHBYXFCXFY"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-WHBYXFCXFY');
+          `}
+        </Script>
+        <Script
+          src="https://apps.abacus.ai/chatllm/appllm-lib.js"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   )

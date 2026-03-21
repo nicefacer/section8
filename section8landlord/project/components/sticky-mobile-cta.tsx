@@ -58,7 +58,7 @@ export function StickyMobileCTA({
         
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">
-            <div className="text-slate-900 text-xs font-bold">March Cohort - Limited Spots</div>
+            <div className="text-slate-900 text-xs font-bold">April Cohort ⭐ - Limited Spots</div>
             <div className="text-slate-800 text-[10px]">91% savings • $10,455 value</div>
           </div>
           

@@ -242,12 +242,12 @@ export default function SalesPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-3">
-              <div className="font-black text-2xl mb-2">🎓 MARCH 2026 COHORT NOW ENROLLING</div>
+              <div className="font-black text-2xl mb-2">🎓 APRIL 2026 COHORT NOW ENROLLING — ⭐ APRIL SPECIAL ⭐</div>
               <div className="text-lg mb-3">
-                Cohort Starts: <span className="font-black text-yellow-300">March 25th, 2026</span>
+                Cohort Starts: <span className="font-black text-yellow-300">April 25th, 2026</span>
               </div>
               {/* Cohort Countdown Timer */}
-              <CohortCountdown targetDate="2026-03-25T00:00:00" />
+              <CohortCountdown targetDate="2026-04-25T00:00:00" />
             </div>
             
             {/* Progress Bar */}
@@ -269,7 +269,7 @@ export default function SalesPage() {
             
             <div className="text-center text-sm">
               <span className="opacity-90">Next Cohort: </span>
-              <span className="font-bold text-yellow-300">May 9th @ ${nextCohortPrice}</span>
+              <span className="font-bold text-yellow-300">June 9th @ ${nextCohortPrice}</span>
               <span className="opacity-90"> (90+ day wait)</span>
             </div>
           </div>
@@ -328,11 +328,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN MARCH COHORT - $997')}
+              onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN APRIL COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
-              JOIN MARCH COHORT - $997
+              JOIN APRIL COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
               🔒 Secure payment via dodo.pe • Instant access after payment
@@ -486,14 +486,14 @@ export default function SalesPage() {
               </div>
               
               <h2 className="text-3xl font-black mb-4">
-                🎯 MARCH COHORT SPECIAL PRICING
+                🎯 APRIL COHORT SPECIAL PRICING ⭐ APRIL SPECIAL ⭐
               </h2>
               <div className="flex items-center justify-center gap-4 mb-4">
                 <div className="text-2xl line-through opacity-75">${nextCohortPrice}</div>
                 <div className="text-7xl font-black">${price}</div>
               </div>
               <div className="text-3xl font-bold mb-6 text-yellow-300">
-                Save ${nextCohortPrice - price} - March Cohort Only!
+                Save ${nextCohortPrice - price} - April Cohort ONLY! ⭐ April Special
               </div>
               
               {/* Cohort Details Card */}
@@ -504,7 +504,7 @@ export default function SalesPage() {
                     <div className="text-sm">Spots Left</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
-                    <div className="text-yellow-400 font-black text-2xl mb-1">Mar 25th</div>
+                    <div className="text-yellow-400 font-black text-2xl mb-1">Apr 25th</div>
                     <div className="text-sm">Cohort Starts</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
@@ -552,7 +552,7 @@ export default function SalesPage() {
                     <span className="text-red-300 font-black">❌</span>
                     <div>
                       <div className="font-bold">Pay ${nextCohortPrice - price} More</div>
-                      <div className="text-sm opacity-90">May cohort price increases to ${nextCohortPrice}</div>
+                      <div className="text-sm opacity-90">June cohort price increases to ${nextCohortPrice}</div>
                     </div>
                   </div>
                 </div>
@@ -563,11 +563,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={() => handleEnrollClick('btn-comparison', 'comparison', 'JOIN MARCH COHORT - $997')}
+              onClick={() => handleEnrollClick('btn-comparison', 'comparison', 'JOIN APRIL COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
-              JOIN MARCH COHORT - $997
+              JOIN APRIL COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
               🔒 Secure payment via dodo.pe • Instant access after payment
@@ -579,7 +579,7 @@ export default function SalesPage() {
             <Card className="bg-slate-800 border-slate-600">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-black text-white mb-6 text-center">
-                  📅 Live Implementation Calendar - March Cohort
+                  📅 Live Implementation Calendar - April Cohort ⭐
                 </h3>
                 <p className="text-slate-300 text-center mb-6">
                   Join live workshops, get your deals reviewed, and implement alongside your cohort
@@ -590,7 +590,7 @@ export default function SalesPage() {
                       <div className="font-black text-white text-lg">Week 1: Deal Analysis Workshop</div>
                       <Badge className="bg-blue-600">LIVE</Badge>
                     </div>
-                    <div className="text-slate-400 text-sm mb-2">April 1st, 2026 • 8:00 PM ET</div>
+                    <div className="text-slate-400 text-sm mb-2">May 1st, 2026 • 8:00 PM ET</div>
                     <p className="text-slate-300">Walk through real deals together, learn to spot winners vs. losers</p>
                   </div>
                   
@@ -599,7 +599,7 @@ export default function SalesPage() {
                       <div className="font-black text-white text-lg">Week 2: HUD Paperwork Deep Dive</div>
                       <Badge className="bg-purple-600">LIVE</Badge>
                     </div>
-                    <div className="text-slate-400 text-sm mb-2">April 8th, 2026 • 8:00 PM ET</div>
+                    <div className="text-slate-400 text-sm mb-2">May 8th, 2026 • 8:00 PM ET</div>
                     <p className="text-slate-300">Master the forms, applications, and approval process step-by-step</p>
                   </div>
                   
@@ -608,7 +608,7 @@ export default function SalesPage() {
                       <div className="font-black text-white text-lg">Week 3: Property Submission Deadline</div>
                       <Badge className="bg-yellow-600">MILESTONE</Badge>
                     </div>
-                    <div className="text-slate-400 text-sm mb-2">April 15th, 2026</div>
+                    <div className="text-slate-400 text-sm mb-2">May 15th, 2026</div>
                     <p className="text-slate-300">Submit your first property for group review and feedback</p>
                   </div>
                   
@@ -617,14 +617,14 @@ export default function SalesPage() {
                       <div className="font-black text-white text-lg">Week 4: Group Deal Review Session</div>
                       <Badge className="bg-green-600">LIVE</Badge>
                     </div>
-                    <div className="text-slate-400 text-sm mb-2">April 22nd, 2026 • 8:00 PM ET</div>
+                    <div className="text-slate-400 text-sm mb-2">May 22nd, 2026 • 8:00 PM ET</div>
                     <p className="text-slate-300">Get personalized feedback on your deals from expert instructors</p>
                   </div>
                 </div>
                 
                 <div className="mt-6 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-lg p-4 text-center">
                   <div className="text-white font-bold mb-2">🔴 Next Live Q&A Call</div>
-                  <div className="text-yellow-300 text-lg font-black">March 29th, 2026 • 7:00 PM ET</div>
+                  <div className="text-yellow-300 text-lg font-black">April 29th, 2026 • 7:00 PM ET</div>
                   <div className="text-slate-300 text-sm mt-1">Get your questions answered in real-time</div>
                 </div>
               </CardContent>
@@ -666,11 +666,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="text-center mb-12">
             <button
-              onClick={() => handleEnrollClick('btn-toolkit-preview', 'toolkit-preview', `JOIN MARCH COHORT - $${price}`)}
+              onClick={() => handleEnrollClick('btn-toolkit-preview', 'toolkit-preview', `JOIN APRIL COHORT - $${price}`)}
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all animate-pulse cursor-pointer inline-flex items-center gap-3"
             >
               <DollarSign className="w-8 h-8" />
-              JOIN MARCH COHORT - ${price}
+              JOIN APRIL COHORT - ${price}
             </button>
             <p className="text-slate-300 mt-4 text-sm">
               🔒 Secure payment via dodo.pe • Instant access after payment
@@ -678,7 +678,7 @@ export default function SalesPage() {
             <TrustBadges />
             <div className="mt-4">
               <p className="text-green-400 font-black text-xl mb-2">
-                ✅ Only {spotsRemaining} Spots Remaining in March Cohort
+                ✅ Only {spotsRemaining} Spots Remaining in April Cohort
               </p>
               <p className="text-yellow-300 text-lg max-w-2xl mx-auto">
                 Secure your spot now before we fill up. Next cohort is 90+ days away at ${nextCohortPrice}!
@@ -1263,11 +1263,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-testimonials', 'testimonials', 'JOIN MARCH COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-testimonials', 'testimonials', 'JOIN APRIL COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN MARCH COHORT - $997
+            JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via dodo.pe • Instant access after payment
@@ -1294,7 +1294,7 @@ export default function SalesPage() {
                   <div>
                     <h4 className="text-xl font-bold text-white mb-2">🔥 Live Cohort Kickoff</h4>
                     <p className="text-slate-300 mb-3">
-                      <strong className="text-yellow-500">Wednesday, March 25th @ 12pm EST</strong>
+                      <strong className="text-yellow-500">Saturday, April 25th @ 12pm EST</strong>
                     </p>
                     <p className="text-slate-400 text-sm">
                       2-hour orientation where we set goals, answer questions, and map your first 90 days. Recording provided if you can't make it live.
@@ -1315,10 +1315,10 @@ export default function SalesPage() {
                       <strong className="text-green-500">Every First Thursday @ 7pm EST</strong>
                     </p>
                     <ul className="text-slate-400 text-sm space-y-1">
-                      <li>• Mar 30th - Market Selection Deep Dive</li>
-                      <li>• Apr 30th - Deal Analysis Walkthroughs</li>
-                      <li>• May 27th - Tenant Screening Best Practices</li>
-                      <li>• Jun 25th - Property Management Automation</li>
+                      <li>• Apr 30th - Market Selection Deep Dive</li>
+                      <li>• May 30th - Deal Analysis Walkthroughs</li>
+                      <li>• Jun 27th - Tenant Screening Best Practices</li>
+                      <li>• Jul 25th - Property Management Automation</li>
                     </ul>
                   </div>
                 </div>
@@ -1363,7 +1363,7 @@ export default function SalesPage() {
 
             {/* Cohort Schedule Grid */}
             <div className="bg-slate-900 rounded-xl p-8 border border-slate-700">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center">📅 Your Cohort Schedule (Mar - July 2026)</h3>
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">📅 Your Cohort Schedule (Apr - Aug 2026)</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
@@ -1376,31 +1376,31 @@ export default function SalesPage() {
                   </thead>
                   <tbody className="text-slate-300">
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Mar 25, 2026</td>
+                      <td className="py-3 font-semibold">Apr 25, 2026</td>
                       <td className="py-3">Cohort Kickoff</td>
                       <td className="py-3">2 hours</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Mar 30, 2026</td>
+                      <td className="py-3 font-semibold">Apr 30, 2026</td>
                       <td className="py-3">Q&A - Market Selection</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Apr 30, 2026</td>
+                      <td className="py-3 font-semibold">May 30, 2026</td>
                       <td className="py-3">Q&A - Deal Analysis</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">May 27, 2026</td>
+                      <td className="py-3 font-semibold">Jun 27, 2026</td>
                       <td className="py-3">Q&A - Tenant Screening</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr>
-                      <td className="py-3 font-semibold">Jun 25, 2026</td>
+                      <td className="py-3 font-semibold">Jul 25, 2026</td>
                       <td className="py-3">Q&A - Property Management</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
@@ -1421,11 +1421,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-cohort-details', 'cohort-details', 'JOIN MARCH COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-cohort-details', 'cohort-details', 'JOIN APRIL COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN MARCH COHORT - $997
+            JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via dodo.pe • Instant access after payment
@@ -1597,7 +1597,7 @@ export default function SalesPage() {
           <div className="mt-8 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6 text-center">
             <p className="text-yellow-500 font-bold text-xl mb-2">🚀 Your Name Could Be Here</p>
             <p className="text-white text-lg">
-              Join the March cohort and we'll be tracking YOUR first deal in 60-120 days.
+              Join the April cohort and we'll be tracking YOUR first deal in 60-120 days.
             </p>
           </div>
         </div>
@@ -1736,11 +1736,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-guarantee', 'guarantee', 'JOIN MARCH COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-guarantee', 'guarantee', 'JOIN APRIL COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN MARCH COHORT - $997
+            JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via dodo.pe • Instant access after payment
@@ -1756,8 +1756,8 @@ export default function SalesPage() {
           <div className="space-y-4">
             {[
               {
-                q: "Why is the March cohort price lower than future cohorts?",
-                a: "We limit each cohort to 50 students for quality instruction and personal attention. The March cohort is offered at $997 as an early enrollment incentive. Starting with the May cohort, the price increases to $1,779. This isn't a gimmick—it's our way of rewarding decisive action and ensuring we have committed students."
+                q: "Why is the April cohort price lower than future cohorts?",
+                a: "We limit each cohort to 50 students for quality instruction and personal attention. The April cohort is offered at $997 as an early enrollment incentive. Starting with the June cohort, the price increases to $1,779. This isn't a gimmick—it's our way of rewarding decisive action and ensuring we have committed students."
               },
               {
                 q: "Do I need real estate experience?",
@@ -1810,7 +1810,7 @@ export default function SalesPage() {
 
               <div className="bg-white/20 rounded-lg p-6 mb-8">
                 <div className="text-white text-lg mb-4">
-                  <strong>March Cohort Investment:</strong> ${price}
+                  <strong>April Cohort Investment:</strong> ${price}
                 </div>
                 <div className="text-yellow-300 text-2xl font-black mb-4">
                   <strong>Your Savings vs. May Cohort:</strong> ${nextCohortPrice - price}
@@ -1820,7 +1820,7 @@ export default function SalesPage() {
                     {spotsRemaining} Spots Remaining
                   </div>
                   <div className="text-white text-sm">
-                    in March Cohort (50 Student Limit)
+                    in April Cohort (50 Student Limit)
                   </div>
                 </div>
                 <div className="text-white text-lg">
@@ -1908,10 +1908,10 @@ export default function SalesPage() {
               </div>
 
               <button
-                onClick={() => handleEnrollClick('btn-pricing', 'pricing', `JOIN MARCH COHORT - $${price}`)}
+                onClick={() => handleEnrollClick('btn-pricing', 'pricing', `JOIN APRIL COHORT - $${price}`)}
                 className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-3xl px-20 py-12 rounded-lg shadow-2xl transform hover:scale-105 transition-all cursor-pointer"
               >
-                JOIN MARCH COHORT - ${price}
+                JOIN APRIL COHORT - ${price}
               </button>
 
               <TrustBadges />
@@ -1938,7 +1938,7 @@ export default function SalesPage() {
                   <li>• Delayed timeline: <span className="font-bold text-red-400">+90 days</span></li>
                 </ul>
                 <p className="text-yellow-400 font-black text-xl mt-4">
-                  $3,032 is what indecision costs. Your March spot expires when filled.
+                  $3,032 is what indecision costs. Your April spot expires when filled.
                 </p>
               </div>
             </CardContent>
@@ -2040,11 +2040,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-final-cta', 'final-cta', 'JOIN MARCH COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-final-cta', 'final-cta', 'JOIN APRIL COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN MARCH COHORT - $997
+            JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via dodo.pe • Instant access after payment
