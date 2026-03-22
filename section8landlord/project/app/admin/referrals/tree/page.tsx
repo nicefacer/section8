@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -29,7 +29,7 @@ interface TreeData {
   tree: ReferralNode[]
 }
 
-export default function ReferralTreePage() {
+function ReferralTreeContent() {
   const searchParams = useSearchParams()
   const userId = searchParams.get('userId')
   
@@ -264,5 +264,13 @@ export default function ReferralTreePage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function ReferralTreePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <ReferralTreeContent />
+    </Suspense>
   )
 }
