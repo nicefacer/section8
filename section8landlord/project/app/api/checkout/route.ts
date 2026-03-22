@@ -6,9 +6,9 @@ export async function POST(request: NextRequest) {
     
     // Server-side payment link mapping (hidden from client)
     const paymentLinks: { [key: string]: string } = {
-      'special': 'https://dodo.pe/paynow',
-      'standard': 'https://dodo.pe/paynow',
-      'cohort': 'https://dodo.pe/paynow',
+      'special': process.env.PAYMENT_LINK_SPECIAL || 'https://dodo.pe/section8coursenow',
+      'standard': process.env.PAYMENT_LINK_STANDARD || 'https://dodo.pe/section8course',
+      'cohort': process.env.PAYMENT_LINK_COHORT || 'https://dodo.pe/section8coursenow',
     }
 
     const paymentUrl = paymentLinks[priceType] || paymentLinks['standard']

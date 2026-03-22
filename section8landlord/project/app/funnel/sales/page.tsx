@@ -32,6 +32,7 @@ import { TelegramChatWidget } from '@/components/telegram-chat-widget'
 import { StickyMobileCTA } from '@/components/sticky-mobile-cta'
 import { CohortCountdown } from '@/components/cohort-countdown'
 import { SalesExitIntentPopup } from '@/components/sales-exit-intent-popup'
+import { LeadCapturePopup } from '@/components/lead-capture-popup'
 
 // Simple UUID generator
 function generateUUID(): string {
@@ -2154,9 +2155,16 @@ export default function SalesPage() {
         onEnrollClick={() => handleEnrollClick('btn-sticky-mobile', 'sticky-mobile', 'SECURE MY SPOT - $997')} 
       />
 
+      {/* Lead Capture Popup */}
+      <LeadCapturePopup
+        scrollThreshold={5}
+        delayMs={500}
+      />
+
       {/* Exit Intent Popup */}
       <SalesExitIntentPopup 
         price={price}
+        mobileDelaySeconds={60}
         onEnrollClick={() => handleEnrollClick('btn-exit-intent', 'exit-intent', 'SECURE MY SPOT - $997')}
       />
     </div>

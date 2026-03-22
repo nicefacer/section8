@@ -12,7 +12,7 @@ interface SalesExitIntentPopupProps {
 export function SalesExitIntentPopup({ 
   price, 
   onEnrollClick,
-  mobileDelaySeconds = 60 
+  mobileDelaySeconds = 60
 }: SalesExitIntentPopupProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [hasTriggered, setHasTriggered] = useState(false)

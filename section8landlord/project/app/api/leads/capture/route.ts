@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       // If unsubscribed, update and resend
       if (existingLead.unsubscribed) {
         const newToken = generateConfirmationToken()
-        
+
         await (supabaseAdmin
           .from('EmailLead' as any) as any)
           .update({

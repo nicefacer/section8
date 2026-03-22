@@ -11,7 +11,7 @@ import { canSendEmail, recordEmailSent, getEmailStats } from './email-rate-limit
 import { sendMailtrapEmail } from './mailtrap-client'
 
 // Email sender configuration
-const FROM_EMAIL = process.env.FROM_EMAIL || 'hello@section8landlordmastery.com'
+const FROM_EMAIL = process.env.FROM_EMAIL || 'non-reply@mail.section8landlordcourse.online'
 const FROM_NAME = process.env.FROM_NAME || 'Section 8 Landlord Cashflow Academy'
 
 // Set to true to enable actual email sending (false for development/testing)
@@ -21,6 +21,13 @@ interface WelcomeEmailData {
   email: string
   name: string
   password: string
+  loginUrl: string
+  coursePortalUrl: string
+}
+
+interface PaymentAccessEmailData {
+  email: string
+  name?: string
   loginUrl: string
   coursePortalUrl: string
 }
@@ -150,6 +157,83 @@ The Section 8 Landlord Mastery Team
     subject: emailContent.subject,
     html: emailContent.html,
     text: emailContent.text,
+  })
+}
+
+/**
+ * Send payment confirmation + login access email for existing students.
+ */
+export async function sendPaymentAccessEmail(data: PaymentAccessEmailData): Promise<EmailResult> {
+  const { email, name, loginUrl, coursePortalUrl } = data
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px; }
+        .cta-button { display: inline-block; background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%); color: white; padding: 14px 26px; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 18px 0; }
+        .info { background: #ecfeff; border-left: 4px solid #06b6d4; padding: 14px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+        .footer { text-align: center; color: #6b7280; font-size: 14px; margin-top: 30px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>Payment Received</h1>
+          <p>Your course access is active</p>
+        </div>
+
+        <div class="content">
+          <p>Hi ${name || 'there'},</p>
+          <p>We received your payment and your access is now active.</p>
+
+          <div class="info">
+            Use your existing login credentials to access your student dashboard.
+          </div>
+
+          <center>
+            <a href="${loginUrl}" class="cta-button">Login To Your Course</a>
+          </center>
+
+          <p>Already signed in? Open your dashboard directly:</p>
+          <p><a href="${coursePortalUrl}">${coursePortalUrl}</a></p>
+
+          <p>If you forgot your password, use the password reset option on the login page.</p>
+          <p>See you inside,<br><strong>Section 8 Landlord Mastery Team</strong></p>
+        </div>
+
+        <div class="footer">
+          <p>© ${new Date().getFullYear()} Section 8 Landlord Mastery. All rights reserved.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `
+
+  const text = `
+Payment Received
+
+Hi ${name || 'there'},
+
+We received your payment and your course access is active.
+
+Login here: ${loginUrl}
+Dashboard: ${coursePortalUrl}
+
+If you forgot your password, use the reset option on the login page.
+
+Section 8 Landlord Mastery Team
+  `
+
+  return await sendEmailViaMailtrap({
+    to: email,
+    subject: 'Payment Received - Your Course Access Is Active',
+    html,
+    text,
   })
 }
 

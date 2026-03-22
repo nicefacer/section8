@@ -3,20 +3,27 @@ import { supabaseAdmin } from '@/lib/supabase-db'
 
 // Webhook secret for verification (set in Mailtrap webhook settings)
 const WEBHOOK_SECRET = process.env.MAILTRAP_WEBHOOK_SECRET
+const WEBHOOK_SECRET_BULK = process.env.MAILTRAP_WEBHOOK_SECRET_FOR_BULK_EMAILS
+
+function getActiveWebhookSecrets(): string[] {
+  return [WEBHOOK_SECRET, WEBHOOK_SECRET_BULK].filter((value): value is string => Boolean(value && value.trim()))
+}
 
 // Validate webhook authenticity using signature
 function validateWebhook(request: NextRequest, body: string): boolean {
+  const activeSecrets = getActiveWebhookSecrets()
+
   // Mailtrap sends signature in x-mailtrap-signature header
   const signature = request.headers.get('x-mailtrap-signature')
   
-  if (!WEBHOOK_SECRET) {
-    console.warn('MAILTRAP_WEBHOOK_SECRET not configured - accepting all requests')
+  if (activeSecrets.length === 0) {
+    console.warn('Mailtrap webhook secret is not configured - accepting all requests')
     return true
   }
   
   // If using API key authentication
   const apiKey = request.headers.get('x-api-key')
-  if (apiKey && apiKey === WEBHOOK_SECRET) {
+  if (apiKey && activeSecrets.includes(apiKey)) {
     return true
   }
   
@@ -24,11 +31,14 @@ function validateWebhook(request: NextRequest, body: string): boolean {
   if (signature) {
     try {
       const crypto = require('crypto')
-      const expectedSignature = crypto
-        .createHmac('sha256', WEBHOOK_SECRET)
-        .update(body)
-        .digest('hex')
-      return signature === expectedSignature || signature === `sha256=${expectedSignature}`
+      return activeSecrets.some((secret) => {
+        const expectedSignature = crypto
+          .createHmac('sha256', secret)
+          .update(body)
+          .digest('hex')
+
+        return signature === expectedSignature || signature === `sha256=${expectedSignature}`
+      })
     } catch {
       return false
     }

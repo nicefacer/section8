@@ -9,7 +9,7 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { sendMailtrapEmail } from './mailtrap-client'
 
 // Email configuration
-const FROM_EMAIL = process.env.FROM_EMAIL || 'hello@section8landlordmastery.com'
+const FROM_EMAIL = process.env.FROM_EMAIL || 'non-reply@mail.section8landlordcourse.online'
 const FROM_NAME = process.env.FROM_NAME || 'Section 8 Landlord Mastery'
 const SITE_URL = process.env.NEXTAUTH_URL || 'https://section8landlordmastery.com'
 const ENABLE_EMAIL_SENDING = process.env.ENABLE_EMAIL_SENDING === 'true'

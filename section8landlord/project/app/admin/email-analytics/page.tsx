@@ -210,7 +210,7 @@ export default function EmailAnalyticsPage() {
                 <Mail className="w-8 h-8 text-yellow-500" />
                 Email Analytics
               </h1>
-              <p className="text-slate-400 mt-1">AWS SES delivery metrics and event tracking</p>
+              <p className="text-slate-400 mt-1">Mailtrap delivery metrics and event tracking</p>
             </div>
           </div>
           

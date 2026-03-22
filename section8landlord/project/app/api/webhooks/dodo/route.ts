@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { generateAutoPassword, hashPassword } from '@/lib/password-generator'
-import { sendWelcomeEmail } from '@/lib/email-service'
+import { sendPaymentAccessEmail, sendWelcomeEmail } from '@/lib/email-service'
 
 /**
  * Dodo Payment Webhook Handler
@@ -136,23 +136,32 @@ export async function POST(request: NextRequest) {
       user = newUser
     }
 
-    // Send welcome email with credentials (only for new users)
+    const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordcourse.online'
+    const encodedName = encodeURIComponent(studentName)
+    const encodedEmail = encodeURIComponent(studentEmail)
+    const loginUrl = `${baseUrl}/auth/student-login?name=${encodedName}&email=${encodedEmail}`
+    const coursePortalUrl = `${baseUrl}/dashboard`
+
+    // Always send an instant payment email so test mode can validate delivery.
     if (isNewUser && autoPassword) {
-      const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordcourse.online'
-      
-      // Encode student name for URL
-      const encodedName = encodeURIComponent(studentName)
-      const encodedEmail = encodeURIComponent(studentEmail)
-      
       await sendWelcomeEmail({
         email: studentEmail,
         name: studentName,
         password: autoPassword,
-        loginUrl: `${baseUrl}/auth/student-login?name=${encodedName}&email=${encodedEmail}`,
-        coursePortalUrl: `${baseUrl}/dashboard`,
+        loginUrl,
+        coursePortalUrl,
       })
-      
+
       console.log('✅ Welcome email sent to:', studentEmail)
+    } else {
+      await sendPaymentAccessEmail({
+        email: studentEmail,
+        name: studentName,
+        loginUrl,
+        coursePortalUrl,
+      })
+
+      console.log('✅ Payment access email sent to existing user:', studentEmail)
     }
 
     // Process referral if provided
