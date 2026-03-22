@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { signIn, getSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { LogIn, AlertCircle, Home, GraduationCap, Target, Users, CheckCircle } from 'lucide-react'
 import Image from 'next/image'
 
-export default function StudentLoginPage() {
+function StudentLoginContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
@@ -236,5 +236,13 @@ export default function StudentLoginPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function StudentLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-900" />}>
+      <StudentLoginContent />
+    </Suspense>
   )
 }
