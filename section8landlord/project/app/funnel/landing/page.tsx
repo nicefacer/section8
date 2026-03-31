@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { LeadCapturePopup } from '@/components/lead-capture-popup'
 import { ExitIntentPopup } from '@/components/exit-intent-popup'
 import { PageTracker } from '@/components/page-tracker'
+import { SmartCookieBanner } from '@/components/smart-cookie-banner'
 
 export default function LandingPage() {
   const router = useRouter()
@@ -1167,9 +1168,15 @@ export default function LandingPage() {
             <a href="/terms" className="hover:text-white transition-colors underline">
               Terms of Service
             </a>
+            <a href="/cookie-policy" className="hover:text-white transition-colors underline">
+              Cookie Policy
+            </a>
           </div>
         </div>
       </div>
+      
+      {/* Smart Cookie Banner */}
+      <SmartCookieBanner />
       </div>
     </>
   )

@@ -83,7 +83,7 @@ export default function TicketDetailClient({ ticketId }: { ticketId: string }) {
   if (!ticket) return <div className="max-w-4xl mx-auto p-6">Ticket not found</div>
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto p-6 select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
       <Link href="/support">
         <Button variant="ghost" size="sm" className="mb-4">
           <ArrowLeft className="h-4 w-4 mr-2" />

@@ -33,6 +33,7 @@ import { StickyMobileCTA } from '@/components/sticky-mobile-cta'
 import { CohortCountdown } from '@/components/cohort-countdown'
 import { SalesExitIntentPopup } from '@/components/sales-exit-intent-popup'
 import { LeadCapturePopup } from '@/components/lead-capture-popup'
+import { SmartCookieBanner } from '@/components/smart-cookie-banner'
 
 // Simple UUID generator
 function generateUUID(): string {
@@ -186,16 +187,14 @@ export default function SalesPage() {
   const nextCohortPrice = 1779
 
   // Track button click and navigate to checkout
-  const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string = 'Enroll Now') => {
+  const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string) => {
+    // Track the click for analytics
     const visitorId = getVisitorId()
     const sessionId = getSessionId()
-    const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
-    
-    // Get UTM params
     const urlParams = new URLSearchParams(window.location.search)
-    
-    // Track button click (fire and forget)
-    fetch('/api/analytics/button-click', {
+    const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
+
+    await fetch('/api/analytics/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -214,26 +213,28 @@ export default function SalesPage() {
       }),
     }).catch(console.error)
 
-    try {
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          priceType: 'cohort',
-          visitorId,
-          sessionId,
-        }),
-      })
-      
-      const data = await response.json()
-      if (data.success && data.url) {
-        window.location.href = data.url
-      }
-    } catch (error) {
-      console.error('Checkout error:', error)
-    }
+    // Redirect to Whop checkout
+    const whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+    
+    // Append UTM parameters and referral code if present
+    const params = new URLSearchParams()
+    const utmSource = urlParams.get('utm_source')
+    const utmMedium = urlParams.get('utm_medium')
+    const utmCampaign = urlParams.get('utm_campaign')
+    const referralCode = urlParams.get('ref') || urlParams.get('referral')
+    
+    if (utmSource) params.set('utm_source', utmSource)
+    if (utmMedium) params.set('utm_medium', utmMedium)
+    if (utmCampaign) params.set('utm_campaign', utmCampaign)
+    if (referralCode) params.set('ref', referralCode)
+    if (visitorId) params.set('visitor_id', visitorId)
+    if (sessionId) params.set('session_id', sessionId)
+    
+    const finalUrl = params.toString() 
+      ? `${whopCheckoutUrl}?${params.toString()}` 
+      : whopCheckoutUrl
+    
+    window.location.href = finalUrl
   }
 
   return (
@@ -336,7 +337,7 @@ export default function SalesPage() {
               JOIN APRIL COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
-              🔒 Secure payment via dodo.pe • Instant access after payment
+              🔒 Secure payment via Whop • Instant access after payment
             </p>
           <TrustBadges /></div>
 
@@ -571,7 +572,7 @@ export default function SalesPage() {
               JOIN APRIL COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
-              🔒 Secure payment via dodo.pe • Instant access after payment
+              🔒 Secure payment via Whop • Instant access after payment
             </p>
           <TrustBadges /></div>
 
@@ -674,7 +675,7 @@ export default function SalesPage() {
               JOIN APRIL COHORT - ${price}
             </button>
             <p className="text-slate-300 mt-4 text-sm">
-              🔒 Secure payment via dodo.pe • Instant access after payment
+              🔒 Secure payment via Whop • Instant access after payment
             </p>
             <TrustBadges />
             <div className="mt-4">
@@ -1271,7 +1272,7 @@ export default function SalesPage() {
             JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
-            🔒 Secure payment via dodo.pe • Instant access after payment
+            🔒 Secure payment via Whop • Instant access after payment
           </p>
         <TrustBadges /></div>
 
@@ -1429,7 +1430,7 @@ export default function SalesPage() {
             JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
-            🔒 Secure payment via dodo.pe • Instant access after payment
+            🔒 Secure payment via Whop • Instant access after payment
           </p>
         <TrustBadges /></div>
 
@@ -1744,7 +1745,7 @@ export default function SalesPage() {
             JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
-            🔒 Secure payment via dodo.pe • Instant access after payment
+            🔒 Secure payment via Whop • Instant access after payment
           </p>
         <TrustBadges /></div>
 
@@ -2048,7 +2049,7 @@ export default function SalesPage() {
             JOIN APRIL COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
-            🔒 Secure payment via dodo.pe • Instant access after payment
+            🔒 Secure payment via Whop • Instant access after payment
           </p>
         <TrustBadges /></div>
 
@@ -2142,6 +2143,8 @@ export default function SalesPage() {
             <a href="/terms" className="hover:text-yellow-400 transition-colors">Terms & Conditions</a>
             <span>•</span>
             <a href="/refund-policy" className="hover:text-yellow-400 transition-colors">Refund Policy</a>
+            <span>•</span>
+            <a href="/cookie-policy" className="hover:text-yellow-400 transition-colors">Cookie Policy</a>
           </div>
         </div>
       </div>
@@ -2167,6 +2170,9 @@ export default function SalesPage() {
         mobileDelaySeconds={60}
         onEnrollClick={() => handleEnrollClick('btn-exit-intent', 'exit-intent', 'SECURE MY SPOT - $997')}
       />
+      
+      {/* Smart Cookie Banner */}
+      <SmartCookieBanner />
     </div>
   )
 }

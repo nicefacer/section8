@@ -97,7 +97,7 @@ export function QuizClient({ quiz, attempts, moduleCompleted = true, completedLe
   // Show locked state if module not completed
   if (!moduleCompleted) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
         <NavHeader />
         <div className="max-w-3xl mx-auto px-4 py-12">
           <Link 
@@ -145,7 +145,7 @@ export function QuizClient({ quiz, attempts, moduleCompleted = true, completedLe
 
   if (!started) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
         <NavHeader />
         <div className="max-w-3xl mx-auto px-4 py-12">
           <Link 
@@ -232,7 +232,7 @@ export function QuizClient({ quiz, attempts, moduleCompleted = true, completedLe
 
   if (submitted && result) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
         <NavHeader />
         <div className="max-w-3xl mx-auto px-4 py-12">
           <Card>
@@ -294,7 +294,7 @@ export function QuizClient({ quiz, attempts, moduleCompleted = true, completedLe
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
       <NavHeader />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-6">

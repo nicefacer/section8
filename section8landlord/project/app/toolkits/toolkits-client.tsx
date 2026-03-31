@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { NavHeader } from '@/components/nav-header'
+import { ContentProtection } from '@/components/content-protection'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -469,6 +470,7 @@ export function ToolkitsClient() {
   const mindsetToolkits = toolkits.filter(t => t.category === 'INVESTOR MINDSET & STRATEGIES')
 
   return (
+    <ContentProtection>
     <div className="min-h-screen bg-background">
       <NavHeader />
       
@@ -764,5 +766,6 @@ export function ToolkitsClient() {
         </DialogContent>
       </Dialog>
     </div>
+    </ContentProtection>
   )
 }

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
+import { ContentProtection } from '@/components/content-protection'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -951,7 +952,7 @@ export default function DealEngineClient() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
       <NavHeader />
 
       <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">

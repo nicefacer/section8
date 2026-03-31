@@ -86,7 +86,7 @@ export default function LeaderboardClient() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background select-none" onContextMenu={(e) => e.preventDefault()} onCopy={(e) => e.preventDefault()}>
       <NavHeader />
       <div className="max-w-7xl mx-auto p-6">
         <div className="mb-6">

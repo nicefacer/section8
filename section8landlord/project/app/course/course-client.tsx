@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
 import { VideoPlayer } from '@/components/video-player'
+import { ContentProtection } from '@/components/content-protection'
+import { LessonDiscussions } from '@/components/lesson-discussions'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -142,6 +144,7 @@ export function CourseClient({
   }
 
   return (
+    <ContentProtection>
     <div className="min-h-screen bg-background">
       <NavHeader />
       <div className="flex h-[calc(100vh-4rem)]">
@@ -348,18 +351,16 @@ export function CourseClient({
               )}
             </div>
 
-            {/* Discussions Link */}
-            <Button
-              variant="outline"
-              onClick={() => router.push(`/discussions?lesson=${currentLesson.id}`)}
-              className="w-full"
-            >
-              View Discussions for this Lesson
-            </Button>
+            {/* Inline Discussions */}
+            <LessonDiscussions
+              lessonId={currentLesson.id}
+              lessonTitle={currentLesson.title}
+            />
           </div>
         </main>
       </div>
       <AITutorBot />
     </div>
+    </ContentProtection>
   )
 }

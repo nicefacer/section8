@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { BookOpen, Award, Users, MessageCircle, Play, CheckCircle, Home, DollarSign, Shield, TrendingUp, FileText, Calculator, Target } from 'lucide-react'
 import Image from 'next/image'
+import { SmartCookieBanner } from '@/components/smart-cookie-banner'
 
 export default function HomePage() {
   return (
@@ -255,9 +256,13 @@ export default function HomePage() {
             <Link href="/terms" className="hover:text-white">Terms of Service</Link>
             <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/refund-policy" className="hover:text-white">Refund Policy</Link>
+            <Link href="/cookie-policy" className="hover:text-white">Cookie Policy</Link>
           </div>
         </div>
       </footer>
+      
+      {/* Smart Cookie Banner */}
+      <SmartCookieBanner />
     </div>
   )
 }
