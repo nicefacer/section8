@@ -9,16 +9,6 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
   images: { unoptimized: true },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: '/',
-          destination: '/funnel/landing',
-        },
-      ],
-    };
-  },
 };
 
 module.exports = nextConfig;
