@@ -71,8 +71,8 @@ export default function ChangePasswordPage() {
       // Update session to reflect password change
       await update()
 
-      // Redirect to dashboard
-      router.push('/dashboard')
+      // Redirect to dashboard with full page reload to get fresh session
+      window.location.href = '/dashboard'
 
     } catch (error: any) {
       toast({
