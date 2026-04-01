@@ -10,12 +10,14 @@ const nextConfig = {
   },
   images: { unoptimized: true },
   async rewrites() {
-    return [
-      {
-        source: '/',
-        destination: '/funnel/landing',
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          destination: '/funnel/landing',
+        },
+      ],
+    };
   },
 };
 
