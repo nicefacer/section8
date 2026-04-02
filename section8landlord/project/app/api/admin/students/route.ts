@@ -91,9 +91,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Get the site URL for the login link
-    const siteUrl = process.env.NEXTAUTH_URL || 'https://bido.section8landlordcourse.online'
+    const siteUrl = process.env.NEXTAUTH_URL?.replace(/["']/g, '') || 'https://section8landlordcourse.online'
     const loginUrl = `${siteUrl}/auth/student-login`
     const courseUrl = `${siteUrl}/course`
+    const dashboardUrl = currentUserRole === 'ADMIN' || currentUserRole === 'INSTRUCTOR' || currentUserRole === 'TEACHING_ASSISTANT' ? `${siteUrl}/admin` : `${siteUrl}/dashboard`
 
     // Send welcome email with credentials
     let emailSent = false
@@ -105,6 +106,7 @@ export async function POST(request: NextRequest) {
           password: tempPassword,
           loginUrl,
           coursePortalUrl: courseUrl,
+          dashboardUrl,
         })
         emailSent = true
       } catch (emailError) {

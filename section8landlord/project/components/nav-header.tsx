@@ -201,7 +201,7 @@ export function NavHeader() {
             </SheetContent>
           </Sheet>
 
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href={userRole === 'ADMIN' || userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' ? '/admin' : '/dashboard'} className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
               S8
             </div>
@@ -238,7 +238,7 @@ export function NavHeader() {
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/dashboard" className="cursor-pointer">
+                <Link href={userRole === 'ADMIN' || userRole === 'INSTRUCTOR' || userRole === 'TEACHING_ASSISTANT' ? '/admin' : '/dashboard'} className="cursor-pointer">
                   <LayoutDashboard className="mr-2 h-4 w-4" />
                   Dashboard
                 </Link>
