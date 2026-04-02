@@ -251,7 +251,10 @@ export function NavHeader() {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => signOut({ callbackUrl: '/home' })}
+                onClick={async () => {
+                  await signOut({ redirect: false })
+                  window.location.href = '/home'
+                }}
                 className="cursor-pointer text-red-600 dark:text-red-400"
               >
                 <LogOut className="mr-2 h-4 w-4" />
