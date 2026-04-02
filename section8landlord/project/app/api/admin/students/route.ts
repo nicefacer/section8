@@ -106,7 +106,6 @@ export async function POST(request: NextRequest) {
           password: tempPassword,
           loginUrl,
           coursePortalUrl: courseUrl,
-          dashboardUrl,
         })
         emailSent = true
       } catch (emailError) {
