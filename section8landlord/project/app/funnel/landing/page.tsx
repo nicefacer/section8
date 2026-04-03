@@ -10,9 +10,21 @@ import { LeadCapturePopup } from '@/components/lead-capture-popup'
 import { ExitIntentPopup } from '@/components/exit-intent-popup'
 import { PageTracker } from '@/components/page-tracker'
 import { SmartCookieBanner } from '@/components/smart-cookie-banner'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
 export default function LandingPage() {
   const router = useRouter()
+  const { reportLeadConversion } = useGoogleAdsConversion()
+
+  const handleCtaClick = async () => {
+    // Report Google Ads conversion for button click
+    reportLeadConversion()
+    
+    // Navigate to sales page with slight delay to allow conversion to be recorded
+    setTimeout(() => {
+      router.push('/funnel/sales')
+    }, 100)
+  }
 
   return (
     <>
@@ -672,7 +684,7 @@ export default function LandingPage() {
       <div className="bg-slate-900 py-12">
         <div className="container mx-auto px-4 text-center">
           <Button
-            onClick={() => router.push('/funnel/sales')}
+            onClick={handleCtaClick}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-xl px-12 py-7 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
@@ -1088,7 +1100,7 @@ export default function LandingPage() {
 
           <div className="text-center">
             <Button
-              onClick={() => router.push('/funnel/sales')}
+              onClick={handleCtaClick}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-xl px-12 py-7 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >

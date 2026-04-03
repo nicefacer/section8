@@ -23,16 +23,26 @@ import {
   ArrowRight
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
 function ThankYouContent() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [referralsSent, setReferralsSent] = useState(0)
+  const { reportPurchaseConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
   const confirmationStatus = searchParams.get('status')
   const confirmationMessage = searchParams.get('message')
   const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
+  
+  // Track purchase conversion on page load
+  useEffect(() => {
+    // Only track if this is a purchase thank you page (not a lead confirmation)
+    if (!isLeadConfirmation) {
+      reportPurchaseConversion(997, '')
+    }
+  }, [isLeadConfirmation, reportPurchaseConversion])
   
   // Unique referral link for this user
   const referralLink = "https://yourdomain.com/funnel/landing?ref=USER_ID"

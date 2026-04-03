@@ -34,6 +34,7 @@ import { CohortCountdown } from '@/components/cohort-countdown'
 import { SalesExitIntentPopup } from '@/components/sales-exit-intent-popup'
 import { LeadCapturePopup } from '@/components/lead-capture-popup'
 import { SmartCookieBanner } from '@/components/smart-cookie-banner'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
 // Simple UUID generator
 function generateUUID(): string {
@@ -140,6 +141,7 @@ export default function SalesPage() {
   const [enrollmentNumber, setEnrollmentNumber] = useState(15)
   const pageLoadTimeRef = useRef<number>(Date.now())
   const scrollPercentRef = useRef<number>(0)
+  const { reportLeadConversion } = useGoogleAdsConversion()
   
   // Track scroll percent
   useEffect(() => {
@@ -188,6 +190,9 @@ export default function SalesPage() {
 
   // Track button click and navigate to checkout
   const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string) => {
+    // Report Google Ads conversion for button click
+    reportLeadConversion()
+
     // Track the click for analytics
     const visitorId = getVisitorId()
     const sessionId = getSessionId()
