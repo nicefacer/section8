@@ -352,6 +352,7 @@ export function AdminClient({ userRole }: Props) {
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({})
   const [updatingTicketId, setUpdatingTicketId] = useState<string | null>(null)
   const [replyingTicketId, setReplyingTicketId] = useState<string | null>(null)
+  const [sendingAnnouncement, setSendingAnnouncement] = useState(false)
   
   // Sales tracking state
   const [salesData, setSalesData] = useState<any>(null)
@@ -881,6 +882,7 @@ export function AdminClient({ userRole }: Props) {
       toast.error('Please fill in all fields')
       return
     }
+    setSendingAnnouncement(true)
     try {
       const res = await fetch('/api/admin/announcements', {
         method: 'POST',
@@ -891,9 +893,14 @@ export function AdminClient({ userRole }: Props) {
         toast.success('Announcement sent successfully')
         setAnnouncement({ title: '', content: '', sendToAll: true })
         setShowAnnouncementModal(false)
+      } else {
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Failed to send announcement')
       }
     } catch {
       toast.error('Failed to send announcement')
+    } finally {
+      setSendingAnnouncement(false)
     }
   }
 
@@ -2667,9 +2674,9 @@ export function AdminClient({ userRole }: Props) {
                   rows={5}
                 />
               </div>
-              <Button onClick={handleSendAnnouncement} className="w-full">
+              <Button onClick={handleSendAnnouncement} disabled={sendingAnnouncement} className="w-full">
                 <Bell className="h-4 w-4 mr-2" />
-                Send to All Students
+                {sendingAnnouncement ? 'Sending...' : 'Send to All Students'}
               </Button>
             </div>
           </DialogContent>
