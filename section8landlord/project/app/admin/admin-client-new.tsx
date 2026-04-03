@@ -884,20 +884,24 @@ export function AdminClient({ userRole }: Props) {
     }
     setSendingAnnouncement(true)
     try {
+      console.log('Sending announcement:', announcement)
       const res = await fetch('/api/admin/announcements', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(announcement)
       })
+      console.log('Response status:', res.status)
       if (res.ok) {
         toast.success('Announcement sent successfully')
         setAnnouncement({ title: '', content: '', sendToAll: true })
         setShowAnnouncementModal(false)
       } else {
         const data = await res.json().catch(() => ({}))
+        console.error('Error response:', data)
         toast.error(data.error || 'Failed to send announcement')
       }
-    } catch {
+    } catch (error) {
+      console.error('Network error:', error)
       toast.error('Failed to send announcement')
     } finally {
       setSendingAnnouncement(false)

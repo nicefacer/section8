@@ -6,28 +6,36 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 // Send announcement to all users
 export async function POST(request: NextRequest) {
   try {
+    console.log('POST /api/admin/announcements called')
     const session = await getServerSession(authOptions)
+    console.log('Session:', session?.user?.email, 'Role:', (session?.user as any)?.role)
     
     if (!session?.user || ((session.user as any).role !== 'INSTRUCTOR' && (session.user as any).role !== 'ADMIN')) {
+      console.log('Unauthorized - session invalid or wrong role')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const { title, content, sendToAll } = await request.json()
+    console.log('Request data:', { title, content, sendToAll })
 
     if (!title || !content) {
       return NextResponse.json({ error: 'Title and content are required' }, { status: 400 })
     }
 
     if (sendToAll) {
-      // Get all student users
+      console.log('Getting all student users')
       const { data: students, error: studentsError } = await supabaseAdmin
         .from('User')
         .select('id')
         .eq('role', 'STUDENT') as { data: { id: string }[] | null, error: any }
 
-      if (studentsError) throw studentsError
+      if (studentsError) {
+        console.error('Error fetching students:', studentsError)
+        throw studentsError
+      }
 
-      // Create announcement tickets for all students
+      console.log(`Found ${students?.length || 0} students`)
+
       if (students && students.length > 0) {
         const ticketsToInsert = students.map(student => ({
           id: generateId(),
@@ -38,11 +46,17 @@ export async function POST(request: NextRequest) {
           priority: 1
         }))
 
+        console.log('Creating announcement tickets...')
         const { error: insertError } = await (supabaseAdmin
           .from('SupportTicket') as any)
           .insert(ticketsToInsert)
 
-        if (insertError) throw insertError
+        if (insertError) {
+          console.error('Error inserting tickets:', insertError)
+          throw insertError
+        }
+
+        console.log('Successfully created announcement tickets')
       }
     }
 
