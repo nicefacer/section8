@@ -2,13 +2,10 @@
 
 import Link from 'next/link'
 import { Cookie, ArrowLeft, Shield, Eye, Target, Settings, Lock } from 'lucide-react'
-import { PageViewTracker } from '@/components/page-view-tracker'
 
 export default function CookiePolicyPage() {
   return (
-    <>
-      <PageViewTracker pageType="cookie-policy" pageName="Cookie Policy" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900">
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto">
           <Link href="/" className="inline-flex items-center text-yellow-400 hover:text-yellow-300 mb-8">
@@ -251,6 +248,6 @@ export default function CookiePolicyPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }

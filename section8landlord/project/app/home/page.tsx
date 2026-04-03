@@ -4,13 +4,10 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { BookOpen, Award, Users, MessageCircle, Play, CheckCircle, Home, DollarSign, Shield, TrendingUp, FileText, Calculator, Target } from 'lucide-react'
 import Image from 'next/image'
-import { PageViewTracker } from '@/components/page-view-tracker'
 
 export default function HomePage() {
   return (
-    <>
-      <PageViewTracker pageType="home" pageName="Home" />
-      <div className="min-h-screen">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20">
         <div className="max-w-6xl mx-auto px-6">
@@ -261,7 +258,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   )
 }
 
@@ -314,6 +311,6 @@ function ModuleCard({
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }
