@@ -3,6 +3,17 @@
  * Uses the existing Google Ads pixel configured in the layout
  */
 
+// Generate a unique transaction ID
+const generateTransactionId = (): string => {
+  if (typeof window === 'undefined') return ''
+  const timestamp = Date.now()
+  const random = Math.random().toString(36).substring(2, 15)
+  const visitorId = typeof window !== 'undefined' && window.localStorage 
+    ? (window.localStorage.getItem('visitorId') || Math.random().toString(36).substring(2))
+    : Math.random().toString(36).substring(2)
+  return `txn_${timestamp}_${visitorId}_${random}`
+}
+
 export const useGoogleAdsConversion = () => {
   /**
    * Report a conversion to Google Ads
@@ -11,7 +22,7 @@ export const useGoogleAdsConversion = () => {
    * @param conversionLabel - The conversion label from Google Ads
    * @param value - The conversion value in USD (e.g., 997 for a $997 purchase)
    * @param currency - The currency code (default: 'USD')
-   * @param transactionId - Optional transaction ID to prevent duplicate conversions
+   * @param transactionId - Optional transaction ID to prevent duplicate conversions (auto-generated if not provided)
    * @param callback - Optional callback to execute after conversion is reported (e.g., for navigation)
    */
   const reportConversion = async (
@@ -30,13 +41,15 @@ export const useGoogleAdsConversion = () => {
 
     try {
       const conversionId = 'AW-18050114530'
+      // Generate transaction ID if not provided
+      const finalTransactionId = transactionId || generateTransactionId()
       
       // Call gtag with the conversion event
       window.gtag('event', 'conversion', {
         'send_to': `${conversionId}/${conversionLabel}`,
         'value': value,
         'currency': currency,
-        'transaction_id': transactionId,
+        'transaction_id': finalTransactionId,
         'event_callback': callback
       })
 
@@ -45,7 +58,7 @@ export const useGoogleAdsConversion = () => {
         conversionLabel,
         value,
         currency,
-        transactionId
+        transactionId: finalTransactionId
       })
     } catch (error) {
       console.error('Error reporting Google Ads conversion:', error)
@@ -73,6 +86,7 @@ export const useGoogleAdsConversion = () => {
 
     try {
       const conversionId = 'AW-18050114530'
+      const transactionId = generateTransactionId()
       
       const callback = () => {
         window.location.href = url
@@ -83,13 +97,14 @@ export const useGoogleAdsConversion = () => {
         'send_to': `${conversionId}/${conversionLabel}`,
         'value': 1.0,
         'currency': 'USD',
-        'transaction_id': '',
+        'transaction_id': transactionId,
         'event_callback': callback
       })
 
       console.log('Google Ads click conversion reported:', {
         conversionId,
         conversionLabel,
+        transactionId,
         url
       })
 
@@ -110,11 +125,12 @@ export const useGoogleAdsConversion = () => {
     purchaseAmount: number = 997,
     transactionId: string = ''
   ) => {
+    const finalTransactionId = transactionId || generateTransactionId()
     reportConversion(
       '9guaCN-19ZEcEOLH-55D',
       purchaseAmount,
       'USD',
-      transactionId
+      finalTransactionId
     )
   }
 
@@ -122,11 +138,12 @@ export const useGoogleAdsConversion = () => {
    * Report a lead generation conversion (button click)
    */
   const reportLeadConversion = () => {
+    const transactionId = generateTransactionId()
     reportConversion(
       '9guaCN-19ZEcEOLH-55D',
       1.0,
       'USD',
-      ''
+      transactionId
     )
   }
 
