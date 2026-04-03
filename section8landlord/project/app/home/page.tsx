@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { BookOpen, Award, Users, MessageCircle, Play, CheckCircle, Home, DollarSign, Shield, TrendingUp, FileText, Calculator, Target } from 'lucide-react'
@@ -259,7 +261,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </div>
+    </>
   )
 }
 

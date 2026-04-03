@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { Shield, ArrowLeft } from 'lucide-react'
 import { PageViewTracker } from '@/components/page-view-tracker'

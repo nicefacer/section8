@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { DollarSign, ArrowLeft } from 'lucide-react'
 import { PageViewTracker } from '@/components/page-view-tracker'
