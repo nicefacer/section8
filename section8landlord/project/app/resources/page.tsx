@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 import { 
   Download, 
   FileSpreadsheet, 
@@ -96,6 +97,16 @@ const resources = [
 
 export default function ResourcesPage() {
   const [downloading, setDownloading] = useState<string | null>(null)
+  const { reportConversion } = useGoogleAdsConversion()
+
+  useEffect(() => {
+    reportConversion(
+      '9guaCN-19ZEcEOLH-55D',
+      1.0,
+      'USD',
+      `resources_page_view_${Date.now()}`
+    )
+  }, [reportConversion])
 
   const handleDownload = async (resourceId: string) => {
     setDownloading(resourceId)

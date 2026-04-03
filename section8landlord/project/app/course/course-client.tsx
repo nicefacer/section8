@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
 import { VideoPlayer } from '@/components/video-player'
@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useRouter } from 'next/navigation'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 import {
   ChevronRight,
   CheckCircle,
@@ -69,6 +70,17 @@ export function CourseClient({
 }: Props) {
   const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { reportConversion } = useGoogleAdsConversion()
+
+  // Track course page view for Google Ads
+  useEffect(() => {
+    reportConversion(
+      '9guaCN-19ZEcEOLH-55D',
+      1.0,
+      'USD',
+      `course_view_${Date.now()}` // Unique ID for course page view
+    )
+  }, [reportConversion])
 
   const progressMap = new Map(progress.map((p) => [p.lessonId, p]))
 

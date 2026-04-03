@@ -1,9 +1,11 @@
 'use client'
 
+import { useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 import { ArrowRight, Award, BarChart3, BookOpen, CheckCircle, Package, Play, Sparkles, Trophy, Zap } from 'lucide-react'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
@@ -62,6 +64,18 @@ export function DashboardClient({
   quizAttempts,
   certificate,
 }: Props) {
+  const { reportConversion } = useGoogleAdsConversion()
+
+  // Track dashboard page view for Google Ads
+  useEffect(() => {
+    reportConversion(
+      '9guaCN-19ZEcEOLH-55D',
+      1.0,
+      'USD',
+      `dashboard_view_${Date.now()}` // Unique ID for dashboard page view
+    )
+  }, [reportConversion])
+
   const progressMap = new Map(progress.map((p) => [p.lessonId, p]))
   const passedAttempts = quizAttempts.filter((a) => a.passed)
   const averageQuizScore = quizAttempts.length

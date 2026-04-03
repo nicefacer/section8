@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion';
 
 const faqs = [
   { q: 'Why are you selling?', a: "I\u2019m a builder at heart \u2014 I love creating profitable businesses in underserved niches, and that\u2019s exactly what I did here. Section 8 Landlord Cashflow Academy is fully built, proven, and generating revenue. But I\u2019m already deep into my next build: a venture in the news industry that I believe will open even more doors (and may benefit you as a buyer down the road). I simply can\u2019t scale two businesses at once, so I\u2019m passing this one to someone ready to run with it." },
@@ -64,6 +65,17 @@ function FAQ({ q, a }: { q: string; a: string }) {
 }
 
 export default function BuyPage() {
+  const { reportConversion } = useGoogleAdsConversion()
+
+  useEffect(() => {
+    reportConversion(
+      '9guaCN-19ZEcEOLH-55D',
+      1.0,
+      'USD',
+      `buy_page_view_${Date.now()}`
+    )
+  }, [reportConversion])
+
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       {/* ===== HERO ===== */}

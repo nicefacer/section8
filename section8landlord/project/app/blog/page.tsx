@@ -3,6 +3,7 @@ import { BookOpen, ArrowRight, Search, TrendingUp } from 'lucide-react'
 import { seedBlogArticles, BLOG_CATEGORIES, type BlogArticle } from '@/lib/blog-data'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { PageViewTracker } from '@/components/page-view-tracker'
 
 function resolveImageUrl(url?: string) {
   if (!url) return undefined
@@ -68,7 +69,9 @@ export default async function BlogPage() {
   const categories = BLOG_CATEGORIES
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
+    <>
+      <PageViewTracker pageType="blog" pageName="Blog - Expert Guides & Tips" />
+      <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-16">
         <div className="max-w-6xl mx-auto px-6 text-center space-y-4">
@@ -177,7 +180,8 @@ export default async function BlogPage() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   )
 }
 
