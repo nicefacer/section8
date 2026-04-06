@@ -88,6 +88,9 @@ export async function GET(request: NextRequest) {
     // Get popup performance
     const popupPerformance = getPopupPerformance(visits || [])
     
+    // Get geographic breakdown
+    const geoBreakdown = getGeoBreakdown(visits || [])
+    
     return NextResponse.json({
       success: true,
       period,
@@ -101,6 +104,7 @@ export async function GET(request: NextRequest) {
       topSources,
       deviceBreakdown,
       popupPerformance,
+      geoBreakdown,
     })
     
   } catch (error) {
@@ -306,6 +310,55 @@ function getDeviceBreakdown(visits: any[]) {
     visits: count,
     percentage: visits.length > 0 ? parseFloat((count / visits.length * 100).toFixed(2)) : 0,
   }))
+}
+
+// Get geographic breakdown
+function getGeoBreakdown(visits: any[]) {
+  const countryMap = new Map<string, number>()
+  const stateMap = new Map<string, number>()
+  const cityMap = new Map<string, number>()
+  const zipMap = new Map<string, number>()
+  
+  visits.forEach(visit => {
+    const country = visit.country || null
+    const region = visit.region || null
+    const city = visit.city || null
+    const zip = visit.zipCode || null
+    
+    if (country) countryMap.set(country, (countryMap.get(country) || 0) + 1)
+    if (region) {
+      const stateKey = country ? `${region}, ${country}` : region
+      stateMap.set(stateKey, (stateMap.get(stateKey) || 0) + 1)
+    }
+    if (city) {
+      const cityKey = region ? `${city}, ${region}` : city
+      cityMap.set(cityKey, (cityMap.get(cityKey) || 0) + 1)
+    }
+    if (zip) {
+      const zipKey = city ? `${zip} (${city}, ${region || ''})` : zip
+      zipMap.set(zipKey, (zipMap.get(zipKey) || 0) + 1)
+    }
+  })
+  
+  const totalWithGeo = visits.filter(v => v.country).length
+  
+  const toSorted = (map: Map<string, number>) => 
+    Array.from(map.entries())
+      .map(([name, count]) => ({
+        name,
+        visits: count,
+        percentage: totalWithGeo > 0 ? parseFloat((count / totalWithGeo * 100).toFixed(1)) : 0,
+      }))
+      .sort((a, b) => b.visits - a.visits)
+  
+  return {
+    countries: toSorted(countryMap).slice(0, 10),
+    states: toSorted(stateMap).slice(0, 15),
+    cities: toSorted(cityMap).slice(0, 15),
+    zipCodes: toSorted(zipMap).slice(0, 20),
+    totalWithGeo,
+    totalWithoutGeo: visits.length - totalWithGeo,
+  }
 }
 
 // Get popup performance

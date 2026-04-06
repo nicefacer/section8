@@ -49,6 +49,37 @@ interface TrackingRequest {
   screenHeight?: number
 }
 
+// Lookup geo data from IP address using ip-api.com (free, no key needed, 45 req/min)
+async function lookupGeoFromIP(ip: string): Promise<{ country: string | null; region: string | null; city: string | null; zipCode: string | null }> {
+  const empty = { country: null, region: null, city: null, zipCode: null }
+  if (!ip || ip === 'unknown' || ip === '127.0.0.1' || ip === '::1') return empty
+  
+  try {
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 3000) // 3s timeout
+    
+    const res = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,regionName,city,zip`, {
+      signal: controller.signal,
+    })
+    clearTimeout(timeout)
+    
+    if (!res.ok) return empty
+    
+    const data = await res.json()
+    if (data.status !== 'success') return empty
+    
+    return {
+      country: data.country || null,
+      region: data.regionName || null,
+      city: data.city || null,
+      zipCode: data.zip || null,
+    }
+  } catch {
+    // Don't let geo lookup failures break tracking
+    return empty
+  }
+}
+
 // Parse user agent to get device/browser info
 function parseUserAgent(ua: string): { deviceType: string; browser: string; os: string } {
   const deviceType = /Mobile|Android|iPhone|iPad/i.test(ua) 
@@ -114,6 +145,9 @@ export async function POST(request: NextRequest) {
         
         const isNewVisitor = !existingVisitor
         
+        // Lookup geo data from IP (non-blocking - won't fail tracking)
+        const geo = await lookupGeoFromIP(ipAddress)
+        
         // Create new visit record
         visitId = generateId()
         
@@ -139,6 +173,10 @@ export async function POST(request: NextRequest) {
           userAgent,
           isNewVisitor,
           isBounce: true, // Will be updated if user engages
+          country: geo.country,
+          region: geo.region,
+          city: geo.city,
+          zipCode: geo.zipCode,
           createdAt: timestamp,
           updatedAt: timestamp,
         })

@@ -27,7 +27,10 @@ import {
   Check as CheckIcon,
   ChevronDown,
   ArrowLeft,
-  LayoutDashboard
+  LayoutDashboard,
+  Globe,
+  MapPin,
+  Navigation
 } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -116,6 +119,14 @@ interface AnalyticsData {
     combinedConversions: number
     totalPopupsShown: number
     overallConversionRate: number
+  }
+  geoBreakdown: {
+    countries: Array<{ name: string; visits: number; percentage: number }>
+    states: Array<{ name: string; visits: number; percentage: number }>
+    cities: Array<{ name: string; visits: number; percentage: number }>
+    zipCodes: Array<{ name: string; visits: number; percentage: number }>
+    totalWithGeo: number
+    totalWithoutGeo: number
   }
 }
 
@@ -648,6 +659,154 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Geographic Breakdown */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Top Countries */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-indigo-500" />
+              Top Countries
+            </CardTitle>
+            <CardDescription>Where your visitors are from</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {(analytics?.geoBreakdown?.countries?.length ?? 0) > 0 ? (
+                analytics!.geoBreakdown.countries.map((item, index) => (
+                  <div key={item.name} className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs font-bold text-indigo-600 dark:text-indigo-300">
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm font-medium truncate">{item.name}</span>
+                        <span className="text-sm text-slate-500">{item.percentage}%</span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-1.5">
+                        <div
+                          className="bg-indigo-500 h-1.5 rounded-full"
+                          style={{ width: `${item.percentage}%` }}
+                        />
+                      </div>
+                    </div>
+                    <span className="w-10 text-sm text-right font-medium">{item.visits}</span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-slate-500 text-center py-4">No geo data yet. Data will appear as new visitors arrive.</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Top States */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-rose-500" />
+              Top States / Regions
+            </CardTitle>
+            <CardDescription>State-level breakdown for retargeting</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {(analytics?.geoBreakdown?.states?.length ?? 0) > 0 ? (
+                analytics!.geoBreakdown.states.map((item, index) => (
+                  <div key={item.name} className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900 flex items-center justify-center text-xs font-bold text-rose-600 dark:text-rose-300">
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm font-medium truncate">{item.name}</span>
+                        <span className="text-sm text-slate-500">{item.percentage}%</span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-1.5">
+                        <div
+                          className="bg-rose-500 h-1.5 rounded-full"
+                          style={{ width: `${item.percentage}%` }}
+                        />
+                      </div>
+                    </div>
+                    <span className="w-10 text-sm text-right font-medium">{item.visits}</span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-slate-500 text-center py-4">No state data yet</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Top Cities */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Navigation className="w-5 h-5 text-teal-500" />
+              Top Cities
+            </CardTitle>
+            <CardDescription>City-level visitor origins</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {(analytics?.geoBreakdown?.cities?.length ?? 0) > 0 ? (
+                analytics!.geoBreakdown.cities.map((item, index) => (
+                  <div key={item.name} className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900 flex items-center justify-center text-xs font-bold text-teal-600 dark:text-teal-300">
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm font-medium truncate">{item.name}</span>
+                        <span className="text-sm text-slate-500">{item.percentage}%</span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-1.5">
+                        <div
+                          className="bg-teal-500 h-1.5 rounded-full"
+                          style={{ width: `${item.percentage}%` }}
+                        />
+                      </div>
+                    </div>
+                    <span className="w-10 text-sm text-right font-medium">{item.visits}</span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-slate-500 text-center py-4">No city data yet</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Zip Code Breakdown */}
+      {(analytics?.geoBreakdown?.zipCodes?.length ?? 0) > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-amber-500" />
+              Zip Code Breakdown
+            </CardTitle>
+            <CardDescription>Pinpoint visitor zip codes for hyper-local retargeting</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {analytics!.geoBreakdown.zipCodes.map((item, index) => (
+                <div key={item.name} className="flex items-center justify-between p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg border border-amber-200 dark:border-amber-700">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-amber-700 dark:text-amber-300 truncate">{item.name}</p>
+                  </div>
+                  <div className="text-right ml-2 shrink-0">
+                    <span className="text-sm font-bold">{item.visits}</span>
+                    <span className="text-xs text-slate-500 ml-1">({item.percentage}%)</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Daily Stats Table */}
       <Card>
