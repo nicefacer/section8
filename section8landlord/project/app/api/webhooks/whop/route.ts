@@ -273,11 +273,15 @@ export async function POST(request: NextRequest) {
       sessionId: metadata?.session_id || body.session_id,
     })
 
-    // Send Google Ads conversion (server-side) if configured
+    // Get visitorId from metadata or request body
+    const visitorId = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id
+    
+    // Send Google Ads conversion (server-side) with gclid lookup
     await sendGoogleAdsConversion({
       email: customerEmail,
       amount: paymentAmount,
       transactionId: paymentReference,
+      visitorId,
     })
 
     console.log('✅ Whop payment processed successfully for:', customerEmail)
@@ -536,45 +540,113 @@ async function recordSale(data: {
 
 /**
  * Send Google Ads conversion (server-side)
+ * Uses Google Ads Conversion API with gclid for enhanced attribution
  */
 async function sendGoogleAdsConversion(data: {
   email: string
   amount: number
   transactionId: string
+  visitorId?: string
+  gclid?: string
 }) {
   try {
-    const GOOGLE_ADS_CONVERSION_ID = process.env.GOOGLE_ADS_CONVERSION_ID
-    const GOOGLE_ADS_CONVERSION_LABEL = process.env.GOOGLE_ADS_CONVERSION_LABEL
+    const GOOGLE_ADS_CONVERSION_ID = process.env.GOOGLE_ADS_CONVERSION_ID || 'AW-18050114530'
+    const GOOGLE_ADS_CONVERSION_LABEL = process.env.GOOGLE_ADS_CONVERSION_LABEL || '9guaCN-19ZEcEOLH-55D'
     const GOOGLE_ADS_API_TOKEN = process.env.GOOGLE_ADS_API_TOKEN
-
-    if (!GOOGLE_ADS_CONVERSION_ID || !GOOGLE_ADS_CONVERSION_LABEL) {
-      console.log('⚠️ Google Ads conversion tracking not configured')
-      return
+    
+    // Try to find gclid from attribution map if not provided
+    let gclid = data.gclid
+    if (!gclid && data.visitorId) {
+      const attribution = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('gclid')
+        .eq('visitorId', data.visitorId)
+        .order('createdAt', { ascending: false })
+        .limit(1)
+        .single()
+      
+      if (attribution?.data?.gclid) {
+        gclid = attribution.data.gclid
+        console.log('🔍 Found gclid from AttributionMap:', gclid)
+      }
     }
 
-    // If we have API token, use server-side conversion tracking
-    if (GOOGLE_ADS_API_TOKEN) {
-      // Google Ads API conversion upload
-      // Reference: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
-      console.log('📊 Sending Google Ads conversion (server-side):', {
-        email: data.email,
-        amount: data.amount,
-        transactionId: data.transactionId,
-      })
-
-      // Implementation depends on Google Ads API setup
-      // This is a placeholder for the actual API call
-    }
-
-    // Log conversion for client-side tracking fallback
-    console.log('📊 Google Ads conversion logged:', {
+    console.log('📊 Sending Google Ads conversion:', {
+      email: data.email,
+      amount: data.amount,
+      transactionId: data.transactionId,
+      gclid: gclid || 'not found',
       conversionId: GOOGLE_ADS_CONVERSION_ID,
       conversionLabel: GOOGLE_ADS_CONVERSION_LABEL,
+    })
+
+    // Method 1: Google Ads Conversion API (if token available)
+    if (GOOGLE_ADS_API_TOKEN && gclid) {
+      try {
+        // Google Ads Click Conversion API
+        // Reference: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
+        const conversionDate = new Date().toISOString().replace(/T/, ' ').replace(/\.\d+Z$/, '+00:00')
+        
+        const payload = {
+          conversions: [{
+            gclid: gclid,
+            conversion_action: `customers/${GOOGLE_ADS_CONVERSION_ID}/conversionActions/${GOOGLE_ADS_CONVERSION_LABEL}`,
+            conversion_date_time: conversionDate,
+            conversion_value: data.amount,
+            currency_code: 'USD',
+            order_id: data.transactionId,
+          }],
+          partial_failure: true,
+        }
+        
+        // Note: This requires OAuth2 authentication with Google Ads API
+        // For now, we log and rely on client-side conversion from thank you page
+        console.log('📊 Google Ads API payload (ready for OAuth2):', payload)
+      } catch (apiError) {
+        console.error('Error preparing Google Ads API call:', apiError)
+      }
+    }
+
+    // Method 2: Store conversion data for retrieval on Thank You page
+    if (data.visitorId) {
+      await (supabaseAdmin.from('AttributionMap') as any)
+        .update({
+          converted: true,
+          conversionValue: data.amount,
+          convertedAt: new Date().toISOString(),
+          whopOrderId: data.transactionId,
+          customerEmail: data.email,
+        })
+        .eq('visitorId', data.visitorId)
+        .eq('converted', false)
+        .order('createdAt', { ascending: false })
+        .limit(1)
+    }
+
+    // Method 3: Google Ads Measurement Protocol (server-to-server with gclid)
+    // This works without OAuth by using the conversion linker
+    if (gclid) {
+      try {
+        const measurementUrl = `https://www.googleadservices.com/pagead/conversion/${GOOGLE_ADS_CONVERSION_ID}/?label=${GOOGLE_ADS_CONVERSION_LABEL}&value=${data.amount}&currency_code=USD&gclid=${encodeURIComponent(gclid)}&oid=${encodeURIComponent(data.transactionId)}&guid=ON&script=0`
+        
+        // Fire and forget - don't await to avoid blocking
+        fetch(measurementUrl).catch(err => {
+          console.log('Google Ads measurement protocol (non-blocking):', err.message)
+        })
+        
+        console.log('📊 Fired Google Ads measurement protocol with gclid')
+      } catch (measureError) {
+        console.log('Measurement protocol error (non-blocking):', measureError)
+      }
+    }
+
+    console.log('✅ Google Ads conversion processing complete:', {
       transactionId: data.transactionId,
-      value: data.amount,
+      gclid: gclid || 'not available',
+      amount: data.amount,
     })
   } catch (error) {
-    console.error('Error sending Google Ads conversion:', error)
+    console.error('Error in sendGoogleAdsConversion:', error)
+    // Don't throw - we don't want to fail webhook processing
   }
 }
 
