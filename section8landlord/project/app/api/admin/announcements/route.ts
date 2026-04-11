@@ -37,13 +37,16 @@ export async function POST(request: NextRequest) {
       console.log(`Found ${students?.length || 0} students`)
 
       if (students && students.length > 0) {
+        const now = new Date().toISOString()
         const ticketsToInsert = students.map(student => ({
           id: generateId(),
           userId: student.id,
           subject: `📢 ${title}`,
           description: content,
           status: 'OPEN',
-          priority: 1
+          priority: 1,
+          createdAt: now,
+          updatedAt: now
         }))
 
         console.log('Creating announcement tickets...')

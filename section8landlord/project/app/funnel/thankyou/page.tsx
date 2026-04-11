@@ -29,7 +29,6 @@ function ThankYouContent() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [referralsSent, setReferralsSent] = useState(0)
-  const [conversionFired, setConversionFired] = useState(false)
   const { reportPurchaseConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
@@ -37,48 +36,13 @@ function ThankYouContent() {
   const confirmationMessage = searchParams.get('message')
   const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
   
-  // Get stored tracking data from localStorage
-  const getStoredTracking = () => {
-    if (typeof window === 'undefined') return null
-    try {
-      const stored = localStorage.getItem('s8_tracking')
-      return stored ? JSON.parse(stored) : null
-    } catch {
-      return null
-    }
-  }
-  
-  // Track purchase conversion on page load with gclid
+  // Track purchase conversion on page load
   useEffect(() => {
     // Only track if this is a purchase thank you page (not a lead confirmation)
-    if (!isLeadConfirmation && !conversionFired) {
-      const storedTracking = getStoredTracking()
-      const gclid = storedTracking?.gclid
-      
-      console.log('📊 Firing purchase conversion:', { gclid, storedTracking })
-      
-      // Fire conversion with gclid if available
-      reportPurchaseConversion(997, gclid || '')
-      setConversionFired(true)
-      
-      // Also fire gtag with gclid for enhanced conversion tracking
-      if (typeof window !== 'undefined' && window.gtag && gclid) {
-        window.gtag('event', 'conversion', {
-          'send_to': 'AW-18050114530/9guaCN-19ZEcEOLH-55D',
-          'value': 997.00,
-          'currency': 'USD',
-          'gclid': gclid,
-          'event_callback': () => {
-            console.log('✅ Google Ads conversion fired with gclid:', gclid)
-          }
-        })
-      }
-      
-      // Clear tracking data after conversion is fired
-      localStorage.removeItem('s8_tracking')
-      sessionStorage.removeItem('s8_session')
+    if (!isLeadConfirmation) {
+      reportPurchaseConversion(997, '')
     }
-  }, [isLeadConfirmation, conversionFired, reportPurchaseConversion])
+  }, [isLeadConfirmation, reportPurchaseConversion])
   
   // Unique referral link for this user
   const referralLink = "https://yourdomain.com/funnel/landing?ref=USER_ID"

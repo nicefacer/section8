@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star, FileText } from 'lucide-react'
@@ -13,42 +12,9 @@ import { PageTracker } from '@/components/page-tracker'
 import { SmartCookieBanner } from '@/components/smart-cookie-banner'
 import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
-// Capture Google Ads tracking parameters
-function captureTrackingParams() {
-  if (typeof window === 'undefined') return null
-  
-  const params = new URLSearchParams(window.location.search)
-  const tracking = {
-    gclid: params.get('gclid'),
-    gbraid: params.get('gbraid'),
-    wbraid: params.get('wbraid'),
-    utm_source: params.get('utm_source'),
-    utm_medium: params.get('utm_medium'),
-    utm_campaign: params.get('utm_campaign'),
-    utm_content: params.get('utm_content'),
-    utm_term: params.get('utm_term'),
-    landing_page: window.location.href,
-    timestamp: Date.now()
-  }
-  
-  // Store for entire funnel journey if gclid exists
-  if (tracking.gclid) {
-    localStorage.setItem('s8_tracking', JSON.stringify(tracking))
-    sessionStorage.setItem('s8_session', JSON.stringify(tracking))
-    console.log('📊 Google Ads gclid captured:', tracking.gclid)
-  }
-  
-  return tracking
-}
-
 export default function LandingPage() {
   const router = useRouter()
   const { reportLeadConversion } = useGoogleAdsConversion()
-  
-  // Capture gclid on page load
-  useEffect(() => {
-    captureTrackingParams()
-  }, [])
 
   const handleCtaClick = async () => {
     // Report Google Ads conversion for button click
