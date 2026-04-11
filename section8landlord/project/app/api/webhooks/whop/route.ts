@@ -274,7 +274,25 @@ export async function POST(request: NextRequest) {
     })
 
     // Get visitorId from metadata or request body
-    const visitorId = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id
+    let visitorId = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id
+    
+    // Fallback: try to find gclid by email if visitorId is missing
+    if (!visitorId && customerEmail) {
+      console.log('⚠️ visitor_id missing from webhook, attempting email fallback')
+      const emailLookup = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('gclid, visitorId')
+        .eq('customerEmail', customerEmail.toLowerCase())
+        .order('createdAt', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      
+      if (emailLookup?.data?.visitorId) {
+        visitorId = emailLookup.data.visitorId
+        console.log('✅ Found visitorId via email fallback:', visitorId)
+      } else {
+        console.log('⚠️ Could not find visitorId via email fallback for:', customerEmail)
+      }
+    }
     
     // Send Google Ads conversion (server-side) with gclid lookup
     await sendGoogleAdsConversion({

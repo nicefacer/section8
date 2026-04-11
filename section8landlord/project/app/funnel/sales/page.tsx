@@ -255,7 +255,7 @@ export default function SalesPage() {
     }
 
     // Redirect to Whop checkout
-    const whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+    const whopCheckoutUrl = process.env.NEXT_PUBLIC_WHOP_PAYMENT_LINK || 'https://sandbox.whop.com/cashflow/s8now/'
     
     // Append UTM parameters and referral code if present
     const params = new URLSearchParams()

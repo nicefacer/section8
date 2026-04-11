@@ -21,6 +21,7 @@ interface ClickDataRequest {
   utmTerm?: string
   visitorId: string
   sessionId?: string
+  customerEmail?: string
   timestamp?: number
 }
 
@@ -57,6 +58,7 @@ export async function POST(request: NextRequest) {
       utmCampaign: body.utmCampaign || null,
       utmContent: body.utmContent || null,
       utmTerm: body.utmTerm || null,
+      customerEmail: body.customerEmail || null,
       ipAddress,
       userAgent,
       salesPageVisit: new Date().toISOString(),
