@@ -66,10 +66,15 @@ export async function POST(request: NextRequest) {
       'checkout.completed',
       'membership.activated',
       'membership.created',
+      'payment.succeeded',
+      'payment.completed',
+      'payment.failed',
+      'payment.pending',
+      'payment.created',
     ]
     
     // Only process successful payments for account creation
-    const successEvents = ['payment_succeeded', 'payment_completed', 'order.completed', 'order.successful', 'checkout.completed']
+    const successEvents = ['payment_succeeded', 'payment_completed', 'order.completed', 'order.successful', 'checkout.completed', 'payment.succeeded', 'payment.completed']
     
     if (!validEvents.includes(event)) {
       console.log('Ignoring Whop event type:', event)
@@ -77,9 +82,15 @@ export async function POST(request: NextRequest) {
     }
     
     // For payment_failed or pending, just acknowledge
-    if (event === 'payment_created' || event === 'payment_pending') {
+    if (event === 'payment_created' || event === 'payment_pending' || event === 'payment.created' || event === 'payment.pending') {
       console.log('Payment in progress, acknowledging:', event)
       return NextResponse.json({ received: true, status: 'acknowledged', event })
+    }
+    
+    // For payment_failed, just acknowledge
+    if (event === 'payment_failed' || event === 'payment.failed') {
+      console.log('Payment failed, acknowledging:', event)
+      return NextResponse.json({ received: true, status: 'payment_failed', event })
     }
 
     // Extract payment data from Whop payload
