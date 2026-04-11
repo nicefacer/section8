@@ -105,10 +105,10 @@
     "mammoth": "^1.11.0",
     "mapbox-gl": "1.13.3",
     "minimatch": "10.2.3",
-    "next": "16.2.0",
+    "next": "16.2.3",
     "next-auth": "4.24.12",
     "next-themes": "^0.4.6",
-    "nodemailer": "8.0.4",
+    "nodemailer": "8.0.5",
     "pg": "^8.20.0",
     "plotly.js": "2.35.3",
     "react": "18.2.0",
@@ -151,7 +151,7 @@
     "picomatch": "4.0.4",
     "brace-expansion": "5.0.5",
     "yaml": "2.8.3",
-    "nodemailer": "8.0.4",
+    "nodemailer": "8.0.5",
     "lodash-es": "^4.18.0",
     "lodash": "^4.18.0"
   }

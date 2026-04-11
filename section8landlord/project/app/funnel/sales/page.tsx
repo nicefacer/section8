@@ -188,6 +188,17 @@ export default function SalesPage() {
   const price = 997
   const nextCohortPrice = 1779
 
+  // Get stored tracking data from landing page
+  const getStoredTracking = () => {
+    if (typeof window === 'undefined') return null
+    try {
+      const stored = localStorage.getItem('s8_tracking')
+      return stored ? JSON.parse(stored) : null
+    } catch {
+      return null
+    }
+  }
+
   // Track button click and navigate to checkout
   const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string) => {
     // Report Google Ads conversion for button click
@@ -198,6 +209,10 @@ export default function SalesPage() {
     const sessionId = getSessionId()
     const urlParams = new URLSearchParams(window.location.search)
     const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
+    
+    // Get stored gclid from landing page
+    const storedTracking = getStoredTracking()
+    const gclid = storedTracking?.gclid || urlParams.get('gclid')
 
     await fetch('/api/analytics/track', {
       method: 'POST',
@@ -212,20 +227,41 @@ export default function SalesPage() {
         scrollPercent: scrollPercentRef.current,
         timeOnPageSeconds,
         deviceType: getDeviceType(),
-        utmSource: urlParams.get('utm_source'),
-        utmMedium: urlParams.get('utm_medium'),
-        utmCampaign: urlParams.get('utm_campaign'),
+        utmSource: urlParams.get('utm_source') || storedTracking?.utm_source,
+        utmMedium: urlParams.get('utm_medium') || storedTracking?.utm_medium,
+        utmCampaign: urlParams.get('utm_campaign') || storedTracking?.utm_campaign,
       }),
     }).catch(console.error)
 
+    // Store click data with gclid before redirecting to Whop
+    if (gclid) {
+      await fetch('/api/store-click-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          gclid,
+          gbraid: storedTracking?.gbraid,
+          wbraid: storedTracking?.wbraid,
+          utmSource: storedTracking?.utm_source || urlParams.get('utm_source'),
+          utmMedium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
+          utmCampaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
+          utmContent: storedTracking?.utm_content || urlParams.get('utm_content'),
+          utmTerm: storedTracking?.utm_term || urlParams.get('utm_term'),
+          visitorId,
+          sessionId,
+          timestamp: Date.now(),
+        }),
+      }).catch(console.error)
+    }
+
     // Redirect to Whop checkout
-    const whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+    const whopCheckoutUrl = 'https://sandbox.whop.com/cashflow/s8now/'
     
     // Append UTM parameters and referral code if present
     const params = new URLSearchParams()
-    const utmSource = urlParams.get('utm_source')
-    const utmMedium = urlParams.get('utm_medium')
-    const utmCampaign = urlParams.get('utm_campaign')
+    const utmSource = urlParams.get('utm_source') || storedTracking?.utm_source
+    const utmMedium = urlParams.get('utm_medium') || storedTracking?.utm_medium
+    const utmCampaign = urlParams.get('utm_campaign') || storedTracking?.utm_campaign
     const referralCode = urlParams.get('ref') || urlParams.get('referral')
     
     if (utmSource) params.set('utm_source', utmSource)
@@ -234,6 +270,8 @@ export default function SalesPage() {
     if (referralCode) params.set('ref', referralCode)
     if (visitorId) params.set('visitor_id', visitorId)
     if (sessionId) params.set('session_id', sessionId)
+    // Pass gclid to Whop if available
+    if (gclid) params.set('gclid', gclid)
     
     const finalUrl = params.toString() 
       ? `${whopCheckoutUrl}?${params.toString()}` 
