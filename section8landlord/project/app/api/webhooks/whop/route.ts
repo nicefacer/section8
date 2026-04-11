@@ -65,10 +65,18 @@ export async function POST(request: NextRequest) {
       'invoice_paid',
       'membership_activated',
       'membership_deactivated',
+      // Dot notation (Whop sends these)
+      'payment.created',
+      'payment.succeeded',
+      'payment.failed',
+      'payment.pending',
+      'invoice.paid',
+      'membership.activated',
+      'membership.deactivated',
     ]
     
     // Only process successful payments for account creation
-    const successEvents = ['payment_succeeded', 'invoice_paid', 'membership_activated']
+    const successEvents = ['payment_succeeded', 'invoice_paid', 'membership_activated', 'payment.succeeded', 'invoice.paid', 'membership.activated']
     
     if (!validEvents.includes(event)) {
       console.log('Ignoring Whop event type:', event)
@@ -76,13 +84,13 @@ export async function POST(request: NextRequest) {
     }
     
     // For payment_created or payment_pending, just acknowledge
-    if (event === 'payment_created' || event === 'payment_pending') {
+    if (event === 'payment_created' || event === 'payment_pending' || event === 'payment.created' || event === 'payment.pending') {
       console.log('Payment in progress, acknowledging:', event)
       return NextResponse.json({ received: true, status: 'acknowledged', event })
     }
     
     // For payment_failed, just acknowledge
-    if (event === 'payment_failed') {
+    if (event === 'payment_failed' || event === 'payment.failed') {
       console.log('Payment failed, acknowledging:', event)
       return NextResponse.json({ received: true, status: 'payment_failed', event })
     }
