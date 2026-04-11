@@ -60,35 +60,29 @@ export async function POST(request: NextRequest) {
     const validEvents = [
       'payment_created',
       'payment_succeeded',
-      'payment_completed',
-      'order.completed',
-      'order.successful',
-      'checkout.completed',
-      'membership.activated',
-      'membership.created',
-      'payment.succeeded',
-      'payment.completed',
-      'payment.failed',
-      'payment.pending',
-      'payment.created',
+      'payment_failed',
+      'payment_pending',
+      'invoice_paid',
+      'membership_activated',
+      'membership_deactivated',
     ]
     
     // Only process successful payments for account creation
-    const successEvents = ['payment_succeeded', 'payment_completed', 'order.completed', 'order.successful', 'checkout.completed', 'payment.succeeded', 'payment.completed']
+    const successEvents = ['payment_succeeded', 'invoice_paid', 'membership_activated']
     
     if (!validEvents.includes(event)) {
       console.log('Ignoring Whop event type:', event)
       return NextResponse.json({ received: true, ignored: true, event })
     }
     
-    // For payment_failed or pending, just acknowledge
-    if (event === 'payment_created' || event === 'payment_pending' || event === 'payment.created' || event === 'payment.pending') {
+    // For payment_created or payment_pending, just acknowledge
+    if (event === 'payment_created' || event === 'payment_pending') {
       console.log('Payment in progress, acknowledging:', event)
       return NextResponse.json({ received: true, status: 'acknowledged', event })
     }
     
     // For payment_failed, just acknowledge
-    if (event === 'payment_failed' || event === 'payment.failed') {
+    if (event === 'payment_failed') {
       console.log('Payment failed, acknowledging:', event)
       return NextResponse.json({ received: true, status: 'payment_failed', event })
     }
@@ -187,12 +181,6 @@ export async function POST(request: NextRequest) {
       
       const { data: updatedUser } = await (supabaseAdmin.from('User') as any)
         .update({
-          hasPaid: true,
-          paidAt: new Date().toISOString(),
-          paymentAmount,
-          paymentReference,
-          whopCustomerId: customer?.id || user?.id || membership?.user?.id || null,
-          whopTransactionId: whopTransactionId,
           updatedAt: new Date().toISOString(),
         })
         .eq('id', userRecord.id)
@@ -215,12 +203,6 @@ export async function POST(request: NextRequest) {
           name: customerName,
           password: hashedPassword,
           role: 'STUDENT',
-          hasPaid: true,
-          paidAt: new Date().toISOString(),
-          paymentAmount,
-          paymentReference,
-          whopCustomerId: customer?.id || user?.id || membership?.user?.id || null,
-          whopTransactionId: whopTransactionId,
           mustChangePassword: true, // Force password change on first login
           emailVerified: new Date().toISOString(), // Auto-verify since they paid
           createdAt: new Date().toISOString(),
