@@ -4,7 +4,6 @@ import { Suspense, useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { 
   CheckCircle, 
@@ -12,14 +11,10 @@ import {
   Users, 
   Gift,
   Mail,
-  Copy,
   ExternalLink,
   BookOpen,
-  Video,
-  Calendar,
   DollarSign,
   FileText,
-  Download,
   ArrowRight
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -27,8 +22,6 @@ import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
 function ThankYouContent() {
   const searchParams = useSearchParams()
-  const [email, setEmail] = useState('')
-  const [referralsSent, setReferralsSent] = useState(0)
   const { reportPurchaseConversion, reportConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
@@ -110,28 +103,6 @@ function ThankYouContent() {
     }
   }, [isLeadConfirmation, reportPurchaseConversion, reportConversion, searchParams])
   
-  // Unique referral link for this user
-  const referralLink = "https://yourdomain.com/funnel/landing?ref=USER_ID"
-
-  const copyReferralLink = () => {
-    navigator.clipboard.writeText(referralLink)
-    toast.success('Referral link copied to clipboard!')
-  }
-
-  const sendReferral = async () => {
-    if (!email) {
-      toast.error('Please enter an email address')
-      return
-    }
-
-    // In production, you'd send this to your API
-    console.log('Sending referral to:', email)
-    
-    toast.success(`Invitation sent to ${email}!`)
-    setReferralsSent(prev => prev + 1)
-    setEmail('')
-  }
-
   // If this is a lead confirmation, show the lead thank you page
   if (isLeadConfirmation) {
     return <LeadConfirmationThankYou status={confirmationStatus} message={confirmationMessage} />
@@ -186,48 +157,6 @@ function ThankYouContent() {
                         className="bg-blue-600 hover:bg-blue-700"
                       >
                         Go to Dashboard <ExternalLink className="w-4 h-4 ml-2" />
-                      </Button>
-                    )
-                  },
-                  {
-                    step: "3",
-                    title: "Join the Private Community",
-                    icon: <Users className="w-8 h-8 text-green-400" />,
-                    description: "Connect with 2,800+ investors, ask questions, and find deal partners. Introductions start here.",
-                    action: (
-                      <Button 
-                        onClick={() => window.location.href = '/groups'}
-                        className="bg-green-600 hover:bg-green-700"
-                      >
-                        Join Community <ExternalLink className="w-4 h-4 ml-2" />
-                      </Button>
-                    )
-                  },
-                  {
-                    step: "4",
-                    title: "Download Your Bonus Tools",
-                    icon: <Gift className="w-8 h-8 text-yellow-400" />,
-                    description: "Get the Deal Calculator, Compliance Checklist, Tenant Screening Framework, and all bonuses ($4,182 value).",
-                    action: (
-                      <Button 
-                        onClick={() => window.location.href = '/resources'}
-                        className="bg-yellow-600 hover:bg-yellow-700"
-                      >
-                        Get Bonuses <ExternalLink className="w-4 h-4 ml-2" />
-                      </Button>
-                    )
-                  },
-                  {
-                    step: "5",
-                    title: "Attend Live Onboarding Call (This Week)",
-                    icon: <Video className="w-8 h-8 text-red-400" />,
-                    description: "Every Wednesday at 7 PM EST. Get your questions answered live and meet fellow students.",
-                    action: (
-                      <Button 
-                        onClick={() => window.open('https://calendly.com/your-link', '_blank')}
-                        className="bg-red-600 hover:bg-red-700"
-                      >
-                        Reserve Seat <Calendar className="w-4 h-4 ml-2" />
                       </Button>
                     )
                   },
@@ -345,77 +274,21 @@ function ThankYouContent() {
                 </div>
               </div>
 
-              {/* Referral Actions */}
+              {/* Referral Instructions */}
               <div className="bg-slate-900 rounded-lg p-8">
-                <h3 className="text-2xl font-bold text-white mb-6">
-                  Start Referring Today:
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  To Start Referring Today:
                 </h3>
-
-                {/* Copy Link */}
-                <div className="mb-6">
-                  <label className="text-white font-semibold mb-2 block">Your Unique Referral Link:</label>
-                  <div className="flex gap-2">
-                    <Input 
-                      value={referralLink} 
-                      readOnly 
-                      className="bg-slate-800 text-white border-slate-600"
-                    />
-                    <Button onClick={copyReferralLink} className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 flex-shrink-0">
-                      <Copy className="w-4 h-4 mr-2" />
-                      Copy
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Email Invite */}
-                <div className="mb-6">
-                  <label className="text-white font-semibold mb-2 block">Invite a Friend by Email:</label>
-                  <div className="flex gap-2">
-                    <Input 
-                      type="email"
-                      placeholder="friend@email.com" 
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-slate-800 text-white border-slate-600"
-                    />
-                    <Button onClick={sendReferral} className="bg-green-500 hover:bg-green-600 flex-shrink-0">
-                      <Mail className="w-4 h-4 mr-2" />
-                      Send Invite
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Stats */}
-                {referralsSent > 0 && (
-                  <div className="bg-green-600 rounded-lg p-4 text-white text-center">
-                    <div className="text-3xl font-black mb-1">{referralsSent}</div>
-                    <div className="text-sm">Referral{referralsSent > 1 ? 's' : ''} Sent Today!</div>
-                  </div>
-                )}
-
-                {/* Social Share Buttons */}
+                <p className="text-slate-300 text-lg leading-relaxed">
+                  Login to your dashboard, under your profile menu, click on <strong className="text-yellow-400">Profile</strong>, then <strong className="text-yellow-400">Referral Program</strong>, click on <strong className="text-yellow-400">View Dashboard</strong>. Use your referral code to start referring today.
+                </p>
                 <div className="mt-6">
-                  <div className="text-white font-semibold mb-3">Share on Social Media:</div>
-                  <div className="flex gap-3">
-                    <Button 
-                      onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(referralLink)}`, '_blank')}
-                      className="bg-blue-600 hover:bg-blue-700 flex-1"
-                    >
-                      Facebook
-                    </Button>
-                    <Button 
-                      onClick={() => window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(referralLink)}&text=Just enrolled in the Section 8 Landlord Cashflow Academy! Building recession-proof passive income. Check it out:`, '_blank')}
-                      className="bg-sky-500 hover:bg-sky-600 flex-1"
-                    >
-                      Twitter
-                    </Button>
-                    <Button 
-                      onClick={() => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralLink)}`, '_blank')}
-                      className="bg-blue-700 hover:bg-blue-800 flex-1"
-                    >
-                      LinkedIn
-                    </Button>
-                  </div>
+                  <Button 
+                    onClick={() => window.location.href = '/auth/student-login'}
+                    className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold"
+                  >
+                    Login to Dashboard <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
                 </div>
               </div>
             </CardContent>

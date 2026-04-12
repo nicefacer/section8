@@ -2,7 +2,7 @@
 
 import { useSession, signOut } from 'next-auth/react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -13,13 +13,46 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen, Menu, Zap, Calculator, ChevronDown, Wrench, ExternalLink } from 'lucide-react'
+import { User, Settings, LogOut, LayoutDashboard, Users, BookOpen, Menu, Zap, Calculator, ChevronDown, Wrench, ExternalLink, Bell, X } from 'lucide-react'
 import { ModeToggle } from './mode-toggle'
 
 export function NavHeader() {
   const { data: session, status } = useSession() || {}
   const userRole = (session?.user as any)?.role
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [showAnnouncements, setShowAnnouncements] = useState(false)
+  const [announcements, setAnnouncements] = useState<any[]>([])
+  const [unreadCount, setUnreadCount] = useState(0)
+
+  const isStudent = userRole === 'STUDENT'
+
+  const fetchAnnouncements = useCallback(async () => {
+    if (!isStudent) return
+    try {
+      const res = await fetch('/api/announcements')
+      if (res.ok) {
+        const data = await res.json()
+        setAnnouncements(data.announcements || [])
+        setUnreadCount((data.announcements || []).filter((a: any) => a.status === 'OPEN').length)
+      }
+    } catch (e) {
+      console.error('Failed to fetch announcements:', e)
+    }
+  }, [isStudent])
+
+  useEffect(() => {
+    fetchAnnouncements()
+  }, [fetchAnnouncements])
+
+  const markAsRead = async (ticketId: string) => {
+    try {
+      await fetch(`/api/announcements/${ticketId}/read`, { method: 'POST' })
+      setAnnouncements(prev => prev.map(a => a.id === ticketId ? { ...a, status: 'RESOLVED' } : a))
+      setUnreadCount(prev => Math.max(0, prev - 1))
+    } catch (e) {
+      console.error('Failed to mark as read:', e)
+    }
+  }
 
   if (status === 'loading') {
     return null
@@ -217,6 +250,67 @@ export function NavHeader() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          {isStudent && (
+            <div className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative"
+                onClick={() => setShowAnnouncements(!showAnnouncements)}
+              >
+                <Bell className="h-5 w-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                    {unreadCount}
+                  </span>
+                )}
+              </Button>
+              {showAnnouncements && (
+                <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 max-h-[70vh] overflow-y-auto bg-background border rounded-xl shadow-2xl z-50">
+                  <div className="sticky top-0 bg-background border-b p-3 flex items-center justify-between">
+                    <h3 className="font-semibold text-sm">Announcements</h3>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setShowAnnouncements(false)}>
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  {announcements.length === 0 ? (
+                    <div className="p-8 text-center text-muted-foreground text-sm">
+                      <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
+                      No announcements
+                    </div>
+                  ) : (
+                    <div className="divide-y">
+                      {announcements.map((a: any) => {
+                        const isUnread = a.status === 'OPEN'
+                        const dateObj = new Date(a.createdAt)
+                        const dateStr = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                        const timeStr = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+                        const title = (a.subject || '').replace(/^📢\s*/, '')
+                        return (
+                          <div
+                            key={a.id}
+                            className={`p-3 cursor-pointer hover:bg-muted/50 transition-colors ${
+                              isUnread ? 'bg-blue-50 dark:bg-blue-950/20' : ''
+                            }`}
+                            onClick={() => { if (isUnread) markAsRead(a.id) }}
+                          >
+                            <div className="flex items-start gap-2">
+                              {isUnread && <div className="mt-1.5 h-2 w-2 rounded-full bg-blue-500 flex-shrink-0" />}
+                              <div className="min-w-0 flex-1">
+                                <p className={`text-sm ${isUnread ? 'font-semibold' : 'font-medium text-muted-foreground'}`}>{title}</p>
+                                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{a.description}</p>
+                                <p className="text-xs text-muted-foreground mt-1">{dateStr} at {timeStr}</p>
+                              </div>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           <ModeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

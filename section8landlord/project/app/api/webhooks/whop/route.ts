@@ -261,28 +261,50 @@ export async function POST(request: NextRequest) {
       await processReferralFromPayment(userRecord.id, customerEmail, paymentAmount, referralCode)
     }
 
-    // Decode gclid and visitorId from UTM fields (Whop only preserves UTMs)
-    const rawUtmContent = metadata?.utm_content || body.utm_content || paymentData?.utm_content || ''
-    const rawUtmTerm = metadata?.utm_term || body.utm_term || paymentData?.utm_term || ''
-    const rawUtmSource = metadata?.utm_source || body.utm_source || paymentData?.utm_source || ''
-    const rawUtmMedium = metadata?.utm_medium || body.utm_medium || paymentData?.utm_medium || ''
-    const rawUtmCampaign = metadata?.utm_campaign || body.utm_campaign || paymentData?.utm_campaign || ''
-
-    // Extract gclid from utm_content (format: gclid_XXXXX)
+    // Whop does NOT pass UTM params in webhook payload, so we look up gclid
+    // from AttributionMap (stored by sales page before Whop redirect)
     let webhookGclid: string | null = null
-    if (typeof rawUtmContent === 'string' && rawUtmContent.startsWith('gclid_')) {
-      webhookGclid = rawUtmContent.replace('gclid_', '')
-      console.log('✅ Decoded gclid from utm_content:', webhookGclid)
+    let visitorId: string | null = null
+
+    // Strategy 1: Look up most recent AttributionMap entry with gclid (created in last 2 hours)
+    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+    const recentAttribution = await (supabaseAdmin.from('AttributionMap') as any)
+      .select('gclid, visitorId, utmSource, utmMedium, utmCampaign')
+      .not('gclid', 'is', null)
+      .gte('createdAt', twoHoursAgo)
+      .order('createdAt', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    if (recentAttribution?.data) {
+      webhookGclid = recentAttribution.data.gclid
+      visitorId = recentAttribution.data.visitorId
+      console.log('✅ Found recent attribution from DB:', {
+        gclid: webhookGclid,
+        visitorId,
+        utmSource: recentAttribution.data.utmSource,
+      })
+    } else {
+      console.log('⚠️ No recent attribution found in DB (last 2 hours)')
     }
 
-    // Extract visitorId from utm_term (format: vid_XXXXX)
-    let visitorId: string | null = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id || null
-    if (!visitorId && typeof rawUtmTerm === 'string' && rawUtmTerm.startsWith('vid_')) {
-      visitorId = rawUtmTerm.replace('vid_', '')
-      console.log('✅ Decoded visitorId from utm_term:', visitorId)
+    // Strategy 2: Fallback - try email lookup in AttributionMap
+    if (!webhookGclid && customerEmail) {
+      const emailLookup = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('gclid, visitorId')
+        .eq('customerEmail', customerEmail.toLowerCase())
+        .order('createdAt', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (emailLookup?.data?.gclid) {
+        webhookGclid = emailLookup.data.gclid
+        visitorId = emailLookup.data.visitorId
+        console.log('✅ Found gclid via email fallback:', webhookGclid)
+      }
     }
 
-    // Record sale for tracking (includes Google Ads conversion)
+    // Record sale for tracking
     await recordSale({
       userId: userRecord.id,
       customerEmail: customerEmail,
@@ -291,30 +313,12 @@ export async function POST(request: NextRequest) {
       paymentId: paymentReference,
       referralCode,
       priceType: metadata?.price_type || metadata?.plan_type,
-      utmSource: rawUtmSource,
-      utmMedium: rawUtmMedium,
-      utmCampaign: rawUtmCampaign,
+      utmSource: recentAttribution?.data?.utmSource || metadata?.utm_source,
+      utmMedium: recentAttribution?.data?.utmMedium || metadata?.utm_medium,
+      utmCampaign: recentAttribution?.data?.utmCampaign || metadata?.utm_campaign,
       visitorId: visitorId || undefined,
       sessionId: metadata?.session_id || body.session_id,
     })
-
-    // Fallback: try to find gclid by email if visitorId is missing
-    if (!visitorId && customerEmail) {
-      console.log('⚠️ visitor_id missing from webhook, attempting email fallback')
-      const emailLookup = await (supabaseAdmin.from('AttributionMap') as any)
-        .select('gclid, visitorId')
-        .eq('customerEmail', customerEmail.toLowerCase())
-        .order('createdAt', { ascending: false })
-        .limit(1)
-        .maybeSingle()
-      
-      if (emailLookup?.data?.visitorId) {
-        visitorId = emailLookup.data.visitorId
-        console.log('✅ Found visitorId via email fallback:', visitorId)
-      } else {
-        console.log('⚠️ Could not find visitorId via email fallback for:', customerEmail)
-      }
-    }
 
     // Update AttributionMap with customer email and conversion status
     if (visitorId) {
@@ -329,7 +333,7 @@ export async function POST(request: NextRequest) {
       console.log('✅ AttributionMap updated with conversion for visitorId:', visitorId)
     }
     
-    // Send Google Ads conversion (server-side) with gclid lookup
+    // Send Google Ads conversion (server-side) with gclid
     await sendGoogleAdsConversion({
       email: customerEmail,
       amount: paymentAmount,

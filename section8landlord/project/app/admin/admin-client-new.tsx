@@ -353,6 +353,9 @@ export function AdminClient({ userRole }: Props) {
   const [updatingTicketId, setUpdatingTicketId] = useState<string | null>(null)
   const [replyingTicketId, setReplyingTicketId] = useState<string | null>(null)
   const [sendingAnnouncement, setSendingAnnouncement] = useState(false)
+  const [announcementHistory, setAnnouncementHistory] = useState<any[]>([])
+  const [loadingAnnouncements, setLoadingAnnouncements] = useState(false)
+  const [expandedAnnouncementId, setExpandedAnnouncementId] = useState<string | null>(null)
   
   // Sales tracking state
   const [salesData, setSalesData] = useState<any>(null)
@@ -414,6 +417,12 @@ export function AdminClient({ userRole }: Props) {
   useEffect(() => {
     fetchData()
   }, [])
+
+  useEffect(() => {
+    if (activeTab === 'announcements' && announcementHistory.length === 0) {
+      fetchAnnouncementHistory()
+    }
+  }, [activeTab])
 
   const fetchData = async () => {
     try {
@@ -877,6 +886,21 @@ export function AdminClient({ userRole }: Props) {
     }
   }
 
+  const fetchAnnouncementHistory = async () => {
+    setLoadingAnnouncements(true)
+    try {
+      const res = await fetch('/api/admin/announcements/history')
+      if (res.ok) {
+        const data = await res.json()
+        setAnnouncementHistory(data.announcements || [])
+      }
+    } catch (error) {
+      console.error('Failed to fetch announcements:', error)
+    } finally {
+      setLoadingAnnouncements(false)
+    }
+  }
+
   const handleSendAnnouncement = async () => {
     if (!announcement.title.trim() || !announcement.content.trim()) {
       toast.error('Please fill in all fields')
@@ -895,6 +919,7 @@ export function AdminClient({ userRole }: Props) {
         toast.success('Announcement sent successfully')
         setAnnouncement({ title: '', content: '', sendToAll: true })
         setShowAnnouncementModal(false)
+        fetchAnnouncementHistory()
       } else {
         const data = await res.json().catch(() => ({}))
         console.error('Error response:', data)
@@ -1044,6 +1069,10 @@ export function AdminClient({ userRole }: Props) {
                 <TabsTrigger value="blog" className="text-xs sm:text-sm">
                   <FileText className="h-4 w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Blog</span>
+                </TabsTrigger>
+                <TabsTrigger value="announcements" className="text-xs sm:text-sm">
+                  <Bell className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Announcements</span>
                 </TabsTrigger>
                 <Link href="/admin/deal-engine">
                   <Button variant="ghost" className="text-xs sm:text-sm h-9 px-3">
@@ -2291,6 +2320,71 @@ export function AdminClient({ userRole }: Props) {
           {/* Blog Management Tab */}
           <TabsContent value="blog" className="space-y-6">
             <AdminBlogManager />
+          </TabsContent>
+
+          {/* Announcements History Tab */}
+          <TabsContent value="announcements" className="space-y-6">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Bell className="h-5 w-5" />
+                    Announcement History
+                  </CardTitle>
+                  <CardDescription>All announcements sent to students</CardDescription>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={fetchAnnouncementHistory} disabled={loadingAnnouncements}>
+                    {loadingAnnouncements ? 'Loading...' : 'Refresh'}
+                  </Button>
+                  <Button size="sm" onClick={() => setShowAnnouncementModal(true)}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    New Announcement
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {announcementHistory.length === 0 && !loadingAnnouncements ? (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <Bell className="h-12 w-12 mx-auto mb-4 opacity-30" />
+                    <p>No announcements yet.</p>
+                    <p className="text-sm mt-1">Click &quot;New Announcement&quot; to send one.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {announcementHistory.map((item: any) => {
+                      const isExpanded = expandedAnnouncementId === item.id
+                      const dateObj = new Date(item.createdAt)
+                      const dateStr = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                      const timeStr = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+                      const title = (item.subject || '').replace(/^📢\s*/, '')
+                      return (
+                        <div key={item.id} className="border rounded-lg overflow-hidden">
+                          <button
+                            onClick={() => setExpandedAnnouncementId(isExpanded ? null : item.id)}
+                            className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors text-left"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <Bell className="h-4 w-4 text-yellow-500 flex-shrink-0" />
+                              <div className="min-w-0">
+                                <p className="font-semibold truncate">{title}</p>
+                                <p className="text-xs text-muted-foreground">{dateStr} at {timeStr} &middot; {item.recipientCount || 0} students</p>
+                              </div>
+                            </div>
+                            {isExpanded ? <ChevronUp className="h-4 w-4 flex-shrink-0" /> : <ChevronDown className="h-4 w-4 flex-shrink-0" />}
+                          </button>
+                          {isExpanded && (
+                            <div className="px-4 pb-4 border-t bg-muted/30">
+                              <p className="pt-3 text-sm whitespace-pre-wrap">{item.description || item.content}</p>
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
 
