@@ -243,10 +243,11 @@ export async function POST(request: NextRequest) {
 
       console.log('✅ Welcome email sent to new student:', customerEmail)
     } else {
+      const existingUserLoginUrl = `${baseUrl}/auth/student-login`
       await sendPaymentAccessEmail({
         email: customerEmail,
         name: customerName,
-        loginUrl,
+        loginUrl: existingUserLoginUrl,
         coursePortalUrl,
       })
 
