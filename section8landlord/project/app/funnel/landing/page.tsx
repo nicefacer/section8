@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star, FileText } from 'lucide-react'
@@ -15,6 +16,32 @@ import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 export default function LandingPage() {
   const router = useRouter()
   const { reportLeadConversion } = useGoogleAdsConversion()
+
+  // Capture gclid and UTM parameters on landing page load and persist them
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const urlParams = new URLSearchParams(window.location.search)
+    const gclid = urlParams.get('gclid')
+    const gbraid = urlParams.get('gbraid')
+    const wbraid = urlParams.get('wbraid')
+    const utm_source = urlParams.get('utm_source')
+    const utm_medium = urlParams.get('utm_medium')
+    const utm_campaign = urlParams.get('utm_campaign')
+    const utm_content = urlParams.get('utm_content')
+    const utm_term = urlParams.get('utm_term')
+
+    // Only store if we have at least one tracking parameter
+    if (gclid || gbraid || wbraid || utm_source || utm_medium || utm_campaign) {
+      const trackingData = {
+        gclid, gbraid, wbraid,
+        utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+        landingUrl: window.location.href,
+        timestamp: Date.now(),
+      }
+      localStorage.setItem('s8_tracking', JSON.stringify(trackingData))
+      console.log('📊 Tracking data captured on landing page:', trackingData)
+    }
+  }, [])
 
   const handleCtaClick = async () => {
     // Report Google Ads conversion for button click

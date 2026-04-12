@@ -233,50 +233,64 @@ export default function SalesPage() {
       }),
     }).catch(console.error)
 
-    // Store click data with gclid before redirecting to Whop
-    if (gclid) {
-      await fetch('/api/store-click-data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          gclid,
-          gbraid: storedTracking?.gbraid,
-          wbraid: storedTracking?.wbraid,
-          utmSource: storedTracking?.utm_source || urlParams.get('utm_source'),
-          utmMedium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
-          utmCampaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
-          utmContent: storedTracking?.utm_content || urlParams.get('utm_content'),
-          utmTerm: storedTracking?.utm_term || urlParams.get('utm_term'),
-          visitorId,
-          sessionId,
-          timestamp: Date.now(),
-        }),
-      }).catch(console.error)
-    }
+    // Store attribution data in sessionStorage for Thank You page (primary method)
+    sessionStorage.setItem('s8_attribution', JSON.stringify({
+      visitorId,
+      gclid,
+      gbraid: storedTracking?.gbraid,
+      wbraid: storedTracking?.wbraid,
+      utm_source: storedTracking?.utm_source || urlParams.get('utm_source'),
+      utm_medium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
+      utm_campaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
+      timestamp: Date.now(),
+    }))
+    console.log('📊 Attribution stored in sessionStorage:', { visitorId, gclid })
+
+    // Store click data in database for server-side fallback
+    await fetch('/api/store-click-data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        gclid: gclid || null,
+        gbraid: storedTracking?.gbraid,
+        wbraid: storedTracking?.wbraid,
+        utmSource: storedTracking?.utm_source || urlParams.get('utm_source'),
+        utmMedium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
+        utmCampaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
+        utmContent: storedTracking?.utm_content || urlParams.get('utm_content'),
+        utmTerm: storedTracking?.utm_term || urlParams.get('utm_term'),
+        visitorId,
+        sessionId,
+        timestamp: Date.now(),
+      }),
+    }).catch(console.error)
 
     // Redirect to Whop checkout
     const whopCheckoutUrl = 'https://sandbox.whop.com/cashflow/s8now/'
     
-    // Append UTM parameters and referral code if present
+    // Build UTM parameters - encode gclid and visitorId into UTM fields
+    // Whop only preserves utm params, so we piggyback gclid in utm_content
     const params = new URLSearchParams()
     const utmSource = urlParams.get('utm_source') || storedTracking?.utm_source
     const utmMedium = urlParams.get('utm_medium') || storedTracking?.utm_medium
     const utmCampaign = urlParams.get('utm_campaign') || storedTracking?.utm_campaign
     const referralCode = urlParams.get('ref') || urlParams.get('referral')
     
-    if (utmSource) params.set('utm_source', utmSource)
-    if (utmMedium) params.set('utm_medium', utmMedium)
-    if (utmCampaign) params.set('utm_campaign', utmCampaign)
+    // Standard UTMs (always send so Whop returns them in webhook)
+    params.set('utm_source', utmSource || 'direct')
+    params.set('utm_medium', utmMedium || 'web')
+    params.set('utm_campaign', utmCampaign || 'section8_course')
+    // Encode gclid into utm_content (Whop preserves this)
+    if (gclid) params.set('utm_content', `gclid_${gclid}`)
+    // Encode visitorId into utm_term (Whop preserves this)
+    if (visitorId) params.set('utm_term', `vid_${visitorId}`)
     if (referralCode) params.set('ref', referralCode)
-    if (visitorId) params.set('visitor_id', visitorId)
-    if (sessionId) params.set('session_id', sessionId)
-    // Pass gclid to Whop if available
-    if (gclid) params.set('gclid', gclid)
     
     const finalUrl = params.toString() 
       ? `${whopCheckoutUrl}?${params.toString()}` 
       : whopCheckoutUrl
     
+    console.log('🚀 Redirecting to Whop checkout:', finalUrl)
     window.location.href = finalUrl
   }
 

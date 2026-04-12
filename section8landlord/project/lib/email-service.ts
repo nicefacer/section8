@@ -46,7 +46,7 @@ export async function sendWelcomeEmail(data: WelcomeEmailData): Promise<EmailRes
   
   const emailContent = {
     to: email,
-    subject: '🎉 Welcome to Section 8 Landlord Mastery Course - Your Login Credentials',
+    subject: '🎉 Welcome to Section 8 Landlord Cashflow Academy - Your Login Credentials',
     html: `
       <!DOCTYPE html>
       <html>
@@ -72,12 +72,12 @@ export async function sendWelcomeEmail(data: WelcomeEmailData): Promise<EmailRes
       <body>
         <div class="container">
           <div class="header">
-            <h1>🏠 Welcome to Section 8 Landlord Mastery!</h1>
-            <p>Your payment has been confirmed</p>
+            <h1>🏠 Welcome to Section 8 Landlord Cashflow Academy!</h1>
+            <p>Your payment has been confirmed. Thank you for your wise investment.</p>
           </div>
           
           <div class="content">
-            <p>Hi ${name || 'there'},</p>
+            <p>Hi ${name},</p>
             
             <p>Congratulations on your investment in your future! Your payment has been successfully processed and your account is ready.</p>
             
@@ -114,11 +114,11 @@ export async function sendWelcomeEmail(data: WelcomeEmailData): Promise<EmailRes
             <p>If you have any questions, our support team is here to help. Just reply to this email or visit our support center.</p>
             
             <p>Welcome to the community!<br>
-            <strong>The Section 8 Landlord Mastery Team</strong></p>
+            <strong>The Section 8 Landlord Cashflow Academy Team</strong></p>
           </div>
           
           <div class="footer">
-            <p>© ${new Date().getFullYear()} Section 8 Landlord Mastery. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} Section 8 Landlord Cashflow Academy. All rights reserved.</p>
             <p>You're receiving this email because you purchased our course.</p>
           </div>
         </div>
@@ -126,11 +126,13 @@ export async function sendWelcomeEmail(data: WelcomeEmailData): Promise<EmailRes
       </html>
     `,
     text: `
-Welcome to Section 8 Landlord Mastery!
+Welcome to Section 8 Landlord Cashflow Academy!
 
-Hi ${name || 'there'},
+Hi ${name},
 
-Your payment has been confirmed and your account is ready!
+Your payment has been confirmed. Thank you for your wise investment.
+
+Your account is ready!
 
 YOUR LOGIN CREDENTIALS:
 Email: ${email}
@@ -147,7 +149,7 @@ GETTING STARTED:
 If you have any questions, just reply to this email.
 
 Welcome to the community!
-The Section 8 Landlord Mastery Team
+The Section 8 Landlord Cashflow Academy Team
     `
   }
   
@@ -203,11 +205,11 @@ export async function sendPaymentAccessEmail(data: PaymentAccessEmailData): Prom
           <p><a href="${coursePortalUrl}">${coursePortalUrl}</a></p>
 
           <p>If you forgot your password, use the password reset option on the login page.</p>
-          <p>See you inside,<br><strong>Section 8 Landlord Mastery Team</strong></p>
+          <p>See you inside,<br><strong>Section 8 Landlord Cashflow Academy Team</strong></p>
         </div>
 
         <div class="footer">
-          <p>© ${new Date().getFullYear()} Section 8 Landlord Mastery. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Section 8 Landlord Cashflow Academy. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -226,7 +228,7 @@ Dashboard: ${coursePortalUrl}
 
 If you forgot your password, use the reset option on the login page.
 
-Section 8 Landlord Mastery Team
+Section 8 Landlord Cashflow Academy Team
   `
 
   return await sendEmailViaMailtrap({

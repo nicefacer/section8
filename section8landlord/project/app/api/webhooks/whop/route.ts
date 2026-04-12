@@ -133,18 +133,18 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Get customer name
+    // Get customer name - try multiple locations including billing_address
     const customerName = (
       customer?.name || 
       user?.name ||
       user?.first_name + ' ' + user?.last_name ||
+      paymentData?.billing_address?.name ||
       metadata?.customer_name ||
-      ''
+      'Student'
     )
 
-    // Get payment amount (Whop sends in cents)
-    const paymentAmountCents = amount || paymentData.amount_cents || paymentData.total_amount
-    const paymentAmount = paymentAmountCents ? Math.round(paymentAmountCents / 100) : 0
+    // Get payment amount - Whop sends in dollars (not cents)
+    const paymentAmount = amount || paymentData.total || paymentData.subtotal || paymentData.usd_total || paymentData.amount_cents / 100 || 0
 
     // Get payment reference (store Whop transaction ID)
     const paymentReference = whopTransactionId
@@ -226,9 +226,9 @@ export async function POST(request: NextRequest) {
     }
 
     const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordcourse.online'
-    const encodedName = encodeURIComponent(customerName)
     const encodedEmail = encodeURIComponent(customerEmail)
-    const loginUrl = `${baseUrl}/auth/student-login?name=${encodedName}&email=${encodedEmail}`
+    const encodedPassword = encodeURIComponent(autoPassword || '')
+    const loginUrl = `${baseUrl}/auth/student-login?email=${encodedEmail}&password=${encodedPassword}`
     const coursePortalUrl = `${baseUrl}/dashboard`
 
     // Send welcome email with credentials (via Mailtrap)
@@ -258,6 +258,27 @@ export async function POST(request: NextRequest) {
       await processReferralFromPayment(userRecord.id, customerEmail, paymentAmount, referralCode)
     }
 
+    // Decode gclid and visitorId from UTM fields (Whop only preserves UTMs)
+    const rawUtmContent = metadata?.utm_content || body.utm_content || paymentData?.utm_content || ''
+    const rawUtmTerm = metadata?.utm_term || body.utm_term || paymentData?.utm_term || ''
+    const rawUtmSource = metadata?.utm_source || body.utm_source || paymentData?.utm_source || ''
+    const rawUtmMedium = metadata?.utm_medium || body.utm_medium || paymentData?.utm_medium || ''
+    const rawUtmCampaign = metadata?.utm_campaign || body.utm_campaign || paymentData?.utm_campaign || ''
+
+    // Extract gclid from utm_content (format: gclid_XXXXX)
+    let webhookGclid: string | null = null
+    if (typeof rawUtmContent === 'string' && rawUtmContent.startsWith('gclid_')) {
+      webhookGclid = rawUtmContent.replace('gclid_', '')
+      console.log('✅ Decoded gclid from utm_content:', webhookGclid)
+    }
+
+    // Extract visitorId from utm_term (format: vid_XXXXX)
+    let visitorId: string | null = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id || null
+    if (!visitorId && typeof rawUtmTerm === 'string' && rawUtmTerm.startsWith('vid_')) {
+      visitorId = rawUtmTerm.replace('vid_', '')
+      console.log('✅ Decoded visitorId from utm_term:', visitorId)
+    }
+
     // Record sale for tracking (includes Google Ads conversion)
     await recordSale({
       userId: userRecord.id,
@@ -267,16 +288,13 @@ export async function POST(request: NextRequest) {
       paymentId: paymentReference,
       referralCode,
       priceType: metadata?.price_type || metadata?.plan_type,
-      utmSource: metadata?.utm_source || body.utm_source,
-      utmMedium: metadata?.utm_medium || body.utm_medium,
-      utmCampaign: metadata?.utm_campaign || body.utm_campaign,
-      visitorId: metadata?.visitor_id || body.visitor_id,
+      utmSource: rawUtmSource,
+      utmMedium: rawUtmMedium,
+      utmCampaign: rawUtmCampaign,
+      visitorId: visitorId || undefined,
       sessionId: metadata?.session_id || body.session_id,
     })
 
-    // Get visitorId from metadata or request body
-    let visitorId = metadata?.visitor_id || body.visitor_id || body.data?.visitor_id
-    
     // Fallback: try to find gclid by email if visitorId is missing
     if (!visitorId && customerEmail) {
       console.log('⚠️ visitor_id missing from webhook, attempting email fallback')
@@ -294,13 +312,27 @@ export async function POST(request: NextRequest) {
         console.log('⚠️ Could not find visitorId via email fallback for:', customerEmail)
       }
     }
+
+    // Update AttributionMap with customer email and conversion status
+    if (visitorId) {
+      await (supabaseAdmin.from('AttributionMap') as any)
+        .update({
+          customerEmail: customerEmail.toLowerCase(),
+          converted: true,
+          conversionDate: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('visitorId', visitorId)
+      console.log('✅ AttributionMap updated with conversion for visitorId:', visitorId)
+    }
     
     // Send Google Ads conversion (server-side) with gclid lookup
     await sendGoogleAdsConversion({
       email: customerEmail,
       amount: paymentAmount,
       transactionId: paymentReference,
-      visitorId,
+      visitorId: visitorId || undefined,
+      gclid: webhookGclid || undefined,
     })
 
     console.log('✅ Whop payment processed successfully for:', customerEmail)

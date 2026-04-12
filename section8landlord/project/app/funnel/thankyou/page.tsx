@@ -29,20 +29,84 @@ function ThankYouContent() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [referralsSent, setReferralsSent] = useState(0)
-  const { reportPurchaseConversion } = useGoogleAdsConversion()
+  const { reportPurchaseConversion, reportConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
   const confirmationStatus = searchParams.get('status')
   const confirmationMessage = searchParams.get('message')
   const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
   
-  // Track purchase conversion on page load
+  // Track purchase conversion on page load with gclid attribution
   useEffect(() => {
     // Only track if this is a purchase thank you page (not a lead confirmation)
-    if (!isLeadConfirmation) {
-      reportPurchaseConversion(997, '')
+    if (isLeadConfirmation) return
+
+    // Step 1: Try to get gclid from sessionStorage (most reliable - same browser tab)
+    let gclid: string | null = null
+    let visitorId: string | null = null
+    try {
+      const stored = sessionStorage.getItem('s8_attribution')
+      if (stored) {
+        const attribution = JSON.parse(stored)
+        gclid = attribution.gclid
+        visitorId = attribution.visitorId
+        sessionStorage.removeItem('s8_attribution') // Clean up after use
+        console.log('✅ Attribution found in sessionStorage:', { gclid, visitorId })
+      }
+    } catch (e) {
+      console.warn('Failed to read sessionStorage attribution:', e)
     }
-  }, [isLeadConfirmation, reportPurchaseConversion])
+
+    // Step 2: Fallback - try to decode gclid from URL utm_content (Whop preserves UTMs)
+    if (!gclid) {
+      const utmContent = searchParams.get('utm_content')
+      if (utmContent && utmContent.startsWith('gclid_')) {
+        gclid = utmContent.replace('gclid_', '')
+        console.log('✅ gclid decoded from utm_content:', gclid)
+      }
+    }
+
+    // Step 3: Fallback - try to decode visitorId from URL utm_term
+    if (!visitorId) {
+      const utmTerm = searchParams.get('utm_term')
+      if (utmTerm && utmTerm.startsWith('vid_')) {
+        visitorId = utmTerm.replace('vid_', '')
+        console.log('✅ visitorId decoded from utm_term:', visitorId)
+      }
+    }
+
+    // Step 4: Fallback - try localStorage (in case sessionStorage was lost)
+    if (!gclid) {
+      try {
+        const tracking = localStorage.getItem('s8_tracking')
+        if (tracking) {
+          const parsed = JSON.parse(tracking)
+          gclid = parsed.gclid
+          console.log('✅ gclid found in localStorage:', gclid)
+        }
+      } catch (e) {
+        console.warn('Failed to read localStorage tracking:', e)
+      }
+    }
+
+    // Fire the purchase conversion
+    console.log('📊 Firing purchase conversion:', { gclid: gclid || 'not available', visitorId })
+    reportPurchaseConversion(997, '')
+
+    // Also notify server about the conversion for analytics
+    if (visitorId || gclid) {
+      fetch('/api/store-click-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: visitorId || 'unknown',
+          gclid: gclid || null,
+          converted: true,
+          timestamp: Date.now(),
+        }),
+      }).catch(console.error)
+    }
+  }, [isLeadConfirmation, reportPurchaseConversion, reportConversion, searchParams])
   
   // Unique referral link for this user
   const referralLink = "https://yourdomain.com/funnel/landing?ref=USER_ID"
