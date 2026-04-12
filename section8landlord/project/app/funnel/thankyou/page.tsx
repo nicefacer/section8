@@ -32,9 +32,11 @@ function ThankYouContent() {
   const { reportPurchaseConversion, reportConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
+  // Whop redirects include status=success AND payment_id — that's a real purchase, NOT a lead confirmation
   const confirmationStatus = searchParams.get('status')
   const confirmationMessage = searchParams.get('message')
-  const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
+  const hasPaymentId = searchParams.get('payment_id') || searchParams.get('receipt_id')
+  const isLeadConfirmation = !hasPaymentId && (confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error')
   
   // Track purchase conversion on page load with gclid attribution
   useEffect(() => {

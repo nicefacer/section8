@@ -41,6 +41,7 @@ export async function POST(request: NextRequest) {
         const ticketsToInsert = students.map(student => ({
           id: generateId(),
           userId: student.id,
+          category: 'OTHER',
           subject: `📢 ${title}`,
           description: content,
           status: 'OPEN',

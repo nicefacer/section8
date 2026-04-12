@@ -27,6 +27,7 @@ function StudentLoginContent() {
     // Also check URL params (for direct link from email)
     const nameParam = searchParams.get('name')
     const emailParam = searchParams.get('email')
+    const passwordParam = searchParams.get('password')
     
     if (nameParam) {
       setStudentName(nameParam)
@@ -40,6 +41,10 @@ function StudentLoginContent() {
       localStorage.setItem('studentEmail', emailParam)
     } else if (storedEmail) {
       setEmail(storedEmail)
+    }
+
+    if (passwordParam) {
+      setPassword(passwordParam)
     }
   }, [searchParams])
 

@@ -137,7 +137,9 @@ export async function POST(request: NextRequest) {
     const customerName = (
       customer?.name || 
       user?.name ||
-      user?.first_name + ' ' + user?.last_name ||
+      (user?.first_name && user?.last_name ? `${user.first_name} ${user.last_name}` : null) ||
+      user?.first_name ||
+      user?.last_name ||
       paymentData?.billing_address?.name ||
       metadata?.customer_name ||
       'Student'
