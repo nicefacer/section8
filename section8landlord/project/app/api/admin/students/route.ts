@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth-options'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import bcrypt from 'bcryptjs'
 import { sendWelcomeEmail } from '@/lib/email-service'
+import { generateStudentSerialId } from '@/lib/serial-id'
 
 // Generate a secure random password
 function generateTempPassword(): string {
@@ -68,6 +69,9 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await bcrypt.hash(tempPassword, 12)
     const now = new Date().toISOString()
 
+    // Generate serial student ID (SLCA/A26/00100 format)
+    const serialId = await generateStudentSerialId()
+
     // Create student user
     const { data: newUser, error } = await supabaseAdmin
       .from('User')
@@ -77,12 +81,13 @@ export async function POST(request: NextRequest) {
         email: normalizedEmail,
         password: hashedPassword,
         role: 'STUDENT',
+        serialId,
         hasPaid: hasPaid,
         mustChangePassword: true,
         createdAt: now,
         updatedAt: now,
       } as any)
-      .select('id, name, email, role, hasPaid')
+      .select('id, name, email, role, hasPaid, serialId')
       .single()
 
     if (error) {

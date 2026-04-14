@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -57,7 +57,10 @@ import {
   MousePointer,
   Phone,
   MapPin,
-  Calendar
+  Calendar,
+  Search,
+  RefreshCw,
+  Hash
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
@@ -75,6 +78,7 @@ interface User {
   email: string
   role: string
   createdAt: string
+  serialId?: string
   phone?: string
   address?: string
   zipCode?: string
@@ -234,53 +238,6 @@ function MetricsDropdown({ setActiveTab }: { setActiveTab: (tab: string) => void
   )
 }
 
-// Generate 100 mock students for demo purposes (shown on ALL TIME filter)
-function generateMockStudents(): User[] {
-  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth', 'David', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles', 'Karen', 'Christopher', 'Nancy', 'Daniel', 'Lisa', 'Matthew', 'Betty', 'Anthony', 'Margaret', 'Mark', 'Sandra', 'Donald', 'Ashley', 'Steven', 'Kimberly', 'Paul', 'Emily', 'Andrew', 'Donna', 'Joshua', 'Michelle', 'Kenneth', 'Dorothy', 'Kevin', 'Carol', 'Brian', 'Amanda', 'George', 'Melissa', 'Timothy', 'Deborah']
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores', 'Green', 'Adams', 'Nelson', 'Baker', 'Hall', 'Rivera', 'Campbell', 'Mitchell', 'Carter', 'Roberts']
-  const streets = ['Oak St', 'Maple Ave', 'Cedar Ln', 'Pine Rd', 'Elm Dr', 'Birch Way', 'Willow Ct', 'Spruce Blvd', 'Ash Pl', 'Cherry Ln', 'Walnut St', 'Hickory Ave', 'Poplar Rd', 'Sycamore Dr', 'Magnolia Way', 'Cypress Ct', 'Redwood Blvd', 'Sequoia Pl', 'Juniper Ln', 'Fir St']
-  const cities = ['Houston', 'Dallas', 'Atlanta', 'Phoenix', 'Charlotte', 'San Antonio', 'Jacksonville', 'Columbus', 'Indianapolis', 'Memphis', 'Detroit', 'Nashville', 'Baltimore', 'Milwaukee', 'Albuquerque', 'Tucson', 'Fresno', 'Sacramento', 'Kansas City', 'Las Vegas']
-  const states = ['TX', 'GA', 'AZ', 'NC', 'FL', 'OH', 'IN', 'TN', 'MD', 'WI', 'NM', 'CA', 'MO', 'NV', 'MI']
-  
-  const students: User[] = []
-  const baseDate = new Date('2024-01-15')
-  
-  for (let i = 0; i < 100; i++) {
-    const firstName = firstNames[Math.floor(Math.random() * firstNames.length)]
-    const lastName = lastNames[Math.floor(Math.random() * lastNames.length)]
-    const streetNum = Math.floor(Math.random() * 9999) + 100
-    const street = streets[Math.floor(Math.random() * streets.length)]
-    const city = cities[Math.floor(Math.random() * cities.length)]
-    const state = states[Math.floor(Math.random() * states.length)]
-    const zipCode = String(Math.floor(Math.random() * 90000) + 10000)
-    const areaCode = ['713', '214', '404', '602', '704', '210', '904', '614', '317', '901', '313', '615', '410', '414', '505', '520', '559', '916', '816', '702'][Math.floor(Math.random() * 20)]
-    
-    // Random date within last 2 years
-    const daysOffset = Math.floor(Math.random() * 730)
-    const createdAt = new Date(baseDate)
-    createdAt.setDate(createdAt.getDate() + daysOffset)
-    
-    students.push({
-      id: `mock-student-${i + 1}`,
-      name: `${firstName} ${lastName}`,
-      email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${Math.floor(Math.random() * 99)}@email.com`,
-      role: 'STUDENT',
-      createdAt: createdAt.toISOString(),
-      phone: `(${areaCode}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`,
-      address: `${streetNum} ${street}, ${city}, ${state}`,
-      zipCode: zipCode,
-      _count: {
-        progress: Math.floor(Math.random() * 45) + 5,
-        quizAttempts: Math.floor(Math.random() * 20) + 2,
-        discussions: Math.floor(Math.random() * 15)
-      }
-    })
-  }
-  
-  // Sort by createdAt descending (newest first)
-  return students.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-}
-
 // Demo sales stats for "ALL TIME" filter - showing profitability metrics
 const DEMO_SALES_STATS = {
   totalStudents: 100,
@@ -328,8 +285,6 @@ const DEMO_SALES_STATS = {
   }))
 }
 
-const MOCK_STUDENTS = generateMockStudents()
-
 export function AdminClient({ userRole }: Props) {
   const [analytics, setAnalytics] = useState<any>(null)
   const [users, setUsers] = useState<User[]>([])
@@ -363,6 +318,9 @@ export function AdminClient({ userRole }: Props) {
   
   // User filter state
   const [userPeriod, setUserPeriod] = useState<'today' | 'week' | 'month' | 'year' | 'all'>('all')
+  const [userSearch, setUserSearch] = useState('')
+  const [userRoleFilter, setUserRoleFilter] = useState<string>('all')
+  const [loadingUsers, setLoadingUsers] = useState(false)
   
   // Content management state
   const [modules, setModules] = useState<Module[]>([])
@@ -424,11 +382,30 @@ export function AdminClient({ userRole }: Props) {
     }
   }, [activeTab])
 
+  // Dedicated user fetch with filters
+  const fetchUsers = useCallback(async (period?: string, search?: string, role?: string) => {
+    if (!isFullAdmin) return
+    try {
+      setLoadingUsers(true)
+      const params = new URLSearchParams()
+      params.set('period', period || userPeriod)
+      if (search || userSearch) params.set('search', search ?? userSearch)
+      if ((role || userRoleFilter) !== 'all') params.set('role', role || userRoleFilter)
+      const res = await fetch(`/api/admin/users?${params}`)
+      const data = await res.json()
+      setUsers(data.users || [])
+    } catch (error) {
+      console.error('Failed to fetch users:', error)
+    } finally {
+      setLoadingUsers(false)
+    }
+  }, [isFullAdmin, userPeriod, userSearch, userRoleFilter])
+
   const fetchData = async () => {
     try {
       const [analyticsRes, usersRes, discussionsRes, modulesRes, quizzesRes, supportRes, salesRes] = await Promise.all([
         fetch('/api/admin/analytics'),
-        isFullAdmin ? fetch('/api/admin/users') : Promise.resolve({ json: () => ({ users: [] }) }),
+        isFullAdmin ? fetch('/api/admin/users?period=all') : Promise.resolve({ json: () => ({ users: [] }) }),
         fetch('/api/discussions'),
         isFullAdmin ? fetch('/api/admin/lessons') : Promise.resolve({ json: () => ({ modules: [] }) }),
         isFullAdmin ? fetch('/api/admin/quizzes') : Promise.resolve({ json: () => ({ quizzes: [] }) }),
@@ -451,9 +428,6 @@ export function AdminClient({ userRole }: Props) {
       setQuizzes(quizzesData.quizzes || [])
       setSupportTickets(supportData.tickets || [])
       setSalesData(salesDataRes)
-      
-      // Debug: Log modules to verify they're loaded
-      console.log('Modules loaded:', modulesData.modules?.length || 0, modulesData.modules)
     } catch (error) {
       console.error('Failed to fetch data:', error)
     } finally {
@@ -1530,59 +1504,177 @@ export function AdminClient({ userRole }: Props) {
                 </CardContent>
               </Card>
 
+              {/* Last 5 New Students */}
+              <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-950/20">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <UserPlus className="h-5 w-5 text-blue-600" />
+                    Recent Students (Last 5)
+                  </CardTitle>
+                  <CardDescription>Newest student accounts created — assign IDs as needed</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {users.filter(u => u.role === 'STUDENT').slice(0, 5).map((user) => (
+                      <div key={user.id} className="flex items-center justify-between py-2 px-3 border rounded-lg bg-white dark:bg-slate-900">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium text-sm truncate">{user.name || 'No Name'}</p>
+                          <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                        </div>
+                        <div className="text-right ml-3 flex-shrink-0">
+                          {user.serialId ? (
+                            <Badge variant="outline" className="font-mono text-xs bg-green-50 text-green-700 border-green-300">
+                              <Hash className="h-3 w-3 mr-1" />
+                              {user.serialId}
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-xs text-orange-600 border-orange-300">No ID</Badge>
+                          )}
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {new Date(user.createdAt).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                    {users.filter(u => u.role === 'STUDENT').length === 0 && (
+                      <p className="text-sm text-muted-foreground text-center py-4">No students found</p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* All Users Card */}
               <Card>
                 <CardHeader>
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div>
-                      <CardTitle>All Users</CardTitle>
-                      <CardDescription>Manage platform users - click on a user to view details</CardDescription>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                      <div>
+                        <CardTitle>All Users ({users.length})</CardTitle>
+                        <CardDescription>Search by name, email, or serial ID</CardDescription>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => fetchUsers()}
+                        disabled={loadingUsers}
+                      >
+                        <RefreshCw className={`h-4 w-4 mr-1 ${loadingUsers ? 'animate-spin' : ''}`} />
+                        Refresh
+                      </Button>
                     </div>
-                    <Select value={userPeriod} onValueChange={(v) => setUserPeriod(v as any)}>
-                      <SelectTrigger className="w-full sm:w-[180px]">
-                        <Calendar className="h-4 w-4 mr-2" />
-                        <SelectValue placeholder="Select period" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="today">Today</SelectItem>
-                        <SelectItem value="week">This Week</SelectItem>
-                        <SelectItem value="month">This Month</SelectItem>
-                        <SelectItem value="year">This Year</SelectItem>
-                        <SelectItem value="all">All Time</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    {/* Search bar */}
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        placeholder="Search by name, email, or student ID (e.g. SLCA/A26/00100)..."
+                        value={userSearch}
+                        onChange={(e) => setUserSearch(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') fetchUsers(userPeriod, userSearch, userRoleFilter) }}
+                        className="pl-9"
+                      />
+                    </div>
+                    {/* Filters row */}
+                    <div className="flex flex-wrap gap-2">
+                      {/* Period filter */}
+                      <Select
+                        value={userPeriod}
+                        onValueChange={(v) => {
+                          const val = v as any
+                          setUserPeriod(val)
+                          fetchUsers(val, userSearch, userRoleFilter)
+                        }}
+                      >
+                        <SelectTrigger className="w-[150px]">
+                          <Calendar className="h-4 w-4 mr-2" />
+                          <SelectValue placeholder="Period" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="today">Today</SelectItem>
+                          <SelectItem value="week">This Week</SelectItem>
+                          <SelectItem value="month">This Month</SelectItem>
+                          {userRole === 'ADMIN' && <SelectItem value="year">This Year</SelectItem>}
+                          {userRole === 'ADMIN' && <SelectItem value="all">All Time</SelectItem>}
+                        </SelectContent>
+                      </Select>
+                      {/* Role filter */}
+                      <Select
+                        value={userRoleFilter}
+                        onValueChange={(v) => {
+                          setUserRoleFilter(v)
+                          fetchUsers(userPeriod, userSearch, v)
+                        }}
+                      >
+                        <SelectTrigger className="w-[150px]">
+                          <Users className="h-4 w-4 mr-2" />
+                          <SelectValue placeholder="Role" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Roles</SelectItem>
+                          <SelectItem value="STUDENT">Students</SelectItem>
+                          <SelectItem value="INSTRUCTOR">Instructors</SelectItem>
+                          <SelectItem value="TEACHING_ASSISTANT">TAs</SelectItem>
+                          <SelectItem value="ADMIN">Admins</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      {/* Search button */}
+                      <Button
+                        size="sm"
+                        onClick={() => fetchUsers(userPeriod, userSearch, userRoleFilter)}
+                        disabled={loadingUsers}
+                      >
+                        <Search className="h-4 w-4 mr-1" />
+                        Search
+                      </Button>
+                      {/* Clear filters */}
+                      {(userSearch || userRoleFilter !== 'all' || userPeriod !== 'all') && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setUserSearch('')
+                            setUserRoleFilter('all')
+                            setUserPeriod('all')
+                            fetchUsers('all', '', 'all')
+                          }}
+                        >
+                          <X className="h-4 w-4 mr-1" />
+                          Clear
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent>
+                  {loadingUsers ? (
+                    <div className="text-center py-8 text-muted-foreground">Loading users...</div>
+                  ) : (
                   <div className="space-y-2 max-h-[600px] overflow-y-auto">
-                    {(userPeriod === 'all' ? MOCK_STUDENTS : users).map((user) => (
+                    {users.length === 0 && (
+                      <p className="text-sm text-muted-foreground text-center py-8">No users found for the selected filters.</p>
+                    )}
+                    {users.map((user) => (
                       <div key={user.id} className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-4 border rounded-lg hover:bg-muted/50 transition-colors gap-3">
                         <div 
                           className="flex-1 cursor-pointer min-w-0"
                           onClick={() => { setSelectedUser(user); setShowUserModal(true) }}
                         >
-                          <p className="font-medium truncate">{user.name || 'No Name'}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium truncate">{user.name || 'No Name'}</p>
+                            {user.serialId && (
+                              <Badge variant="outline" className="font-mono text-[10px] flex-shrink-0">
+                                {user.serialId}
+                              </Badge>
+                            )}
+                          </div>
                           <p className="text-sm text-muted-foreground truncate">{user.email}</p>
-                          {/* Show additional info for mock students */}
-                          {userPeriod === 'all' && user.phone && (
-                            <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Phone className="h-3 w-3" />
-                                {user.phone}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <MapPin className="h-3 w-3" />
-                                {user.address} {user.zipCode}
-                              </span>
-                            </div>
-                          )}
                         </div>
                         <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4">
                           <div className="text-left sm:text-right sm:mr-4">
-                            <Badge variant={user.role === 'INSTRUCTOR' ? 'default' : 'secondary'}>
+                            <Badge variant={user.role === 'INSTRUCTOR' || user.role === 'ADMIN' ? 'default' : 'secondary'}>
                               {user.role.toLowerCase().replace('_', ' ')}
                             </Badge>
                             <p className="text-xs text-muted-foreground mt-1">
-                              Member since {new Date(user.createdAt).toLocaleDateString()}
+                              {new Date(user.createdAt).toLocaleDateString()}
                             </p>
                             <p className="text-xs text-muted-foreground">
                               {user._count?.progress || 0} lessons completed
@@ -1624,6 +1716,7 @@ export function AdminClient({ userRole }: Props) {
                       </div>
                     ))}
                   </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -2654,10 +2747,18 @@ export function AdminClient({ userRole }: Props) {
                       {selectedUser.name?.charAt(0) || 'U'}
                     </span>
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <h3 className="text-lg font-semibold">{selectedUser.name || 'No Name'}</h3>
                     <p className="text-muted-foreground">{selectedUser.email}</p>
-                    <Badge className="mt-1">{selectedUser.role}</Badge>
+                    <div className="flex items-center gap-2 mt-1 flex-wrap">
+                      <Badge className="mt-1">{selectedUser.role}</Badge>
+                      {selectedUser.serialId && (
+                        <Badge variant="outline" className="font-mono text-xs bg-green-50 text-green-700 border-green-300">
+                          <Hash className="h-3 w-3 mr-1" />
+                          {selectedUser.serialId}
+                        </Badge>
+                      )}
+                    </div>
                   </div>
                 </div>
                 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { generateAutoPassword, hashPassword } from '@/lib/password-generator'
 import { sendWelcomeEmail, sendPaymentAccessEmail } from '@/lib/email-service'
+import { generateStudentSerialId } from '@/lib/serial-id'
 
 /**
  * Whop Payment Webhook Handler
@@ -206,6 +207,10 @@ export async function POST(request: NextRequest) {
 
       console.log('Creating new user from Whop purchase:', customerEmail)
 
+      // Generate serial student ID (SLCA/A26/00100 format)
+      const serialId = await generateStudentSerialId()
+      console.log('Generated student serial ID:', serialId)
+
       const { data: newUser, error: createError } = await (supabaseAdmin.from('User') as any)
         .insert({
           id: generateId(),
@@ -213,6 +218,7 @@ export async function POST(request: NextRequest) {
           name: customerName,
           password: hashedPassword,
           role: 'STUDENT',
+          serialId,
           mustChangePassword: true, // Force password change on first login
           emailVerified: new Date().toISOString(), // Auto-verify since they paid
           createdAt: new Date().toISOString(),

@@ -5,6 +5,7 @@ import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import bcrypt from 'bcryptjs'
 import { sendEmail } from '@/lib/email-service'
 import type { UserRole } from '@/lib/supabase/types'
+import { generateAdminSerialId } from '@/lib/serial-id'
 
 // Generate a secure random password
 function generateTempPassword(): string {
@@ -117,6 +118,9 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await bcrypt.hash(tempPassword, 12)
     const now = new Date().toISOString()
 
+    // Generate admin serial ID (SLCA/AD/A26/001 format)
+    const serialId = await generateAdminSerialId()
+
     // Create user
     const { data: newUser, error } = await supabaseAdmin
       .from('User')
@@ -126,10 +130,11 @@ export async function POST(request: NextRequest) {
         email: (email as string).toLowerCase(),
         password: hashedPassword,
         role: role as UserRole,
+        serialId,
         createdAt: now,
         updatedAt: now,
       } as any)
-      .select('id, name, email, role')
+      .select('id, name, email, role, serialId')
       .single()
 
     if (error) throw error
