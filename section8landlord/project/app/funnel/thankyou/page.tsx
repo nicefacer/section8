@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge'
 import { 
   CheckCircle, 
   Award, 
-  Users, 
   Gift,
   Mail,
   ExternalLink,
@@ -17,12 +16,11 @@ import {
   FileText,
   ArrowRight
 } from 'lucide-react'
-import { toast } from 'sonner'
 import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
 
 function ThankYouContent() {
   const searchParams = useSearchParams()
-  const { reportPurchaseConversion, reportConversion } = useGoogleAdsConversion()
+  const { reportPurchaseConversion } = useGoogleAdsConversion()
   
   // Check if this is a lead confirmation or purchase thank you
   // Whop redirects include status=success AND payment_id — that's a real purchase, NOT a lead confirmation
@@ -33,44 +31,19 @@ function ThankYouContent() {
   
   // Track purchase conversion on page load with gclid attribution
   useEffect(() => {
-    // Only track if this is a purchase thank you page (not a lead confirmation)
     if (isLeadConfirmation) return
 
-    // Step 1: Try to get gclid from sessionStorage (most reliable - same browser tab)
+    // Try to recover gclid from localStorage (set on landing page)
     let gclid: string | null = null
-    let visitorId: string | null = null
+    const visitorId = typeof window !== 'undefined' ? localStorage.getItem('visitorId') : null
+
+    // Primary: check sessionStorage (set on sales page before Whop redirect)
     try {
-      const stored = sessionStorage.getItem('s8_attribution')
-      if (stored) {
-        const attribution = JSON.parse(stored)
-        gclid = attribution.gclid
-        visitorId = attribution.visitorId
-        sessionStorage.removeItem('s8_attribution') // Clean up after use
-        console.log('✅ Attribution found in sessionStorage:', { gclid, visitorId })
-      }
-    } catch (e) {
-      console.warn('Failed to read sessionStorage attribution:', e)
-    }
+      gclid = sessionStorage.getItem('s8_gclid')
+      if (gclid) console.log('✅ gclid found in sessionStorage:', gclid)
+    } catch (e) {}
 
-    // Step 2: Fallback - try to decode gclid from URL utm_content (Whop preserves UTMs)
-    if (!gclid) {
-      const utmContent = searchParams.get('utm_content')
-      if (utmContent && utmContent.startsWith('gclid_')) {
-        gclid = utmContent.replace('gclid_', '')
-        console.log('✅ gclid decoded from utm_content:', gclid)
-      }
-    }
-
-    // Step 3: Fallback - try to decode visitorId from URL utm_term
-    if (!visitorId) {
-      const utmTerm = searchParams.get('utm_term')
-      if (utmTerm && utmTerm.startsWith('vid_')) {
-        visitorId = utmTerm.replace('vid_', '')
-        console.log('✅ visitorId decoded from utm_term:', visitorId)
-      }
-    }
-
-    // Step 4: Fallback - try localStorage (in case sessionStorage was lost)
+    // Fallback: check localStorage tracking data
     if (!gclid) {
       try {
         const tracking = localStorage.getItem('s8_tracking')
@@ -84,7 +57,7 @@ function ThankYouContent() {
       }
     }
 
-    // Fire the purchase conversion
+    // Fire the purchase conversion (Google Ads)
     console.log('📊 Firing purchase conversion:', { gclid: gclid || 'not available', visitorId })
     reportPurchaseConversion(997, '')
 
@@ -101,8 +74,18 @@ function ThankYouContent() {
         }),
       }).catch(console.error)
     }
-  }, [isLeadConfirmation, reportPurchaseConversion, reportConversion, searchParams])
-  
+  }, [isLeadConfirmation, reportPurchaseConversion, searchParams])
+
+  // Fire purchasse_path pageview event (primary GA4 event for all funnel pages)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.gtag !== 'undefined') {
+      window.gtag('event', 'purchasse_path', {
+        page_title: 'Thank You',
+        page_location: window.location.href,
+      })
+    }
+  }, [])
+
   // If this is a lead confirmation, show the lead thank you page
   if (isLeadConfirmation) {
     return <LeadConfirmationThankYou status={confirmationStatus} message={confirmationMessage} />
@@ -303,12 +286,12 @@ function ThankYouContent() {
                 Need Help Getting Started?
               </h3>
               <p className="text-slate-300 mb-6">
-                Our support team is here for you. Email us anytime at support@section8cashflow.com
+                Our support team is here for you.
                 <br />or use the chat widget in your course dashboard.
               </p>
               <div className="flex gap-4 justify-center">
                 <Button 
-                  onClick={() => window.location.href = '/support'}
+                  onClick={() => window.location.href = '/funnel/support'}
                   className="bg-blue-600 hover:bg-blue-700"
                 >
                   Contact Support

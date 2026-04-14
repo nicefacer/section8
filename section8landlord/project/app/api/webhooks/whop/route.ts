@@ -227,7 +227,9 @@ export async function POST(request: NextRequest) {
       userRecord = newUser
     }
 
-    const baseUrl = process.env.NEXTAUTH_URL || 'https://section8landlordcourse.online'
+    // Always use production domain for email links (never localhost)
+    const envUrl = process.env.NEXTAUTH_URL || ''
+    const baseUrl = envUrl.includes('localhost') || !envUrl ? 'https://section8landlordcourse.online' : envUrl
     const encodedEmail = encodeURIComponent(customerEmail)
     const encodedPassword = encodeURIComponent(autoPassword || '')
     const loginUrl = `${baseUrl}/auth/student-login?email=${encodedEmail}&password=${encodedPassword}`
