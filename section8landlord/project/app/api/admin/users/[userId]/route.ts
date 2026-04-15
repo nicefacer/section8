@@ -12,8 +12,13 @@ export async function DELETE(
     const { userId } = await params
     const session = await getServerSession(authOptions)
     
-    if (!session?.user || (session.user as any).role !== 'INSTRUCTOR') {
+    if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    
+    const userRole = (session.user as any).role
+    if (userRole !== 'ADMIN') {
+      return NextResponse.json({ error: 'Unauthorized - Admin only' }, { status: 401 })
     }
 
     // Delete user and all related data in order
@@ -23,6 +28,12 @@ export async function DELETE(
     await supabaseAdmin.from('Progress').delete().eq('userId', userId)
     await supabaseAdmin.from('SupportTicket').delete().eq('userId', userId)
     await supabaseAdmin.from('StudyGroupMembership').delete().eq('userId', userId)
+    // 90-day progress tables
+    await supabaseAdmin.from('StudentTaskCompletion').delete().eq('userId', userId)
+    await supabaseAdmin.from('StudentBadge').delete().eq('userId', userId)
+    await supabaseAdmin.from('StudentActivity').delete().eq('userId', userId)
+    await supabaseAdmin.from('StudentReminder').delete().eq('userId', userId)
+    await supabaseAdmin.from('Student90DayProgress').delete().eq('userId', userId)
     
     const { error } = await supabaseAdmin.from('User').delete().eq('id', userId)
     

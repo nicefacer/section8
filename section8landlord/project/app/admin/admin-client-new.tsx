@@ -371,6 +371,7 @@ export function AdminClient({ userRole }: Props) {
   const [studentCopied, setStudentCopied] = useState(false)
 
   const isFullAdmin = userRole === 'INSTRUCTOR' || userRole === 'ADMIN'
+  const isAdmin = userRole === 'ADMIN'
 
   useEffect(() => {
     fetchData()
@@ -455,6 +456,9 @@ export function AdminClient({ userRole }: Props) {
       if (res.ok) {
         toast.success('User deleted successfully')
         fetchData()
+      } else {
+        const data = await res.json()
+        toast.error(data.error || 'Failed to delete user')
       }
     } catch {
       toast.error('Failed to delete user')
@@ -1695,22 +1699,26 @@ export function AdminClient({ userRole }: Props) {
                             >
                               <Mail className="h-4 w-4" />
                             </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => handleBanUser(user.id)}
-                              className="text-orange-600 hover:text-orange-700"
-                            >
-                              <Ban className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => handleDeleteUser(user.id)}
-                              className="text-red-600 hover:text-red-700"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
+                            {isAdmin && (
+                              <>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => handleBanUser(user.id)}
+                                  className="text-orange-600 hover:text-orange-700"
+                                >
+                                  <Ban className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => handleDeleteUser(user.id)}
+                                  className="text-red-600 hover:text-red-700"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -2816,10 +2824,12 @@ export function AdminClient({ userRole }: Props) {
                     <Mail className="h-4 w-4 mr-2" />
                     Send Message
                   </Button>
-                  <Button variant="outline" onClick={() => handleBanUser(selectedUser.id)} className="text-orange-600">
-                    <Ban className="h-4 w-4 mr-2" />
-                    Ban
-                  </Button>
+                  {isAdmin && (
+                    <Button variant="outline" onClick={() => handleBanUser(selectedUser.id)} className="text-orange-600">
+                      <Ban className="h-4 w-4 mr-2" />
+                      Ban
+                    </Button>
+                  )}
                 </div>
               </div>
             )}

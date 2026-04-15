@@ -12,7 +12,7 @@ export default async function AdminCertificatesPage() {
 
   const userRole = (session.user as any).role
 
-  if (userRole !== 'INSTRUCTOR' && userRole !== 'TEACHING_ASSISTANT' && userRole !== 'ADMIN') {
+  if (userRole !== 'ADMIN') {
     redirect('/dashboard')
   }
 

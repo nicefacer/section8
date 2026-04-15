@@ -13,7 +13,7 @@ export default async function SecurityMonitorPage() {
 
   const userRole = (session.user as any).role
 
-  if (userRole !== 'INSTRUCTOR' && userRole !== 'ADMIN') {
+  if (userRole !== 'ADMIN') {
     redirect('/dashboard')
   }
 

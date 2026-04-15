@@ -12,8 +12,13 @@ export async function POST(
     const { userId } = await params
     const session = await getServerSession(authOptions)
     
-    if (!session?.user || (session.user as any).role !== 'INSTRUCTOR') {
+    if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    
+    const userRole = (session.user as any).role
+    if (userRole !== 'ADMIN') {
+      return NextResponse.json({ error: 'Unauthorized - Admin only' }, { status: 401 })
     }
 
     // Update user role to indicate banned status
