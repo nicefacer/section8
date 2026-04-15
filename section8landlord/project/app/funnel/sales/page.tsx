@@ -143,16 +143,6 @@ export default function SalesPage() {
   const scrollPercentRef = useRef<number>(0)
   const { reportLeadConversion } = useGoogleAdsConversion()
   
-  // Fire purchasse_path pageview event (primary GA4 event for all funnel pages)
-  useEffect(() => {
-    if (typeof window !== 'undefined' && typeof window.gtag !== 'undefined') {
-      window.gtag('event', 'purchasse_path', {
-        page_title: 'Sales',
-        page_location: window.location.href,
-      })
-    }
-  }, [])
-
   // Track scroll percent
   useEffect(() => {
     const handleScroll = () => {

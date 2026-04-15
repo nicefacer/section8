@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { CheckCircle, TrendingUp, Shield, DollarSign, Award, User, BadgeCheck, Users, Star, FileText } from 'lucide-react'
@@ -17,27 +16,9 @@ export default function LandingPage() {
   const router = useRouter()
   const { reportLeadConversion } = useGoogleAdsConversion()
 
-  // Fire purchasse_path pageview event (primary GA4 event for all funnel pages)
-  useEffect(() => {
-    if (typeof window !== 'undefined' && typeof window.gtag !== 'undefined') {
-      window.gtag('event', 'purchasse_path', {
-        page_title: 'Landing',
-        page_location: window.location.href,
-      })
-    }
-  }, [])
-
   const handleCtaClick = async () => {
     // Report Google Ads conversion for button click
     reportLeadConversion()
-
-    // Fire GA4-native generate_lead event
-    if (typeof window !== 'undefined' && typeof window.gtag !== 'undefined') {
-      window.gtag('event', 'generate_lead', {
-        currency: 'USD',
-        value: 1.0,
-      })
-    }
     
     // Navigate to sales page with slight delay to allow conversion to be recorded
     setTimeout(() => {

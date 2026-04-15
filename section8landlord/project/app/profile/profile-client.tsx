@@ -31,6 +31,7 @@ import {
   Phone,
   MapPin,
   Save,
+  IdCard,
 } from 'lucide-react'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -360,6 +361,17 @@ export function ProfileClient({ user: initialUser }: Props) {
                   </p>
                 </div>
               </div>
+              {user.serialId && (
+                <div className="flex items-center gap-3 p-4 bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-lg border border-amber-200 dark:border-amber-800">
+                  <IdCard className="h-5 w-5 text-amber-600" />
+                  <div>
+                    <p className="text-sm text-amber-700 dark:text-amber-400 font-medium">Registration ID</p>
+                    <p className="font-bold text-amber-800 dark:text-amber-300 font-mono tracking-wide">
+                      {user.serialId}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Contact Information Section */}

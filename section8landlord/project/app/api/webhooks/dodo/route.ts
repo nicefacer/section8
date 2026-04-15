@@ -143,25 +143,40 @@ export async function POST(request: NextRequest) {
     const coursePortalUrl = `${baseUrl}/dashboard`
 
     // Always send an instant payment email so test mode can validate delivery.
-    if (isNewUser && autoPassword) {
-      await sendWelcomeEmail({
-        email: studentEmail,
-        name: studentName,
-        password: autoPassword,
-        loginUrl,
-        coursePortalUrl,
-      })
+    // Wrapped in try-catch to ensure webhook succeeds even if email fails
+    try {
+      if (isNewUser && autoPassword) {
+        const emailResult = await sendWelcomeEmail({
+          email: studentEmail,
+          name: studentName,
+          password: autoPassword,
+          loginUrl,
+          coursePortalUrl,
+        })
 
-      console.log('✅ Welcome email sent to:', studentEmail)
-    } else {
-      await sendPaymentAccessEmail({
-        email: studentEmail,
-        name: studentName,
-        loginUrl,
-        coursePortalUrl,
-      })
+        if (emailResult.success) {
+          console.log('✅ Welcome email sent to:', studentEmail, 'MessageId:', emailResult.messageId)
+        } else {
+          console.error('❌ Welcome email failed for:', studentEmail, 'Error:', emailResult.error)
+        }
+      } else {
+        const emailResult = await sendPaymentAccessEmail({
+          email: studentEmail,
+          name: studentName,
+          loginUrl,
+          coursePortalUrl,
+        })
 
-      console.log('✅ Payment access email sent to existing user:', studentEmail)
+        if (emailResult.success) {
+          console.log('✅ Payment access email sent to existing user:', studentEmail, 'MessageId:', emailResult.messageId)
+        } else {
+          console.error('❌ Payment access email failed for:', studentEmail, 'Error:', emailResult.error)
+        }
+      }
+    } catch (emailError) {
+      // Log email error but don't fail the webhook - user is already created
+      console.error('❌ Exception during email send for:', studentEmail, 'Error:', emailError)
+      // Continue processing - don't throw
     }
 
     // Process referral if provided

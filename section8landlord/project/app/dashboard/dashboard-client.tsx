@@ -6,12 +6,13 @@ import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { useGoogleAdsConversion } from '@/hooks/useGoogleAdsConversion'
-import { ArrowRight, Award, BarChart3, BookOpen, CheckCircle, Package, Play, Sparkles, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, Award, BarChart3, BookOpen, CheckCircle, Package, Play, Sparkles, Trophy, Zap, Target, Calendar } from 'lucide-react'
 import { NavHeader } from '@/components/nav-header'
 import { AITutorBot } from '@/components/ai-tutor-bot'
 import { ProductMarquee } from '@/components/product-marquee'
 import { AnnouncementMarquee } from '@/components/announcement-marquee'
 import { ContentProtection } from '@/components/content-protection'
+import { ProgressBanner } from '@/components/progress-banner'
 
 type Module = {
   id: string
@@ -55,6 +56,17 @@ type Props = {
   }
   quizAttempts: QuizAttempt[]
   certificate: Certificate
+  userName: string
+  serialId?: string
+  day90Stats?: {
+    overallPercentage: number
+    currentWeek: number
+    daysElapsed: number
+    daysRemaining: number
+    completedTasks: number
+    totalTasks: number
+    hasIncompleteTasks: boolean
+  } | null
 }
 
 export function DashboardClient({
@@ -63,6 +75,9 @@ export function DashboardClient({
   stats,
   quizAttempts,
   certificate,
+  userName,
+  serialId,
+  day90Stats,
 }: Props) {
   const { reportConversion } = useGoogleAdsConversion()
 
@@ -98,6 +113,20 @@ export function DashboardClient({
 
       <AnnouncementMarquee />
 
+      {day90Stats && (
+        <ProgressBanner
+          userName={userName}
+          overallPercentage={day90Stats.overallPercentage}
+          daysElapsed={day90Stats.daysElapsed}
+          daysRemaining={day90Stats.daysRemaining}
+          currentWeek={day90Stats.currentWeek}
+          completedTasks={day90Stats.completedTasks}
+          totalTasks={day90Stats.totalTasks}
+          hasIncompleteTasks={day90Stats.hasIncompleteTasks}
+          autoRedirect={false}
+        />
+      )}
+
       <ProductMarquee />
 
       <main className="relative overflow-hidden">
@@ -117,11 +146,16 @@ export function DashboardClient({
                 </span>
                 <div>
                   <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
-                    Welcome back. Let&apos;s keep your momentum high.
+                    Welcome {userName}, Let&apos;s Roll, No more time.
                   </h1>
                   <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-                    Track progress, jump into your next lesson, and unlock tools designed to help you build predictable Section 8 cash flow.
+                    Your mission: Get your first Section 8 property in 90 days. Track your progress, complete weekly tasks, and build generational wealth.
                   </p>
+                  {serialId && (
+                    <p className="mt-2 text-xs text-amber-400 font-mono tracking-wide">
+                      Reg ID: {serialId}
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link href="/course" className="w-full sm:w-auto">
@@ -130,10 +164,10 @@ export function DashboardClient({
                       Continue Learning
                     </Button>
                   </Link>
-                  <Link href="/deal-engine" className="w-full sm:w-auto">
-                    <Button variant="outline" className="w-full border-slate-600 bg-slate-900/60 text-slate-100 hover:bg-slate-800 sm:w-auto">
-                      Open Deal Engine
-                      <ArrowRight className="ml-2 h-4 w-4" />
+                  <Link href="/progress-90day" className="w-full sm:w-auto">
+                    <Button variant="outline" className="w-full border-amber-500/50 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 sm:w-auto">
+                      <Target className="mr-2 h-4 w-4" />
+                      Track Your 90 DAYS Progress
                     </Button>
                   </Link>
                 </div>

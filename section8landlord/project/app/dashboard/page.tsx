@@ -48,6 +48,45 @@ export default async function DashboardPage() {
     .limit(1)
     .single()
 
+  // Fetch user data for personalized greeting
+  const { data: userData } = await (supabaseAdmin.from('User') as any)
+    .select('name, serialId')
+    .eq('id', userId)
+    .single()
+
+  // Fetch 90-day progress for banner
+  const { data: day90Progress } = await (supabaseAdmin.from('Student90DayProgress') as any)
+    .select('*')
+    .eq('userId', userId)
+    .single()
+
+  // Get 90-day task completion stats
+  let day90Stats = null
+  if (day90Progress) {
+    const { data: completions } = await (supabaseAdmin.from('StudentTaskCompletion') as any)
+      .select('*')
+      .eq('userId', userId)
+      .eq('isCompleted', true)
+    
+    const { count: totalTasks } = await (supabaseAdmin.from('WeeklyTask') as any)
+      .select('*', { count: 'exact', head: true })
+
+    const endDate = new Date(day90Progress.endDate)
+    const now = new Date()
+    const daysRemaining = Math.max(0, Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)))
+    const daysElapsed = 90 - daysRemaining
+
+    day90Stats = {
+      overallPercentage: day90Progress.overallProgress || 0,
+      currentWeek: day90Progress.currentWeek || 1,
+      daysElapsed,
+      daysRemaining,
+      completedTasks: completions?.length || 0,
+      totalTasks: totalTasks || 48, // Default to 48 tasks (12 weeks × 4 tasks)
+      hasIncompleteTasks: (completions?.length || 0) < (totalTasks || 48),
+    }
+  }
+
   return (
     <DashboardClient
       modules={sortedModules}
@@ -59,6 +98,9 @@ export default async function DashboardPage() {
       }}
       quizAttempts={quizAttempts || []}
       certificate={certificate}
+      userName={userData?.name || 'Student'}
+      serialId={userData?.serialId}
+      day90Stats={day90Stats}
     />
   )
 }

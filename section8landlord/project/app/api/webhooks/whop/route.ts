@@ -242,26 +242,41 @@ export async function POST(request: NextRequest) {
     const coursePortalUrl = `${baseUrl}/dashboard`
 
     // Send welcome email with credentials (via Mailtrap)
-    if (isNewUser && autoPassword) {
-      await sendWelcomeEmail({
-        email: customerEmail,
-        name: customerName,
-        password: autoPassword,
-        loginUrl,
-        coursePortalUrl,
-      })
+    // Wrapped in try-catch to ensure webhook succeeds even if email fails
+    try {
+      if (isNewUser && autoPassword) {
+        const emailResult = await sendWelcomeEmail({
+          email: customerEmail,
+          name: customerName,
+          password: autoPassword,
+          loginUrl,
+          coursePortalUrl,
+        })
 
-      console.log('✅ Welcome email sent to new student:', customerEmail)
-    } else {
-      const existingUserLoginUrl = `${baseUrl}/auth/student-login`
-      await sendPaymentAccessEmail({
-        email: customerEmail,
-        name: customerName,
-        loginUrl: existingUserLoginUrl,
-        coursePortalUrl,
-      })
+        if (emailResult.success) {
+          console.log('✅ Welcome email sent to new student:', customerEmail, 'MessageId:', emailResult.messageId)
+        } else {
+          console.error('❌ Welcome email failed for:', customerEmail, 'Error:', emailResult.error)
+        }
+      } else {
+        const existingUserLoginUrl = `${baseUrl}/auth/student-login`
+        const emailResult = await sendPaymentAccessEmail({
+          email: customerEmail,
+          name: customerName,
+          loginUrl: existingUserLoginUrl,
+          coursePortalUrl,
+        })
 
-      console.log('✅ Payment access email sent to existing user:', customerEmail)
+        if (emailResult.success) {
+          console.log('✅ Payment access email sent to existing user:', customerEmail, 'MessageId:', emailResult.messageId)
+        } else {
+          console.error('❌ Payment access email failed for:', customerEmail, 'Error:', emailResult.error)
+        }
+      }
+    } catch (emailError) {
+      // Log email error but don't fail the webhook - user is already created
+      console.error('❌ Exception during email send for:', customerEmail, 'Error:', emailError)
+      // Continue processing - don't throw
     }
 
     // Process referral if provided
