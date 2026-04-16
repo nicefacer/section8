@@ -254,8 +254,21 @@ export default function SalesPage() {
       }).catch(console.error)
     }
 
-    // Redirect to Whop checkout
-    const whopCheckoutUrl = 'https://sandbox.whop.com/cashflow/s8now/'
+    // Fetch payment link from server (hidden from client)
+    let whopCheckoutUrl: string
+    try {
+      const response = await fetch('/api/payment-link')
+      const data = await response.json()
+      if (data.paymentLink) {
+        whopCheckoutUrl = data.paymentLink
+      } else {
+        throw new Error('Payment link not available')
+      }
+    } catch (error) {
+      console.error('Failed to fetch payment link:', error)
+      // Fallback for development only - should never happen in production
+      whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+    }
     
     // Append UTM parameters and referral code if present
     const params = new URLSearchParams()
