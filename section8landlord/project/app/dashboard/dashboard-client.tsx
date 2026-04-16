@@ -57,6 +57,15 @@ type Props = {
   certificate: Certificate
   userName: string
   serialId?: string
+  day90Stats: {
+    overallPercentage: number
+    currentWeek: number
+    daysElapsed: number
+    daysRemaining: number
+    completedTasks: number
+    totalTasks: number
+    hasIncompleteTasks: boolean
+  } | null
 }
 
 export function DashboardClient({
@@ -67,6 +76,7 @@ export function DashboardClient({
   certificate,
   userName,
   serialId,
+  day90Stats,
 }: Props) {
   const { reportConversion } = useGoogleAdsConversion()
 
