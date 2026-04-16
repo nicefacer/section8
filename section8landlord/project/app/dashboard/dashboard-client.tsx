@@ -12,7 +12,6 @@ import { AITutorBot } from '@/components/ai-tutor-bot'
 import { ProductMarquee } from '@/components/product-marquee'
 import { AnnouncementMarquee } from '@/components/announcement-marquee'
 import { ContentProtection } from '@/components/content-protection'
-import { ProgressBanner } from '@/components/progress-banner'
 
 type Module = {
   id: string
@@ -58,15 +57,6 @@ type Props = {
   certificate: Certificate
   userName: string
   serialId?: string
-  day90Stats?: {
-    overallPercentage: number
-    currentWeek: number
-    daysElapsed: number
-    daysRemaining: number
-    completedTasks: number
-    totalTasks: number
-    hasIncompleteTasks: boolean
-  } | null
 }
 
 export function DashboardClient({
@@ -77,7 +67,6 @@ export function DashboardClient({
   certificate,
   userName,
   serialId,
-  day90Stats,
 }: Props) {
   const { reportConversion } = useGoogleAdsConversion()
 
@@ -112,20 +101,6 @@ export function DashboardClient({
       <NavHeader />
 
       <AnnouncementMarquee />
-
-      {day90Stats && (
-        <ProgressBanner
-          userName={userName}
-          overallPercentage={day90Stats.overallPercentage}
-          daysElapsed={day90Stats.daysElapsed}
-          daysRemaining={day90Stats.daysRemaining}
-          currentWeek={day90Stats.currentWeek}
-          completedTasks={day90Stats.completedTasks}
-          totalTasks={day90Stats.totalTasks}
-          hasIncompleteTasks={day90Stats.hasIncompleteTasks}
-          autoRedirect={false}
-        />
-      )}
 
       <ProductMarquee />
 
