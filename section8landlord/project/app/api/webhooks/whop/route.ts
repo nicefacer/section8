@@ -284,48 +284,112 @@ export async function POST(request: NextRequest) {
       await processReferralFromPayment(userRecord.id, customerEmail, paymentAmount, referralCode)
     }
 
-    // Whop does NOT pass UTM params in webhook payload, so we look up gclid
-    // from AttributionMap (stored by sales page before Whop redirect)
+    // ── Attribution lookup ────────────────────────────────────────────────
+    // Goal: recover the gclid that originated this purchase, deterministically.
+    //
+    // Whop preserves `metadata[*]` URL params into the webhook payload, so the
+    // sales page embeds `metadata[s8_tid]=<token>` which we generated server-side
+    // and stored in the `s8_tid` httpOnly cookie + AttributionMap row at landing.
+    //
+    // Strategies, in order of precision:
+    //   1. Primary   : exact match on metadata.s8_tid (1:1, works in incognito)
+    //   2. Secondary : exact match on metadata.visitor_id (legacy sales pages)
+    //   3. Fallback  : customer email (covers cross-device completion)
+    //   4. Last resort: most-recent-gclid-in-2-hours heuristic (cross-attribution risk)
     let webhookGclid: string | null = null
     let visitorId: string | null = null
+    let attributionTid: string | null = null
+    let attributionSource: 'tid' | 'visitor_id' | 'email' | 'heuristic' | 'none' = 'none'
+    let attributionRow: any = null
 
-    // Strategy 1: Look up most recent AttributionMap entry with gclid (created in last 2 hours)
-    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
-    const recentAttribution = await (supabaseAdmin.from('AttributionMap') as any)
-      .select('gclid, visitorId, utmSource, utmMedium, utmCampaign')
-      .not('gclid', 'is', null)
-      .gte('createdAt', twoHoursAgo)
-      .order('createdAt', { ascending: false })
-      .limit(1)
-      .maybeSingle()
+    const s8Tid = metadata?.s8_tid || metadata?.s8Tid || null
+    const metadataVisitorId = metadata?.visitor_id || metadata?.visitorId || null
 
-    if (recentAttribution?.data) {
-      webhookGclid = recentAttribution.data.gclid
-      visitorId = recentAttribution.data.visitorId
-      console.log('✅ Found recent attribution from DB:', {
-        gclid: webhookGclid,
-        visitorId,
-        utmSource: recentAttribution.data.utmSource,
-      })
-    } else {
-      console.log('⚠️ No recent attribution found in DB (last 2 hours)')
+    // Strategy 1: deterministic lookup by tid (primary)
+    if (s8Tid) {
+      const { data } = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('id, tid, gclid, visitorId, utmSource, utmMedium, utmCampaign')
+        .eq('tid', s8Tid)
+        .maybeSingle()
+
+      if (data) {
+        attributionRow = data
+        attributionTid = data.tid
+        webhookGclid = data.gclid
+        visitorId = data.visitorId
+        attributionSource = 'tid'
+        console.log('✅ [attribution] matched by tid:', { tid: s8Tid, gclid: webhookGclid })
+      } else {
+        console.log('⚠️ [attribution] tid present in metadata but no DB row:', s8Tid)
+      }
     }
 
-    // Strategy 2: Fallback - try email lookup in AttributionMap
-    if (!webhookGclid && customerEmail) {
-      const emailLookup = await (supabaseAdmin.from('AttributionMap') as any)
-        .select('gclid, visitorId')
+    // Strategy 2: visitor_id (legacy callers)
+    if (!attributionRow && metadataVisitorId) {
+      const { data } = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('id, tid, gclid, visitorId, utmSource, utmMedium, utmCampaign')
+        .eq('visitorId', metadataVisitorId)
+        .order('createdAt', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (data) {
+        attributionRow = data
+        attributionTid = data.tid
+        webhookGclid = data.gclid
+        visitorId = data.visitorId
+        attributionSource = 'visitor_id'
+        console.log('✅ [attribution] matched by metadata.visitor_id:', { visitorId, gclid: webhookGclid })
+      }
+    }
+
+    // Strategy 3: email fallback (cross-device scenarios)
+    if (!attributionRow && customerEmail) {
+      const { data } = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('id, tid, gclid, visitorId, utmSource, utmMedium, utmCampaign')
         .eq('customerEmail', customerEmail.toLowerCase())
         .order('createdAt', { ascending: false })
         .limit(1)
         .maybeSingle()
 
-      if (emailLookup?.data?.gclid) {
-        webhookGclid = emailLookup.data.gclid
-        visitorId = emailLookup.data.visitorId
-        console.log('✅ Found gclid via email fallback:', webhookGclid)
+      if (data) {
+        attributionRow = data
+        attributionTid = data.tid
+        webhookGclid = data.gclid
+        visitorId = data.visitorId
+        attributionSource = 'email'
+        console.log('✅ [attribution] matched by email fallback:', { email: customerEmail, gclid: webhookGclid })
       }
     }
+
+    // Strategy 4: last-resort heuristic (retained for legacy traffic only)
+    if (!attributionRow) {
+      const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+      const { data } = await (supabaseAdmin.from('AttributionMap') as any)
+        .select('id, tid, gclid, visitorId, utmSource, utmMedium, utmCampaign')
+        .not('gclid', 'is', null)
+        .gte('createdAt', twoHoursAgo)
+        .order('createdAt', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (data) {
+        attributionRow = data
+        attributionTid = data.tid
+        webhookGclid = data.gclid
+        visitorId = data.visitorId
+        attributionSource = 'heuristic'
+        console.warn('⚠️ [attribution] falling back to 2-hour heuristic — cross-attribution risk:', {
+          gclid: webhookGclid,
+          tid: attributionTid,
+        })
+      } else {
+        console.log('⚠️ [attribution] no match found via any strategy')
+      }
+    }
+
+    // Mirror the selected utm* fields from the attribution row for downstream consumers
+    const recentAttribution = attributionRow ? { data: attributionRow } : null
 
     // Record sale for tracking
     await recordSale({
@@ -343,20 +407,44 @@ export async function POST(request: NextRequest) {
       sessionId: metadata?.session_id || body.session_id,
     })
 
-    // Update AttributionMap with customer email and conversion status
-    if (visitorId) {
+    // Mark the attribution row as converted and stamp the canonical Whop order ID.
+    // `whopOrderId` becomes the `transaction_id` used on BOTH server-side
+    // (Measurement Protocol) and client-side (gtag on thank-you page) so Google Ads
+    // deduplicates the two signals into a single conversion.
+    if (attributionRow?.id) {
       await (supabaseAdmin.from('AttributionMap') as any)
         .update({
           customerEmail: customerEmail.toLowerCase(),
           converted: true,
-          conversionDate: new Date().toISOString(),
+          conversionValue: paymentAmount,
+          convertedAt: new Date().toISOString(),
+          whopOrderId: paymentReference,
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('id', attributionRow.id)
+      console.log('✅ AttributionMap converted:', {
+        id: attributionRow.id,
+        tid: attributionTid,
+        whopOrderId: paymentReference,
+        attributionSource,
+      })
+    } else if (visitorId) {
+      // Fallback path when we only matched via visitor_id heuristic without a row reference
+      await (supabaseAdmin.from('AttributionMap') as any)
+        .update({
+          customerEmail: customerEmail.toLowerCase(),
+          converted: true,
+          conversionValue: paymentAmount,
+          convertedAt: new Date().toISOString(),
+          whopOrderId: paymentReference,
           updatedAt: new Date().toISOString(),
         })
         .eq('visitorId', visitorId)
-      console.log('✅ AttributionMap updated with conversion for visitorId:', visitorId)
+      console.log('✅ AttributionMap converted (by visitorId):', visitorId)
     }
-    
-    // Send Google Ads conversion (server-side) with gclid
+
+    // Send Google Ads conversion (server-side) with gclid.
+    // transactionId = Whop payment ID = the dedup key shared with client-side gtag.
     await sendGoogleAdsConversion({
       email: customerEmail,
       amount: paymentAmount,
@@ -687,23 +775,7 @@ async function sendGoogleAdsConversion(data: {
       }
     }
 
-    // Method 2: Store conversion data for retrieval on Thank You page
-    if (data.visitorId) {
-      await (supabaseAdmin.from('AttributionMap') as any)
-        .update({
-          converted: true,
-          conversionValue: data.amount,
-          convertedAt: new Date().toISOString(),
-          whopOrderId: data.transactionId,
-          customerEmail: data.email,
-        })
-        .eq('visitorId', data.visitorId)
-        .eq('converted', false)
-        .order('createdAt', { ascending: false })
-        .limit(1)
-    }
-
-    // Method 3: Google Ads Measurement Protocol (server-to-server with gclid)
+    // Method 2: Google Ads Measurement Protocol (server-to-server with gclid)
     // This works without OAuth by using the conversion linker
     if (gclid) {
       try {

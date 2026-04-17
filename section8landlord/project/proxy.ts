@@ -3,8 +3,108 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { rateLimit, getClientIdentifier, rateLimitConfigs } from './lib/rate-limit'
 
+// ── Attribution cookie config ──────────────────────────────────────────────
+// s8_tid: httpOnly tracking token that anchors gclid + UTMs to every /funnel
+// request. Survives internal nav + Whop round-trip (Whop preserves this via
+// `metadata[s8_tid]` URL param appended server-side in /api/payment-link).
+const TID_COOKIE = 's8_tid'
+const TID_MAX_AGE_SECONDS = 60 * 60 * 24 * 30 // 30 days (Google Ads default window)
+
+function generateTid(): string {
+  // UUID-like token using Web Crypto (available in Edge runtime)
+  const ts = Date.now().toString(36)
+  const rand = Array.from(crypto.getRandomValues(new Uint8Array(12)))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+  return `t_${ts}_${rand}`
+}
+
+/**
+ * Handle attribution tracking for public funnel pages.
+ * - Generates/refreshes the s8_tid cookie
+ * - Fire-and-forget POSTs click metadata to /api/attribution/capture
+ * Returns a response with the cookie set.
+ */
+function handleFunnelAttribution(req: NextRequest): NextResponse {
+  const { searchParams, origin, pathname } = req.nextUrl
+  const response = NextResponse.next()
+
+  const existingTid = req.cookies.get(TID_COOKIE)?.value
+  const tid = existingTid || generateTid()
+  const isNewTid = !existingTid
+
+  const gclid = searchParams.get('gclid')
+  const gbraid = searchParams.get('gbraid')
+  const wbraid = searchParams.get('wbraid')
+  const utmSource = searchParams.get('utm_source')
+  const utmMedium = searchParams.get('utm_medium')
+  const utmCampaign = searchParams.get('utm_campaign')
+  const utmContent = searchParams.get('utm_content')
+  const utmTerm = searchParams.get('utm_term')
+
+  const hasTrackingParams = Boolean(
+    gclid || gbraid || wbraid || utmSource || utmMedium || utmCampaign
+  )
+
+  // (Re)set cookie on every funnel visit so the 30-day window slides forward.
+  response.cookies.set({
+    name: TID_COOKIE,
+    value: tid,
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: TID_MAX_AGE_SECONDS,
+    path: '/',
+  })
+
+  // Expose tid to Server Components via request header (for future use).
+  response.headers.set('x-s8-tid', tid)
+
+  if (isNewTid || hasTrackingParams) {
+    const ipAddress =
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      req.headers.get('x-real-ip') ||
+      'unknown'
+    const userAgent = req.headers.get('user-agent') || 'unknown'
+    const referrer = req.headers.get('referer') || null
+
+    // Fire-and-forget — do not await. Attribution is best-effort; webhook has fallbacks.
+    fetch(`${origin}/api/attribution/capture`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tid,
+        gclid,
+        gbraid,
+        wbraid,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+        utmContent,
+        utmTerm,
+        ipAddress,
+        userAgent,
+        referrer,
+        pathname,
+        isNewTid,
+      }),
+      keepalive: true,
+    }).catch(() => {})
+  }
+
+  return response
+}
+
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  // ── Public funnel pages: attribution only, no auth ──────────────────
+  // These routes are publicly accessible (landing, sales, thankyou, etc.)
+  // and must NOT be gated by the auth check below. We run attribution
+  // tracking (s8_tid cookie + gclid capture) and return immediately.
+  if (path.startsWith('/funnel/')) {
+    return handleFunnelAttribution(req)
+  }
 
   // Get the token for authentication
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
@@ -84,6 +184,9 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
+    // Public funnel routes — attribution tracking only, no auth
+    "/funnel/:path*",
+    // Authenticated app routes
     "/dashboard/:path*",
     "/course/:path*",
     "/admin/:path*",

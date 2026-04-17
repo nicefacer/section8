@@ -188,33 +188,24 @@ export default function SalesPage() {
   const price = 997
   const nextCohortPrice = 1779
 
-  // Get stored tracking data from landing page
-  const getStoredTracking = () => {
-    if (typeof window === 'undefined') return null
-    try {
-      const stored = localStorage.getItem('s8_tracking')
-      return stored ? JSON.parse(stored) : null
-    } catch {
-      return null
-    }
-  }
-
-  // Track button click and navigate to checkout
+  // Track button click and navigate to checkout.
+  //
+  // Attribution is handled entirely server-side via the httpOnly `s8_tid` cookie
+  // set by `middleware.ts`. The /api/payment-link endpoint reads that cookie and
+  // embeds `metadata[s8_tid]` into the Whop URL, which Whop's webhook preserves
+  // and uses for deterministic gclid lookup. No localStorage/URL param juggling.
   const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string) => {
-    // Report Google Ads conversion for button click
+    // Report Google Ads conversion for button click (client-side lead signal)
     reportLeadConversion()
 
-    // Track the click for analytics
+    // Track the click for analytics (legacy visitorId/sessionId still useful for funnel analytics)
     const visitorId = getVisitorId()
     const sessionId = getSessionId()
     const urlParams = new URLSearchParams(window.location.search)
     const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
-    
-    // Get stored gclid from landing page
-    const storedTracking = getStoredTracking()
-    const gclid = storedTracking?.gclid || urlParams.get('gclid')
+    const referralCode = urlParams.get('ref') || urlParams.get('referral')
 
-    await fetch('/api/analytics/track', {
+    fetch('/api/analytics/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -227,70 +218,37 @@ export default function SalesPage() {
         scrollPercent: scrollPercentRef.current,
         timeOnPageSeconds,
         deviceType: getDeviceType(),
-        utmSource: urlParams.get('utm_source') || storedTracking?.utm_source,
-        utmMedium: urlParams.get('utm_medium') || storedTracking?.utm_medium,
-        utmCampaign: urlParams.get('utm_campaign') || storedTracking?.utm_campaign,
+        utmSource: urlParams.get('utm_source'),
+        utmMedium: urlParams.get('utm_medium'),
+        utmCampaign: urlParams.get('utm_campaign'),
       }),
     }).catch(console.error)
 
-    // Store click data with gclid before redirecting to Whop
-    if (gclid) {
-      await fetch('/api/store-click-data', {
+    // Fetch the Whop URL with server-injected `metadata[s8_tid]` attribution.
+    // The server reads the httpOnly cookie and appends the token so it survives
+    // Whop's URL stripping and arrives intact in the webhook payload.
+    let whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+    try {
+      const response = await fetch('/api/payment-link', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          gclid,
-          gbraid: storedTracking?.gbraid,
-          wbraid: storedTracking?.wbraid,
-          utmSource: storedTracking?.utm_source || urlParams.get('utm_source'),
-          utmMedium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
-          utmCampaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
-          utmContent: storedTracking?.utm_content || urlParams.get('utm_content'),
-          utmTerm: storedTracking?.utm_term || urlParams.get('utm_term'),
-          visitorId,
-          sessionId,
-          timestamp: Date.now(),
+          referralCode: referralCode || null,
+          visitorId: visitorId || null,
+          sessionId: sessionId || null,
+          priceType: 'cohort',
         }),
-      }).catch(console.error)
-    }
-
-    // Fetch payment link from server (hidden from client)
-    let whopCheckoutUrl: string
-    try {
-      const response = await fetch('/api/payment-link')
+      })
       const data = await response.json()
       if (data.paymentLink) {
         whopCheckoutUrl = data.paymentLink
-      } else {
-        throw new Error('Payment link not available')
       }
     } catch (error) {
       console.error('Failed to fetch payment link:', error)
-      // Fallback for development only - should never happen in production
-      whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
+      // Fall through to the hardcoded fallback — attribution will be lost but checkout proceeds.
     }
-    
-    // Append UTM parameters and referral code if present
-    const params = new URLSearchParams()
-    const utmSource = urlParams.get('utm_source') || storedTracking?.utm_source
-    const utmMedium = urlParams.get('utm_medium') || storedTracking?.utm_medium
-    const utmCampaign = urlParams.get('utm_campaign') || storedTracking?.utm_campaign
-    const referralCode = urlParams.get('ref') || urlParams.get('referral')
-    
-    if (utmSource) params.set('utm_source', utmSource)
-    if (utmMedium) params.set('utm_medium', utmMedium)
-    if (utmCampaign) params.set('utm_campaign', utmCampaign)
-    if (referralCode) params.set('ref', referralCode)
-    if (visitorId) params.set('visitor_id', visitorId)
-    if (sessionId) params.set('session_id', sessionId)
-    // Pass gclid to Whop if available
-    if (gclid) params.set('gclid', gclid)
-    
-    const finalUrl = params.toString() 
-      ? `${whopCheckoutUrl}?${params.toString()}` 
-      : whopCheckoutUrl
-    
-    window.location.href = finalUrl
+
+    window.location.href = whopCheckoutUrl
   }
 
   return (
