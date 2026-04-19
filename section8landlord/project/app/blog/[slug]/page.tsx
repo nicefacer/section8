@@ -27,10 +27,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: article.metaTitle,
     description: article.metaDescription,
     keywords: article.keywords.join(', '),
+    alternates: {
+      canonical: `https://section8landlordcourse.online/blog/${article.slug}`,
+    },
     openGraph: {
       title: article.metaTitle,
       description: article.metaDescription,
       type: 'article',
+      url: `https://section8landlordcourse.online/blog/${article.slug}`,
       publishedTime: article.date,
       authors: [article.author],
     },
@@ -110,7 +114,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://bido.section8landlordcourse.online/blog/${article.slug}`,
+      '@id': `https://section8landlordcourse.online/blog/${article.slug}`,
     },
     keywords: article.keywords.join(', '),
   }
@@ -119,8 +123,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bido.section8landlordcourse.online/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://bido.section8landlordcourse.online/blog' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://section8landlordcourse.online/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://section8landlordcourse.online/blog' },
       { '@type': 'ListItem', position: 3, name: article.title },
     ],
   }

@@ -666,7 +666,17 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.description,
-    keywords: article.keywords
+    keywords: article.keywords,
+    alternates: {
+      // Canonical points to the canonical blog path under /blog/[slug]
+      canonical: `https://section8landlordcourse.online/blog/${article.slug}`,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.description,
+      type: 'article',
+      url: `https://section8landlordcourse.online/blog/${article.slug}`,
+    },
   }
 }
 
