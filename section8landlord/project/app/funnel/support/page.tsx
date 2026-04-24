@@ -194,7 +194,7 @@ export default function SupportPage() {
           </h1>
           
           <p className="text-xl text-slate-200 mb-8">
-            You're never alone. Our support team is available 24 hours a day, 7 days a week, 365 days a year for all April cohort members.
+            You're never alone. Our support team is available 24 hours a day, 7 days a week, 365 days a year for all May cohort members.
           </p>
 
           <div className="bg-green-900/30 border-2 border-green-500/50 rounded-xl p-8">
@@ -409,11 +409,11 @@ export default function SupportPage() {
         </div>
       </div>
 
-      {/* What April Cohort Members Say About Support */}
+      {/* What May Cohort Members Say About Support */}
       <div className="container mx-auto px-4 py-16 bg-slate-900/50">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-black text-white text-center mb-12">
-            💬 What April Cohort Members Say
+            💬 What May Cohort Members Say
           </h2>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -527,11 +527,11 @@ export default function SupportPage() {
           </p>
           
           <Button
-            onClick={() => handleEnrollClick('btn-support-final', 'support-final', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-support-final', 'support-final', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-6"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           
           <TrustBadges />

@@ -22,7 +22,7 @@
 ### Description Lines (90 characters max)
 1. Earn $10K-$25K/month with Section 8. Government pays rent. Recession-proof income. (82)
 2. Complete Section 8 system: deal analysis, compliance, tenant screening. Start today. (85)
-3. 800+ students building passive income. Government-subsidized rent. Join February cohort. (87)
+3. 800+ students building passive income. Government-subsidized rent. Join May cohort. (87)
 4. Turn rentals into cash machines. Section 8 certification + toolkit. First deal or refund. (90)
 5. Why chase rent? Government deposits for you. Learn the Section 8 system that works. (86)
 6. Build $500-$2K/month per property. Step-by-step training from active investors. (81)

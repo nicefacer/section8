@@ -30,79 +30,17 @@ function ThankYouContent() {
   const [email, setEmail] = useState('')
   const [referralsSent, setReferralsSent] = useState(0)
   const { reportPurchaseConversion } = useGoogleAdsConversion()
-
+  
   // Check if this is a lead confirmation or purchase thank you
   const confirmationStatus = searchParams.get('status')
   const confirmationMessage = searchParams.get('message')
   const isLeadConfirmation = confirmationStatus === 'success' || confirmationStatus === 'already_confirmed' || confirmationStatus === 'error'
-
-  // ── Purchase Conversion Firing ────────────────────────────────────────
-  // Strategy: poll /api/conversion-status (which reads the s8_tid cookie
-  // server-side and checks AttributionMap) until the Whop webhook has
-  // written the order ID. Then fire gtag with transaction_id=whopOrderId.
-  //
-  // Why: the webhook also fires a server-side conversion via Measurement
-  // Protocol using the SAME Whop order ID as `oid`. Google Ads dedupes
-  // client+server conversions that share a transaction_id, so a buyer
-  // counts exactly once regardless of which signal arrives first (or if
-  // the browser blocks the client-side pixel).
-  //
-  // Fallback: if polling times out, fire with no transaction_id so we
-  // still get a conversion (possibly counted twice, which Google Ads
-  // usually smooths out with its dedup heuristics on value + timing).
+  
+  // Track purchase conversion on page load
   useEffect(() => {
-    if (isLeadConfirmation) return
-
-    let cancelled = false
-    let fired = false
-    const maxAttempts = 8 // ~8 seconds total (1s intervals)
-    let attempt = 0
-
-    const fireWithOrderId = (whopOrderId: string, value: number) => {
-      if (fired) return
-      fired = true
-      reportPurchaseConversion(value || 997, whopOrderId)
-      console.log('[thankyou] fired purchase conversion', { whopOrderId, value })
-    }
-
-    const fireWithoutOrderId = () => {
-      if (fired) return
-      fired = true
-      // No server-side order ID available; fire with empty transactionId
-      // so the hook generates one locally. Double-count risk is minimal
-      // because server-side MP may not have fired either if no tid match.
+    // Only track if this is a purchase thank you page (not a lead confirmation)
+    if (!isLeadConfirmation) {
       reportPurchaseConversion(997, '')
-      console.warn('[thankyou] fired purchase conversion without Whop order ID (webhook lag or no tid)')
-    }
-
-    const poll = async () => {
-      if (cancelled || fired) return
-      attempt += 1
-      try {
-        const res = await fetch('/api/conversion-status', { cache: 'no-store' })
-        if (!res.ok) throw new Error(`status ${res.status}`)
-        const data = await res.json()
-
-        if (data.converted && data.whopOrderId) {
-          fireWithOrderId(data.whopOrderId, data.conversionValue || 997)
-          return
-        }
-      } catch (err) {
-        // Ignore network errors; we'll retry or fall back.
-      }
-
-      if (attempt >= maxAttempts) {
-        fireWithoutOrderId()
-        return
-      }
-
-      setTimeout(poll, 1000)
-    }
-
-    poll()
-
-    return () => {
-      cancelled = true
     }
   }, [isLeadConfirmation, reportPurchaseConversion])
   

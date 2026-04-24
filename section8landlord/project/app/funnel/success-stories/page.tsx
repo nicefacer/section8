@@ -523,11 +523,11 @@ export default function SuccessStoriesPage() {
           </h2>
           
           <Button
-            onClick={() => handleEnrollClick('btn-success-stories', 'success-stories', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-success-stories', 'success-stories', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-6"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           
           <TrustBadges />

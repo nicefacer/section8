@@ -122,8 +122,8 @@ export default function FAQPage() {
   const faqs = [
     {
       category: 'investment',
-      question: 'Why is the April cohort price lower than future cohorts?',
-      answer: 'We limit each cohort to 50 students for quality instruction and personal attention. The April cohort is offered at $997 as an early enrollment incentive. Starting with the June cohort, the price increases to $1,779. This isn\'t a gimmick—it\'s our way of rewarding decisive action and ensuring we have committed students. The later you wait, the more expensive it becomes.'
+      question: 'Why is the May cohort price lower than future cohorts?',
+      answer: 'We limit each cohort to 50 students for quality instruction and personal attention. The May cohort is offered at $997 as an early enrollment incentive. Starting with the July cohort, the price increases to $1,779. This isn\'t a gimmick—it\'s our way of rewarding decisive action and ensuring we have committed students. The later you wait, the more expensive it becomes.'
     },
     {
       category: 'investment',
@@ -383,11 +383,11 @@ export default function FAQPage() {
           </h2>
           
           <Button
-            onClick={() => handleEnrollClick('btn-faq-final', 'faq-final', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-faq-final', 'faq-final', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-6"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           
           <TrustBadges />

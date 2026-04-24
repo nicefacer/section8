@@ -188,24 +188,33 @@ export default function SalesPage() {
   const price = 997
   const nextCohortPrice = 1779
 
-  // Track button click and navigate to checkout.
-  //
-  // Attribution is handled entirely server-side via the httpOnly `s8_tid` cookie
-  // set by `middleware.ts`. The /api/payment-link endpoint reads that cookie and
-  // embeds `metadata[s8_tid]` into the Whop URL, which Whop's webhook preserves
-  // and uses for deterministic gclid lookup. No localStorage/URL param juggling.
+  // Get stored tracking data from landing page
+  const getStoredTracking = () => {
+    if (typeof window === 'undefined') return null
+    try {
+      const stored = localStorage.getItem('s8_tracking')
+      return stored ? JSON.parse(stored) : null
+    } catch {
+      return null
+    }
+  }
+
+  // Track button click and navigate to checkout
   const handleEnrollClick = async (buttonId: string, buttonPosition: string, buttonLabel: string) => {
-    // Report Google Ads conversion for button click (client-side lead signal)
+    // Report Google Ads conversion for button click
     reportLeadConversion()
 
-    // Track the click for analytics (legacy visitorId/sessionId still useful for funnel analytics)
+    // Track the click for analytics
     const visitorId = getVisitorId()
     const sessionId = getSessionId()
     const urlParams = new URLSearchParams(window.location.search)
     const timeOnPageSeconds = Math.round((Date.now() - pageLoadTimeRef.current) / 1000)
-    const referralCode = urlParams.get('ref') || urlParams.get('referral')
+    
+    // Get stored gclid from landing page
+    const storedTracking = getStoredTracking()
+    const gclid = storedTracking?.gclid || urlParams.get('gclid')
 
-    fetch('/api/analytics/track', {
+    await fetch('/api/analytics/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -218,37 +227,57 @@ export default function SalesPage() {
         scrollPercent: scrollPercentRef.current,
         timeOnPageSeconds,
         deviceType: getDeviceType(),
-        utmSource: urlParams.get('utm_source'),
-        utmMedium: urlParams.get('utm_medium'),
-        utmCampaign: urlParams.get('utm_campaign'),
+        utmSource: urlParams.get('utm_source') || storedTracking?.utm_source,
+        utmMedium: urlParams.get('utm_medium') || storedTracking?.utm_medium,
+        utmCampaign: urlParams.get('utm_campaign') || storedTracking?.utm_campaign,
       }),
     }).catch(console.error)
 
-    // Fetch the Whop URL with server-injected `metadata[s8_tid]` attribution.
-    // The server reads the httpOnly cookie and appends the token so it survives
-    // Whop's URL stripping and arrives intact in the webhook payload.
-    let whopCheckoutUrl = 'https://whop.com/section-8-landlord-cashflow-academy-cd9c/course-e1-bcb5/'
-    try {
-      const response = await fetch('/api/payment-link', {
+    // Store click data with gclid before redirecting to Whop
+    if (gclid) {
+      await fetch('/api/store-click-data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          referralCode: referralCode || null,
-          visitorId: visitorId || null,
-          sessionId: sessionId || null,
-          priceType: 'cohort',
+          gclid,
+          gbraid: storedTracking?.gbraid,
+          wbraid: storedTracking?.wbraid,
+          utmSource: storedTracking?.utm_source || urlParams.get('utm_source'),
+          utmMedium: storedTracking?.utm_medium || urlParams.get('utm_medium'),
+          utmCampaign: storedTracking?.utm_campaign || urlParams.get('utm_campaign'),
+          utmContent: storedTracking?.utm_content || urlParams.get('utm_content'),
+          utmTerm: storedTracking?.utm_term || urlParams.get('utm_term'),
+          visitorId,
+          sessionId,
+          timestamp: Date.now(),
         }),
-      })
-      const data = await response.json()
-      if (data.paymentLink) {
-        whopCheckoutUrl = data.paymentLink
-      }
-    } catch (error) {
-      console.error('Failed to fetch payment link:', error)
-      // Fall through to the hardcoded fallback — attribution will be lost but checkout proceeds.
+      }).catch(console.error)
     }
 
-    window.location.href = whopCheckoutUrl
+    // Redirect to Whop checkout
+    const whopCheckoutUrl = 'https://sandbox.whop.com/cashflow/s8now/'
+    
+    // Append UTM parameters and referral code if present
+    const params = new URLSearchParams()
+    const utmSource = urlParams.get('utm_source') || storedTracking?.utm_source
+    const utmMedium = urlParams.get('utm_medium') || storedTracking?.utm_medium
+    const utmCampaign = urlParams.get('utm_campaign') || storedTracking?.utm_campaign
+    const referralCode = urlParams.get('ref') || urlParams.get('referral')
+    
+    if (utmSource) params.set('utm_source', utmSource)
+    if (utmMedium) params.set('utm_medium', utmMedium)
+    if (utmCampaign) params.set('utm_campaign', utmCampaign)
+    if (referralCode) params.set('ref', referralCode)
+    if (visitorId) params.set('visitor_id', visitorId)
+    if (sessionId) params.set('session_id', sessionId)
+    // Pass gclid to Whop if available
+    if (gclid) params.set('gclid', gclid)
+    
+    const finalUrl = params.toString() 
+      ? `${whopCheckoutUrl}?${params.toString()}` 
+      : whopCheckoutUrl
+    
+    window.location.href = finalUrl
   }
 
   return (
@@ -258,12 +287,12 @@ export default function SalesPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-3">
-              <div className="font-black text-2xl mb-2">🎓 APRIL 2026 COHORT NOW ENROLLING — ⭐ APRIL SPECIAL ⭐</div>
+              <div className="font-black text-2xl mb-2">🎓 MAY 2026 COHORT NOW ENROLLING — ⭐ MAY SPECIAL ⭐</div>
               <div className="text-lg mb-3">
-                Cohort Starts: <span className="font-black text-yellow-300">April 25th, 2026</span>
+                Cohort Starts: <span className="font-black text-yellow-300">May 20th, 2026</span>
               </div>
               {/* Cohort Countdown Timer */}
-              <CohortCountdown targetDate="2026-04-25T00:00:00" />
+              <CohortCountdown targetDate="2026-05-20T00:00:00" />
             </div>
             
             {/* Progress Bar */}
@@ -285,7 +314,7 @@ export default function SalesPage() {
             
             <div className="text-center text-sm">
               <span className="opacity-90">Next Cohort: </span>
-              <span className="font-bold text-yellow-300">June 9th @ ${nextCohortPrice}</span>
+              <span className="font-bold text-yellow-300">July 7th @ ${nextCohortPrice}</span>
               <span className="opacity-90"> (90+ day wait)</span>
             </div>
           </div>
@@ -344,11 +373,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN APRIL COHORT - $997')}
+              onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN MAY COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
-              JOIN APRIL COHORT - $997
+              JOIN MAY COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
               🔒 Secure payment via Whop • Instant access after payment
@@ -502,14 +531,14 @@ export default function SalesPage() {
               </div>
               
               <h2 className="text-3xl font-black mb-4">
-                🎯 APRIL COHORT SPECIAL PRICING ⭐ APRIL SPECIAL ⭐
+                🎯 MAY COHORT SPECIAL PRICING ⭐ MAY SPECIAL ⭐
               </h2>
               <div className="flex items-center justify-center gap-4 mb-4">
                 <div className="text-2xl line-through opacity-75">${nextCohortPrice}</div>
                 <div className="text-7xl font-black">${price}</div>
               </div>
               <div className="text-3xl font-bold mb-6 text-yellow-300">
-                Save ${nextCohortPrice - price} - April Cohort ONLY! ⭐ April Special
+                Save ${nextCohortPrice - price} - May Cohort ONLY! ⭐ May Special
               </div>
               
               {/* Cohort Details Card */}
@@ -520,7 +549,7 @@ export default function SalesPage() {
                     <div className="text-sm">Spots Left</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
-                    <div className="text-yellow-400 font-black text-2xl mb-1">Apr 25th</div>
+                    <div className="text-yellow-400 font-black text-2xl mb-1">May 20th</div>
                     <div className="text-sm">Cohort Starts</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
@@ -568,7 +597,7 @@ export default function SalesPage() {
                     <span className="text-red-300 font-black">❌</span>
                     <div>
                       <div className="font-bold">Pay ${nextCohortPrice - price} More</div>
-                      <div className="text-sm opacity-90">June cohort price increases to ${nextCohortPrice}</div>
+                      <div className="text-sm opacity-90">July cohort price increases to ${nextCohortPrice}</div>
                     </div>
                   </div>
                 </div>
@@ -579,11 +608,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="max-w-4xl mx-auto mb-12 text-center">
             <Button
-              onClick={() => handleEnrollClick('btn-comparison', 'comparison', 'JOIN APRIL COHORT - $997')}
+              onClick={() => handleEnrollClick('btn-comparison', 'comparison', 'JOIN MAY COHORT - $997')}
               size="lg"
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
             >
-              JOIN APRIL COHORT - $997
+              JOIN MAY COHORT - $997
             </Button>
             <p className="text-slate-400 text-sm mt-3">
               🔒 Secure payment via Whop • Instant access after payment
@@ -595,7 +624,7 @@ export default function SalesPage() {
             <Card className="bg-slate-800 border-slate-600">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-black text-white mb-6 text-center">
-                  📅 Live Implementation Calendar - April Cohort ⭐
+                  📅 Live Implementation Calendar - May Cohort ⭐
                 </h3>
                 <p className="text-slate-300 text-center mb-6">
                   Join live workshops, get your deals reviewed, and implement alongside your cohort
@@ -640,7 +669,7 @@ export default function SalesPage() {
                 
                 <div className="mt-6 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-lg p-4 text-center">
                   <div className="text-white font-bold mb-2">🔴 Next Live Q&A Call</div>
-                  <div className="text-yellow-300 text-lg font-black">April 29th, 2026 • 7:00 PM ET</div>
+                  <div className="text-yellow-300 text-lg font-black">June 4th, 2026 • 7:00 PM ET</div>
                   <div className="text-slate-300 text-sm mt-1">Get your questions answered in real-time</div>
                 </div>
               </CardContent>
@@ -682,11 +711,11 @@ export default function SalesPage() {
           {/* CTA Button */}
           <div className="text-center mb-12">
             <button
-              onClick={() => handleEnrollClick('btn-toolkit-preview', 'toolkit-preview', `JOIN APRIL COHORT - $${price}`)}
+              onClick={() => handleEnrollClick('btn-toolkit-preview', 'toolkit-preview', `JOIN MAY COHORT - $${price}`)}
               className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all animate-pulse cursor-pointer inline-flex items-center gap-3"
             >
               <DollarSign className="w-8 h-8" />
-              JOIN APRIL COHORT - ${price}
+              JOIN MAY COHORT - ${price}
             </button>
             <p className="text-slate-300 mt-4 text-sm">
               🔒 Secure payment via Whop • Instant access after payment
@@ -694,7 +723,7 @@ export default function SalesPage() {
             <TrustBadges />
             <div className="mt-4">
               <p className="text-green-400 font-black text-xl mb-2">
-                ✅ Only {spotsRemaining} Spots Remaining in April Cohort
+                ✅ Only {spotsRemaining} Spots Remaining in May Cohort
               </p>
               <p className="text-yellow-300 text-lg max-w-2xl mx-auto">
                 Secure your spot now before we fill up. Next cohort is 90+ days away at ${nextCohortPrice}!
@@ -1279,11 +1308,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-testimonials', 'testimonials', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-testimonials', 'testimonials', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via Whop • Instant access after payment
@@ -1310,7 +1339,7 @@ export default function SalesPage() {
                   <div>
                     <h4 className="text-xl font-bold text-white mb-2">🔥 Live Cohort Kickoff</h4>
                     <p className="text-slate-300 mb-3">
-                      <strong className="text-yellow-500">Saturday, April 25th @ 12pm EST</strong>
+                      <strong className="text-yellow-500">Wednesday, May 20th @ 12pm EST</strong>
                     </p>
                     <p className="text-slate-400 text-sm">
                       2-hour orientation where we set goals, answer questions, and map your first 90 days. Recording provided if you can't make it live.
@@ -1331,10 +1360,10 @@ export default function SalesPage() {
                       <strong className="text-green-500">Every First Thursday @ 7pm EST</strong>
                     </p>
                     <ul className="text-slate-400 text-sm space-y-1">
-                      <li>• Apr 30th - Market Selection Deep Dive</li>
-                      <li>• May 30th - Deal Analysis Walkthroughs</li>
-                      <li>• Jun 27th - Tenant Screening Best Practices</li>
-                      <li>• Jul 25th - Property Management Automation</li>
+                      <li>• Jun 4th - Market Selection Deep Dive</li>
+                      <li>• Jul 2nd - Deal Analysis Walkthroughs</li>
+                      <li>• Aug 6th - Tenant Screening Best Practices</li>
+                      <li>• Sep 3rd - Property Management Automation</li>
                     </ul>
                   </div>
                 </div>
@@ -1379,7 +1408,7 @@ export default function SalesPage() {
 
             {/* Cohort Schedule Grid */}
             <div className="bg-slate-900 rounded-xl p-8 border border-slate-700">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center">📅 Your Cohort Schedule (Apr - Aug 2026)</h3>
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">📅 Your Cohort Schedule (May - Sep 2026)</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
@@ -1392,31 +1421,31 @@ export default function SalesPage() {
                   </thead>
                   <tbody className="text-slate-300">
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Apr 25, 2026</td>
+                      <td className="py-3 font-semibold">May 20, 2026</td>
                       <td className="py-3">Cohort Kickoff</td>
                       <td className="py-3">2 hours</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Apr 30, 2026</td>
+                      <td className="py-3 font-semibold">Jun 4, 2026</td>
                       <td className="py-3">Q&A - Market Selection</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">May 30, 2026</td>
+                      <td className="py-3 font-semibold">Jul 2, 2026</td>
                       <td className="py-3">Q&A - Deal Analysis</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr className="border-b border-slate-700/50">
-                      <td className="py-3 font-semibold">Jun 27, 2026</td>
+                      <td className="py-3 font-semibold">Aug 6, 2026</td>
                       <td className="py-3">Q&A - Tenant Screening</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
                     </tr>
                     <tr>
-                      <td className="py-3 font-semibold">Jul 25, 2026</td>
+                      <td className="py-3 font-semibold">Sep 3, 2026</td>
                       <td className="py-3">Q&A - Property Management</td>
                       <td className="py-3">90 min</td>
                       <td className="py-3"><span className="px-2 py-1 bg-red-600 text-white text-xs rounded">LIVE</span></td>
@@ -1437,11 +1466,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-cohort-details', 'cohort-details', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-cohort-details', 'cohort-details', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via Whop • Instant access after payment
@@ -1613,7 +1642,7 @@ export default function SalesPage() {
           <div className="mt-8 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6 text-center">
             <p className="text-yellow-500 font-bold text-xl mb-2">🚀 Your Name Could Be Here</p>
             <p className="text-white text-lg">
-              Join the April cohort and we'll be tracking YOUR first deal in 60-120 days.
+              Join the May cohort and we'll be tracking YOUR first deal in 60-120 days.
             </p>
           </div>
         </div>
@@ -1752,11 +1781,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-guarantee', 'guarantee', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-guarantee', 'guarantee', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via Whop • Instant access after payment
@@ -1772,8 +1801,8 @@ export default function SalesPage() {
           <div className="space-y-4">
             {[
               {
-                q: "Why is the April cohort price lower than future cohorts?",
-                a: "We limit each cohort to 50 students for quality instruction and personal attention. The April cohort is offered at $997 as an early enrollment incentive. Starting with the June cohort, the price increases to $1,779. This isn't a gimmick—it's our way of rewarding decisive action and ensuring we have committed students."
+                q: "Why is the May cohort price lower than future cohorts?",
+                a: "We limit each cohort to 50 students for quality instruction and personal attention. The May cohort is offered at $997 as an early enrollment incentive. Starting with the July cohort, the price increases to $1,779. This isn't a gimmick—it's our way of rewarding decisive action and ensuring we have committed students."
               },
               {
                 q: "Do I need real estate experience?",
@@ -1826,17 +1855,17 @@ export default function SalesPage() {
 
               <div className="bg-white/20 rounded-lg p-6 mb-8">
                 <div className="text-white text-lg mb-4">
-                  <strong>April Cohort Investment:</strong> ${price}
+                  <strong>May Cohort Investment:</strong> ${price}
                 </div>
                 <div className="text-yellow-300 text-2xl font-black mb-4">
-                  <strong>Your Savings vs. May Cohort:</strong> ${nextCohortPrice - price}
+                  <strong>Your Savings vs. July Cohort:</strong> ${nextCohortPrice - price}
                 </div>
                 <div className="bg-black/30 rounded-lg p-4 mb-4">
                   <div className="text-yellow-400 text-3xl font-black mb-2">
                     {spotsRemaining} Spots Remaining
                   </div>
                   <div className="text-white text-sm">
-                    in April Cohort (50 Student Limit)
+                    in May Cohort (50 Student Limit)
                   </div>
                 </div>
                 <div className="text-white text-lg">
@@ -1924,10 +1953,10 @@ export default function SalesPage() {
               </div>
 
               <button
-                onClick={() => handleEnrollClick('btn-pricing', 'pricing', `JOIN APRIL COHORT - $${price}`)}
+                onClick={() => handleEnrollClick('btn-pricing', 'pricing', `JOIN MAY COHORT - $${price}`)}
                 className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-3xl px-20 py-12 rounded-lg shadow-2xl transform hover:scale-105 transition-all cursor-pointer"
               >
-                JOIN APRIL COHORT - ${price}
+                JOIN MAY COHORT - ${price}
               </button>
 
               <TrustBadges />
@@ -1954,7 +1983,7 @@ export default function SalesPage() {
                   <li>• Delayed timeline: <span className="font-bold text-red-400">+90 days</span></li>
                 </ul>
                 <p className="text-yellow-400 font-black text-xl mt-4">
-                  $3,032 is what indecision costs. Your April spot expires when filled.
+                  $3,032 is what indecision costs. Your May spot expires when filled.
                 </p>
               </div>
             </CardContent>
@@ -2056,11 +2085,11 @@ export default function SalesPage() {
         {/* CTA Button */}
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <Button
-            onClick={() => handleEnrollClick('btn-final-cta', 'final-cta', 'JOIN APRIL COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-final-cta', 'final-cta', 'JOIN MAY COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all"
           >
-            JOIN APRIL COHORT - $997
+            JOIN MAY COHORT - $997
           </Button>
           <p className="text-slate-400 text-sm mt-3">
             🔒 Secure payment via Whop • Instant access after payment

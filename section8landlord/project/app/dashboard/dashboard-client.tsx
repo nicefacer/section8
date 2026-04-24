@@ -57,7 +57,7 @@ type Props = {
   certificate: Certificate
   userName: string
   serialId?: string
-  day90Stats: {
+  day90Stats?: {
     overallPercentage: number
     currentWeek: number
     daysElapsed: number
