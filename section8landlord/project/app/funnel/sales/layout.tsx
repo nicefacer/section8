@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 
 export const metadata: Metadata = {
   title: 'Enroll Now — Section 8 Landlord Cashflow Academy™',
@@ -96,16 +95,12 @@ const productJsonLd = {
 export default function SalesLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Script
-        id="ld-course"
+      <script
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
-      <Script
-        id="ld-product"
+      <script
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
       {children}
