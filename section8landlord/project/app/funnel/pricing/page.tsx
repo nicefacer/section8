@@ -282,11 +282,11 @@ export default function PricingPage() {
           </div>
           
           <Button
-            onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN MAY COHORT - $997')}
+            onClick={() => handleEnrollClick('btn-hero', 'hero', 'JOIN APRIL COHORT - $997')}
             size="lg"
             className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-black text-2xl px-16 py-10 rounded-lg shadow-2xl transform hover:scale-105 transition-all mb-6"
           >
-            JOIN MAY COHORT - $997
+            JOIN APRIL COHORT - $997
           </Button>
           <TrustBadges />
         </div>
@@ -481,19 +481,19 @@ export default function PricingPage() {
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto bg-gradient-to-r from-red-900/50 to-orange-900/50 border-2 border-red-500/50 rounded-xl p-10">
           <h3 className="text-2xl font-black text-white text-center mb-4">
-            ⚠️ May Special Expires Soon
+            ⚠️ April Special Expires Soon
           </h3>
           
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div className="text-center">
-              <div className="text-slate-400 text-sm mb-2">MAY COHORT</div>
+              <div className="text-slate-400 text-sm mb-2">APRIL COHORT</div>
               <div className="text-5xl font-black text-green-400">${price}</div>
               <div className="text-sm text-slate-400 mt-2">Limited slots • Closes when full</div>
             </div>
             <div className="text-center border-l border-slate-700">
-              <div className="text-slate-400 text-sm mb-2">JULY COHORT + FUTURE</div>
+              <div className="text-slate-400 text-sm mb-2">JUNE COHORT + FUTURE</div>
               <div className="text-5xl font-black text-red-400">${nextCohortPrice}</div>
-              <div className="text-sm text-slate-400 mt-2">90+ day delay after May closes</div>
+              <div className="text-sm text-slate-400 mt-2">90+ day delay after April closes</div>
             </div>
           </div>
 
@@ -507,11 +507,11 @@ export default function PricingPage() {
 
             <div className="mt-8">
               <Button
-                onClick={() => handleEnrollClick('btn-pricelock', 'pricelock', 'LOCK IN MAY PRICE NOW - $997')}
+                onClick={() => handleEnrollClick('btn-pricelock', 'pricelock', 'LOCK IN APRIL PRICE NOW - $997')}
                 size="lg"
                 className="bg-green-500 hover:bg-green-600 text-white font-black text-lg px-12 py-8 rounded-lg shadow-xl hover:scale-105 transition-all"
               >
-                LOCK IN MAY PRICE NOW - $997
+                LOCK IN APRIL PRICE NOW - $997
               </Button>
             </div>
           </div>
