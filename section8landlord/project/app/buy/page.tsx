@@ -550,6 +550,10 @@ export default function BuyPage() {
               <span className="text-green-400 font-bold">$68,300</span>
               <span className="text-gray-500 text-sm block mt-1">(Includes platform + all content + marketing assets + transition support)</span>
             </p>
+            <div className="mt-4 inline-flex items-start gap-2 bg-amber-950/40 border border-amber-700/40 rounded-lg px-5 py-3 text-sm text-amber-300 max-w-xl mx-auto">
+              <span className="text-amber-400 mt-0.5 flex-shrink-0">⚠️</span>
+              <span><strong>Note:</strong> You are not inheriting any students. You are starting fresh with your own.</span>
+            </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
