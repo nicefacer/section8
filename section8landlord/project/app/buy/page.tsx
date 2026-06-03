@@ -21,7 +21,7 @@ const faqs = [
   { q: 'Do I need real estate experience?', a: "No. The course teaches everything. You’re selling education, not doing real estate yourself. The content was created by an expert with 50+ Section 8 units and a $17M+ portfolio." },
   { q: 'Do I need tech experience?', a: "No. The platform is fully built and stable. Everything runs on Vercel (one-click deploys) and Supabase (managed database). If you ever need a code change, any Next.js developer can handle it for $500–$1,000." },
   { q: 'Is the platform scalable?', a: "Yes. Built with Next.js and Supabase on modern cloud infrastructure. It handles 10 students or 10,000+ simultaneously without performance issues or extra infrastructure costs." },
-  { q: "What's the ROI timeline?", a: "At $997 per sale and $55,000 asking price, you break even at 56 sales. With Google Ads generating leads at $37, you could break even in 2–4 months with moderate ad spend. Aggressive marketers could break even in 30–60 days." },
+  { q: "What's the ROI timeline?", a: "At $997 per sale and $68,300 asking price, you break even at 69 sales. With Google Ads generating leads at $37, you could break even in 2–4 months with moderate ad spend. Aggressive marketers could break even in 30–60 days." },
   { q: 'Can I rebrand this?', a: "Yes, you own it completely. However, if you choose to change the brand, we will pull down all existing Section 8 Landlord Cashflow Academy branding, content, and associated assets. The current brand is already established with existing students and SEO presence, so rebranding means starting fresh on brand recognition." },
   { q: 'Is there a non-compete?', a: "Yes. The seller agrees not to compete in Section 8 education for 3 years." },
   { q: 'As a buyer, can I test the product myself?', a: "Absolutely. Pay the $997 enrollment fee, go through the entire course as a student, test the dashboard, use the deal calculator, participate in the forums, and experience exactly what your future customers will experience. This is the best due diligence you can do — and you’ll recoup that $997 with your first sale after acquisition." },
@@ -110,7 +110,7 @@ export default function BuyPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
             <div className="bg-white/10 backdrop-blur rounded-2xl p-4 sm:p-6 border border-white/20 text-center w-full sm:w-auto">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-green-400">$55,000</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-green-400">$68,300</div>
               <div className="text-xs sm:text-sm text-gray-300 mt-1">Asking Price</div>
             </div>
             <div className="bg-white/10 backdrop-blur rounded-2xl p-4 sm:p-6 border border-white/20 text-center w-full sm:w-auto">
@@ -235,13 +235,13 @@ export default function BuyPage() {
                   </div>
                   <div>
                     <div className="text-sm text-gray-400 mb-1">Monthly Profit</div>
-                    <div className="text-3xl font-black text-green-300">$122,116</div>
-                    <div className="text-xs text-gray-500 mt-1">After $5,400 ads + $100 operating costs</div>
+                    <div className="text-3xl font-black text-green-300">$120,892</div>
+                    <div className="text-xs text-gray-500 mt-1">After $6,724 total monthly expenses</div>
                   </div>
                   <div>
                     <div className="text-sm text-gray-400 mb-1">Weeks to Break Even</div>
-                    <div className="text-3xl font-black text-amber-400">~1.8</div>
-                    <div className="text-xs text-gray-500 mt-1">On $55,000 purchase price</div>
+                    <div className="text-3xl font-black text-amber-400">~2.1</div>
+                    <div className="text-xs text-gray-500 mt-1">On $68,300 purchase price</div>
                   </div>
                 </div>
               </div>
@@ -319,7 +319,10 @@ export default function BuyPage() {
                 ['Model', 'Course Sales + Certificates + Referrals'],
                 ['Status', 'Operational, proven revenue model'],
                 ['Operating Cost', 'Under $100/month'],
-                ['Price', '$55,000 (flexible terms)'],
+                ['Price', '$68,300 (flexible terms)'],
+                ['Monthly Expenses', '~$6,724'],
+                ['Monthly Revenue', '~$127,616'],
+                ['Net Monthly Profit', '~$120,892'],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between py-3 border-b border-gray-800 last:border-0">
                   <span className="text-gray-400">{k}</span>
@@ -401,6 +404,80 @@ export default function BuyPage() {
         </div>
       </section>
 
+      {/* ===== MONTHLY P&L ===== */}
+      <section className="bg-gray-950 py-20">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-black mb-4">Monthly Cost &amp; Revenue Snapshot</h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Real numbers from actual operations — full transparency so you can plan from day one.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
+            {/* Expenses */}
+            <div className="bg-gray-900 border border-red-800/30 rounded-2xl p-7">
+              <h3 className="text-xl font-bold text-red-400 mb-6">📉 Estimated Monthly Expenses</h3>
+              <div className="space-y-3">
+                {[
+                  ['Emailing', '$50'],
+                  ['Google Ads', '$4,808'],
+                  ['Hosting', '$41'],
+                  ['Domain', '$1'],
+                  ['Code Maintenance/Updates', '$1,779'],
+                  ['Database (Supabase)', '$25'],
+                  ['AI API', '$20'],
+                ].map(([label, cost]) => (
+                  <div key={label} className="flex justify-between items-center text-sm border-b border-gray-800 pb-2 last:border-0">
+                    <span className="text-gray-400">{label}</span>
+                    <span className="text-white font-semibold">{cost}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between items-center pt-2">
+                  <span className="font-bold text-white">Total</span>
+                  <span className="font-black text-red-400 text-lg">$6,724</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Revenue */}
+            <div className="bg-gray-900 border border-green-800/30 rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-green-400 mb-6">📈 Estimated Monthly Revenue</h3>
+                <div className="text-center py-6">
+                  <div className="text-5xl font-black text-green-400 mb-3">$127,616</div>
+                  <div className="text-gray-500 text-sm">128 students × $997</div>
+                </div>
+              </div>
+              <div className="bg-green-950/40 border border-green-800/30 rounded-xl p-4 text-center text-xs text-gray-400">
+                Pricing: $997 (special) / $1,779 (regular) per enrollment
+              </div>
+            </div>
+
+            {/* Net Profit */}
+            <div className="bg-gradient-to-br from-green-950/60 to-emerald-950/60 border border-green-600/40 rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-emerald-400 mb-6">💰 Net Monthly Profit</h3>
+                <div className="text-center py-6">
+                  <div className="text-5xl font-black text-emerald-400 mb-3">$120,892</div>
+                  <div className="text-gray-500 text-sm">Revenue − Expenses</div>
+                </div>
+              </div>
+              <div className="bg-emerald-950/40 border border-emerald-800/30 rounded-xl p-4 text-center">
+                <div className="text-xs text-gray-400 mb-1">Profit Margin</div>
+                <div className="text-2xl font-black text-emerald-300">94.7%</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-amber-950/20 border border-amber-700/30 rounded-xl p-5 text-center">
+            <p className="text-amber-300 text-sm leading-relaxed">
+              <strong>⚠️ Warning:</strong> These numbers are not typical. Actual results may be significantly higher or lower depending on your marketing execution, ad spend, audience, and business decisions. This is not a guarantee of income.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ===== THE OPPORTUNITY - GROWTH LEVERS ===== */}
       <section className="bg-gradient-to-br from-purple-950/50 via-gray-950 to-blue-950/50 py-20">
         <div className="max-w-5xl mx-auto px-4">
@@ -470,7 +547,8 @@ export default function BuyPage() {
             <p className="text-gray-400 text-lg">
               Estimated build cost from scratch:{' '}
               <span className="text-red-400 font-bold line-through">$90,000+</span> &rarr; You pay{' '}
-              <span className="text-green-400 font-bold">$55,000</span>
+              <span className="text-green-400 font-bold">$68,300</span>
+              <span className="text-gray-500 text-sm block mt-1">(Includes platform + all content + marketing assets + transition support)</span>
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -655,7 +733,7 @@ export default function BuyPage() {
             <div className="bg-gray-950 border border-gray-800 rounded-2xl p-8">
               <div className="text-sm font-bold text-gray-500 mb-2">OPTION 1</div>
               <h3 className="text-2xl font-bold mb-4">Cash Payment</h3>
-              <div className="text-4xl font-black text-green-400 mb-4">$55,000</div>
+              <div className="text-4xl font-black text-green-400 mb-4">$68,300</div>
               <ul className="space-y-2 text-gray-400 text-sm">
                 <li>&#10003; Full payment upfront</li>
                 <li>&#10003; Immediate complete transfer</li>
@@ -669,11 +747,11 @@ export default function BuyPage() {
               </div>
               <div className="text-sm font-bold text-blue-400 mb-2">OPTION 2</div>
               <h3 className="text-2xl font-bold mb-4">90-Day Payment Plan</h3>
-              <div className="text-4xl font-black text-green-400 mb-4">$55,000</div>
+              <div className="text-4xl font-black text-green-400 mb-4">$68,300</div>
               <ul className="space-y-2 text-gray-300 text-sm">
-                <li>&#10003; <strong>$20,000</strong> down payment (day 1)</li>
-                <li>&#10003; <strong>$17,500</strong> at 30 days</li>
-                <li>&#10003; <strong>$17,500</strong> at 60 days</li>
+                <li>&#10003; <strong>$25,000</strong> down payment (day 1)</li>
+                <li>&#10003; <strong>$21,650</strong> at 30 days</li>
+                <li>&#10003; <strong>$21,650</strong> at 60 days</li>
                 <li>&#10003; 0% interest</li>
                 <li>&#10003; Full access from day 1</li>
                 <li>&#10003; 90 days tech support included</li>
@@ -682,10 +760,10 @@ export default function BuyPage() {
             <div className="bg-gray-950 border border-gray-800 rounded-2xl p-8">
               <div className="text-sm font-bold text-gray-500 mb-2">OPTION 3</div>
               <h3 className="text-2xl font-bold mb-4">Extended Plan</h3>
-              <div className="text-4xl font-black text-yellow-400 mb-4">$57,000</div>
+              <div className="text-4xl font-black text-yellow-400 mb-4">$70,300</div>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li>&#10003; $18,000 down payment</li>
-                <li>&#10003; $6,500 x 6 monthly payments</li>
+                <li>&#10003; $22,300 down payment</li>
+                <li>&#10003; $8,000 × 6 monthly payments</li>
                 <li>&#10003; Full access from day 1</li>
                 <li>&#10003; Small premium for extended terms</li>
               </ul>
@@ -693,9 +771,9 @@ export default function BuyPage() {
             <div className="bg-gray-950 border border-gray-800 rounded-2xl p-8">
               <div className="text-sm font-bold text-gray-500 mb-2">OPTION 4</div>
               <h3 className="text-2xl font-bold mb-4">Revenue Share</h3>
-              <div className="text-4xl font-black text-purple-400 mb-4">$30K + %</div>
+              <div className="text-4xl font-black text-purple-400 mb-4">$35K + %</div>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li>&#10003; $30,000 down payment</li>
+                <li>&#10003; $35,000 down payment</li>
                 <li>&#10003; 10% of gross sales for 12 months</li>
                 <li>&#10003; For confident marketing-savvy buyers</li>
                 <li>&#10003; Aligned incentives</li>
@@ -966,7 +1044,7 @@ export default function BuyPage() {
 
       {/* ===== FOOTER ===== */}
       <footer className="bg-gray-950 border-t border-gray-800 py-8 text-center text-sm text-gray-500 pb-24 sm:pb-8">
-        <p>&copy; 2026 Section 8 Landlord Cashflow Academy &middot; Business For Sale &middot; $55,000</p>
+        <p>&copy; 2026 Section 8 Landlord Cashflow Academy &middot; Business For Sale &middot; $68,300</p>
         <p className="mt-2 max-w-xl mx-auto">
           All information is true and accurate to the best of the seller&apos;s knowledge. Financial projections
           are estimates based on industry standards and are not guarantees.
