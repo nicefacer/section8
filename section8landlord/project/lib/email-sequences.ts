@@ -470,6 +470,310 @@ export const SEQUENCE_EMAILS = {
     `
   }),
 
+  // ──────────────────────────────────────────────────────────────
+  // V2 Sprint 2: Tier-aware nurture / onboarding / lifecycle emails
+  // No discount language anywhere — value-only. (Per business decision.)
+  // ──────────────────────────────────────────────────────────────
+
+  // ── seq_free_to_paid (5 emails) ─────────────────────────────────
+  free_d0_welcome: (name: string | null) => ({
+    subject: 'Welcome to Section 8 Landlord Mastery — Module 1 access inside',
+    content: `
+      <h2 style="color: #1e3a5f;">You're in, ${name || 'there'} 🎉</h2>
+      <p>Your free account is active. Here's what's unlocked right now:</p>
+      <ul>
+        <li>✅ <strong>Module 1: Section 8 Foundations</strong> — same lesson our paid students start with</li>
+        <li>✅ <strong>Deal Calculator preview</strong> — run real numbers on real properties</li>
+        <li>✅ Your own student dashboard</li>
+      </ul>
+      <p>Login credentials are in your inbox (the email titled "Welcome to Section 8 Landlord Cashflow Academy").</p>
+      <center><a href="${SITE_URL}/auth/student-login" class="cta-button">Open My Dashboard →</a></center>
+      <p>Over the next two weeks, I'll send you four short emails covering exactly what you'd build with each paid plan and why our active students chose the one they did. No discounts, no fake urgency — just the math.</p>
+      <p>— Section 8 Landlord Mastery</p>
+    `,
+  }),
+
+  free_d2_what_next: (name: string | null) => ({
+    subject: 'What "Module 2" actually unlocks (and why we stop you at Module 1)',
+    content: `
+      <h2 style="color: #1e3a5f;">Why Module 1 ends where it does</h2>
+      <p>Hey ${name || 'there'},</p>
+      <p>Module 1 covers the <strong>foundations</strong>: voucher math, PHA basics, and how Section 8 actually pays. That's enough to know whether this strategy fits you.</p>
+      <p>Module 2 is where the system kicks in. You learn:</p>
+      <ul>
+        <li>How to pick markets where Section 8 pays <em>above</em> market rent</li>
+        <li>The 6-criteria filter our students use to shortlist deals</li>
+        <li>How to read a HUD payment standard table</li>
+      </ul>
+      <p>That's why Standard ($1,997 lifetime) starts paying for itself with the first property most students close. It's not a discount pitch — it's a "the system has to be complete to work" pitch.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">See Plan Comparison</a></center>
+      <p>Tomorrow: a real Standard student's first deal. Real numbers, real PHA, real ZIP.</p>
+    `,
+  }),
+
+  free_d5_case: (name: string | null) => ({
+    subject: 'How a Standard-plan student found a $650/mo cash-flow deal in 30 days',
+    content: `
+      <h2 style="color: #1e3a5f;">From Module 1 to first deal: 30 days</h2>
+      <p>Hey ${name || 'there'},</p>
+      <p>Nathan joined on Standard at $1,997. Within 30 days:</p>
+      <ul>
+        <li>Used Module 4 (Market Selection) to narrow down to 2 ZIPs in Memphis</li>
+        <li>Pulled FMR + payment standard data with our spreadsheet</li>
+        <li>Ran 12 properties through the Deal Calculator</li>
+        <li>Closed on a 3-bed at $74,000 with $650/mo positive cash flow at HUD rent</li>
+      </ul>
+      <p>That deal pays the Standard tuition back in <strong>3 months</strong>.</p>
+      <p>The point isn't speed. The point is the system: market → property → numbers → close. Module 1 alone won't get you there. Modules 2–12 will.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">Pick Your Plan</a></center>
+    `,
+  }),
+
+  free_d9_compare: (name: string | null) => ({
+    subject: 'Standard vs Pro vs Elite — which one matches your portfolio goals?',
+    content: `
+      <h2 style="color: #1e3a5f;">Quick decision framework</h2>
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>Three plans, three investor profiles:</p>
+      <ul>
+        <li><strong>Standard ($1,997 once)</strong> — You'll buy 1–3 properties total. You want the system, the calculator, the templates. You don't need ongoing reviews.</li>
+        <li><strong>Pro ($97/mo)</strong> — You're scaling. 1+ properties per quarter. You want our review team behind every deal, the community, and the browser extension that flags Section 8 deals on Zillow / Hemlane in real time.</li>
+        <li><strong>Elite ($997/yr)</strong> — Same as Pro, prepaid annually, with priority deal review queue and an annual portfolio strategy session.</li>
+      </ul>
+      <p>If Pro pays for itself with one missed-bad-deal review, it's the right call. If you'll close 1–2 deals total, Standard is.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">Compare All Plans</a></center>
+    `,
+  }),
+
+  free_d14_decide: (name: string | null) => ({
+    subject: 'Last email in this sequence — pick the plan that matches your goals',
+    content: `
+      <h2 style="color: #1e3a5f;">Decision time</h2>
+      <p>Hey ${name || 'there'},</p>
+      <p>You've had Module 1 for two weeks. You've seen the system, run the calculator, and read the math.</p>
+      <p>If something clicked — pick the plan that matches how actively you're investing this year and lock it in. If it didn't click, no problem. Keep the free account. Module 1 is yours.</p>
+      <p>Either way — thank you for being here.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">Choose Your Plan</a></center>
+      <p>— Section 8 Landlord Mastery</p>
+    `,
+  }),
+
+  // ── seq_standard_onboarding (5 emails) ───────────────────────────
+  std_d0_welcome: (name: string | null) => ({
+    subject: "You're in — your Standard plan login + 90-day game plan",
+    content: `
+      <h2 style="color: #1e3a5f;">Welcome to Standard, ${name || 'investor'} 🚀</h2>
+      <p>Full curriculum is unlocked. All tools are unlocked. Login credentials are in your inbox.</p>
+      <p>Suggested 90-day game plan:</p>
+      <ul>
+        <li><strong>Week 1:</strong> Modules 1–3</li>
+        <li><strong>Week 2–3:</strong> Modules 4–6 + run 5 deals through the calculator</li>
+        <li><strong>Week 4:</strong> Submit your first property to your portfolio for credentialing</li>
+        <li><strong>Week 5–8:</strong> Modules 7–10 + start contacting your local PHA</li>
+        <li><strong>Week 9–12:</strong> Make offers</li>
+      </ul>
+      <center><a href="${SITE_URL}/dashboard" class="cta-button">Open My Dashboard</a></center>
+    `,
+  }),
+
+  std_d7_first_step: (name: string | null) => ({
+    subject: 'Week 1 check-in: complete Module 2 + run your first deal',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>Quick check: have you finished Module 2 and run a property through the Deal Calculator yet?</p>
+      <p>If not, this is the moment. Module 2 reframes how Section 8 numbers work. Without it, the calculator is just a spreadsheet.</p>
+      <center><a href="${SITE_URL}/course" class="cta-button">Continue Module 2</a></center>
+    `,
+  }),
+
+  std_d30_progress: (name: string | null) => ({
+    subject: '30-day check-in: are you on track for your first deal?',
+    content: `
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>30 days into your Standard plan. The students who close their first deal in 90 days have these in common at this point:</p>
+      <ul>
+        <li>Modules 1–6 complete</li>
+        <li>Picked a target market and ZIP</li>
+        <li>Run 10+ properties through the calculator</li>
+        <li>Have at least one PHA contact</li>
+      </ul>
+      <p>If you're behind, no judgement — but reply and tell me what's blocking you. I read these.</p>
+    `,
+  }),
+
+  std_d60_pro_pitch: (name: string | null) => ({
+    subject: 'Why Standard students upgrade to Pro by month 2',
+    content: `
+      <h2 style="color: #1e3a5f;">When Pro starts to pay for itself</h2>
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>You bought Standard because you wanted the system. Most students who upgrade to Pro do so for one reason:</p>
+      <p><strong>They want a second pair of expert eyes on the deal before they sign.</strong></p>
+      <p>Pro adds 3 deal reviews per month with 48-hour SLA. One catch on one bad deal pays for the year of Pro.</p>
+      <p>Plus: monthly market updates (HUD changes, voucher waitlist deltas), the community for deal partnerships, and the browser extension for real-time Section 8 scoring.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">See Pro Plan</a></center>
+    `,
+  }),
+
+  std_d90_review: (name: string | null) => ({
+    subject: '90 days in — would Pro have changed your last deal?',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>90-day mark. Two questions to ask yourself honestly:</p>
+      <ol>
+        <li>Did you submit any deal where you wished a Section 8 expert had reviewed it first?</li>
+        <li>Have you been searching listings on Zillow / Redfin / Hemlane and wishing you had instant Section 8 scoring?</li>
+      </ol>
+      <p>If yes to either, Pro exists for that exact reason.</p>
+      <center><a href="${SITE_URL}/funnel/pricing" class="cta-button">Activate Pro</a></center>
+    `,
+  }),
+
+  // ── seq_pro_onboarding (5 emails) ────────────────────────────────
+  pro_d0_welcome: (name: string | null) => ({
+    subject: "Welcome to Pro — here's what to do in your first 24 hours",
+    content: `
+      <h2 style="color: #1e3a5f;">Welcome, ${name || 'investor'} — let's get the most out of Pro</h2>
+      <p>In the next 24 hours, do these three things:</p>
+      <ol>
+        <li><strong>Open your dashboard</strong> — see your deal review counter (3 / month) and the community link</li>
+        <li><strong>Submit your first deal review</strong> — even a "looking at this listing, what do you think?" counts</li>
+        <li><strong>Join the community</strong> — introduce yourself in the welcome thread</li>
+      </ol>
+      <center><a href="${SITE_URL}/dashboard" class="cta-button">Open Pro Dashboard</a></center>
+    `,
+  }),
+
+  pro_d3_review_demo: (name: string | null) => ({
+    subject: 'How to submit your first deal review (and what associates look for)',
+    content: `
+      <h2 style="color: #1e3a5f;">The 4 things every deal review covers</h2>
+      <p>Hey ${name || 'there'},</p>
+      <p>When you submit a property for review, our associate scores it on 4 axes:</p>
+      <ul>
+        <li><strong>Location (30%)</strong> — PHA voucher demand vs. waitlist length</li>
+        <li><strong>Cash flow (40%)</strong> — rent minus PITI minus operating expenses</li>
+        <li><strong>Property condition (20%)</strong> — 47-point HUD inspection checklist</li>
+        <li><strong>Voucher waitlist (10%)</strong> — months of average wait</li>
+      </ul>
+      <p>You'll get a score 0-100 with reasoning. Score &gt; 75 = pursue. Score &lt; 50 = reject. 50-75 = needs human judgement (that's the most valuable category).</p>
+      <center><a href="${SITE_URL}/deal-review" class="cta-button">Submit a Deal</a></center>
+    `,
+  }),
+
+  pro_d7_community: (name: string | null) => ({
+    subject: 'Inside the Pro community: 5 conversations happening right now',
+    content: `
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>Sample of threads happening in the community this week:</p>
+      <ul>
+        <li>"Memphis PHA changed payment standards mid-cycle — anyone seeing this?"</li>
+        <li>"Inspection failed for outlet covers. What's the fastest fix?"</li>
+        <li>"Looking for a partner on a 4-unit in Birmingham — who's interested?"</li>
+        <li>"Tenant requested transfer. Worth it to keep them?"</li>
+        <li>"Detroit FMR jumped 8% — does the deal I shared still pencil?"</li>
+      </ul>
+      <p>This is what you're paying for. Not the videos — the room.</p>
+      <center><a href="${SITE_URL}/dashboard" class="cta-button">Open Community</a></center>
+    `,
+  }),
+
+  pro_d14_extension: (name: string | null) => ({
+    subject: 'Activate your browser extension (Hemlane + Zillow + Redfin)',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>Your Pro plan includes our Section 8 browser extension. It overlays a sidebar on every Zillow, Redfin, Realtor.com, and Hemlane listing showing:</p>
+      <ul>
+        <li>Section 8 score (0-100)</li>
+        <li>FMR vs list price</li>
+        <li>Local PHA payment standard range</li>
+        <li>Voucher waitlist length</li>
+        <li>One-click "Submit to Deal Review Associate"</li>
+      </ul>
+      <p><em>Coming soon</em> — when it ships you'll get an activation email with your one-time magic link.</p>
+    `,
+  }),
+
+  pro_d30_first_deal: (name: string | null) => ({
+    subject: '30-day check-in: have you submitted your first 3 deals?',
+    content: `
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>You're 30 days into Pro. The most successful Pro members hit one number by day 30: <strong>3 deal review submissions</strong>.</p>
+      <p>Even if none of them are buy candidates. The exercise of submitting trains your eye and uses the feature you're paying for.</p>
+      <p>If you haven't yet, this is your nudge.</p>
+      <center><a href="${SITE_URL}/deal-review" class="cta-button">Submit a Deal Review</a></center>
+    `,
+  }),
+
+  // ── seq_renewal_reminder (Elite annual; 30/14/3 days) ────────────
+  elite_renew_d_minus_30: (name: string | null) => ({
+    subject: 'Your Elite Annual renews in 30 days — here\'s what changed this year',
+    content: `
+      <h2 style="color: #1e3a5f;">Your year of Elite — by the numbers</h2>
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>Your Elite annual renews in 30 days. Quick recap of what shipped this year for Elite members:</p>
+      <ul>
+        <li>Browser extension launched (Hemlane + Zillow + Redfin + Realtor.com)</li>
+        <li>LIHTC + Workforce Housing modules added</li>
+        <li>Monthly market update cadence locked in</li>
+        <li>New compliance audit-trail features (coming soon)</li>
+      </ul>
+      <p>No action needed — your card on file will be charged automatically. The locked-in price stays locked.</p>
+    `,
+  }),
+
+  elite_renew_d_minus_14: (name: string | null) => ({
+    subject: 'Elite renewal in 14 days — locked-in price reminder',
+    content: `
+      <p>${name ? name + ',' : 'Hey,'}</p>
+      <p>Friendly heads-up: your Elite Annual renews in 14 days. You're locked in at $997/yr forever as long as you stay subscribed.</p>
+      <p>If anything's changed about how you want to invest this year, reply to this email and let me know. We can talk it through.</p>
+    `,
+  }),
+
+  elite_renew_d_minus_3: (name: string | null) => ({
+    subject: 'Elite renews in 3 days — anything you want to flag with us first?',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>3-day reminder before your Elite Annual renewal. If your card on file changed or you have any questions, this is the window.</p>
+      <p>Otherwise we'll see you for another year of priority deal reviews and locked-in pricing.</p>
+    `,
+  }),
+
+  // ── seq_dunning (3 emails over 7 days) ───────────────────────────
+  dun_d1_retry: (name: string | null) => ({
+    subject: "Heads up — your last payment didn't go through",
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>Whop tried to renew your Pro / Elite subscription and the charge didn't go through. Usually this means:</p>
+      <ul>
+        <li>Card expired</li>
+        <li>Bank flagged the charge</li>
+        <li>Insufficient funds</li>
+      </ul>
+      <p>Whop will retry automatically over the next few days. If you'd rather update the card now and skip the retry cycle:</p>
+      <center><a href="https://whop.com/account/billing" class="cta-button">Update Payment Method</a></center>
+    `,
+  }),
+
+  dun_d3_retry: (name: string | null) => ({
+    subject: 'Update your card to keep your Pro features active',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>Day 3 of payment retries. Your Pro features (deal reviews, community, extension, monthly market updates) are still active for now, but they pause if the renewal can't go through by day 7.</p>
+      <center><a href="https://whop.com/account/billing" class="cta-button">Fix Payment Method</a></center>
+    `,
+  }),
+
+  dun_d7_final: (name: string | null) => ({
+    subject: 'Final notice: your Pro access pauses today unless you update your card',
+    content: `
+      <p>Hey ${name || 'there'},</p>
+      <p>Day 7. Your subscription is being marked PAST_DUE and Pro features will pause within 24 hours unless the renewal goes through.</p>
+      <p>The fastest fix is to update your card directly in Whop — your account, history, deal reviews, and community standing all stay intact. You can pick up exactly where you left off.</p>
+      <center><a href="https://whop.com/account/billing" class="cta-button">Update Payment Now</a></center>
+    `,
+  }),
+
   // Email 7: Day 7 - Urgency
   email_7_urgency: (name: string | null) => ({
     subject: '⏰ Last chance: Price increases at midnight',
@@ -514,6 +818,73 @@ export const SEQUENCE_EMAILS = {
 // =============================================
 // Sequence Management Functions
 // =============================================
+
+/**
+ * V2: Start a tier-aware sequence for a logged-in User.
+ *
+ * Ensures an EmailLead row exists for the user (so the existing cron processor
+ * can handle it), tagged with their target plan. Idempotent — if the user is
+ * already in this sequence we no-op.
+ */
+export async function startUserSequence(opts: {
+  userId: string
+  email: string
+  name: string | null
+  targetPlan: 'FREE' | 'STANDARD' | 'STANDARD_3X' | 'PRO' | 'ELITE'
+  sequenceId:
+    | 'seq_free_to_paid'
+    | 'seq_standard_onboarding'
+    | 'seq_pro_onboarding'
+    | 'seq_pro_monthly_update'
+    | 'seq_renewal_reminder'
+    | 'seq_dunning'
+}): Promise<void> {
+  try {
+    const email = opts.email.toLowerCase().trim()
+
+    // Find or create EmailLead row for this user
+    const { data: existingLead } = await (supabaseAdmin.from('EmailLead' as any) as any)
+      .select('id, isConfirmed, unsubscribed')
+      .eq('email', email)
+      .maybeSingle()
+
+    let leadId: string
+    if (existingLead) {
+      leadId = existingLead.id
+      // Make sure the lead is marked confirmed (paying users implicitly opted in)
+      await (supabaseAdmin.from('EmailLead' as any) as any)
+        .update({
+          isConfirmed: true,
+          status: 'confirmed',
+          targetPlan: opts.targetPlan,
+          userId: opts.userId,
+          unsubscribed: false,
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('id', leadId)
+    } else {
+      leadId = generateId()
+      await (supabaseAdmin.from('EmailLead' as any) as any).insert({
+        id: leadId,
+        email,
+        name: opts.name,
+        source: 'whop_purchase',
+        leadMagnet: opts.sequenceId,
+        targetPlan: opts.targetPlan,
+        userId: opts.userId,
+        status: 'confirmed',
+        isConfirmed: true,
+        confirmedAt: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
+    }
+
+    await startLeadSequence(leadId, opts.sequenceId)
+  } catch (error) {
+    console.error('Failed to startUserSequence:', error)
+  }
+}
 
 /**
  * Start a lead on an email sequence

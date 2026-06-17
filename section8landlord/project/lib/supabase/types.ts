@@ -12,7 +12,7 @@ export type Json =
   | Json[]
 
 // Enums
-export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'TEACHING_ASSISTANT' | 'ADMIN'
+export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'TEACHING_ASSISTANT' | 'ADMIN' | 'ASSOCIATE_REVIEWER'
 export type QuestionType = 'MULTIPLE_CHOICE' | 'TRUE_FALSE'
 export type TicketCategory = 'TECHNICAL' | 'COURSE_CONTENT' | 'BILLING' | 'OTHER'
 export type TicketStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED'
@@ -24,6 +24,84 @@ export type SecurityEventType = 'SUSPICIOUS_LOGIN' | 'MULTIPLE_DEVICES' | 'RAPID
 export type PortfolioStatus = 'DRAFT' | 'SUBMITTED' | 'UNDER_REVIEW' | 'APPROVED' | 'NEEDS_REVISION'
 export type ReferralStatus = 'PENDING' | 'PAID' | 'CANCELLED'
 export type PaymentStatus = 'PENDING' | 'PAID' | 'CANCELLED'
+
+// V2 Sprint 3 enums (added 2026-06-15)
+export type DealReviewStatus =
+  | 'DRAFT'
+  | 'SUBMITTED'
+  | 'AUTO_SCORED'
+  | 'AUTO_APPROVED'
+  | 'AUTO_REJECTED'
+  | 'NEEDS_HUMAN'
+  | 'CLAIMED'
+  | 'IN_REVIEW'
+  | 'DECIDED'
+  | 'NEEDS_REVISION'
+  | 'WITHDRAWN'
+
+export type DealReviewDecision = 'PURSUE' | 'CAUTION' | 'REJECT' | 'REVISION_REQUESTED'
+
+export type DealReviewCriterion = 'LOCATION' | 'CASH_FLOW' | 'CONDITION' | 'WAITLIST'
+
+export type DealReviewMediaSlot =
+  | 'EXTERIOR_FRONT'
+  | 'EXTERIOR_BACK'
+  | 'KITCHEN'
+  | 'BATHROOM'
+  | 'ELECTRICAL_PANEL'
+  | 'WALKTHROUGH_VIDEO'
+  | 'EXTRA_PHOTO'
+
+export type DealReviewEventType =
+  | 'CREATED'
+  | 'MEDIA_UPLOADED'
+  | 'AUTO_SCORED'
+  | 'ROUTED_TO_HUMAN'
+  | 'CLAIMED'
+  | 'RELEASED'
+  | 'DECISION_SUBMITTED'
+  | 'REVISION_REQUESTED'
+  | 'REVISION_RESUBMITTED'
+  | 'WITHDRAWN'
+  | 'SLA_WARN_36H'
+  | 'SLA_BREACH_48H'
+  | 'NOTE'
+
+export type PropertyConditionGrade = 'EXCELLENT' | 'GOOD' | 'FAIR' | 'POOR'
+
+// V2 Sprint 2 enums (added 2026-06-15)
+export type OfflineTaskStatus = 'NOT_STARTED' | 'IN_PROGRESS' | 'BLOCKED' | 'DONE' | 'CANCELLED'
+export type OfflineTaskPhase =
+  | 'PHASE_0_FOUNDATION'
+  | 'PHASE_1_FOUNDER_INDEPENDENCE'
+  | 'PHASE_2_RECURRING_REVENUE'
+  | 'PHASE_3_INTEGRATIONS'
+  | 'PHASE_4_TAM_EXPANSION'
+  | 'PHASE_5_EXIT_DOCS'
+  | 'PHASE_6_OUTREACH'
+  | 'CROSS_CUTTING'
+
+// V2 plan/subscription enums (added 2026-06-15)
+export type PlanSlug = 'FREE' | 'STANDARD' | 'STANDARD_3X' | 'PRO' | 'ELITE'
+export type BillingCadence = 'free' | 'one_time' | 'installment_3x' | 'monthly' | 'annual'
+export type SubscriptionStatus =
+  | 'TRIALING'
+  | 'ACTIVE'
+  | 'PAST_DUE'
+  | 'CANCELLED'
+  | 'EXPIRED'
+  | 'PENDING'
+export type SubscriptionEventType =
+  | 'CREATED'
+  | 'ACTIVATED'
+  | 'RENEWED'
+  | 'PAYMENT_FAILED'
+  | 'CANCELLED'
+  | 'REACTIVATED'
+  | 'EXPIRED'
+  | 'UPGRADED'
+  | 'DOWNGRADED'
+  | 'GRANT_MANUAL'
 
 export interface Database {
   public: {
@@ -42,6 +120,16 @@ export interface Database {
           accountLockedUntil: string | null
           lastLoginAt: string | null
           lastLoginIp: string | null
+          // Payment / serial / password-flow fields (added in V2 migration; written by webhooks since v1)
+          hasPaid: boolean
+          paidAt: string | null
+          paymentAmount: number | null
+          paymentReference: string | null
+          serialId: string | null
+          mustChangePassword: boolean
+          // V2 plan tracking
+          activePlan: PlanSlug | null
+          activeSubscriptionId: string | null
           createdAt: string
           updatedAt: string
         }
@@ -58,6 +146,14 @@ export interface Database {
           accountLockedUntil?: string | null
           lastLoginAt?: string | null
           lastLoginIp?: string | null
+          hasPaid?: boolean
+          paidAt?: string | null
+          paymentAmount?: number | null
+          paymentReference?: string | null
+          serialId?: string | null
+          mustChangePassword?: boolean
+          activePlan?: PlanSlug | null
+          activeSubscriptionId?: string | null
           createdAt?: string
           updatedAt?: string
         }
@@ -74,9 +170,468 @@ export interface Database {
           accountLockedUntil?: string | null
           lastLoginAt?: string | null
           lastLoginIp?: string | null
+          hasPaid?: boolean
+          paidAt?: string | null
+          paymentAmount?: number | null
+          paymentReference?: string | null
+          serialId?: string | null
+          mustChangePassword?: boolean
+          activePlan?: PlanSlug | null
+          activeSubscriptionId?: string | null
           createdAt?: string
           updatedAt?: string
         }
+      }
+      Plan: {
+        Row: {
+          id: string
+          slug: PlanSlug
+          name: string
+          description: string | null
+          priceCents: number
+          cadence: BillingCadence
+          isActive: boolean
+          whopProductId: string | null
+          createdAt: string
+          updatedAt: string
+        }
+        Insert: {
+          id?: string
+          slug: PlanSlug
+          name: string
+          description?: string | null
+          priceCents: number
+          cadence: BillingCadence
+          isActive?: boolean
+          whopProductId?: string | null
+          createdAt?: string
+          updatedAt?: string
+        }
+        Update: {
+          id?: string
+          slug?: PlanSlug
+          name?: string
+          description?: string | null
+          priceCents?: number
+          cadence?: BillingCadence
+          isActive?: boolean
+          whopProductId?: string | null
+          createdAt?: string
+          updatedAt?: string
+        }
+      }
+      Subscription: {
+        Row: {
+          id: string
+          userId: string
+          planSlug: PlanSlug
+          status: SubscriptionStatus
+          whopMembershipId: string | null
+          whopProductId: string | null
+          lastPaymentReference: string | null
+          lastPaymentAmountCents: number | null
+          currentPeriodStart: string | null
+          currentPeriodEnd: string | null
+          cancelAt: string | null
+          cancelledAt: string | null
+          trialEndsAt: string | null
+          installmentNumber: number | null
+          installmentTotal: number | null
+          metadata: Json | null
+          createdAt: string
+          updatedAt: string
+        }
+        Insert: {
+          id?: string
+          userId: string
+          planSlug: PlanSlug
+          status?: SubscriptionStatus
+          whopMembershipId?: string | null
+          whopProductId?: string | null
+          lastPaymentReference?: string | null
+          lastPaymentAmountCents?: number | null
+          currentPeriodStart?: string | null
+          currentPeriodEnd?: string | null
+          cancelAt?: string | null
+          cancelledAt?: string | null
+          trialEndsAt?: string | null
+          installmentNumber?: number | null
+          installmentTotal?: number | null
+          metadata?: Json | null
+          createdAt?: string
+          updatedAt?: string
+        }
+        Update: {
+          id?: string
+          userId?: string
+          planSlug?: PlanSlug
+          status?: SubscriptionStatus
+          whopMembershipId?: string | null
+          whopProductId?: string | null
+          lastPaymentReference?: string | null
+          lastPaymentAmountCents?: number | null
+          currentPeriodStart?: string | null
+          currentPeriodEnd?: string | null
+          cancelAt?: string | null
+          cancelledAt?: string | null
+          trialEndsAt?: string | null
+          installmentNumber?: number | null
+          installmentTotal?: number | null
+          metadata?: Json | null
+          createdAt?: string
+          updatedAt?: string
+        }
+      }
+      SubscriptionEvent: {
+        Row: {
+          id: string
+          subscriptionId: string
+          userId: string
+          eventType: SubscriptionEventType
+          fromPlanSlug: PlanSlug | null
+          toPlanSlug: PlanSlug | null
+          amountCents: number | null
+          source: string | null
+          notes: string | null
+          metadata: Json | null
+          createdAt: string
+        }
+        Insert: {
+          id?: string
+          subscriptionId: string
+          userId: string
+          eventType: SubscriptionEventType
+          fromPlanSlug?: PlanSlug | null
+          toPlanSlug?: PlanSlug | null
+          amountCents?: number | null
+          source?: string | null
+          notes?: string | null
+          metadata?: Json | null
+          createdAt?: string
+        }
+        Update: {
+          id?: string
+          subscriptionId?: string
+          userId?: string
+          eventType?: SubscriptionEventType
+          fromPlanSlug?: PlanSlug | null
+          toPlanSlug?: PlanSlug | null
+          amountCents?: number | null
+          source?: string | null
+          notes?: string | null
+          metadata?: Json | null
+          createdAt?: string
+        }
+      }
+      OfflineTask: {
+        Row: {
+          id: string
+          phase: OfflineTaskPhase
+          title: string
+          description: string | null
+          status: OfflineTaskStatus
+          owner: string | null
+          dueDate: string | null
+          notes: string | null
+          orderIndex: number
+          createdAt: string
+          updatedAt: string
+        }
+        Insert: {
+          id?: string
+          phase: OfflineTaskPhase
+          title: string
+          description?: string | null
+          status?: OfflineTaskStatus
+          owner?: string | null
+          dueDate?: string | null
+          notes?: string | null
+          orderIndex?: number
+          createdAt?: string
+          updatedAt?: string
+        }
+        Update: {
+          id?: string
+          phase?: OfflineTaskPhase
+          title?: string
+          description?: string | null
+          status?: OfflineTaskStatus
+          owner?: string | null
+          dueDate?: string | null
+          notes?: string | null
+          orderIndex?: number
+          createdAt?: string
+          updatedAt?: string
+        }
+      }
+      PHAData: {
+        Row: {
+          id: string
+          phaName: string
+          phaCode: string | null
+          state: string
+          city: string | null
+          zipCodes: string[] | null
+          voucherDemandScore: number
+          waitlistMonths: number | null
+          paymentStandardLowPct: number
+          paymentStandardHighPct: number
+          fmrYear: number | null
+          notes: string | null
+          lastUpdated: string
+          createdAt: string
+          updatedAt: string
+        }
+        Insert: {
+          id?: string
+          phaName: string
+          phaCode?: string | null
+          state: string
+          city?: string | null
+          zipCodes?: string[] | null
+          voucherDemandScore?: number
+          waitlistMonths?: number | null
+          paymentStandardLowPct?: number
+          paymentStandardHighPct?: number
+          fmrYear?: number | null
+          notes?: string | null
+          lastUpdated?: string
+          createdAt?: string
+          updatedAt?: string
+        }
+        Update: {
+          id?: string
+          phaName?: string
+          phaCode?: string | null
+          state?: string
+          city?: string | null
+          zipCodes?: string[] | null
+          voucherDemandScore?: number
+          waitlistMonths?: number | null
+          paymentStandardLowPct?: number
+          paymentStandardHighPct?: number
+          fmrYear?: number | null
+          notes?: string | null
+          lastUpdated?: string
+          createdAt?: string
+          updatedAt?: string
+        }
+      }
+      DealReview: {
+        Row: {
+          id: string
+          userId: string
+          status: DealReviewStatus
+          propertyAddress: string
+          city: string
+          state: string
+          zipCode: string | null
+          askingPrice: number | null
+          estimatedRehab: number | null
+          estimatedFmr: number | null
+          propertyType: string | null
+          bedrooms: number | null
+          bathrooms: number | null
+          squareFootage: number | null
+          yearBuilt: number | null
+          currentCondition: PropertyConditionGrade | null
+          additionalNotes: string | null
+          conditionChecklist: Json | null
+          locationScore: number | null
+          cashFlowScore: number | null
+          conditionScore: number | null
+          waitlistScore: number | null
+          autoScore: number | null
+          autoScoreReasons: Json | null
+          calculatedMetrics: Json | null
+          phaDataId: string | null
+          phaSnapshot: Json | null
+          assigneeId: string | null
+          claimedAt: string | null
+          reviewStartedAt: string | null
+          decision: DealReviewDecision | null
+          decisionFeedback: string | null
+          decisionRationale: Json | null
+          decisionSubmittedAt: string | null
+          humanScore: number | null
+          slaDeadline: string | null
+          slaWarnedAt: string | null
+          slaBreachedAt: string | null
+          billedQuotaPeriod: string | null
+          quotaConsumed: boolean
+          revisionParentId: string | null
+          revisionDeadline: string | null
+          createdAt: string
+          updatedAt: string
+        }
+        Insert: {
+          id?: string
+          userId: string
+          status?: DealReviewStatus
+          propertyAddress: string
+          city: string
+          state: string
+          zipCode?: string | null
+          askingPrice?: number | null
+          estimatedRehab?: number | null
+          estimatedFmr?: number | null
+          propertyType?: string | null
+          bedrooms?: number | null
+          bathrooms?: number | null
+          squareFootage?: number | null
+          yearBuilt?: number | null
+          currentCondition?: PropertyConditionGrade | null
+          additionalNotes?: string | null
+          conditionChecklist?: Json | null
+          locationScore?: number | null
+          cashFlowScore?: number | null
+          conditionScore?: number | null
+          waitlistScore?: number | null
+          autoScore?: number | null
+          autoScoreReasons?: Json | null
+          calculatedMetrics?: Json | null
+          phaDataId?: string | null
+          phaSnapshot?: Json | null
+          assigneeId?: string | null
+          claimedAt?: string | null
+          reviewStartedAt?: string | null
+          decision?: DealReviewDecision | null
+          decisionFeedback?: string | null
+          decisionRationale?: Json | null
+          decisionSubmittedAt?: string | null
+          humanScore?: number | null
+          slaDeadline?: string | null
+          slaWarnedAt?: string | null
+          slaBreachedAt?: string | null
+          billedQuotaPeriod?: string | null
+          quotaConsumed?: boolean
+          revisionParentId?: string | null
+          revisionDeadline?: string | null
+          createdAt?: string
+          updatedAt?: string
+        }
+        Update: Partial<{
+          id: string
+          userId: string
+          status: DealReviewStatus
+          propertyAddress: string
+          city: string
+          state: string
+          zipCode: string | null
+          askingPrice: number | null
+          estimatedRehab: number | null
+          estimatedFmr: number | null
+          propertyType: string | null
+          bedrooms: number | null
+          bathrooms: number | null
+          squareFootage: number | null
+          yearBuilt: number | null
+          currentCondition: PropertyConditionGrade | null
+          additionalNotes: string | null
+          conditionChecklist: Json | null
+          locationScore: number | null
+          cashFlowScore: number | null
+          conditionScore: number | null
+          waitlistScore: number | null
+          autoScore: number | null
+          autoScoreReasons: Json | null
+          calculatedMetrics: Json | null
+          phaDataId: string | null
+          phaSnapshot: Json | null
+          assigneeId: string | null
+          claimedAt: string | null
+          reviewStartedAt: string | null
+          decision: DealReviewDecision | null
+          decisionFeedback: string | null
+          decisionRationale: Json | null
+          decisionSubmittedAt: string | null
+          humanScore: number | null
+          slaDeadline: string | null
+          slaWarnedAt: string | null
+          slaBreachedAt: string | null
+          billedQuotaPeriod: string | null
+          quotaConsumed: boolean
+          revisionParentId: string | null
+          revisionDeadline: string | null
+          createdAt: string
+          updatedAt: string
+        }>
+      }
+      DealReviewMedia: {
+        Row: {
+          id: string
+          dealReviewId: string
+          slot: DealReviewMediaSlot
+          fileUrl: string
+          cloudKey: string | null
+          fileName: string
+          fileSize: number
+          mimeType: string
+          width: number | null
+          height: number | null
+          durationSec: number | null
+          uploadedAt: string
+        }
+        Insert: {
+          id?: string
+          dealReviewId: string
+          slot: DealReviewMediaSlot
+          fileUrl: string
+          cloudKey?: string | null
+          fileName: string
+          fileSize: number
+          mimeType: string
+          width?: number | null
+          height?: number | null
+          durationSec?: number | null
+          uploadedAt?: string
+        }
+        Update: Partial<{
+          id: string
+          dealReviewId: string
+          slot: DealReviewMediaSlot
+          fileUrl: string
+          cloudKey: string | null
+          fileName: string
+          fileSize: number
+          mimeType: string
+          width: number | null
+          height: number | null
+          durationSec: number | null
+          uploadedAt: string
+        }>
+      }
+      DealReviewEvent: {
+        Row: {
+          id: string
+          dealReviewId: string
+          actorUserId: string | null
+          eventType: DealReviewEventType
+          fromStatus: DealReviewStatus | null
+          toStatus: DealReviewStatus | null
+          metadata: Json | null
+          createdAt: string
+        }
+        Insert: {
+          id?: string
+          dealReviewId: string
+          actorUserId?: string | null
+          eventType: DealReviewEventType
+          fromStatus?: DealReviewStatus | null
+          toStatus?: DealReviewStatus | null
+          metadata?: Json | null
+          createdAt?: string
+        }
+        Update: Partial<{
+          id: string
+          dealReviewId: string
+          actorUserId: string | null
+          eventType: DealReviewEventType
+          fromStatus: DealReviewStatus | null
+          toStatus: DealReviewStatus | null
+          metadata: Json | null
+          createdAt: string
+        }>
       }
       Account: {
         Row: {
@@ -166,6 +721,7 @@ export interface Database {
           description: string | null
           chapterNumber: number
           orderIndex: number
+          recommendsForCriterion: DealReviewCriterion | null
           createdAt: string
           updatedAt: string
         }
@@ -175,6 +731,7 @@ export interface Database {
           description?: string | null
           chapterNumber: number
           orderIndex?: number
+          recommendsForCriterion?: DealReviewCriterion | null
           createdAt?: string
           updatedAt?: string
         }
@@ -184,6 +741,7 @@ export interface Database {
           description?: string | null
           chapterNumber?: number
           orderIndex?: number
+          recommendsForCriterion?: DealReviewCriterion | null
           createdAt?: string
           updatedAt?: string
         }
@@ -1442,6 +2000,18 @@ export interface Database {
       PortfolioStatus: PortfolioStatus
       ReferralStatus: ReferralStatus
       PaymentStatus: PaymentStatus
+      PlanSlug: PlanSlug
+      BillingCadence: BillingCadence
+      SubscriptionStatus: SubscriptionStatus
+      SubscriptionEventType: SubscriptionEventType
+      OfflineTaskStatus: OfflineTaskStatus
+      OfflineTaskPhase: OfflineTaskPhase
+      DealReviewStatus: DealReviewStatus
+      DealReviewDecision: DealReviewDecision
+      DealReviewCriterion: DealReviewCriterion
+      DealReviewMediaSlot: DealReviewMediaSlot
+      DealReviewEventType: DealReviewEventType
+      PropertyConditionGrade: PropertyConditionGrade
     }
   }
 }
@@ -1470,3 +2040,11 @@ export type PortfolioSubmission = Tables<'PortfolioSubmission'>
 export type PortfolioFile = Tables<'PortfolioFile'>
 export type PortfolioReply = Tables<'PortfolioReply'>
 export type PortfolioReplyFile = Tables<'PortfolioReplyFile'>
+export type Plan = Tables<'Plan'>
+export type Subscription = Tables<'Subscription'>
+export type SubscriptionEvent = Tables<'SubscriptionEvent'>
+export type OfflineTask = Tables<'OfflineTask'>
+export type PHAData = Tables<'PHAData'>
+export type DealReview = Tables<'DealReview'>
+export type DealReviewMedia = Tables<'DealReviewMedia'>
+export type DealReviewEvent = Tables<'DealReviewEvent'>

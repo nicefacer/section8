@@ -1,11 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavHeader } from '@/components/nav-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { Lock } from 'lucide-react'
 import { 
   Calculator, 
   Building2, 
@@ -45,7 +46,26 @@ export default function DealCalculatorPage() {
   const calculator = useCalculator()
   const [activeTab, setActiveTab] = useState('full')
   const [showProjections, setShowProjections] = useState(false)
-  
+  const [planTier, setPlanTier] = useState<'FREE' | 'PAID' | null>(null)
+
+  // Fetch the caller's plan tier so we know whether to render the read-only banner
+  useEffect(() => {
+    let mounted = true
+    fetch('/api/auth/me-plan', { method: 'GET' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!mounted) return
+        if (data?.plan === 'FREE') setPlanTier('FREE')
+        else if (data?.plan) setPlanTier('PAID')
+        else setPlanTier(null) // unauthenticated → no banner
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
+
+  const isReadOnly = planTier === 'FREE'
   const rating = DEAL_RATINGS[calculator.calculated.dealRating]
   
   return (
@@ -74,24 +94,46 @@ export default function DealCalculatorPage() {
             </div>
             
             <div className="flex gap-2">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="sm"
                 onClick={calculator.resetToDefaults}
+                disabled={isReadOnly}
+                title={isReadOnly ? 'Upgrade to Standard or higher to reset' : undefined}
               >
                 <RotateCcw className="h-4 w-4 mr-2" />
                 Reset
               </Button>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="sm"
                 onClick={() => window.print()}
+                disabled={isReadOnly}
+                title={isReadOnly ? 'PDF export is a Standard+ feature' : undefined}
               >
                 <FileDown className="h-4 w-4 mr-2" />
                 Export PDF
               </Button>
             </div>
           </div>
+
+          {isReadOnly && (
+            <div className="mt-6 rounded-lg border-2 border-yellow-500/40 bg-yellow-500/10 px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <Lock className="w-5 h-5 text-yellow-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <div className="font-bold text-foreground">Calculator preview (read-only)</div>
+                  <p className="text-sm text-muted-foreground">
+                    You're on the Free plan. You can change inputs and see numbers, but saving deals,
+                    sensitivity analysis, and PDF export are unlocked on Standard and above.
+                  </p>
+                </div>
+              </div>
+              <Button asChild size="sm" className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold">
+                <Link href="/funnel/pricing">Upgrade Plan</Link>
+              </Button>
+            </div>
+          )}
         </div>
         
         {/* Quick Example Buttons */}

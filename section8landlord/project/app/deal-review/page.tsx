@@ -1,367 +1,219 @@
-'use client'
-
-import { useState } from 'react'
-import { useSession } from 'next-auth/react'
-import { NavHeader } from '@/components/nav-header'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Badge } from '@/components/ui/badge'
-import { 
-  ArrowLeft, 
-  DollarSign, 
-  Building2, 
-  CheckCircle, 
-  FileSearch,
-  AlertCircle
-} from 'lucide-react'
 import Link from 'next/link'
-import { toast } from 'sonner'
+import { redirect } from 'next/navigation'
+import { getEffectivePlan } from '@/lib/plan-access'
+import { canSubmitDealReview } from '@/lib/plan-access'
+import { supabaseAdmin } from '@/lib/supabase-db'
+import { NavHeader } from '@/components/nav-header'
+import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import {
+  Award,
+  Plus,
+  Lock,
+  ArrowRight,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  Eye,
+} from 'lucide-react'
+import type { DealReview } from '@/lib/supabase/types'
 
-export default function DealReviewPage() {
-  const { data: session } = useSession()
-  const [submitting, setSubmitting] = useState(false)
-  const [formData, setFormData] = useState({
-    propertyAddress: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    askingPrice: '',
-    estimatedRehab: '',
-    estimatedFMR: '',
-    propertyType: 'single-family',
-    bedrooms: '',
-    bathrooms: '',
-    squareFootage: '',
-    yearBuilt: '',
-    currentCondition: 'fair',
-    additionalNotes: '',
-    email: session?.user?.email || '',
-    phone: ''
-  })
+/**
+ * /deal-review — Student-facing list of submissions + quota status.
+ *
+ * Pro / Elite only. Standard / Free see an upgrade card.
+ */
+export const dynamic = 'force-dynamic'
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    
-    if (!formData.propertyAddress || !formData.city || !formData.state || !formData.askingPrice) {
-      toast.error('Please fill in all required fields')
-      return
-    }
+const STATUS_DISPLAY: Record<
+  DealReview['status'],
+  { label: string; tone: string; icon: any }
+> = {
+  DRAFT: { label: 'Draft', tone: 'bg-slate-600', icon: Clock },
+  SUBMITTED: { label: 'Submitted', tone: 'bg-blue-500', icon: Clock },
+  AUTO_SCORED: { label: 'Auto-Scored', tone: 'bg-blue-500', icon: Clock },
+  AUTO_APPROVED: { label: 'Auto-Approved', tone: 'bg-emerald-500', icon: CheckCircle2 },
+  AUTO_REJECTED: { label: 'Auto-Rejected', tone: 'bg-rose-500', icon: XCircle },
+  NEEDS_HUMAN: { label: 'In Queue', tone: 'bg-amber-500', icon: Clock },
+  CLAIMED: { label: 'Reviewing', tone: 'bg-blue-500', icon: Eye },
+  IN_REVIEW: { label: 'Reviewing', tone: 'bg-blue-500', icon: Eye },
+  DECIDED: { label: 'Decision Ready', tone: 'bg-emerald-500', icon: CheckCircle2 },
+  NEEDS_REVISION: { label: 'Needs Revision', tone: 'bg-amber-500', icon: AlertTriangle },
+  WITHDRAWN: { label: 'Withdrawn', tone: 'bg-slate-500', icon: XCircle },
+}
 
-    setSubmitting(true)
-    
-    try {
-      // Save the deal review request to database
-      const res = await fetch('/api/deal-review', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      })
+export default async function DealReviewListPage() {
+  const eff = await getEffectivePlan()
+  if (!eff.userId) redirect('/auth/student-login?next=/deal-review')
 
-      if (res.ok) {
-        const data = await res.json()
-        toast.success('Deal review request submitted! Redirecting to payment...')
-        
-        // Redirect to payment
-        setTimeout(() => {
-          window.location.href = 'https://dodo.pe/dealreview'
-        }, 1500)
-      } else {
-        toast.error('Failed to submit request')
-      }
-    } catch (error) {
-      toast.error('An error occurred')
-    } finally {
-      setSubmitting(false)
-    }
+  // Free / Standard → upgrade pitch
+  if (eff.plan !== 'PRO' && eff.plan !== 'ELITE') {
+    return <UpgradePitch currentPlan={eff.plan} />
   }
 
+  const userId = eff.userId
+  const quota = await canSubmitDealReview()
+  const { data: reviews } = await (supabaseAdmin.from('DealReview') as any)
+    .select('*')
+    .eq('userId', userId)
+    .order('createdAt', { ascending: false })
+    .limit(50)
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <NavHeader />
-      <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-        <div>
-          <Link href="/dashboard" className="inline-flex items-center text-muted-foreground hover:text-foreground mb-4">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Link>
-          <h1 className="text-3xl font-bold mb-2">Deal Review Request</h1>
-          <p className="text-muted-foreground">
-            Get expert analysis on your potential Section 8 investment property
-          </p>
+
+      <main className="container mx-auto px-4 py-8 max-w-6xl">
+        <div className="flex items-end justify-between mb-8 gap-4 flex-wrap">
+          <div>
+            <Badge className="mb-2 bg-cyan-500 text-slate-900">{eff.plan}</Badge>
+            <h1 className="text-3xl md:text-4xl font-black text-white">Deal Reviews</h1>
+            <p className="text-slate-400 mt-2 max-w-2xl">
+              Submit a property and our review associate scores it on PHA demand, cash flow,
+              property condition, and voucher waitlist — with feedback inside 48 hours.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <div className="text-3xl font-black text-white">
+                {quota.used} <span className="text-slate-500 text-lg">/ {quota.limit < 0 ? '∞' : quota.limit}</span>
+              </div>
+              <div className="text-xs text-slate-400 uppercase tracking-wide">used this month</div>
+            </div>
+            <Button
+              asChild
+              disabled={!quota.allowed}
+              size="lg"
+              className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold disabled:opacity-50"
+            >
+              <Link href={quota.allowed ? '/deal-review/new' : '#'}>
+                <Plus className="w-4 h-4 mr-2" />
+                New Submission
+              </Link>
+            </Button>
+          </div>
         </div>
 
-        {/* Pricing Info */}
-        <Card className="border-blue-500/50 bg-blue-500/5">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <div className="h-12 w-12 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                <FileSearch className="h-6 w-6 text-blue-500" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-lg font-semibold">Expert Deal Analysis</h3>
-                  <Badge className="bg-blue-500 text-white text-lg px-3">$97 / deal</Badge>
-                </div>
-                <p className="text-muted-foreground mb-3">
-                  Our experts will analyze your deal and provide a detailed report including:
+        {!quota.allowed && quota.reason === 'monthly_quota_exceeded' && (
+          <Card className="bg-amber-500/10 border-amber-500/40 p-4 mb-6">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-amber-400 mt-0.5" />
+              <div className="text-sm">
+                <div className="font-bold text-white">Monthly quota reached</div>
+                <p className="text-slate-300">
+                  You've used all {quota.limit} review slots this calendar month. Quota resets on the
+                  1st of next month. Need more? Reply to any onboarding email — we can talk about a
+                  custom plan.
                 </p>
-                <ul className="space-y-2">
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    Cash flow analysis with realistic expense projections
-                  </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    FMR verification and rent potential assessment
-                  </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    Rehab cost estimate review and HQS compliance check
-                  </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    Market analysis and investment recommendation
-                  </li>
-                  <li className="flex items-center gap-2 text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    24-48 hour turnaround time
-                  </li>
-                </ul>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </Card>
+        )}
 
-        {/* Deal Form */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Building2 className="h-5 w-5" />
-              Property Details
-            </CardTitle>
-            <CardDescription>
-              Provide as much information as possible for the most accurate analysis
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Property Address */}
-              <div className="space-y-4">
-                <div>
-                  <Label>Property Address *</Label>
-                  <Input
-                    value={formData.propertyAddress}
-                    onChange={(e) => setFormData({ ...formData, propertyAddress: e.target.value })}
-                    placeholder="123 Main Street"
-                    required
-                  />
-                </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="col-span-2">
-                    <Label>City *</Label>
-                    <Input
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      placeholder="City"
-                      required
-                    />
+        {(reviews || []).length === 0 ? (
+          <Card className="bg-slate-800/40 border-slate-700 p-12 text-center">
+            <Award className="w-12 h-12 text-slate-500 mx-auto mb-4" />
+            <h3 className="text-xl font-bold text-white mb-2">No deal reviews yet</h3>
+            <p className="text-slate-400 mb-6 max-w-md mx-auto">
+              Submit a property and get a 0-100 score on PHA demand, cash flow, property condition,
+              and voucher waitlist with expert feedback in 48 hours.
+            </p>
+            <Button asChild className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold">
+              <Link href="/deal-review/new">
+                <Plus className="w-4 h-4 mr-2" />
+                Submit Your First Deal
+              </Link>
+            </Button>
+          </Card>
+        ) : (
+          <div className="space-y-3">
+            {(reviews as DealReview[]).map((r) => {
+              const status = STATUS_DISPLAY[r.status]
+              const StatusIcon = status.icon
+              return (
+                <Card
+                  key={r.id}
+                  className="bg-slate-800/60 border-slate-700 p-5 hover:border-slate-500 transition group"
+                >
+                  <div className="flex items-center justify-between gap-4 flex-wrap">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <Badge className={`${status.tone} text-slate-900 text-xs`}>
+                          <StatusIcon className="w-3 h-3 mr-1" />
+                          {status.label}
+                        </Badge>
+                        {r.autoScore != null && (
+                          <span className="text-xs text-slate-400">
+                            Score: <span className="text-white font-bold">{r.autoScore}/100</span>
+                          </span>
+                        )}
+                        {r.slaDeadline && r.status === 'NEEDS_HUMAN' && (
+                          <SlaCountdown deadline={r.slaDeadline} />
+                        )}
+                      </div>
+                      <h4 className="font-bold text-white truncate">{r.propertyAddress}</h4>
+                      <p className="text-xs text-slate-400">
+                        {r.city}, {r.state} {r.zipCode || ''} ·{' '}
+                        {r.askingPrice ? `$${Number(r.askingPrice).toLocaleString()}` : '—'}
+                      </p>
+                    </div>
+
+                    <Button asChild variant="outline" size="sm" className="border-slate-600">
+                      <Link href={`/deal-review/${r.id}`}>
+                        Open
+                        <ArrowRight className="w-3 h-3 ml-1" />
+                      </Link>
+                    </Button>
                   </div>
-                  <div>
-                    <Label>State *</Label>
-                    <Input
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      placeholder="State"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label>ZIP Code</Label>
-                    <Input
-                      value={formData.zipCode}
-                      onChange={(e) => setFormData({ ...formData, zipCode: e.target.value })}
-                      placeholder="ZIP"
-                    />
-                  </div>
-                </div>
-              </div>
+                </Card>
+              )
+            })}
+          </div>
+        )}
+      </main>
+    </div>
+  )
+}
 
-              {/* Financial Details */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <Label>Asking Price *</Label>
-                  <div className="relative">
-                    <DollarSign className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      type="number"
-                      value={formData.askingPrice}
-                      onChange={(e) => setFormData({ ...formData, askingPrice: e.target.value })}
-                      className="pl-9"
-                      placeholder="0"
-                      required
-                    />
-                  </div>
-                </div>
-                <div>
-                  <Label>Estimated Rehab</Label>
-                  <div className="relative">
-                    <DollarSign className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      type="number"
-                      value={formData.estimatedRehab}
-                      onChange={(e) => setFormData({ ...formData, estimatedRehab: e.target.value })}
-                      className="pl-9"
-                      placeholder="0"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <Label>Estimated FMR/Month</Label>
-                  <div className="relative">
-                    <DollarSign className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      type="number"
-                      value={formData.estimatedFMR}
-                      onChange={(e) => setFormData({ ...formData, estimatedFMR: e.target.value })}
-                      className="pl-9"
-                      placeholder="0"
-                    />
-                  </div>
-                </div>
-              </div>
+// ──────────────────────────────────────────────────────────────────────────
 
-              {/* Property Details */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div>
-                  <Label>Property Type</Label>
-                  <Select
-                    value={formData.propertyType}
-                    onValueChange={(value) => setFormData({ ...formData, propertyType: value })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="single-family">Single Family</SelectItem>
-                      <SelectItem value="duplex">Duplex</SelectItem>
-                      <SelectItem value="triplex">Triplex</SelectItem>
-                      <SelectItem value="fourplex">Fourplex</SelectItem>
-                      <SelectItem value="condo">Condo</SelectItem>
-                      <SelectItem value="townhouse">Townhouse</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label>Bedrooms</Label>
-                  <Input
-                    type="number"
-                    value={formData.bedrooms}
-                    onChange={(e) => setFormData({ ...formData, bedrooms: e.target.value })}
-                    placeholder="3"
-                  />
-                </div>
-                <div>
-                  <Label>Bathrooms</Label>
-                  <Input
-                    type="number"
-                    step="0.5"
-                    value={formData.bathrooms}
-                    onChange={(e) => setFormData({ ...formData, bathrooms: e.target.value })}
-                    placeholder="2"
-                  />
-                </div>
-                <div>
-                  <Label>Year Built</Label>
-                  <Input
-                    type="number"
-                    value={formData.yearBuilt}
-                    onChange={(e) => setFormData({ ...formData, yearBuilt: e.target.value })}
-                    placeholder="1985"
-                  />
-                </div>
-              </div>
+function SlaCountdown({ deadline }: { deadline: string }) {
+  const ms = new Date(deadline).getTime() - Date.now()
+  const hours = Math.max(0, Math.floor(ms / 3600000))
+  const tone = ms <= 0 ? 'text-rose-400' : hours < 12 ? 'text-amber-400' : 'text-slate-400'
+  return (
+    <span className={`text-xs ${tone} flex items-center gap-1`}>
+      <Clock className="w-3 h-3" />
+      {ms <= 0 ? 'SLA breached' : `${hours}h left`}
+    </span>
+  )
+}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label>Square Footage</Label>
-                  <Input
-                    type="number"
-                    value={formData.squareFootage}
-                    onChange={(e) => setFormData({ ...formData, squareFootage: e.target.value })}
-                    placeholder="1500"
-                  />
-                </div>
-                <div>
-                  <Label>Current Condition</Label>
-                  <Select
-                    value={formData.currentCondition}
-                    onValueChange={(value) => setFormData({ ...formData, currentCondition: value })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="excellent">Excellent - Move-in Ready</SelectItem>
-                      <SelectItem value="good">Good - Minor Updates Needed</SelectItem>
-                      <SelectItem value="fair">Fair - Moderate Rehab</SelectItem>
-                      <SelectItem value="poor">Poor - Major Rehab Needed</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              {/* Contact */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label>Your Email *</Label>
-                  <Input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="your@email.com"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label>Phone (Optional)</Label>
-                  <Input
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="(555) 123-4567"
-                  />
-                </div>
-              </div>
-
-              {/* Additional Notes */}
-              <div>
-                <Label>Additional Notes</Label>
-                <Textarea
-                  value={formData.additionalNotes}
-                  onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
-                  placeholder="Any additional information about the property, neighborhood, or specific concerns you'd like us to address..."
-                  rows={4}
-                />
-              </div>
-
-              {/* Submit */}
-              <div className="flex items-center gap-4 pt-4">
-                <Button type="submit" size="lg" disabled={submitting} className="flex-1">
-                  <DollarSign className="mr-2 h-5 w-5" />
-                  {submitting ? 'Submitting...' : 'Submit & Pay $97'}
-                </Button>
-              </div>
-
-              <p className="text-sm text-muted-foreground text-center flex items-center justify-center gap-2">
-                <AlertCircle className="h-4 w-4" />
-                You'll be redirected to secure payment after submitting
-              </p>
-            </form>
-          </CardContent>
+function UpgradePitch({ currentPlan }: { currentPlan: string }) {
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <NavHeader />
+      <main className="container mx-auto px-4 py-16 max-w-3xl">
+        <Card className="bg-slate-800/60 border-slate-700 p-10 text-center">
+          <Lock className="w-12 h-12 text-slate-500 mx-auto mb-6" />
+          <h1 className="text-3xl font-black text-white mb-3">Deal Reviews are a Pro feature</h1>
+          <p className="text-slate-300 mb-2 max-w-xl mx-auto">
+            You're on <strong className="text-white">{currentPlan}</strong>. Pro and Elite members
+            submit up to 3 deal reviews per month with a 48-hour SLA, expert scoring, and module
+            recommendations on weak areas.
+          </p>
+          <p className="text-slate-400 mb-8 text-sm">
+            One catch on one bad deal pays for the year of Pro.
+          </p>
+          <Button asChild size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold">
+            <Link href="/funnel/pricing">
+              See Pro & Elite Plans
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </Button>
         </Card>
       </main>
     </div>

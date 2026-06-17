@@ -2,14 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin, generateId } from '@/lib/supabase-db'
 import { sendConfirmationEmail } from '@/lib/email-sequences'
 import crypto from 'crypto'
+import type { PlanSlug } from '@/lib/pricing'
 
 /**
  * Lead Capture API Endpoint
- * 
+ *
  * POST /api/leads/capture
- * 
- * Captures email leads from landing pages and initiates
- * the double opt-in confirmation flow.
+ *
+ * Captures email leads from landing pages and initiates the double opt-in flow.
+ *
+ * V2 addition: when targetPlan='FREE' (i.e. signup from /free), the confirmation
+ * step provisions a User row with activePlan='FREE' so the lead can log in and
+ * see Module 1 + the marketing dashboard.
  */
 
 interface LeadCaptureRequest {
@@ -17,6 +21,7 @@ interface LeadCaptureRequest {
   name?: string
   source?: string
   leadMagnet?: string
+  targetPlan?: PlanSlug // V2: 'FREE' for /free signups; null for legacy magnet signups
   utmSource?: string
   utmMedium?: string
   utmCampaign?: string
@@ -26,7 +31,17 @@ interface LeadCaptureRequest {
 export async function POST(request: NextRequest) {
   try {
     const body: LeadCaptureRequest = await request.json()
-    const { email, name, source, leadMagnet, utmSource, utmMedium, utmCampaign, utmContent } = body
+    const {
+      email,
+      name,
+      source,
+      leadMagnet,
+      targetPlan,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+    } = body
 
     // Validate email
     if (!email || !isValidEmail(email)) {
@@ -61,13 +76,21 @@ export async function POST(request: NextRequest) {
         })
       }
 
-      // If pending confirmation, resend confirmation email
+      // If pending confirmation, resend confirmation email.
+      // If they originally signed up for a magnet but are now hitting /free,
+      // upgrade their targetPlan so the confirmation flow provisions a User.
       if (existingLead.status === 'pending_confirmation') {
+        if (targetPlan && existingLead.targetPlan !== targetPlan) {
+          await (supabaseAdmin.from('EmailLead' as any) as any)
+            .update({ targetPlan, updatedAt: new Date().toISOString() })
+            .eq('id', existingLead.id)
+        }
+
         await sendConfirmationEmail(existingLead.email, existingLead.name, existingLead.confirmationToken)
-        
+
         return NextResponse.json({
           success: true,
-          message: 'We\'ve resent your confirmation email. Please check your inbox!',
+          message: "We've resent your confirmation email. Please check your inbox!",
           resent: true,
         })
       }
@@ -109,6 +132,7 @@ export async function POST(request: NextRequest) {
         name: name || null,
         source: source || 'landing_page',
         leadMagnet: leadMagnet || 'inspection_checklist',
+        targetPlan: targetPlan || null,
         status: 'pending_confirmation',
         isConfirmed: false,
         confirmationToken,
